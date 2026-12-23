@@ -98,10 +98,25 @@ def exp2(engine, rng, shoes=200000):
     subprocess.run([engine, *cfg], check=True); a = np.fromfile(f, "<i2").reshape(-1, 3); os.unlink(f)
     st, tc, x = a[:, 0].astype(bool), a[:, 1].astype(int), a[:, 2] / 2.0; sh = np.cumsum(st) - 1; n = len(x); half = sh < shoes // 2
     # Ставки выбираются по первой половине шузов, проверка на второй.
-    edge, var = {}, {}
-    for t in range(-20, 21):
-        m = half & (np.clip(tc, -10, 10) == np.clip(t, -10, 10)); edge[t] = x[m].mean() if m.sum() > 500 else 0; var[t] = x[m].var() if m.sum() > 500 else 1.3
-    T = np.clip(tc, -20, 20); tab = np.array([max(edge[t], 0) / var[t] for t in range(-20, 21)]); te = ~half; y, s2, k = x[te], sh[te] - sh[te][0], tab[T[te] + 20]; ns = s2[-1] + 1
+    # AUDIT P0-2: клиппинг должен быть одинаковым при оценке и при lookup.
+    # Раньше fit клиппил TC к [-10,10], а lookup — к [-20,20]: всем |t|>10
+    # доставались пуловый хвост и чужие метки. Теперь один диапазон CLIP,
+    # монотонное сглаживание edge (по образцу counting_score.smooth) и
+    # явные счётчики наблюдений по бинам в результате.
+    CLIP = 10; T = np.clip(tc, -CLIP, CLIP)
+    edge, var, cnt_bin = {}, {}, {}
+    for t in range(-CLIP, CLIP + 1):
+        m = half & (T == t); cnt_bin[t] = int(m.sum())
+        edge[t] = x[m].mean() if m.sum() > 500 else 0.0; var[t] = x[m].var() if m.sum() > 500 else 1.3
+    # PAVA: монотонное сглаживание edge по весам cnt_bin.
+    _ts = sorted(edge); _blocks = []
+    for _t in _ts:
+        _blocks.append([edge[_t] * max(cnt_bin[_t], 1), max(cnt_bin[_t], 1), [_t]])
+        while len(_blocks) > 1 and _blocks[-2][0] / _blocks[-2][1] > _blocks[-1][0] / _blocks[-1][1]:
+            _x = _blocks.pop(); _blocks[-1][0] += _x[0]; _blocks[-1][1] += _x[1]; _blocks[-1][2] += _x[2]
+    for _s, _n, _idx in _blocks:
+        for _t in _idx: edge[_t] = _s / _n
+    tab = np.array([max(edge[t], 0) / var[t] for t in range(-CLIP, CLIP + 1)]); te = ~half; y, s2, k = x[te], sh[te] - sh[te][0], tab[T[te] + CLIP]; ns = s2[-1] + 1
     sums = lambda v: np.bincount(s2, v, ns); cnt = np.bincount(s2)
     r1 = np.corrcoef(y[:-1][s2[:-1] == s2[1:]], y[1:][s2[:-1] == s2[1:]])[0, 1]; m2 = s2[:-1] == s2[1:]
     ac = {lag: float(np.corrcoef(y[:-lag][s2[:-lag] == s2[lag:]], y[lag:][s2[:-lag] == s2[lag:]])[0, 1]) for lag in (1, 2, 5, 10)}
@@ -115,7 +130,7 @@ def exp2(engine, rng, shoes=200000):
             c = np.cumsum(v[:m * B].reshape(m, B), 1); c0 = np.c_[np.zeros(m), c]; dd = (np.maximum.accumulate(c0, 1) - c0).max(1); return dd
         d1, d2 = paths(gs), paths(gi)
         res.append(dict(rule=nm, growth_per_round=float(g.mean()), se_growth=float(gs.std(ddof=1) / ns ** .5 / cnt.mean()), growth_per_100_rounds=float(100 * g.mean()), mean_fraction=float(fr.mean()), share_rounds_bet=float((fr > 0).mean()), var_ratio_shoe_vs_iid=float(gs.var() / (cnt.mean() * g.var())), max_drawdown_200shoes_median=dict(actual=float(1 - np.exp(-np.median(d1))), permuted=float(1 - np.exp(-np.median(d2)))), p_dd20_200shoes=dict(actual=float((d1 > -math.log(.8)).mean()), permuted=float((d2 > -math.log(.8)).mean()), n_blocks=int(m), se=float(math.sqrt(max((d1 > -math.log(.8)).mean() * (1 - (d1 > -math.log(.8)).mean()), 1e-9) / m)))))
-    return dict(config=" ".join(cfg[:-1]), strategy="WoO 4-8 колод, без отклонений по счёту и страховки", units="доля капитала; 1 бокс", fit="первая половина шузов", test="вторая половина", edge_by_tc={str(t): [float(edge[t]), float(var[t]), float(tab[t + 20])] for t in range(-3, 9)}, dependence=dep, rules=res)
+    return dict(config=" ".join(cfg[:-1]), strategy="WoO 4-8 колод, без отклонений по счёту и страховки", units="доля капитала; 1 бокс", fit="первая половина шузов", test="вторая половина", clip=CLIP, edge_n_by_tc={str(t): cnt_bin[t] for t in range(-CLIP, CLIP + 1)}, edge_by_tc={str(t): [float(edge[t]), float(var[t]), float(tab[t + CLIP])] for t in range(-3, 9)}, dependence=dep, rules=res)
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--engine", default="./b22_engine"); p.add_argument("--out", default="../04_results"); a = p.parse_args(); rng = np.random.default_rng(20261223)

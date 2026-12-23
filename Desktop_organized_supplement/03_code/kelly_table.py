@@ -24,5 +24,6 @@ M = [
  ("Ограничение ruin", "max роста при P(W<=0)<=β", "время разорения", "минимальная ставка больше 0", "p, минимум стола", "вероятность разорения", "любой", "точное поглощение или диффузия exp(-2μB/v)", "к μ экспоненциально", "при непрерывной доле f<1 разорения нет", "нужна из-за минимума стола", c + ", p_ruin", "база K05, K13-K14", "из базы, статус unknown", None)]
 out = []
 for m in M: r = dict(zip(K, m)); r.update(num(m[-1]) if m[-1] else {}); out.append(r)
-keys = list(dict.fromkeys(k for r in out for k in r)); w = csv.DictWriter(open(os.path.join(sys.argv[1], "kelly_comparison.csv"), "w", newline="", encoding="utf-8"), keys); w.writeheader(); w.writerows(out)
+keys = list(dict.fromkeys(k for r in out for k in r)); w = csv.DictWriter(open(os.path.join(sys.argv[1], "kelly_comparison.csv"), "w", newline="", encoding="utf-8"), keys, lineterminator="\n")  # AUDIT P0-1
+w.writeheader(); w.writerows(out)
 for r in out: print(r["модель"], r.get("доля_капитала"), {k: v for k, v in r.items() if "p=" in k and "SE" not in k})

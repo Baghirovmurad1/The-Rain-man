@@ -5,7 +5,7 @@ O = sys.argv[1]; R = [json.loads(l) for l in open(os.path.join(O, "b22_raw/rows4
 W = "wizardofodds.com/games/blackjack/"; k0 = dict(decks=6, h17=0, das=1, ls=0, rsa=0, csm=0, enhc=0, bj_pays=1.5, cut_cards=78, max_hands=4)
 def get(**k):
     q = {**k0, **k}; s = [r for r in R if all(r[a] == b for a, b in q.items())]; return s[0] if s else None
-B = get(); out = []; f = lambda x, n=3: ("%+.*f" % (n, x)).replace(".", ",")
+B = get(); out = []; f = lambda x, n=3: "%+.*f" % (n, x)  # AUDIT P1-7: точка, не запятая — CSV машинно-читаемый; MD-отчёты форматировать отдельно
 def add(p, v, ev, var, src, st, lim=""): out.append({"Параметр": p, "Значения": v, "Влияние на EV": ev, "Влияние на дисперсию": var, "Источник": src, "Статус": st, "Ограничения": lim})
 def mine(p, v, pub="", lim="", **k):
     r = get(**k)
@@ -30,5 +30,6 @@ add("Побочный счёт", "Hi-Opt II без счёта тузов про�
 v, c = B["var_box"], B["cov_boxes"]; add("Второй бокс", "2 бокса против 1", "на единицу ставки не меняется", f"Var суммы {f(2*v+2*c,3)[1:]} против {f(v,3)[1:]}; при равном риске на каждый бокс {f(100*v/(v+c),1)[1:]}% одиночной ставки, всего {f(200*v/(v+c),1)[1:]}%", "b22_raw/rows4.jsonl", "проверено расчётом", "ковариация при базовой стратегии и плоской ставке")
 add("Heat / backoff", "ограничение ставок или уход", "нет измеренных данных", "нет измеренных данных", "источник с протоколом не найден", "открытый вопрос", "оценивать только по собственному журналу")
 add("Зависимость раундов в шузе", "6D S17 DAS, отсечка 78", "корреляция соседних итогов −0,0005 ± 0,0005", "дисперсия роста за шуз / независимые раунды = 1,003", "kelly_sensitivity.json", "воспроизведено экспериментом", "ставка по true count")
-w = csv.DictWriter(open(os.path.join(O, "blackjack_rules_matrix.csv"), "w", newline="", encoding="utf-8"), out[0].keys()); w.writeheader(); w.writerows(out)
+w = csv.DictWriter(open(os.path.join(O, "blackjack_rules_matrix.csv"), "w", newline="", encoding="utf-8"), out[0].keys(), lineterminator="\n")  # AUDIT P0-1
+w.writeheader(); w.writerows(out)
 for r in out: print(" | ".join(list(r.values())[:4]))

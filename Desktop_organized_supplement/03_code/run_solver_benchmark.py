@@ -6,7 +6,7 @@
 Каждый прогон идёт в отдельном процессе с одним потоком, поэтому пик памяти относится только к нему.
 Время обучения не включает оценку NashConv. Оценщик NashConv общий для всех методов.
 """
-import argparse, csv, json, os, platform, re, resource, statistics, subprocess, sys, time
+import argparse, csv, json, os, platform, random, re, resource, statistics, subprocess, sys, time
 from importlib import metadata
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -217,9 +217,12 @@ def rss():
 
 def worker(a):
     import pyspiel
-    g = load(a["game"]); T = Tree(g); np.random.seed(a["seed"]); m = a["method"]; pts = []; train = 0.0
-    if m.startswith("tensor"): import torch
-    if m.startswith("deep"): import torch; from open_spiel.python.pytorch import deep_cfr; torch.set_num_threads(1)
+    g = load(a["game"]); T = Tree(g); m = a["method"]; pts = []; train = 0.0
+    # AUDIT P0-5: сеять все генераторы. Раньше был только np.random.seed —
+    # инициализация сетей Deep CFR зависела от глобального RNG процесса.
+    np.random.seed(a["seed"]); random.seed(a["seed"])
+    if m.startswith("tensor"): import torch; torch.manual_seed(a["seed"])
+    if m.startswith("deep"): import torch; from open_spiel.python.pytorch import deep_cfr; torch.set_num_threads(1); torch.manual_seed(a["seed"])
     base = rss(); t0 = time.perf_counter()
     if m == "lp":
         v = T.lp(); print(json.dumps(dict(points=[], value=v, setup_s=0, train_s=time.perf_counter() - t0, rss_before=base, rss_peak=hwm(), nodes=T.nodes, leaves=T.leaves, infosets=[len(x) for x in T.par], sequences=T.nseq))); return
@@ -300,7 +303,9 @@ def texas(T, game, root, iters, threads, tmp, T46=None):
     rec(j, "")
     for p_ in (0, 1): pol[p_] = [w / w.sum() if w.sum() > 0 else np.full(len(w), 1 / len(w)) for w in pol[p_]]
     own = T46.evaluate(pol) if T46 else None   # та же стратегия в игре с нормировкой самого решателя
-    return dict(own_normalisation=own, points=[dict(iterations=iters + 1, train_s=used, **T.evaluate(pol))], reported_percent_of_pot=rep, wall_s=wall, rss_peak=ru.ru_maxrss / 1024, mapped_infosets=got, infosets=[len(x) for x in T.par], nodes=T.nodes, leaves=T.leaves, exit=st)
+    # AUDIT P0-3: train_s — самоотчёт солвера (1 мс), wall_s — честный wall-clock
+    # (дерево+запуск+дамп). Раньше в таблицу скоростей попадал только train_s.
+    return dict(own_normalisation=own, points=[dict(iterations=iters + 1, train_s=used, wall_s=wall, **T.evaluate(pol))], reported_percent_of_pot=rep, wall_s=wall, rss_peak=ru.ru_maxrss / 1024, mapped_infosets=got, infosets=[len(x) for x in T.par], nodes=T.nodes, leaves=T.leaves, exit=st)
 
 def env():
     cpu = re.search(r"model name\s+: (.*)", open("/proc/cpuinfo").read())[1]
@@ -357,8 +362,8 @@ def main():
     rows = []
     for r in res["runs"]:
         for q in r.get("points", []):
-            rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=q["iterations"], train_seconds=round(q["train_s"], 6), value_p1=q["value"], nash_conv=q["nash_conv"], exploitability=q["exploitability"], peak_rss_mib=round(r["rss_peak"], 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
+            rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=q["iterations"], train_seconds=round(q["train_s"], 6), wall_seconds=round(q.get("wall_s", q["train_s"]), 6), value_p1=q["value"], nash_conv=q["nash_conv"], exploitability=q["exploitability"], peak_rss_mib=round(r["rss_peak"], 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
     with open(os.path.join(a.out, "solver_benchmark.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)  # AUDIT P0-1
 
 if __name__ == "__main__": main()

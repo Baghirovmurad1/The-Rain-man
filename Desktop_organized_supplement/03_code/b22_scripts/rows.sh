@@ -1,4 +1,4 @@
-E=/home/user/.cache/b22_engine; O=/home/user/.cache/rows.jsonl; : > $O
+E="${B22_ENGINE:-/tmp/b22_engine}"; O="${OUT_DIR:-/tmp/b22_out}/rows.jsonl"; mkdir -p "$(dirname "$O")" ; : > $O
 r(){ $E boxes=2 shoes=4000000 seed=21 "$@" >> $O; }
 r decks=6 h17=0 das=1 ls=1 rsa=1
 r decks=6 h17=0

@@ -19,7 +19,7 @@ W = "wizardofodds.com/games/blackjack/"; k0 = dict(decks=6, h17=0, das=1, ls=0, 
 def get(**k):
     q = {**k0, **k}; s = [r for r in R if all(r[a] == b for a, b in q.items())]; return s[0] if s else None
 B = get(); out = []; f = lambda x, n=3: "%+.*f" % (n, x)  # AUDIT P1-7: точка, не запятая — CSV машинно-читаемый; MD-отчёты форматировать отдельно
-def add(p, v, ev, var, src, st, lim=""): out.append({"Параметр": p, "Значения": v, "Влияние на EV": ev, "Влияние на дисперсию": var, "Источник": src, "Статус": st, "Ограничения": lim})
+def add(p, v, ev, var, src, st, lim="", opt="—"): out.append({"Параметр": p, "Значения": v, "Влияние на EV": ev, "Влияние на дисперсию": var, "Источник": src, "Статус": st, "Ограничения": lim, "Стратегия оптимальна?": opt})
 def mine(p, v, pub="", lim="", **k):
     r = get(**k)
     if not r: print("нет прогона", p, k); return

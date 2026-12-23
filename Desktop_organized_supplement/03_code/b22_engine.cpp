@@ -30,16 +30,19 @@ struct Rng{u64 s[4];
  u64 next(){u64 r=rl(s[1]*5,7)*9,t=s[1]<<17;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=rl(s[3],45);return r;}
  uint32_t below(uint32_t n){return(uint32_t)(((unsigned __int128)next()*n)>>64);}};
 
-struct Cfg{int decks=6,h17=0,das=0,ls=0,es=0,rsa=0,hsa=0,maxh=4,boxes=2,cut=78,enhc=0,csm=0,splitboth=0,dealerall=0;double bj=1.5;
+struct Cfg{int decks=6,h17=0,das=0,ls=0,rsa=0,hsa=0,maxh=4,boxes=2,cut=78,enhc=0,csm=0,splitboth=0,dealerall=0;double bj=1.5; // AUDIT: мёртвый флаг es удалён (никогда не парсился и не использовался)
  u64 seed=1,shoes=100000;int threads=2,batches=100;string ov="",mode="stats",out="",stream="";int rounds=0;};
 
 // Strategy: Wizard of Odds "4-8 decks" charts (S17 and H17), read from bj_4d_s17.gif / bj_4d_h17.gif.
+// AUDIT: добавлены отклонения по числу колод и ENHC (см. init); поля optimal/table
+// честно маркируют, оптимальна ли применённая таблица для данной конфигурации.
 // Codes: H hit, S stand, D double else hit, d double else stand, P split, p split only with DAS,
-//        R surrender else hit, r surrender else stand, Q surrender else split.
+//        R surrender else hit (для пар: surrender, иначе обычная hard/soft логика),
+//        r surrender else stand, Q surrender else split.
 // Columns: 2 3 4 5 6 7 8 9 10 A
-struct Strat{char hard[22][11],soft[22][11],pair[11][11];
+struct Strat{char hard[22][11],soft[22][11],pair[11][11];int optimal=0;string table;
  static void row(char*dst,const char*s){for(int i=0;i<9;i++)dst[i+2]=s[i];dst[1]=s[9];}
- void init(const Cfg&c){memset(this,'S',sizeof *this);
+ void init(const Cfg&c){memset(hard,'S',sizeof hard);memset(soft,'S',sizeof soft);memset(pair,'S',sizeof pair);optimal=0;table.clear();
   for(int t=4;t<=8;t++)row(hard[t],"HHHHHHHHHH");
   row(hard[9],"HDDDDHHHHH");row(hard[10],"DDDDDDDDHH");row(hard[11],c.h17?"DDDDDDDDDD":"DDDDDDDDDH");
   row(hard[12],"HHSSSHHHHH");row(hard[13],"SSSSSHHHHH");row(hard[14],"SSSSSHHHHH");
@@ -52,6 +55,26 @@ struct Strat{char hard[22][11],soft[22][11],pair[11][11];
   for(int k=1;k<=10;k++)row(pair[k],"----------");
   row(pair[2],"ppPPPPHHHH");row(pair[3],"ppPPPPHHHH");row(pair[4],"HHHppHHHHH");row(pair[6],"pPPPPHHHHH");
   row(pair[7],"PPPPPPHHHH");row(pair[8],c.h17?"PPPPPPPPPQ":"PPPPPPPPPP");row(pair[9],"PPPPPSPPSS");row(pair[1],"PPPPPPPPPP");
+  // AUDIT: отклонения по числу колод относительно 4-8D (только названные в источниках ячейки).
+  // 2 колоды, S17/DAS/LS (blackjackstrategy.io double-deck chart; peakycasino DD guide):
+  //   9v2 double, 11vA double, 7,7v8 и 6,6v7 split только с DAS ('p'), 16v9 hit вместо surrender.
+  //   2D H17+DAS: 8,8vA split вместо surrender (без DAS остаётся Q).
+  if(c.decks==2){hard[9][2]='D';hard[11][1]='D';if(!c.h17&&c.ls)hard[16][9]='H';pair[7][8]='p';pair[6][7]='p';if(c.h17&&c.das)pair[8][1]='P';}
+  // 1 колода: только поименованные отклонения (countingedge SD guide; blackjackstrategy.io SD footnote):
+  //   8v5,6 double, 9v2 double, 11vA double, 4,4v4 split с DAS, 7,7v10 surrender ('R' для пар).
+  // Полной SD-таблицы здесь НЕТ — optimal=0 ниже, таблица помечена partial.
+  if(c.decks==1){hard[8][5]='D';hard[8][6]='D';hard[9][2]='D';hard[11][1]='D';pair[4][4]='p';pair[7][10]='R';}
+  // AUDIT: ENHC-отклонения Wizard of Odds (четыре ячейки lose-all ENHC + H17 11vA):
+  //   11v10 double->hit, 8,8v10 split->hit, 8,8vA split->hit, A,A vA split->hit.
+  //   '-' у пары = не сплитить, дальше обычная hard/soft логика (16v10/16vA -> hit/surrender по ls).
+  if(c.enhc){if(hard[11][10]=='D')hard[11][10]='H';if(hard[11][1]=='D')hard[11][1]='H';pair[8][10]='-';pair[8][1]='-';pair[1][1]='-';}
+  // AUDIT: маркировка оптимальности. 6:5 и ручные overrides оптимальными НЕ считаем.
+  if(c.bj==1.5&&c.ov.empty()){
+   if(c.decks>=4){optimal=1;table=string("WoO 4-8D ")+(c.h17?"H17":"S17")+(c.enhc?"+ENHC deviations":"");}
+   else if(c.decks==2){optimal=1;table=string("WoO 4-8D + 2D deviations ")+(c.h17?"H17":"S17")+(c.enhc?"+ENHC":"");}
+   else if(c.decks==1){optimal=0;table="WoO 4-8D + named 1D deviations (partial)";}
+   else{optimal=0;table="WoO 4-8D (approx for 3D)";}
+  }else{table=(c.bj!=1.5?"WoO 4-8D (6:5: not optimal)":"WoO 4-8D + overrides");}
   // overrides: e.g. "H11vA:D,S18v2:d,P88v10:R"
   stringstream ss(c.ov);string t;while(getline(ss,t,',')){if(t.empty())continue;size_t v=t.find('v'),q=t.find(':');
    if(v==string::npos||q==string::npos){fprintf(stderr,"bad override %s\n",t.c_str());exit(2);}
@@ -87,7 +110,7 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
    if(h.split&&aces&&!c.hsa&&!(cansplit))return; // one card on split aces
    bool candbl=two&&(!h.split||c.das);
    char a=0;
-   if(cansplit){char p=st.pair[h.first][up];if(p=='P'||(p=='p'&&c.das))a='P';else if(p=='Q'){a=(c.ls&&first)?'R':'P';}}
+   if(cansplit){char p=st.pair[h.first][up];if(p=='P'||(p=='p'&&c.das))a='P';else if(p=='Q'){a=(c.ls&&first)?'R':'P';}else if(p=='R'&&c.ls&&first)a='R';} // AUDIT: 'R' у пары — surrender, иначе фолбэк в hard/soft ниже
    if(!a){a=h.soft()?st.soft[v][up]:st.hard[v][up];
     if(a=='R')a=(c.ls&&first&&two)?'R':'H';
     if(a=='r')a=(c.ls&&first&&two)?'R':'S';
@@ -145,7 +168,7 @@ static void runstats(const Cfg&c){int T=c.threads,K=c.batches;vector<Acc>A(K);ve
  double e2=0,v2=0,c2=0;vector<Mom>J;for(int k=0;k<K;k++){Acc a;for(int j=0;j<K;j++)if(j!=k)a.add(A[j]);J.push_back(mom(a,c.boxes));}
  double me=0,mv=0,mc=0;for(auto&j:J){me+=j.ev/K;mv+=j.var/K;mc+=j.cov/K;}for(auto&j:J){e2+=pow(j.ev-me,2);v2+=pow(j.var-mv,2);c2+=pow(j.cov-mc,2);}
  double f=(K-1.0)/K;
- printf("{\"decks\":%d,\"h17\":%d,\"das\":%d,\"ls\":%d,\"rsa\":%d,\"hsa\":%d,\"max_hands\":%d,\"boxes\":%d,\"cut_cards\":%d,\"csm\":%d,\"enhc\":%d,\"bj_pays\":%g,\"overrides\":\"%s\",\"seed\":%llu,\"batches\":%d,",c.decks,c.h17,c.das,c.ls,c.rsa,c.hsa,c.maxh,c.boxes,c.cut,c.csm,c.enhc,c.bj,c.ov.c_str(),(unsigned long long)c.seed,K);
+ {Strat _st;_st.init(c);printf("{\"decks\":%d,\"h17\":%d,\"das\":%d,\"ls\":%d,\"rsa\":%d,\"hsa\":%d,\"max_hands\":%d,\"boxes\":%d,\"cut_cards\":%d,\"csm\":%d,\"enhc\":%d,\"bj_pays\":%g,\"overrides\":\"%s\",\"strategy_table\":\"%s\",\"strategy_optimal\":%d,\"seed\":%llu,\"batches\":%d,",c.decks,c.h17,c.das,c.ls,c.rsa,c.hsa,c.maxh,c.boxes,c.cut,c.csm,c.enhc,c.bj,c.ov.c_str(),_st.table.c_str(),_st.optimal,(unsigned long long)c.seed,K);} // AUDIT: стратегия и её оптимальность в каждой строке
  printf("\"shoes\":%.0f,\"rounds\":%.0f,\"ev_per_box\":%.8f,\"se_ev\":%.8f,\"var_box\":%.8f,\"se_var\":%.8f,\"cov_boxes\":%.8f,\"se_cov\":%.8f,\"cards_per_round\":%.6f,\"doubles_per_round\":%.8f,\"splits_per_round\":%.8f,\"dealer_bj\":%.8f,\"surrender_box1\":%.8f,",G.shoes,G.n,g.ev,sqrt(f*e2),g.var,sqrt(f*v2),g.cov,sqrt(f*c2),G.cards/G.n,G.dbl/G.n,G.spl/G.n,G.dbj/G.n,G.sur/G.n);
  const char*nm[3]={"hit_stand_surrender","double","split"};printf("\"first_action\":{");for(int k=0;k<3;k++){printf("%s\"%s\":{\"share\":%.8f,\"mean\":%.8f,\"dist\":{",k?",":"",nm[k],G.cat[k]/G.n,G.cat[k]?G.catsum[k]/G.cat[k]:0);bool s=0;for(int i=0;i<80;i++)if(G.cathist[k][i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-40)/2.0,G.cathist[k][i]);s=1;}printf("}}");}
  printf("},\"dist_box1\":{");bool s=0;for(int i=0;i<80;i++)if(G.hist[i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-40)/2.0,G.hist[i]);s=1;}
@@ -163,7 +186,7 @@ static void runcount(const Cfg&c){int T=c.threads,K=c.batches;const int L=121;st
      for(;p<tb.sh.pos;p++)for(int m=0;m<6;m++)rc[m]+=TAG2[m][tb.sh.c[p]];
     }while(tb.sh.left()>c.cut);}}});
  for(auto&x:th)x.join();
- printf("{\"decks\":%d,\"h17\":%d,\"das\":%d,\"ls\":%d,\"rsa\":%d,\"cut_cards\":%d,\"shoes\":%llu,\"seed\":%llu,\"batches\":%d,\"bin_offset\":-60,\"systems\":[",c.decks,c.h17,c.das,c.ls,c.rsa,c.cut,(unsigned long long)c.shoes,(unsigned long long)c.seed,K);
+ {Strat _st;_st.init(c);printf("{\"decks\":%d,\"h17\":%d,\"das\":%d,\"ls\":%d,\"rsa\":%d,\"cut_cards\":%d,\"strategy_table\":\"%s\",\"strategy_optimal\":%d,\"shoes\":%llu,\"seed\":%llu,\"batches\":%d,\"bin_offset\":-60,\"systems\":[",c.decks,c.h17,c.das,c.ls,c.rsa,c.cut,_st.table.c_str(),_st.optimal,(unsigned long long)c.shoes,(unsigned long long)c.seed,K);} // AUDIT
  for(int m=0;m<6;m++)printf("%s\"%s\"",m?",":"",SYS[m]);printf("],\"data\":[");
  for(int k=0;k<K;k++){printf("%s[",k?",":"");for(int m=0;m<6;m++){printf("%s[",m?",":"");bool s=0;for(int i=0;i<L;i++)if(A[k].n[m][i]>0){printf("%s[%d,%.0f,%.1f,%.2f]",s?",":"",i-60,A[k].n[m][i],A[k].s[m][i],A[k].q[m][i]);s=1;}printf("]");}printf("]");}
  printf("]}\n");}

@@ -225,12 +225,12 @@ def worker(a):
     if m.startswith("deep"): import torch; from open_spiel.python.pytorch import deep_cfr; torch.set_num_threads(1); torch.manual_seed(a["seed"])
     base = rss(); t0 = time.perf_counter()
     if m == "lp":
-        v = T.lp(); print(json.dumps(dict(points=[], value=v, setup_s=0, train_s=time.perf_counter() - t0, rss_before=base, rss_peak=hwm(), nodes=T.nodes, leaves=T.leaves, infosets=[len(x) for x in T.par], sequences=T.nseq))); return
+        v = T.lp(); _tw = time.perf_counter() - t0; print(json.dumps(dict(points=[], value=v, setup_s=0, train_s=_tw, wall_s=_tw, rss_before=base, rss_peak=hwm(), nodes=T.nodes, leaves=T.leaves, infosets=[len(x) for x in T.par], sequences=T.nseq))); return
     if m.startswith("deep"):
         c = a["cfg"]; s = deep_cfr.DeepCFRSolver(g, policy_network_layers=c["layers"], advantage_network_layers=c["layers"], num_iterations=c["iterations"], num_traversals=c["traversals"],
             learning_rate=c["lr"], batch_size_advantage=c["batch"], batch_size_strategy=c["batch"], memory_capacity=c["memory"], policy_network_train_steps=c["policy_steps"], advantage_network_train_steps=c["adv_steps"], reinitialize_advantage_networks=True, device="cpu", seed=a["seed"])
         t0 = time.perf_counter(); s.solve(); train = time.perf_counter() - t0
-        pts.append(dict(iterations=c["iterations"], train_s=train, **T.evaluate(T.from_states(s.action_probabilities))))
+        pts.append(dict(iterations=c["iterations"], train_s=train, wall_s=train, **T.evaluate(T.from_states(s.action_probabilities))))  # AUDIT P0-3: wall=train для CPU-методов (setup вынесен отдельно)
     else:
         if m == "os-cpp-cfr": s = pyspiel.CFRSolver(g); step = s.evaluate_and_update_policy
         elif m == "os-cpp-cfr+": s = pyspiel.CFRPlusSolver(g); step = s.evaluate_and_update_policy
@@ -255,7 +255,7 @@ def worker(a):
                 step(); n += 1
                 if n % 16 == 0 and train + time.perf_counter() - t0 > a["budget"]: break
             train += time.perf_counter() - t0
-            pts.append(dict(iterations=n, train_s=train, **T.evaluate(avg())))
+            pts.append(dict(iterations=n, train_s=train, wall_s=train + setup, **T.evaluate(avg())))  # AUDIT P0-3: wall = setup + train (без NashConv-оценки, как раньше)
             if n < N: break
         if m in ("os-cpp-cfr", "os-cpp-cfr+", "os-cpp-es-mccfr") and a["game"] in ("kuhn", "leduc"):
             pts[-1]["openspiel_nash_conv"] = pyspiel.nash_conv(g, s.average_policy())

@@ -458,3 +458,25 @@ Smoke-сверка старый/новый движок, 60k шузов, seed 5 
   ICM, реализация AIVAT, CPU/GPU на HP OMEN) — статусы прежней таблицы
   сохранены; в этой среде нет турнирных данных/GPU/OMEN. Полные тексты
   обзорных PS и stage2b — прежний TODO без изменений.
+
+## Дополнение (poker-knowledge, этапы 01-03 + проверка Гилберта)
+
+Новый каталог `poker-knowledge/` (генератор `build_poker_knowledge.py`, офлайн):
+baseline-аудит текущей ветки (`AUDIT_STAGE01.md`, `baseline_metrics.json`:
+инвентарь без .git/кэшей, solver-baseline из сохранённого CSV 1681 строка,
+пик RSS max 400.7 MiB, хэши строк PS 38/38, Desktop SHA 71/71);
+реестр источников `sources_registry.jsonl` (69 записей: P0 Libratus/Pluribus(+supp)/
+DeepStack/AIVAT/Gilbert/Diaconis-Ethier/Kim-2025/Tipton/HoldemResources/Kill Everyone
+с DOI Science/AAAI/IEEE/Statistical Science где сверены, P1 книги/веб/OpenSpiel,
+плюс все 50 записей `arxiv_abstracts_supplement.json`; запрошенные PDF/HTML есть
+только манифестом uploads — `local_file_sha256=null`, хэшируется запись реестра);
+декомпозиция `claims_decomposed.jsonl` (48 записей PS01-PS38, таксономия задания:
+REPRODUCED 5, NUMERICALLY_VERIFIED 4, SOURCE_SUPPORTED 27, AUTHOR_ESTIMATE 10,
+PENDING 1 (PS21), HYPOTHESIS 1 (PS38); FORMALLY/EMPIRICALLY_VERIFIED не присвоены никому);
+`dependency_map.json/.csv` (150 узлов, 156 рёбер claim->card/source/code/result).
+Численная проверка теорем Гилберта об ICM (`icm_property_check.py`, seed 20261223,
+2000 турниров): двухигроковые честные ставки — нарушений T1/T2 нет (в пределах
+float-ошибки от 0); для многоигроковых равных ставок контрпримеры к T1 в 1060/2000,
+к T2 в этом семействе не найдены. Валидатор `validate_poker_knowledge.py` + тесты
+`tests/test_poker_knowledge.py` (в т.ч. anti-inflation assert на статусы).
+Исходное задание оборвано на заголовке этапа 04 — его содержание не додумывалось.

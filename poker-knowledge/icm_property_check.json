@@ -1,0 +1,18 @@
+{
+ "seed": 20261223,
+ "trials": 2000,
+ "two_player": {
+  "violations_T1": 0,
+  "violations_T2": 0,
+  "checked": 2000,
+  "max_bettor_delta": 2.7711166694643907e-13,
+  "min_nonpart_delta": -3.694822225952521e-13
+ },
+ "multi_player": {
+  "counterexample_T1": 1060,
+  "counterexample_T2": 0,
+  "checked": 2000
+ },
+ "examples": {},
+ "conclusion": "Two-player fair bets: T1/T2 violations must be 0 if Gilbert's conditions hold on every instance. Multi-player fair bets: counterexamples are expected (Gilbert: neither result necessarily holds)."
+}

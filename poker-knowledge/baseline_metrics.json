@@ -1,0 +1,254 @@
+{
+ "inventory": {
+  "files_by_top_dir": {
+   ".": 9,
+   ".github": 1,
+   "Desktop_organized_supplement": 72,
+   "poker-knowledge": 11,
+   "stage2": 13,
+   "tests": 10,
+   "uploads": 42
+  },
+  "bytes_by_top_dir": {
+   ".": 73954,
+   ".github": 1418,
+   "Desktop_organized_supplement": 3597361,
+   "poker-knowledge": 248525,
+   "stage2": 178789,
+   "tests": 20336,
+   "uploads": 5807925
+  },
+  "total_files": 158,
+  "total_bytes": 9928308,
+  "sqlite_files": [],
+  "pdf_files": []
+ },
+ "git": {
+  "commits": 9,
+  "history": [
+   "e9c3799 Stage 04: PS16 saved-strategy repro, SCORE robustness, extended safe exploitation",
+   "cc61f2e Fix Kuhn/OpenSpiel test thresholds to measured CFR+ convergence",
+   "5f376a2 Ignore egg-info build artifacts",
+   "baecec8 Third pass: canonical deps/pyproject/LICENSE/CI/tests, dedup, B22+counting+Kelly reruns, solver CSV rebuild",
+   "80d9e57 Audit of published master: prioritised defects (SHA/requirements/Kelly/solver/card-counting/engine) and roadmap",
+   "a2a7d8b Restore second-pass Kelly/counting/AUDIT addendum lost in rebase (from 271ec91)",
+   "b55f347 Second pass: auto-CLIP Kelly exp2, counting variance smoothing, solver wall-clock, per-deck/ENHC strategies in b22_engine",
+   "f702d6e Audit repo: findings + P0 fixes (SHA/CRLF, Kelly clip, solver wall-time, counting ramp)",
+   "f230d1b Add Stage 02 poker claim crosswalk"
+  ]
+ },
+ "solver_baseline": {
+  "csv_rows": 1681,
+  "games": {
+   "kuhn": {
+    "nodes": 58,
+    "infosets": 12,
+    "rows": 417,
+    "min_wall_to_expl_0_002": {
+     "os-cpp-cfr": {
+      "wall_seconds": 0.016397,
+      "iterations": 500
+     },
+     "os-cpp-cfr+": {
+      "wall_seconds": 0.003703,
+      "iterations": 100
+     },
+     "os-py-dcfr": {
+      "wall_seconds": 0.593959,
+      "iterations": 100
+     },
+     "tensor-cfr": {
+      "wall_seconds": 0.154496,
+      "iterations": 500
+     },
+     "tensor-cfr+": {
+      "wall_seconds": 0.034746,
+      "iterations": 100
+     },
+     "tensor-dcfr": {
+      "wall_seconds": 0.038619,
+      "iterations": 100
+     },
+     "os-cpp-es-mccfr": {
+      "wall_seconds": 0.214684,
+      "iterations": 50000
+     },
+     "os-cpp-os-mccfr": {
+      "wall_seconds": 1.594588,
+      "iterations": 500000
+     }
+    }
+   },
+   "leduc": {
+    "nodes": 9457,
+    "infosets": 936,
+    "rows": 394,
+    "min_wall_to_expl_0_002": {
+     "os-cpp-cfr+": {
+      "wall_seconds": 6.068483,
+      "iterations": 500
+     },
+     "tensor-cfr": {
+      "wall_seconds": 6.84915,
+      "iterations": 10000
+     },
+     "tensor-cfr+": {
+      "wall_seconds": 0.34457,
+      "iterations": 500
+     },
+     "tensor-dcfr": {
+      "wall_seconds": 0.152068,
+      "iterations": 200
+     }
+    }
+   },
+   "river": {
+    "nodes": 307,
+    "infosets": 24,
+    "rows": 445,
+    "min_wall_to_expl_0_002": {
+     "os-cpp-cfr": {
+      "wall_seconds": 0.073924,
+      "iterations": 500
+     },
+     "os-cpp-cfr+": {
+      "wall_seconds": 0.007858,
+      "iterations": 50
+     },
+     "os-py-dcfr": {
+      "wall_seconds": 0.798392,
+      "iterations": 50
+     },
+     "tensor-cfr": {
+      "wall_seconds": 0.169409,
+      "iterations": 500
+     },
+     "tensor-cfr+": {
+      "wall_seconds": 0.01999,
+      "iterations": 50
+     },
+     "tensor-dcfr": {
+      "wall_seconds": 0.020943,
+      "iterations": 50
+     },
+     "os-cpp-es-mccfr": {
+      "wall_seconds": 1.906021,
+      "iterations": 500000
+     },
+     "os-cpp-os-mccfr": {
+      "wall_seconds": 2.000043,
+      "iterations": 563968
+     },
+     "texassolver-dcfr": {
+      "wall_seconds": 4.758755,
+      "iterations": 101
+     },
+     "texassolver-dcfr-patched44": {
+      "wall_seconds": 4.70356,
+      "iterations": 101
+     }
+    }
+   },
+   "turn": {
+    "nodes": 40699,
+    "infosets": 3336,
+    "rows": 425,
+    "min_wall_to_expl_0_002": {
+     "os-cpp-cfr+": {
+      "wall_seconds": 2.174045,
+      "iterations": 100
+     },
+     "tensor-cfr": {
+      "wall_seconds": 2.161334,
+      "iterations": 2000
+     },
+     "tensor-cfr+": {
+      "wall_seconds": 0.122259,
+      "iterations": 100
+     },
+     "tensor-dcfr": {
+      "wall_seconds": 0.130954,
+      "iterations": 100
+     },
+     "texassolver-dcfr-patched44": {
+      "wall_seconds": 4.792956,
+      "iterations": 101
+     }
+    }
+   }
+  },
+  "peak_rss_mib_max": 400.7,
+  "peak_rss_mib_median": 82.7
+ },
+ "tests": {
+  "files": [
+   "test_b22_engine.py",
+   "test_icm.py",
+   "test_kelly.py",
+   "test_poker_knowledge.py",
+   "test_ps16_saved.py",
+   "test_safe_exploitation_extended.py",
+   "test_score_robustness.py",
+   "test_solver_csv.py",
+   "test_solver_tree.py",
+   "test_static.py"
+  ],
+  "test_functions": 22
+ },
+ "claims": {
+  "ps_records": 38,
+  "by_author_status": {
+   "извлечено из обзора": 31,
+   "воспроизведено экспериментом": 4,
+   "проверено расчётом": 2,
+   "открытый вопрос": 1
+  },
+  "decomposed_records": 48,
+  "by_verification_status": {
+   "SOURCE_SUPPORTED": 27,
+   "REPRODUCED": 5,
+   "AUTHOR_ESTIMATE": 10,
+   "NUMERICALLY_VERIFIED": 4,
+   "PENDING": 1,
+   "HYPOTHESIS": 1
+  }
+ },
+ "sources": {
+  "registry_records": 69,
+  "by_priority": {
+   "P0": 12,
+   "P1": 7,
+   "PS-source": 50
+  },
+  "with_local_file": 50,
+  "with_manifest_reference": 18,
+  "fulltext_in_checkout": 0
+ },
+ "desktop_sha256_manifest": {
+  "listed": 71,
+  "ok": 71,
+  "failed": 0
+ },
+ "ps_index_line_sha256": {
+  "records": 38,
+  "matches": 38
+ },
+ "icm_gilbert_check": {
+  "seed": 20261223,
+  "trials": 2000,
+  "two_player": {
+   "violations_T1": 0,
+   "violations_T2": 0,
+   "checked": 2000,
+   "max_bettor_delta": 2.7711166694643907e-13,
+   "min_nonpart_delta": -3.694822225952521e-13
+  },
+  "multi_player": {
+   "counterexample_T1": 1060,
+   "counterexample_T2": 0,
+   "checked": 2000
+  },
+  "examples": {},
+  "conclusion": "Two-player fair bets: T1/T2 violations must be 0 if Gilbert's conditions hold on every instance. Multi-player fair bets: counterexamples are expected (Gilbert: neither result necessarily holds)."
+ }
+}

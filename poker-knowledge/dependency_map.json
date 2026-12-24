@@ -1,0 +1,1686 @@
+{
+ "nodes": [
+  {
+   "id": "A02",
+   "type": "card",
+   "label": "A02",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A04",
+   "type": "card",
+   "label": "A04",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A05",
+   "type": "card",
+   "label": "A05",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A06",
+   "type": "card",
+   "label": "A06",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A07",
+   "type": "card",
+   "label": "A07",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A08",
+   "type": "card",
+   "label": "A08",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A10",
+   "type": "card",
+   "label": "A10",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A11",
+   "type": "card",
+   "label": "A11",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A14",
+   "type": "card",
+   "label": "A14",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A15",
+   "type": "card",
+   "label": "A15",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A16",
+   "type": "card",
+   "label": "A16",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A17",
+   "type": "card",
+   "label": "A17",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A18",
+   "type": "card",
+   "label": "A18",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A19",
+   "type": "card",
+   "label": "A19",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A20",
+   "type": "card",
+   "label": "A20",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A21",
+   "type": "card",
+   "label": "A21",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A24",
+   "type": "card",
+   "label": "A24",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A25",
+   "type": "card",
+   "label": "A25",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A26",
+   "type": "card",
+   "label": "A26",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A28",
+   "type": "card",
+   "label": "A28",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A29",
+   "type": "card",
+   "label": "A29",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A30",
+   "type": "card",
+   "label": "A30",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A32",
+   "type": "card",
+   "label": "A32",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A33",
+   "type": "card",
+   "label": "A33",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A34",
+   "type": "card",
+   "label": "A34",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "A35",
+   "type": "card",
+   "label": "A35",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:04_results/poker_experiments_supplement.json",
+   "type": "artifact",
+   "label": "04_results/poker_experiments_supplement.json",
+   "exists_in_checkout": false
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/03_code/ps16_saved_strategies.py",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/03_code/ps16_saved_strategies.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/03_code/run_solver_benchmark.py",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/03_code/run_solver_benchmark.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/03_code/safe_exploitation_extended.py",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/03_code/safe_exploitation_extended.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/04_results/ps16_saved_strategies.json",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/04_results/ps16_saved_strategies.json",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/04_results/safe_exploitation_extended.json",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/04_results/safe_exploitation_extended.json",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:Desktop_organized_supplement/04_results/solver_benchmark.csv",
+   "type": "artifact",
+   "label": "Desktop_organized_supplement/04_results/solver_benchmark.csv",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+   "type": "artifact",
+   "label": "https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+   "exists_in_checkout": false
+  },
+  {
+   "id": "ART:poker-knowledge/icm_property_check.json",
+   "type": "artifact",
+   "label": "poker-knowledge/icm_property_check.json",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:poker-knowledge/icm_property_check.py",
+   "type": "artifact",
+   "label": "poker-knowledge/icm_property_check.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:tests/test_icm.py",
+   "type": "artifact",
+   "label": "tests/test_icm.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "C01",
+   "type": "card",
+   "label": "C01",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "C02",
+   "type": "card",
+   "label": "C02",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "M01",
+   "type": "card",
+   "label": "M01",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "M03",
+   "type": "card",
+   "label": "M03",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS01",
+   "type": "claim",
+   "label": "CFR с поведенческими стратегиями может не сходиться к CCE; варианты CFR-S и CFR-",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS02",
+   "type": "claim",
+   "label": "В играх не с нулевой суммой CFR избегает итеративно строго доминируемых действий",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS03",
+   "type": "claim",
+   "label": "Есть несвязанная динамика без сожалений, сходящаяся к EFCE в общих играх n игрок",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS04",
+   "type": "claim",
+   "label": "Ускоренная динамика даёт приближение к EFCE порядка T^(-3/4) вместо T^(-1/2)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS05",
+   "type": "claim",
+   "label": "В упрощённой игре Куна на троих при большом банке есть три разных равновесия",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS06",
+   "type": "claim",
+   "label": "Kuhn на троих: после 10 000 итераций NashConv CFR+ 7,9e-7, CFR 3,6e-4",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS07",
+   "type": "claim",
+   "label": "CFR и CFR+ при малой NashConv пришли к разным выплатам: 0,0497 и 0,0473 третьему",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS08",
+   "type": "claim",
+   "label": "Алгоритм PED ровно улучшает стратегию в Kuhn на троих; FP и CFR лучше на первых ",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS09",
+   "type": "claim",
+   "label": "Для 3+ игроков доказана условная безопасность; без проверки 12–100% обновлений у",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS10",
+   "type": "claim",
+   "label": "Безопасное и вложенное решение подыгр снижает exploitability; метод входил в Lib",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS11",
+   "type": "claim",
+   "label": "Бот с ограниченной глубиной победил двух прежних сильных ботов на 4 ядрах и 16 Г",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS12",
+   "type": "claim",
+   "label": "Дано формальное определение игр с ограничением глубины и функций ценности",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS13",
+   "type": "claim",
+   "label": "Обычная exploitability плохо описывает онлайн-алгоритм; предложена epsilon-sound",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS14",
+   "type": "claim",
+   "label": "Есть общая граница качества равновесия для абстракций с неидеальной памятью",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS15",
+   "type": "claim",
+   "label": "Метод WEVA снижает exploitability максимум более чем на 80% против абстракций по",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS16",
+   "type": "claim",
+   "label": "Решение с одной ставкой внутри игры с двумя: exploitability 0,103 и 0,123 при ба",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS17",
+   "type": "claim",
+   "label": "Локальный лучший ответ показал, что боты на абстракциях далеки от равновесия",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS18",
+   "type": "claim",
+   "label": "Честная ставка с одним соперником снижает ожидание игрока по ICM и повышает ожид",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS19",
+   "type": "claim",
+   "label": "Стеки 50/30/20, выплаты 70/30: ставка 20 фишек против второго стека требует 53,1",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS20",
+   "type": "claim",
+   "label": "На 10 000+ турнирах ICM занижает результат больших стеков и завышает коротких",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS21",
+   "type": "claim",
+   "label": "ICM плохо приближает вероятности порядка вылета в модели разорения на троих",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS22",
+   "type": "claim",
+   "label": "Рейк 5% без ограничения: цена игры для P1 меняется с +0,0588 до −0,0187; заведен",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS23",
+   "type": "claim",
+   "label": "Без риска для худшего случая против равномерного соперника можно получить 0,309 ",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS24",
+   "type": "claim",
+   "label": "CS-RNR держит потери в заданном бюджете и получает в 6,2 раза больше сравниваемо",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS25",
+   "type": "claim",
+   "label": "Безопасная эксплуатация обобщена на приближённые равновесия",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS26",
+   "type": "claim",
+   "label": "Байесовская модель соперника с априорным законом Дирихле",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS27",
+   "type": "claim",
+   "label": "Модель соперника в Kuhn на троих обошла точные равновесные стратегии против набо",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS28",
+   "type": "claim",
+   "label": "Nash averaging не смещается от дублирующихся агентов и задач",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS29",
+   "type": "claim",
+   "label": "Alpha-Rank ранжирует агентов эволюционной динамикой в играх многих игроков",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS30",
+   "type": "claim",
+   "label": "Повторяемая игра «камень, ножницы, бумага» предложена как бенчмарк для популяций",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS31",
+   "type": "claim",
+   "label": "AIVAT снижает нужное число раздач более чем в 10 раз без смещения",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS32",
+   "type": "claim",
+   "label": "DREAM сходится к Нэшу в играх двоих с нулевой суммой и к EFCCE в остальных",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS33",
+   "type": "claim",
+   "label": "RM и RM+ связаны с FTRL и OMD через предсказательную подходимость Блэкуэлла",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS34",
+   "type": "claim",
+   "label": "До 401,2 раза быстрее Python OpenSpiel и до 203,6 раза быстрее C++; на малых игр",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS35",
+   "type": "claim",
+   "label": "На A100 в 29,8–80,4 раза быстрее прежнего GPU CFR и в 14–258 раз быстрее LiteEFG",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS36",
+   "type": "claim",
+   "label": "Parallel CFR ускоряет решение в 3,3–3,4 раза на постфлопе NLHE",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS37",
+   "type": "claim",
+   "label": "CUDA-версия CFR применена к карточной игре Pasur",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "PS38",
+   "type": "claim",
+   "label": "Проверенной exploitability полного NLHE на 3+ игроков в просмотренных источниках",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-0911.3100",
+   "type": "source",
+   "label": "The Independent Chip Model and Risk Aversion",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1112.0829",
+   "type": "source",
+   "label": "How Not to Win a Million Dollars: A Counterexample to a Conjecture of L. Breiman",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1207.1411",
+   "type": "source",
+   "label": "Bayes' Bluff: Opponent Modelling in Poker",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1305.0034",
+   "type": "source",
+   "label": "Regret Minimization in Non-Zero-Sum Games with Applications to Building Champion",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1407.5042",
+   "type": "source",
+   "label": "Solving Large Imperfect Information Games Using CFR+",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1409.3302",
+   "type": "source",
+   "label": "Imperfect-Recall Abstractions with Bounds in Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1603.06183",
+   "type": "source",
+   "label": "Risk-Constrained Kelly Gambling",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1612.06915",
+   "type": "source",
+   "label": "AIVAT: A New Variance Reduction Technique for Agent Evaluation in Imperfect Info",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1612.07547",
+   "type": "source",
+   "label": "Equilibrium Approximation Quality of Current No-Limit Poker Bots",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1701.02814",
+   "type": "source",
+   "label": "Kelly betting on horse races with uncertainty in probability estimates",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1704.08124",
+   "type": "source",
+   "label": "Simplified three player Kuhn poker",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1705.02955",
+   "type": "source",
+   "label": "Safe and Nested Subgame Solving for Imperfect-Information Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1707.01392",
+   "type": "source",
+   "label": "Full street simplified three player Kuhn poker",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1710.01787",
+   "type": "source",
+   "label": "On Kelly Betting: Some Limitations",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1805.08195",
+   "type": "source",
+   "label": "Depth-Limited Solving for Imperfect-Information Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1806.02643",
+   "type": "source",
+   "label": "Re-evaluating Evaluation",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1809.04040",
+   "type": "source",
+   "label": "Solving Imperfect-Information Games via Discounted Regret Minimization",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1811.00164",
+   "type": "source",
+   "label": "Deep Counterfactual Regret Minimization",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1812.10371",
+   "type": "source",
+   "label": "Distributional Robust Kelly Gambling: Optimal Strategy under Uncertainty in the ",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1901.07621",
+   "type": "source",
+   "label": "Single Deep Counterfactual Regret Minimization",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1903.01373",
+   "type": "source",
+   "label": "$α$-Rank: Multi-Agent Evaluation by Evolution",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1906.01220",
+   "type": "source",
+   "label": "Snackjack: A toy model of blackjack",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1906.06412",
+   "type": "source",
+   "label": "Value Functions for Depth-Limited Solving in Zero-Sum Imperfect-Information Game",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1908.09453",
+   "type": "source",
+   "label": "OpenSpiel: A Framework for Reinforcement Learning in Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-1910.06228",
+   "type": "source",
+   "label": "Learning to Correlate in Multi-Player General-Sum Sequential Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2004.00603",
+   "type": "source",
+   "label": "No-Regret Learning Dynamics for Extensive-Form Correlated Equilibrium",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2006.08740",
+   "type": "source",
+   "label": "Sound Algorithms in Imperfect Information Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2006.10410",
+   "type": "source",
+   "label": "DREAM: Deep Regret minimization with Advantage baselines and Model-free learning",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2007.13544",
+   "type": "source",
+   "label": "Combining Deep Reinforcement Learning and Search for Imperfect-Information Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2007.14358",
+   "type": "source",
+   "label": "Faster Game Solving via Predictive Blackwell Approachability: Connecting Regret ",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2010.02923",
+   "type": "source",
+   "label": "Human-Level Performance in No-Press Diplomacy via Equilibrium Search",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2104.01520",
+   "type": "source",
+   "label": "Simple Uncoupled No-Regret Learning Dynamics for Extensive-Form Correlated Equil",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2201.03387",
+   "type": "source",
+   "label": "Adaptive strategy in Kelly's horse races model",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2202.05446",
+   "type": "source",
+   "label": "Faster No-Regret Learning Dynamics for Extensive-Form Correlated and Coarse Corr",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2212.06027",
+   "type": "source",
+   "label": "Opponent Modeling in Multiplayer Imperfect-Information Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2302.13979",
+   "type": "source",
+   "label": "Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to Optimize Portfoli",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2307.12338",
+   "type": "source",
+   "label": "Safe Opponent Exploitation For Epsilon Equilibrium Strategies",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2408.14778",
+   "type": "source",
+   "label": "GPU-Accelerated Counterfactual Regret Minimization",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2501.08328",
+   "type": "source",
+   "label": "PokerBench: Training Large Language Models to become Professional Poker Players",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2505.00724",
+   "type": "source",
+   "label": "Optimal Blackjack Betting Strategies Through Dynamic Programming and Expected Ut",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2506.00180",
+   "type": "source",
+   "label": "Empirical Validation of the Independent Chip Model",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2602.09982",
+   "type": "source",
+   "label": "Kelly Betting as Bayesian Model Evaluation: A Framework for Time-Updating Probab",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2604.11577",
+   "type": "source",
+   "label": "Risk-Constrained Kelly for Mutually Exclusive Outcomes: CRRA Support Invariance ",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2605.10900",
+   "type": "source",
+   "label": "Effective, Efficient, and General Information Abstraction for Imperfect-Informat",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2605.19928",
+   "type": "source",
+   "label": "Real-Time Parallel Counterfactual Regret Minimization",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2606.29169",
+   "type": "source",
+   "label": "Projected Exploitability Descent for Nash Equilibrium Computation in Multiplayer",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2607.28520",
+   "type": "source",
+   "label": "Agents That Certify Their Own Exploits: Confidence-Scheduled Restricted Response",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2608.01494",
+   "type": "source",
+   "label": "Conformal Kelly: When Marginal Coverage Transfers and the Economics Do Not",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2609.11923",
+   "type": "source",
+   "label": "GPU-CFR: 80x Faster Counterfactual Regret Minimization by Compiling the Game to ",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-ARXIV-2611.25981",
+   "type": "source",
+   "label": "Safe Subgame Resolving in Multiplayer Games",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-AIVAT",
+   "type": "source",
+   "label": "AIVAT: A New Variance Reduction Technique for Agent Evaluation in Imperfect Info",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-DEEPSTACK",
+   "type": "source",
+   "label": "DeepStack: Expert-level artificial intelligence in heads-up no-limit poker",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-DIACONIS-ETHIER",
+   "type": "source",
+   "label": "Gambler's Ruin and the ICM",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-GILBERT-ICM",
+   "type": "source",
+   "label": "The Independent Chip Model and Risk Aversion",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-HR-HUNE",
+   "type": "source",
+   "label": "Heads-Up Push/Fold Nash Equilibrium (HUNE charts and data)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-KILL-EVERYONE",
+   "type": "source",
+   "label": "Kill Everyone (2nd edition)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-KIM-2025",
+   "type": "source",
+   "label": "Empirical Validation of the Independent Chip Model",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-LIBRATUS",
+   "type": "source",
+   "label": "Superhuman AI for heads-up no-limit poker: Libratus beats top professionals",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-PLURIBUS",
+   "type": "source",
+   "label": "Superhuman AI for multiplayer poker",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-PLURIBUS-SUPP",
+   "type": "source",
+   "label": "Pluribus supplementary materials (19-Science-Superhuman_Supp.pdf)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-TIPTON-V1",
+   "type": "source",
+   "label": "Expert Heads-Up No-Limit Hold'em, Vol. 1",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P0-TIPTON-V2",
+   "type": "source",
+   "label": "Expert Heads-Up No-Limit Hold'em, Vol. 2",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-ACEVEDO",
+   "type": "source",
+   "label": "Modern Poker Theory",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-BROKOS",
+   "type": "source",
+   "label": "Play Optimal Poker (Vols. 1-2)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-JANDA",
+   "type": "source",
+   "label": "Applications of No-Limit Hold'em",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-OPENSPIEL",
+   "type": "source",
+   "label": "OpenSpiel (DeepMind framework for sequential games)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-POKERCOACHING",
+   "type": "source",
+   "label": "PokerCoaching downloadable preflop charts (PDF #32)",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-SKLANSKY",
+   "type": "source",
+   "label": "The Theory of Poker",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "SRC-P1-UPSWING",
+   "type": "source",
+   "label": "Upswing Poker charts (cash/tournament ranges; push/fold charts)",
+   "exists_in_checkout": true
+  }
+ ],
+ "edges": [
+  {
+   "source": "PS01",
+   "target": "A24",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS01",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS01",
+   "target": "M03",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS01",
+   "target": "SRC-ARXIV-1910.06228",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS02",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS02",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS02",
+   "target": "SRC-ARXIV-1305.0034",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS03",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS03",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS03",
+   "target": "SRC-ARXIV-2104.01520",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS04",
+   "target": "A04",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS04",
+   "target": "A05",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS04",
+   "target": "A10",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS04",
+   "target": "SRC-ARXIV-2202.05446",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS05",
+   "target": "A06",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS05",
+   "target": "A08",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS05",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS05",
+   "target": "SRC-ARXIV-1704.08124",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS06",
+   "target": "A06",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS06",
+   "target": "A07",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS06",
+   "target": "A08",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS06",
+   "target": "ART:04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS06",
+   "target": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS06",
+   "target": "ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS07",
+   "target": "A06",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS07",
+   "target": "A08",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS07",
+   "target": "ART:04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS07",
+   "target": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS07",
+   "target": "ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS08",
+   "target": "A06",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS08",
+   "target": "A07",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS08",
+   "target": "SRC-ARXIV-2606.29169",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS08",
+   "target": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS08",
+   "target": "ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS09",
+   "target": "A14",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS09",
+   "target": "A15",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS09",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS09",
+   "target": "SRC-ARXIV-2611.25981",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS10",
+   "target": "A14",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS10",
+   "target": "A15",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS10",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS10",
+   "target": "SRC-ARXIV-1705.02955",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS11",
+   "target": "A14",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS11",
+   "target": "A21",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS11",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS11",
+   "target": "SRC-ARXIV-1805.08195",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS12",
+   "target": "A14",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS12",
+   "target": "A21",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS12",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS12",
+   "target": "SRC-ARXIV-1906.06412",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS13",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS13",
+   "target": "A14",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS13",
+   "target": "M03",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS13",
+   "target": "SRC-ARXIV-2006.08740",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS14",
+   "target": "A16",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS14",
+   "target": "A18",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS14",
+   "target": "M01",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS14",
+   "target": "SRC-ARXIV-1409.3302",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS15",
+   "target": "A16",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS15",
+   "target": "C01",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS15",
+   "target": "A18",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS15",
+   "target": "SRC-ARXIV-2605.10900",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS16",
+   "target": "A28",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS16",
+   "target": "A29",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS16",
+   "target": "C01",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS16",
+   "target": "ART:04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS16",
+   "target": "ART:Desktop_organized_supplement/03_code/ps16_saved_strategies.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS16",
+   "target": "ART:Desktop_organized_supplement/04_results/ps16_saved_strategies.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS17",
+   "target": "A16",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS17",
+   "target": "A33",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS17",
+   "target": "A34",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS17",
+   "target": "SRC-ARXIV-1612.07547",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS18",
+   "target": "A25",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS18",
+   "target": "A24",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS18",
+   "target": "SRC-ARXIV-0911.3100",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS18",
+   "target": "ART:poker-knowledge/icm_property_check.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS18",
+   "target": "ART:poker-knowledge/icm_property_check.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS19",
+   "target": "A25",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS19",
+   "target": "ART:04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS19",
+   "target": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS19",
+   "target": "ART:tests/test_icm.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS19",
+   "target": "ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS20",
+   "target": "A25",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS20",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS20",
+   "target": "SRC-ARXIV-2506.00180",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS21",
+   "target": "A25",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS21",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS21",
+   "target": "ART:https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS22",
+   "target": "A29",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS22",
+   "target": "M03",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS22",
+   "target": "ART:04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS22",
+   "target": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS22",
+   "target": "ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS23",
+   "target": "A15",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS23",
+   "target": "A26",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS23",
+   "target": "M03",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS23",
+   "target": "ART:04_results/poker_experiments_supplement.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS23",
+   "target": "ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS23",
+   "target": "ART:Desktop_organized_supplement/03_code/safe_exploitation_extended.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS23",
+   "target": "ART:Desktop_organized_supplement/04_results/safe_exploitation_extended.json",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS24",
+   "target": "A15",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS24",
+   "target": "A26",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS24",
+   "target": "SRC-ARXIV-2607.28520",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS25",
+   "target": "A15",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS25",
+   "target": "A26",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS25",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS25",
+   "target": "SRC-ARXIV-2307.12338",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS26",
+   "target": "A15",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS26",
+   "target": "A26",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS26",
+   "target": "SRC-ARXIV-1207.1411",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS27",
+   "target": "A24",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS27",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS27",
+   "target": "SRC-ARXIV-2212.06027",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS28",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS28",
+   "target": "A33",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS28",
+   "target": "SRC-ARXIV-1806.02643",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS29",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS29",
+   "target": "SRC-ARXIV-1903.01373",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS30",
+   "target": "A35",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS31",
+   "target": "A30",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS31",
+   "target": "A32",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS31",
+   "target": "M03",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS31",
+   "target": "SRC-ARXIV-1612.06915",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS32",
+   "target": "A19",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS32",
+   "target": "A20",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS32",
+   "target": "A21",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS32",
+   "target": "A11",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS32",
+   "target": "SRC-ARXIV-2006.10410",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS33",
+   "target": "A02",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS33",
+   "target": "A04",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS33",
+   "target": "A05",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS33",
+   "target": "A10",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS33",
+   "target": "SRC-ARXIV-2007.14358",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS34",
+   "target": "A17",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS34",
+   "target": "A34",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS34",
+   "target": "A33",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS34",
+   "target": "C02",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS34",
+   "target": "SRC-ARXIV-2408.14778",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS34",
+   "target": "ART:Desktop_organized_supplement/03_code/run_solver_benchmark.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS34",
+   "target": "ART:Desktop_organized_supplement/04_results/solver_benchmark.csv",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS35",
+   "target": "A17",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS35",
+   "target": "A34",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS35",
+   "target": "C02",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS35",
+   "target": "SRC-ARXIV-2609.11923",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS35",
+   "target": "ART:Desktop_organized_supplement/03_code/run_solver_benchmark.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS35",
+   "target": "ART:Desktop_organized_supplement/04_results/solver_benchmark.csv",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS36",
+   "target": "A17",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS36",
+   "target": "A34",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS36",
+   "target": "SRC-ARXIV-2605.19928",
+   "type": "claim->source"
+  },
+  {
+   "source": "PS36",
+   "target": "ART:Desktop_organized_supplement/03_code/run_solver_benchmark.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS36",
+   "target": "ART:Desktop_organized_supplement/04_results/solver_benchmark.csv",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS37",
+   "target": "A17",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS37",
+   "target": "A34",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS38",
+   "target": "A33",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS38",
+   "target": "A34",
+   "type": "claim->card"
+  },
+  {
+   "source": "PS38",
+   "target": "A35",
+   "type": "claim->card"
+  }
+ ]
+}

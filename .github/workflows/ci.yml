@@ -15,7 +15,7 @@ jobs:
       - name: Install light test dependencies
         run: pip install pytest numpy scipy
       - name: Byte-compile Python sources
-        run: python -m py_compile Desktop_organized_supplement/03_code/*.py stage2/*.py
+        run: python -m py_compile Desktop_organized_supplement/03_code/*.py stage2/*.py poker-knowledge/*.py
       - name: Shell syntax
         run: bash -n Desktop_organized_supplement/03_code/b22_scripts/*.sh
       - name: Stage 02 validation

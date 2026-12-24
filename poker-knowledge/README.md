@@ -1,0 +1,51 @@
+# poker-knowledge/ — исследовательская система проекта «Покер» (этапы 01–03)
+
+Единая проверяемая надстройка над Stage 01/02 (`stage2/`): аудит-baseline,
+реестр первоисточников, декомпозиция математических утверждений со статусами
+верификации и карта зависимостей claim ↔ card ↔ source ↔ code ↔ result.
+
+## Файлы
+
+| Файл | Что это |
+|---|---|
+| `AUDIT_STAGE01.md` | Этап 01: архитектура, инвентарь, baseline-метрики (точность/скорость/память сохранённого бенчмарка), противоречия и открытые задачи; сводки этапов 02–03 |
+| `baseline_metrics.json` | Машинный baseline: инвентарь файлов, git-история, solver baseline из `solver_benchmark.csv`, счётчики тестов/утверждений/источников, проверки хэшей (Desktop manifest, строки PS) |
+| `sources_registry.jsonl` | Этап 02: реестр источников (P0/P1 + все записи `arxiv_abstracts_supplement.json`). Для каждого: авторы, дата, DOI, URL, venue/версия, доступность полного текста, лицензия («not recorded»), `record_sha256` записи. Файлов PDF в checkout нет ⇒ `local_file_sha256=null`, а не выдуманный хэш |
+| `claims_decomposed.jsonl` | Этап 03: 48 записей декомпозиции PS01–PS38 (составные расщеплены) со статусами таксономии задания |
+| `dependency_map.json` / `.csv` | Граф: claim → card/source/code/result_artifact (узлы и рёбра с типами) |
+| `icm_property_check.py` / `.json` | Численная проверка теорем Гилберта (PS18): 2000 случайных турниров, seed 20261223 |
+| `build_poker_knowledge.py` | Офлайн-генератор всех артефактов выше из существующих входов репозитория |
+| `validate_poker_knowledge.py` | Валидатор целостности (stdlib, без сети) |
+
+## Статусы верификации (Stage 03)
+
+`FORMALLY_VERIFIED · NUMERICALLY_VERIFIED · EMPIRICALLY_VERIFIED · REPRODUCED ·
+SOURCE_SUPPORTED · AUTHOR_ESTIMATE · HYPOTHESIS · CONFLICT · REFUTED · PENDING`
+
+Семантика — верификация **этим проектом**, без завышения:
+
+- `REPRODUCED` — есть локальный код+результат (PS06, PS07, PS16, PS22);
+- `NUMERICALLY_VERIFIED` — точный перебор/LP/property-check (PS19, PS23, часть PS18);
+- `SOURCE_SUPPORTED` — источник прочитан на записанном уровне (обычно аннотация arXiv) — это не доказательство;
+- `AUTHOR_ESTIMATE` — количественные заявления авторов без локального запуска (GPU-скорости PS34–36 и др.);
+- `PENDING` — PS21 (прочитана только первая страница);
+- `HYPOTHESIS` — PS38 (пробел в просмотренных источниках);
+- `FORMALLY_VERIFIED`/`EMPIRICALLY_VERIFIED` сейчас не присваиваются никому: формально проверенных
+  доказательств и турнирного датасета в репозитории нет. Валидатор это охраняет assert'ом.
+
+## Команды
+
+```bash
+python3 poker-knowledge/build_poker_knowledge.py
+python3 poker-knowledge/validate_poker_knowledge.py
+python3 poker-knowledge/icm_property_check.py poker-knowledge/icm_property_check.json --trials 2000 --seed 20261223
+python3 -m pytest tests/test_poker_knowledge.py -q
+```
+
+## Границы этого прохода
+
+- Текст исходного задания оборван на заголовке Этапа 04; этапы 04+ не додумывались.
+- Полные тексты P0 (в т.ч. запрошенные `29_2506.pdf`, `28_GR-ICM-11b.pdf`, `23_…Supp.pdf`,
+  `25_11481….pdf`, `34_hune.html`, `14_expert-…-volume-1.html`) в checkout отсутствуют —
+  представлены только манифестом uploads; постраничные ссылки появятся только после их загрузки.
+- SQLite базы 2.0 в checkout нет (только JSONL-выборки Stage 01/02).

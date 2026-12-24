@@ -2,3 +2,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# артефакт сборки C++ расширения blackjack2deck_dp
+*.so

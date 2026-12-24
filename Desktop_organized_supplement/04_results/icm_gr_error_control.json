@@ -1,0 +1,322 @@
+{
+ "artifact": "шаг 4 (продолжение 24.12.2026): контроль погрешности GR-ICM",
+ "status": "проверено расчётом",
+ "python": "3.11.2",
+ "configs": [
+  {
+   "n_states": 66,
+   "start_state_index": 0,
+   "max_abs_residual_after": 1.0658141036401503e-14,
+   "row_start_Ainv_l1": 31.99999999999998,
+   "A_inf_norm": 2.0000000000000004,
+   "forward_bound_start_per_player": [
+    3.410605131648479e-13,
+    3.410605131648479e-13,
+    1.5631940186722194e-13
+   ],
+   "Ainv_inf_norm": 33.99999999999998,
+   "cond_inf": 67.99999999999997,
+   "global_forward_bound_inf": 3.623767952376509e-13,
+   "inverse_sanity_max_abs": 1.1102230246251565e-15,
+   "wall_s": 0.0019400740002311068,
+   "stacks_units": [
+    5,
+    3,
+    2
+   ],
+   "payouts": [
+    70,
+    30,
+    0
+   ]
+  },
+  {
+   "n_states": 286,
+   "start_state_index": 0,
+   "max_abs_residual_after": 1.2878587085651816e-14,
+   "row_start_Ainv_l1": 35.999999999999964,
+   "A_inf_norm": 2.0000000000000004,
+   "forward_bound_start_per_player": [
+    2.8776980798284027e-13,
+    4.636291350834649e-13,
+    2.8776980798284027e-13,
+    3.677058657558515e-13
+   ],
+   "Ainv_inf_norm": 37.99999999999998,
+   "cond_inf": 75.99999999999997,
+   "global_forward_bound_inf": 4.893863092547687e-13,
+   "inverse_sanity_max_abs": 1.4432899320127035e-15,
+   "wall_s": 0.015151655001318431,
+   "stacks_units": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "payouts": [
+    50,
+    30,
+    20,
+    0
+   ]
+  },
+  {
+   "n_states": 5151,
+   "start_state_index": 0,
+   "max_abs_residual_after": 1.4210854715202004e-14,
+   "row_start_Ainv_l1": 3100.999999999777,
+   "A_inf_norm": 2.0000000000000004,
+   "forward_bound_start_per_player": [
+    4.406786047183825e-11,
+    4.406786047183825e-11,
+    4.406786047183825e-11
+   ],
+   "wall_s": 0.13207033000071533,
+   "stacks_units": [
+    50,
+    30,
+    20
+   ],
+   "payouts": [
+    70,
+    30,
+    0
+   ]
+  }
+ ],
+ "fraction_crosschecks": [
+  {
+   "stacks": [
+    3,
+    2,
+    1
+   ],
+   "payouts": [
+    10,
+    5,
+    0
+   ],
+   "n_states": 28,
+   "recorded_in_icm_gr_comparison": true,
+   "frac_solve_wall_s": 0.03358197399938945,
+   "gr_exact_fraction": [
+    "2705/394",
+    "3175/591",
+    "3265/1182"
+   ],
+   "max_abs_float_minus_fraction": 1.7763568394002505e-15,
+   "forward_bounds": [
+    1.5987211554602248e-14,
+    1.06581410364015e-14,
+    1.06581410364015e-14
+   ],
+   "actual_errors": [
+    8.881784197001252e-16,
+    8.881784197001252e-16,
+    1.7763568394002505e-15
+   ],
+   "all_within_bounds": true,
+   "status": "проверено расчётом"
+  },
+  {
+   "stacks": [
+    5,
+    3,
+    2
+   ],
+   "payouts": [
+    70,
+    30,
+    0
+   ],
+   "n_states": 66,
+   "recorded_in_icm_gr_comparison": false,
+   "frac_solve_wall_s": 0.34672063700054423,
+   "gr_exact_fraction": [
+    "40067132/872905",
+    "28171956/872905",
+    "19051412/872905"
+   ],
+   "max_abs_float_minus_fraction": 2.842170943040401e-14,
+   "forward_bounds": [
+    3.410605131648479e-13,
+    3.410605131648479e-13,
+    1.5631940186722194e-13
+   ],
+   "actual_errors": [
+    2.842170943040401e-14,
+    2.1316282072803006e-14,
+    1.4210854715202004e-14
+   ],
+   "all_within_bounds": true,
+   "status": "проверено расчётом"
+  },
+  {
+   "stacks": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "payouts": [
+    50,
+    30,
+    20,
+    0
+   ],
+   "n_states": 286,
+   "recorded_in_icm_gr_comparison": false,
+   "frac_solve_wall_s": 23.191062959998817,
+   "gr_exact_fraction": [
+    "145314988838809490098608/4233059285758017690085",
+    "126932859148350189082806/4233059285758017690085",
+    "9053907529199602805712/384823571432547062735",
+    "51465097767446458964254/4233059285758017690085"
+   ],
+   "max_abs_float_minus_fraction": 2.1316282072803006e-14,
+   "forward_bounds": [
+    2.8776980798284027e-13,
+    4.636291350834649e-13,
+    2.8776980798284027e-13,
+    3.677058657558515e-13
+   ],
+   "actual_errors": [
+    2.1316282072803006e-14,
+    2.1316282072803006e-14,
+    2.1316282072803006e-14,
+    1.2434497875801753e-14
+   ],
+   "all_within_bounds": true,
+   "status": "проверено расчётом"
+  }
+ ],
+ "recorded_reproduction": {
+  "per_config": [
+   {
+    "stacks": [
+     5,
+     3,
+     2
+    ],
+    "fields": {
+     "stacks_units": true,
+     "payouts": true,
+     "exact_icm": true,
+     "exact_gr": true,
+     "gr_error_report": {
+      "bitwise_vs_full_system": true,
+      "bitwise_vs_unit_system": true
+     },
+     "gr_first_place": {
+      "bitwise_vs_full_system": true,
+      "bitwise_vs_unit_system": true
+     },
+     "icm_first_place": true
+    },
+    "all_bitwise_equal": true,
+    "full_system_error_report": {
+     "n_states": 66,
+     "max_abs_residual_before": 1.9539925233402755e-14,
+     "max_abs_residual_after": 1.0658141036401503e-14,
+     "refinement_correction": 2.5953976312373977e-14
+    }
+   },
+   {
+    "stacks": [
+     4,
+     3,
+     2,
+     1
+    ],
+    "fields": {
+     "stacks_units": true,
+     "payouts": true,
+     "exact_icm": true,
+     "exact_gr": true,
+     "gr_error_report": {
+      "bitwise_vs_full_system": true,
+      "bitwise_vs_unit_system": true
+     },
+     "gr_first_place": {
+      "bitwise_vs_full_system": true,
+      "bitwise_vs_unit_system": true
+     },
+     "icm_first_place": true
+    },
+    "all_bitwise_equal": true,
+    "full_system_error_report": {
+     "n_states": 286,
+     "max_abs_residual_before": 1.2878587085651816e-14,
+     "max_abs_residual_after": 1.2878587085651816e-14,
+     "refinement_correction": 3.552713678800499e-14
+    }
+   },
+   {
+    "stacks": [
+     50,
+     30,
+     20
+    ],
+    "fields": {
+     "stacks_units": true,
+     "payouts": true,
+     "exact_icm": true,
+     "exact_gr": true,
+     "gr_error_report": {
+      "bitwise_vs_full_system": false,
+      "bitwise_vs_unit_system": true
+     },
+     "gr_first_place": {
+      "bitwise_vs_full_system": false,
+      "bitwise_vs_unit_system": true
+     },
+     "icm_first_place": true
+    },
+    "all_bitwise_equal": true,
+    "full_system_error_report": {
+     "n_states": 5151,
+     "max_abs_residual_before": 4.796163466380676e-14,
+     "max_abs_residual_after": 1.4210854715202004e-14,
+     "refinement_correction": 3.174704943375952e-12
+    }
+   }
+  ],
+  "configs_all_bitwise_equal": true,
+  "fraction_crosscheck_bitwise_equal": true,
+  "note": "поля gr_error_report и gr_first_place для (50,30,20) в записи icm_gr_comparison.json посчитаны на юнитовой системе (5,3,2), а exact_gr — на полной (5151 состояние): внутренняя несогласованность записи, задокументирована здесь; полная система: невязка 4.8e-14 → 1.4e-14 (совпадает с текстом отчёта continuation_2026-12-24.md)"
+ },
+ "scale_effect": {
+  "gr_units_5_3_2": [
+   45.900907888029025,
+   32.273793826361384,
+   21.82529828560953
+  ],
+  "gr_chips_50_30_20": [
+   45.90172106055084,
+   32.2749740420219,
+   21.823304897421988
+  ],
+  "abs_diff": [
+   0.000813172521816341,
+   0.0011802156605185132,
+   0.0019933881875431325
+  ],
+  "first_place_units": [
+   0.4999999999999997,
+   0.2999999999999998,
+   0.19999999999999987
+  ],
+  "first_place_chips": [
+   0.4999999999999773,
+   0.2999999999999842,
+   0.19999999999998602
+  ],
+  "first_place_exact": [
+   0.5,
+   0.3,
+   0.2
+  ],
+  "note": "матожидания выплат зависят от масштаба (решётка: состояния, неделимые на 10, недостижимы в юнитовой системе); вероятности первого места — мартингал s/S и совпадают на обоих масштабах",
+  "status": "проверено расчётом"
+ }
+}

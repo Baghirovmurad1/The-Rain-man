@@ -32,6 +32,21 @@ def test_spot_evs_match_exact_dp(i1, i2, up, expected):
     assert bj.initial_hand_ev(i1, i2, up, 2) == pytest.approx(expected, abs=0.01)
 
 
+def test_cpp_ext_bitwise_matches_python_reference():
+    """Шаг 3 (продолжение): C++ хот-путь дилера обязан бит-в-бит совпадать
+    с Python-эталоном; без собранного .so тест пропускается (фолбэк активен)."""
+    if not bj.EXT_LOADED:
+        pytest.skip("blackjack_ext.so не собран (build_blackjack_ext.sh)")
+    states = [(bj.remove1(bj.full_code(2), up), up) for up in range(10)]
+    for (i1, i2, up) in [(0, 9, 5), (7, 7, 9), (9, 5, 0), (0, 0, 0), (9, 9, 9)]:
+        code = bj.full_code(2)
+        for idx in (i1, i2, up):
+            code = bj.remove1(code, idx)
+        states.append((code, up))
+    for code, up in states:
+        assert bj.dealer_dist(code, up) == bj._dealer_dist_py(code, up)
+
+
 def test_hard16_vs_ten_is_bad():
     ev = bj.initial_hand_ev(9, 5, 9, 2)  # жёсткие 16 против T
     assert -0.62 < ev < -0.47

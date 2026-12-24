@@ -1,0 +1,558 @@
+{
+ "artifact": "шаг 6 (продолжение 24.12.2026): репликация ICM-валидации, новые конфигурации, биномиальный анализ покрытия",
+ "status": "проверено расчётом",
+ "python": "3.11.2",
+ "n_tourn": 100000,
+ "ci": "95% normal CI (1.96·SE) по эмпирическим матожиданиям выплат",
+ "recorded_reproduction": {
+  "all_bitwise_equal": true,
+  "wall_s": 1.5442243210000015,
+  "seed": 20261224
+ },
+ "seed2_replication": {
+  "seed": 20261225,
+  "wall_s": 1.604465254000388,
+  "icm_coverage": {
+   "k_covered": 2,
+   "n_checks": 10,
+   "coverage": 0.2,
+   "nominal": 0.95,
+   "expected_failures": 0.5,
+   "p_value_P_X_le_k": 1.6050781250000112e-09,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "pl_coverage": {
+   "k_covered": 9,
+   "n_checks": 10,
+   "coverage": 0.9,
+   "nominal": 0.95,
+   "expected_failures": 0.5,
+   "p_value_P_X_le_k": 0.4012630607616214,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "gr_vs_exact_gr_coverage": {
+   "k_covered": 7,
+   "n_checks": 7,
+   "coverage": 1.0,
+   "nominal": 0.95,
+   "expected_failures": 0.35000000000000003,
+   "p_value_P_X_le_k": 1.0,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "per_config": [
+   {
+    "stacks": [
+     5,
+     3,
+     2
+    ],
+    "payouts": [
+     70,
+     30,
+     0
+    ],
+    "gr_vs_icm": {
+     "covers": [
+      false,
+      true,
+      false
+     ],
+     "z": [
+      8.744569483483515,
+      0.548385648713025,
+      -8.91430452224586
+     ]
+    },
+    "pl_vs_icm": {
+     "covers": [
+      true,
+      true,
+      true
+     ],
+     "z": [
+      0.9247835491894416,
+      0.3805092600242034,
+      -1.3081429685865482
+     ]
+    },
+    "gr_vs_exact_gr": {
+     "covers": [
+      true,
+      true,
+      true
+     ],
+     "z": [
+      -0.07580385754920825,
+      0.2771134469551609,
+      -0.21110651352950807
+     ]
+    }
+   },
+   {
+    "stacks": [
+     50,
+     30,
+     20
+    ],
+    "payouts": [
+     70,
+     30,
+     0
+    ],
+    "gr_vs_icm": {
+     "covers": [
+      false,
+      false,
+      false
+     ],
+     "z": [
+      8.26985770678244,
+      1.9770172177757945,
+      -9.932089589695645
+     ]
+    },
+    "pl_vs_icm": {
+     "covers": [
+      true,
+      false,
+      true
+     ],
+     "z": [
+      0.26106035668455596,
+      -2.1615670590568903,
+      1.9522120628150346
+     ]
+    }
+   },
+   {
+    "stacks": [
+     4,
+     3,
+     2,
+     1
+    ],
+    "payouts": [
+     50,
+     30,
+     20,
+     0
+    ],
+    "gr_vs_icm": {
+     "covers": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "z": [
+      14.077286425756078,
+      9.274792197938831,
+      -0.11598631092276064,
+      -20.876726057309625
+     ]
+    },
+    "pl_vs_icm": {
+     "covers": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "z": [
+      0.8362997461336475,
+      -0.1563679027436016,
+      -0.06731539588200655,
+      -0.5552842751508338
+     ]
+    },
+    "gr_vs_exact_gr": {
+     "covers": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "z": [
+      -1.6813356278811624,
+      -0.7353247253874238,
+      1.0038754547944244,
+      1.141136381632696
+     ]
+    }
+   }
+  ]
+ },
+ "new_configs": [
+  {
+   "stacks": [
+    5,
+    5
+   ],
+   "payouts": [
+    70,
+    30
+   ],
+   "note": "2 игрока: GR-процесс и ICM дают одинаковые ожидания (контроль аппаратуры: обе модели обязаны покрывать)",
+   "seeds": {
+    "gr": 20261244,
+    "pl": 20261245
+   },
+   "exact_icm": [
+    50.0,
+    50.0
+   ],
+   "exact_gr": [
+    50.00000000000001,
+    50.0
+   ],
+   "max_abs_icm_minus_gr": 7.105427357601002e-15,
+   "gr_process_vs_icm": {
+    "model": "GR process vs ICM",
+    "empirical_equity": [
+     50.0828,
+     49.9172
+    ],
+    "se_equity": [
+     0.06324532742671253,
+     0.06324532742671253
+    ],
+    "abs_deviation_vs_prediction": [
+     0.08279999999999887,
+     0.08279999999999887
+    ],
+    "z_vs_prediction": [
+     1.309187624903135,
+     -1.309187624903135
+    ],
+    "ci95_covers_prediction": [
+     true,
+     true
+    ],
+    "empirical_place_probs": [
+     [
+      0.50207,
+      0.49793
+     ],
+     [
+      0.49793,
+      0.50207
+     ]
+    ],
+    "n_tourn": 100000
+   },
+   "gr_process_vs_exact_gr": {
+    "model": "GR process vs exact GR",
+    "empirical_equity": [
+     50.0828,
+     49.9172
+    ],
+    "se_equity": [
+     0.06324532742671253,
+     0.06324532742671253
+    ],
+    "abs_deviation_vs_prediction": [
+     0.08279999999999177,
+     0.08279999999999887
+    ],
+    "z_vs_prediction": [
+     1.3091876249030225,
+     -1.309187624903135
+    ],
+    "ci95_covers_prediction": [
+     true,
+     true
+    ],
+    "empirical_place_probs": [
+     [
+      0.50207,
+      0.49793
+     ],
+     [
+      0.49793,
+      0.50207
+     ]
+    ],
+    "n_tourn": 100000
+   },
+   "pl_control_vs_icm": {
+    "model": "Plackett-Luce vs ICM",
+    "empirical_equity": [
+     50.0768,
+     49.9232
+    ],
+    "se_equity": [
+     0.0632454031326846,
+     0.0632454031326846
+    ],
+    "abs_deviation_vs_prediction": [
+     0.07679999999999865,
+     0.07679999999999865
+    ],
+    "z_vs_prediction": [
+     1.2143175028685864,
+     -1.2143175028685864
+    ],
+    "ci95_covers_prediction": [
+     true,
+     true
+    ],
+    "empirical_place_probs": [
+     [
+      0.50192,
+      0.49808
+     ],
+     [
+      0.49808,
+      0.50192
+     ]
+    ],
+    "n_tourn": 100000
+   },
+   "gr_mean_steps": 287,
+   "models_coincide": true,
+   "status": "проверено расчётом"
+  },
+  {
+   "stacks": [
+    5,
+    3,
+    2
+   ],
+   "payouts": [
+    60,
+    30,
+    10
+   ],
+   "note": "вторая структура выплат для тех же стеков: ICM ≠ GR, направление расхождения должно повториться",
+   "seeds": {
+    "gr": 20261246,
+    "pl": 20261247
+   },
+   "exact_icm": [
+    41.785714285714285,
+    32.5,
+    25.714285714285715
+   ],
+   "exact_gr": [
+    42.26727192535268,
+    32.515862550907585,
+    25.216865523739678
+   ],
+   "max_abs_icm_minus_gr": 0.4974201905460376,
+   "gr_process_vs_icm": {
+    "model": "GR process vs ICM",
+    "empirical_equity": [
+     42.2207,
+     32.52,
+     25.2593
+    ],
+    "se_equity": [
+     0.05963212619894077,
+     0.06269079120059778,
+     0.06109242962876919
+    ],
+    "abs_deviation_vs_prediction": [
+     0.4349857142857161,
+     0.020000000000003126,
+     0.45498571428571566
+    ],
+    "z_vs_prediction": [
+     7.294486076759118,
+     0.31902612197072444,
+     -7.44749745673001
+    ],
+    "ci95_covers_prediction": [
+     false,
+     true,
+     false
+    ],
+    "empirical_place_probs": [
+     [
+      0.49957,
+      0.36211,
+      0.13832
+     ],
+     [
+      0.29984,
+      0.3764,
+      0.32376
+     ],
+     [
+      0.20059,
+      0.26149,
+      0.53792
+     ]
+    ],
+    "n_tourn": 100000
+   },
+   "gr_process_vs_exact_gr": {
+    "model": "GR process vs exact GR",
+    "empirical_equity": [
+     42.2207,
+     32.52,
+     25.2593
+    ],
+    "se_equity": [
+     0.05963212619894077,
+     0.06269079120059778,
+     0.06109242962876919
+    ],
+    "abs_deviation_vs_prediction": [
+     0.046571925352679955,
+     0.0041374490924184215,
+     0.04243447626032193
+    ],
+    "z_vs_prediction": [
+     -0.7809871678448923,
+     0.0659977169402668,
+     0.6945946743021496
+    ],
+    "ci95_covers_prediction": [
+     true,
+     true,
+     true
+    ],
+    "empirical_place_probs": [
+     [
+      0.49957,
+      0.36211,
+      0.13832
+     ],
+     [
+      0.29984,
+      0.3764,
+      0.32376
+     ],
+     [
+      0.20059,
+      0.26149,
+      0.53792
+     ]
+    ],
+    "n_tourn": 100000
+   },
+   "pl_control_vs_icm": {
+    "model": "Plackett-Luce vs ICM",
+    "empirical_equity": [
+     41.8105,
+     32.5075,
+     25.682
+    ],
+    "se_equity": [
+     0.0612307797564343,
+     0.06271215006392886,
+     0.06061258531738648
+    ],
+    "abs_deviation_vs_prediction": [
+     0.024785714285712857,
+     0.007500000000000284,
+     0.03228571428571669
+    ],
+    "z_vs_prediction": [
+     0.40479174663961887,
+     0.11959404983491673,
+     -0.5326569410735177
+    ],
+    "ci95_covers_prediction": [
+     true,
+     true,
+     true
+    ],
+    "empirical_place_probs": [
+     [
+      0.50041,
+      0.3395,
+      0.16009
+     ],
+     [
+      0.29981,
+      0.37585,
+      0.32434
+     ],
+     [
+      0.19978,
+      0.28465,
+      0.51557
+     ]
+    ],
+    "n_tourn": 100000
+   },
+   "gr_mean_steps": 216,
+   "models_coincide": false,
+   "status": "проверено расчётом"
+  }
+ ],
+ "binomial_analysis": {
+  "note": "покрытие при верной модели ~Bin(n, 0.95); p = P(X ≤ k) — насколько наблюдаемое покрытие аномально низко",
+  "icm_recorded_seed1": {
+   "k_covered": 3,
+   "n_checks": 10,
+   "coverage": 0.3,
+   "nominal": 0.95,
+   "expected_failures": 0.5,
+   "p_value_P_X_le_k": 8.19839843750005e-08,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "icm_seed2": {
+   "k_covered": 2,
+   "n_checks": 10,
+   "coverage": 0.2,
+   "nominal": 0.95,
+   "expected_failures": 0.5,
+   "p_value_P_X_le_k": 1.6050781250000112e-09,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "icm_new_configs": {
+   "k_covered": 3,
+   "n_checks": 5,
+   "coverage": 0.6,
+   "nominal": 0.95,
+   "expected_failures": 0.25,
+   "p_value_P_X_le_k": 0.02259250000000004,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "icm_pooled": {
+   "k_covered": 8,
+   "n_checks": 25,
+   "coverage": 0.32,
+   "nominal": 0.95,
+   "expected_failures": 1.25,
+   "p_value_P_X_le_k": 5.60496639791645e-17,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "pl_control_pooled": {
+   "k_covered": 23,
+   "n_checks": 25,
+   "coverage": 0.92,
+   "nominal": 0.95,
+   "expected_failures": 1.25,
+   "p_value_P_X_le_k": 0.3576241464547004,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "gr_vs_exact_gr_pooled": {
+   "k_covered": 19,
+   "n_checks": 19,
+   "coverage": 1.0,
+   "nominal": 0.95,
+   "expected_failures": 0.9500000000000001,
+   "p_value_P_X_le_k": 1.0,
+   "interpretation": "двойной хвост не нужен: нас интересует, насколько покрытие НИЖЕ номинала"
+  },
+  "status": "проверено расчётом"
+ },
+ "bias_direction_3p": {
+  "mean_z_leader": 8.832078330314483,
+  "mean_z_outsider": -8.456234791001037,
+  "n": 4,
+  "note": "z = (эмпирика GR − предсказание ICM)/SE: положительный z лидера = ICM занижает лидера; отрицательный z аутсайдера = ICM завышает аутсайдера",
+  "status": "проверено расчётом"
+ },
+ "aggregate": {
+  "icm_pooled_coverage": 0.32,
+  "icm_pooled_p_value": 5.60496639791645e-17,
+  "pl_pooled_coverage": 0.92,
+  "pl_pooled_p_value": 0.3576241464547004,
+  "gr_vs_exact_pooled_coverage": 1.0,
+  "all_seeds_reproduce_recorded": true
+ }
+}

@@ -20,14 +20,24 @@
 1. состав шуза — 10 счётчиков по 6 бит в одном int (быстрый хэш, нет копий tuple);
 2. единый кэш распределения дилера на все апкарты и состояния игрока;
 3. сгруппированные десять рангов вместо 13 (меньше состояний);
-4. терминальные руки дилера возвращаются без обращения к составу.
+4. терминальные руки дилера возвращаются без обращения к составу;
+5. (продолжение) кэш `transitions(code)` — для каждого состава один раз
+   считаются ненулевые ранги, коды после сдачи и вероятности c/tot; все горячие
+   циклы (`_dealer_play`, `dealer_dist`, hit/double/split) идут по готовому
+   кортежу вместо 10 вызовов `count_of` + делений на каждом шаге рекурсии;
+6. (продолжение) хот-путь дилера на C++ (`blackjack_ext.cpp` →
+   `blackjack_ext.so`, ctypes): дилер — ~98% времени полного EV; порт
+   побитово идентичен Python-эталону (тот же порядок операций, IEEE double,
+   -ffp-contract=off), при отсутствии .so работает Python-фолбэк.
 Бенчмарк против наивной реализации (13 рангов, tuple, без общего кэша) —
 `benchmark()` в этом же модуле.
 """
 from __future__ import annotations
 
+import ctypes
 import time
 from functools import lru_cache
+from pathlib import Path
 from typing import Tuple
 
 # Типы карт: 0=A, 1..8 = 2..9, 9=T
@@ -59,6 +69,23 @@ def total_cards(code: int) -> int:
     return sum((code >> (6 * i)) & 63 for i in range(10))
 
 
+@lru_cache(maxsize=2000000)
+def transitions(code: int) -> Tuple[Tuple[int, int, float], ...]:
+    """(idx, ncode, p) для ненулевых рангов, в порядке idx; p = c / tot.
+
+    Один кэшированный проход по составу вместо count_of/remove1/деления в
+    каждом вызове горячих циклов; порядок и арифметика те же, что в цикле
+    `for idx in range(10): c = count_of(...)`, — результат побитово идентичен.
+    """
+    tot = total_cards(code)
+    out = []
+    for idx in range(10):
+        c = (code >> (6 * idx)) & 63
+        if c:
+            out.append((idx, code - (1 << (6 * idx)), c / tot))
+    return tuple(out)
+
+
 def best_total(low: int, aces: int):
     """(лучший итог, soft?) для руки с суммой low (туз=1) и числом тузов."""
     if aces and low + 10 <= 21:
@@ -78,39 +105,65 @@ def _dealer_play(code: int, low: int, aces: int) -> Tuple[float, ...]:
         out = [0.0] * 6
         out[best - 17] = 1.0
         return tuple(out)
-    tot = total_cards(code)
     acc = [0.0] * 6
-    for idx in range(10):
-        c = count_of(code, idx)
-        if not c:
-            continue
-        p = c / tot
-        sub = _dealer_play(remove1(code, idx), low + LOW[idx], aces + (idx == 0))
+    for idx, ncode, p in transitions(code):
+        sub = _dealer_play(ncode, low + LOW[idx], aces + (idx == 0))
         for k in range(6):
             acc[k] += p * sub[k]
+    return tuple(acc)
+
+
+# --------------------------------------------------------------------------- #
+# C++ расширение хот-пути дилера (blackjack_ext.cpp, build_blackjack_ext.sh)
+# --------------------------------------------------------------------------- #
+def _load_ext():
+    """Загружает blackjack_ext.so рядом с модулем; None → Python-фолбэк."""
+    so = Path(__file__).with_name("blackjack_ext.so")
+    if not so.exists():
+        return None
+    try:
+        lib = ctypes.CDLL(str(so))
+        lib.dealer_dist_ext.argtypes = (ctypes.c_uint64, ctypes.c_int,
+                                        ctypes.POINTER(ctypes.c_double))
+        lib.dealer_dist_ext.restype = None
+        lib.clear_ext.argtypes = ()
+        lib.clear_ext.restype = None
+        lib.memo_size_ext.argtypes = ()
+        lib.memo_size_ext.restype = ctypes.c_size_t
+        return lib
+    except (OSError, AttributeError):
+        return None
+
+
+_BJ_EXT = _load_ext()
+EXT_LOADED = _BJ_EXT is not None
+
+
+def _dealer_dist_py(code: int, up: int) -> Tuple[float, ...]:
+    """Python-эталон тела dealer_dist (фолбэк и тесты сверки с C++)."""
+    acc = [0.0] * 7
+    up_low = LOW[up]
+    up_aces = 1 if up == 0 else 0
+    for idx, ncode, p in transitions(code):
+        if (up == 0 and idx == 9) or (up == 9 and idx == 0):
+            acc[0] += p  # блэкджек дилера
+            continue
+        sub = _dealer_play(ncode, up_low + LOW[idx], up_aces + (idx == 0))
+        for k in range(6):
+            acc[k + 1] += p * sub[k]
     return tuple(acc)
 
 
 @lru_cache(maxsize=1500000)
 def dealer_dist(code: int, up: int) -> Tuple[float, ...]:
     """(pBJ, p17, p18, p19, p20, p21, pbust) при апкарте up и составе code
-    (апкарт уже удалён из code)."""
-    tot = total_cards(code)
-    acc = [0.0] * 7
-    up_low = LOW[up]
-    up_aces = 1 if up == 0 else 0
-    for idx in range(10):
-        c = count_of(code, idx)
-        if not c:
-            continue
-        p = c / tot
-        if (up == 0 and idx == 9) or (up == 9 and idx == 0):
-            acc[0] += p  # блэкджек дилера
-            continue
-        sub = _dealer_play(remove1(code, idx), up_low + LOW[idx], up_aces + (idx == 0))
-        for k in range(6):
-            acc[k + 1] += p * sub[k]
-    return tuple(acc)
+    (апкарт уже удалён из code). Диспетчер: C++ расширение, если собрано,
+    иначе Python-эталон _dealer_dist_py; кэш — lru в обоих случаях."""
+    if _BJ_EXT is not None:
+        buf = (ctypes.c_double * 7)()
+        _BJ_EXT.dealer_dist_ext(code, up, buf)
+        return tuple(buf)
+    return _dealer_dist_py(code, up)
 
 
 def _stand_payoff(player_best: int, dist: Tuple[float, ...], peek: bool = False) -> float:
@@ -143,37 +196,28 @@ def _stand_payoff(player_best: int, dist: Tuple[float, ...], peek: bool = False)
 # --------------------------------------------------------------------------- #
 def _ev_after_draw_hit(code, up, low, aces, pair_rank, splits_left, peek=False):
     """EV после взятия ещё одной карты с последующим оптимальным продолжением."""
-    tot = total_cards(code)
     ev = 0.0
-    for idx in range(10):
-        c = count_of(code, idx)
-        if not c:
-            continue
+    for idx, ncode, p in transitions(code):
         nlow = low + LOW[idx]
         naces = aces + (idx == 0)
         if nlow > 21:
-            ev += (c / tot) * -1.0
+            ev += p * -1.0
         else:
-            ev += (c / tot) * _player_opt(remove1(code, idx), up, nlow, naces,
-                                          False, -1, 0, peek)
+            ev += p * _player_opt(ncode, up, nlow, naces,
+                                  False, -1, 0, peek)
     return ev
 
 
 def _ev_double(code, up, low, aces, peek=False):
-    tot = total_cards(code)
     ev = 0.0
-    for idx in range(10):
-        c = count_of(code, idx)
-        if not c:
-            continue
-        ncode = remove1(code, idx)
+    for idx, ncode, p in transitions(code):
         nlow = low + LOW[idx]
         naces = aces + (idx == 0)
         best, _ = best_total(nlow, naces)
         if nlow > 21:
-            ev += (c / tot) * -2.0
+            ev += p * -2.0
         else:
-            ev += (c / tot) * 2.0 * _stand_payoff(best, dealer_dist(ncode, up), peek)
+            ev += p * 2.0 * _stand_payoff(best, dealer_dist(ncode, up), peek)
     return ev
 
 
@@ -184,13 +228,8 @@ def _ev_stand(code, up, low, aces, peek=False):
 
 def _ev_split_hand(code, up, pair_idx, splits_left, peek=False):
     """EV одной руки после сплита пары pair_idx (code — после удаления пары)."""
-    tot = total_cards(code)
     ev = 0.0
-    for idx in range(10):
-        c = count_of(code, idx)
-        if not c:
-            continue
-        ncode = remove1(code, idx)
+    for idx, ncode, p in transitions(code):
         low = LOW[pair_idx] + LOW[idx]
         aces = (pair_idx == 0) + (idx == 0)
         if pair_idx == 0:
@@ -203,7 +242,7 @@ def _ev_split_hand(code, up, pair_idx, splits_left, peek=False):
             v = _player_opt(ncode, up, low, aces, True, pair_idx, splits_left - 1, peek)
         else:
             v = _player_opt(ncode, up, low, aces, True, -1, 0, peek)
-        ev += (c / tot) * v
+        ev += p * v
     return ev
 
 
@@ -364,13 +403,17 @@ def benchmark(decks: int = 2):
     дилера для всех 10 апкартов свежего 2D шуза».
 
     Оптимизация: 10 типов карт вместо 13 (T/J/Q/K слиты), состав в одном int
-    (6 бит на тип), общий кэш _dealer_play между апкартами.
-    Baseline: 13 рангов, tuple из 13 счётчиков с копированием, свой кэш на
-    каждый апкарт (без разделения между апкартами). Оба варианта мемоизированы;
-    разница — представление состояния и разделение кэша.
+    (6 бит на тип), общий кэш _dealer_play между апкартами, кэш transitions
+    (ненулевые ранги + вероятности на состав). Baseline: 13 рангов, tuple из
+    13 счётчиков с копированием, свой кэш на каждый апкарт (без разделения
+    между апкартами). Оба варианта мемоизированы; разница — представление
+    состояния и разделение кэша.
     """
     _dealer_play.cache_clear()
     dealer_dist.cache_clear()
+    transitions.cache_clear()
+    if _BJ_EXT is not None:
+        _BJ_EXT.clear_ext()
     t0 = time.perf_counter()
     fast_all = {}
     for up in range(10):
@@ -387,6 +430,7 @@ def benchmark(decks: int = 2):
         fast_s=t_fast, naive_s=t_naive,
         speedup=t_naive / t_fast if t_fast else float("inf"),
         fast_dist_vs_6={k: round(v, 6) for k, v in fast6.items()},
+        ext_loaded=EXT_LOADED,
         dealer_cache_info=str(dealer_dist.cache_info()),
         dealer_play_cache_info=str(_dealer_play.cache_info()),
     )

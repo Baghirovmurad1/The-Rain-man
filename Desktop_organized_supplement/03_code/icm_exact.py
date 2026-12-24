@@ -204,6 +204,56 @@ def gr_icm_error_report(stacks_units, payouts) -> Dict:
     return rep
 
 
+def gr_forward_error_bound(stacks_units, payouts) -> Dict:
+    """Апостериорная оценка погрешности GR-решения (шаг 4, продолжение).
+
+    После уточнения x1 = x0 + A^{-1} r0 невязка r1 = B - A x1 даёт
+    Δx = x* - x1 = A^{-1} r1 (при точном x*), поэтому для стартового состояния
+    |Δx_start,j| ≤ ‖строка_start(A^{-1})‖_1 · max_k |r1[k,j]|.
+    Строка A^{-1} получается одним решением A^T y = e_start — дешево даже для
+    5151 состояний. Для систем ≤ 600 состояний дополнительно: плотная обратная
+    (‖A^{-1}‖_∞, ‖A‖_∞, cond_∞) и глобальная граница по всем состояниям.
+    """
+    A, B, states = _gr_system(stacks_units, payouts)
+    from scipy.sparse.linalg import splu, spsolve
+    Aa = A.tocsc()
+    x0 = spsolve(Aa, B)
+    r0 = B - A @ x0
+    dx = spsolve(Aa, r0)
+    x1 = x0 + dx
+    r1 = B - A @ x1
+    start = tuple(sorted(enumerate(int(s) for s in stacks_units)))
+    si = states.index(start)
+    m = len(states)
+    # строка si матрицы A^{-1}: A^T y = e_si  =>  y_k = (A^{-1})_{si,k}
+    e = np.zeros(m)
+    e[si] = 1.0
+    y = splu(Aa.T.tocsc()).solve(e)
+    row_l1 = float(np.sum(np.abs(y)))
+    col_inf = np.max(np.abs(r1), axis=0)  # по каждому RHS (игроку)
+    absA = np.abs(A)
+    a_inf = float(absA.sum(axis=1).max())
+    rep: Dict = dict(
+        n_states=m,
+        start_state_index=si,
+        max_abs_residual_after=float(np.max(np.abs(r1))),
+        row_start_Ainv_l1=row_l1,
+        A_inf_norm=a_inf,
+        forward_bound_start_per_player=[float(row_l1 * c) for c in col_inf],
+    )
+    if m <= 600:
+        Ainv = np.linalg.inv(A.toarray())
+        ainv_inf = float(np.abs(Ainv).sum(axis=1).max())
+        rep.update(
+            Ainv_inf_norm=ainv_inf,
+            cond_inf=a_inf * ainv_inf,
+            global_forward_bound_inf=ainv_inf * float(np.max(np.abs(r1))),
+            inverse_sanity_max_abs=float(
+                np.max(np.abs(Ainv @ A.toarray() - np.eye(m)))),
+        )
+    return rep
+
+
 def _solve_fraction(A: List[List[Fraction]], B: List[List[Fraction]]):
     """Гауссово исключение с точным дробным результатом (малые системы)."""
     n = len(A)
@@ -221,11 +271,15 @@ def _solve_fraction(A: List[List[Fraction]], B: List[List[Fraction]]):
     return [row[n:] for row in M]
 
 
-def gr_icm_exact_fraction(stacks_units, payouts) -> List[Fraction]:
-    """Точное рациональное GR-ICM решение (только для малых систем)."""
+def gr_icm_exact_fraction(stacks_units, payouts, max_states: int = 160) -> List[Fraction]:
+    """Точное рациональное GR-ICM решение (только для малых систем).
+
+    max_states — потолок размера системы (по умолчанию 160, как в шаге 4
+    исходной работы; (4,3,2,1) = 286 состояний требует max_states>=286).
+    """
     n_players = len(stacks_units)
     states = _gr_states(stacks_units)
-    if len(states) > 160:
+    if len(states) > max_states:
         raise ValueError(f"too many states for exact Fraction solve: {len(states)}")
     idx = {s: i for i, s in enumerate(states)}
     m = len(states)

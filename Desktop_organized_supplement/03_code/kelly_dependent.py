@@ -159,6 +159,106 @@ def exact_iid_drawdown(p: float, f: float, horizon: int, level: float = 0.5):
     return dict(p_min=float(1 - a.sum()), p_loss=p_loss)
 
 
+def exact_markov_drawdown(p: float, f: float, horizon: int, rho: float,
+                          level: float = 0.5):
+    """Точный DP для марковской последовательности (шаг 5, продолжение).
+
+    Лаг-1 корреляция rho при маргинали p (та же параметрика, что в markov_wins:
+    p11 = p + rho*(1-p), p10 = p*(1-rho)); постоянная доля f; богатство
+    W_t = (1+f)^w (1-f)^(t-w) зависит только от числа побед w.
+
+    Возвращает dict(p_min, p_loss):
+    - p_min = P(min_{t<=H} W_t < level) — масса гасится в момент ПЕРВОГО
+      пробоя (как в exact_iid_drawdown);
+    - p_loss = P(W_H < level) — по негашёному (total) распределению.
+    rho=0 даёт iid-случай (сверяется с exact_iid_drawdown до 1e-12).
+    Состояния — массивы numpy размера O(H); шаг O(H), всего O(H^2) элементов.
+    """
+    if f <= 0:
+        return dict(p_min=0.0, p_loss=0.0)
+    u, d = math.log1p(f), math.log1p(-f)
+    L = math.log(level) - 1e-12
+    p11 = p + rho * (1 - p)
+    p10 = p * (1 - rho)
+    n = horizon + 2
+    a0 = np.zeros(n)   # живая масса, последний исход — проигрыш
+    a1 = np.zeros(n)   # живая масса, последний исход — победа
+    t0 = np.zeros(n)   # негашёное распределение (для p_loss)
+    t1 = np.zeros(n)
+    p_hit = 0.0
+    # шаг 1: маргинальная вероятность p
+    a1[1] = t1[1] = p
+    a0[0] = t0[0] = 1.0 - p
+    w_idx = np.arange(n)
+    for t in range(1, horizon + 1):
+        if t > 1:
+            win = np.zeros(n); loss = np.zeros(n)
+            win[1:] = a0[:-1] * p10 + a1[:-1] * p11
+            loss[:] = a0 * (1 - p10) + a1 * (1 - p11)
+            a0, a1 = loss, win
+            tw = np.zeros(n); tl = np.zeros(n)
+            tw[1:] = t0[:-1] * p10 + t1[:-1] * p11
+            tl[:] = t0 * (1 - p10) + t1 * (1 - p11)
+            t0, t1 = tl, tw
+        # первый пробой на шаге t
+        below = (w_idx * u + (t - w_idx) * d) < L
+        p_hit += float(a0[below].sum() + a1[below].sum())
+        a0 = np.where(below, 0.0, a0)
+        a1 = np.where(below, 0.0, a1)
+    p_loss = float(t0[below].sum() + t1[below].sum())
+    return dict(p_min=p_hit, p_loss=p_loss)
+
+
+def drawdown_worst_case(f: float, p_lo: float, p_hi: float, rho_max: float,
+                        horizon: int, level: float = 0.5,
+                        p_grid: int = 3, rho_grid: int = 3):
+    """Худшая на сетке P(min W < level) по прямоугольнику (p, rho)."""
+    ps = list(np.linspace(p_lo, p_hi, p_grid))
+    rhos = list(np.linspace(0.0, rho_max, rho_grid))
+    best = (-1.0, None, None)
+    for pp in ps:
+        for rr in rhos:
+            v = exact_markov_drawdown(pp, f, horizon, rr, level)["p_min"]
+            if v > best[0]:
+                best = (v, pp, rr)
+    return dict(worst_p_min=best[0], p_argmax=best[1], rho_argmax=best[2],
+                p_grid=ps, rho_grid=rhos)
+
+
+def robust_fraction_drawdown(p_lo: float, p_hi: float, rho_max: float,
+                             horizon: int, beta: float, level: float = 0.5,
+                             tol: float = 1e-5):
+    """Максимальная доля f такое, что худшая на сетке просадка
+    P(min W < level) ≤ beta (модели робастного Келли, шаг 5: ограничение
+    просадки при зависимостях вместо максимизации роста).
+
+    Бисекция по f; предполагается монотонность P_hit(f) (проверяется
+    сеткой в run_kelly_dependent_ext.py).
+    """
+    lo, hi = 0.0, 0.5
+    while drawdown_worst_case(hi, p_lo, p_hi, rho_max, horizon,
+                              level)["worst_p_min"] < beta and hi < 16:
+        hi *= 2  # страховка: при f=0.5 просадка почти гарантирована
+    evals = []
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        w = drawdown_worst_case(mid, p_lo, p_hi, rho_max, horizon, level)
+        evals.append(dict(f=mid, worst_p_min=w["worst_p_min"],
+                          p_argmax=w["p_argmax"], rho_argmax=w["rho_argmax"]))
+        if w["worst_p_min"] > beta:
+            hi = mid
+        else:
+            lo = mid
+        if hi - lo < tol:
+            break
+    final = drawdown_worst_case(lo, p_lo, p_hi, rho_max, horizon, level)
+    return dict(f=lo, worst_p_min=final["worst_p_min"],
+                p_argmax=final["p_argmax"], rho_argmax=final["rho_argmax"],
+                beta=beta, horizon=horizon, level=level,
+                rho_max=rho_max, p_range=[p_lo, p_hi],
+                n_bisection_evals=len(evals))
+
+
 def simulate_rules(wins: np.ndarray, fractions: dict):
     """Рост на ставку и P(min W<0.5) для постоянных долей по матрице исходов."""
     H = wins.shape[1]

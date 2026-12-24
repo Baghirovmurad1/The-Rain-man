@@ -92,3 +92,21 @@ def test_gr_large_stacks_solve_converges_and_sums():
     eq = icm.gr_icm([50, 30, 20], [70, 30, 0])
     assert sum(eq) == pytest.approx(100.0, abs=1e-6)
     assert all(x >= 0 for x in eq)
+
+
+def test_gr_boundary_and_permutation_invariants():
+    # single player takes first place in both models
+    assert icm.gr_icm([5], [70, 30, 0]) == pytest.approx([70.0], abs=1e-9)
+    assert icm.exact_icm([5], [70, 30, 0]) == pytest.approx([70.0], abs=1e-12)
+    # zero stack: ICM assigns the last place; GR transition is undefined -> guard
+    assert icm.exact_icm([10, 0], [70, 30]) == pytest.approx([70.0, 30.0], abs=1e-12)
+    with pytest.raises(ValueError):
+        icm.gr_icm([3, 0], [10, 0])
+    # permutation invariance of GR equities (Stage 04.2 Block 4)
+    base = icm.gr_icm([5, 3, 2], [70, 30, 0])
+    perm = [2, 0, 1]
+    vals = icm.gr_icm([[5, 3, 2][i] for i in perm], [70, 30, 0])
+    assert vals == pytest.approx([base[i] for i in perm], abs=1e-9)
+    # unit scaling: GR(50,30,20) vs GR(5,3,2) differ by < 0.002 (fast convergence)
+    fine = icm.gr_icm([50, 30, 20], [70, 30, 0])
+    assert max(abs(a - b) for a, b in zip(fine, base)) < 0.002

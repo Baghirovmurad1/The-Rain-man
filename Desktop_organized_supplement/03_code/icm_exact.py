@@ -125,9 +125,18 @@ def _gr_transitions(state: State):
     return out
 
 
+def _check_units(stacks_units):
+    ss = [int(s) for s in stacks_units]
+    if not ss or any(s < 1 for s in ss):
+        raise ValueError(
+            "GR process requires every stack >= 1 unit: a player on 0 is already "
+            "eliminated and the chip-transfer transition is undefined for them")
+    return ss
+
+
 def _gr_states(stacks_units: Sequence[int]) -> List[State]:
     """Все достижимые конфигурации (BFS от начальной)."""
-    start = tuple(sorted(enumerate(int(s) for s in stacks_units)))
+    start = tuple(sorted(enumerate(_check_units(stacks_units))))
     seen = {start}
     order = [start]
     head = 0
@@ -175,12 +184,12 @@ def gr_icm(stacks_units: Sequence[int], payouts: Sequence[float]) -> List[float]
     """GR-ICM ожидания: sparse-решение с одним шагом итерационного уточнения."""
     A, B, states = _gr_system(stacks_units, payouts)
     from scipy.sparse.linalg import spsolve
-    x = spsolve(A.tocsc(), B)
+    x = np.asarray(spsolve(A.tocsc(), B)).reshape(B.shape)
     # шаг итерационного уточнения: x += A^{-1}(B - A x)
     r = B - A @ x
-    dx = spsolve(A.tocsc(), r)
+    dx = np.asarray(spsolve(A.tocsc(), r)).reshape(B.shape)
     x = x + dx
-    start = tuple(sorted(enumerate(int(s) for s in stacks_units)))
+    start = tuple(sorted(enumerate(_check_units(stacks_units))))
     si = states.index(start)
     return [float(x[si, i]) for i in range(len(stacks_units))]
 
@@ -190,9 +199,9 @@ def gr_icm_error_report(stacks_units, payouts) -> Dict:
     размер правки, число состояний, сверка с рациональным решением (если мало)."""
     A, B, states = _gr_system(stacks_units, payouts)
     from scipy.sparse.linalg import spsolve
-    x0 = spsolve(A.tocsc(), B)
+    x0 = np.asarray(spsolve(A.tocsc(), B)).reshape(B.shape)
     r0 = B - A @ x0
-    dx = spsolve(A.tocsc(), r0)
+    dx = np.asarray(spsolve(A.tocsc(), r0)).reshape(B.shape)
     x1 = x0 + dx
     r1 = B - A @ x1
     rep = dict(
@@ -243,7 +252,7 @@ def gr_icm_exact_fraction(stacks_units, payouts) -> List[Fraction]:
             if eliminated is not None:
                 B[si][eliminated] += pf * prize_next
     X = _solve_fraction(A, B)
-    start = tuple(sorted(enumerate(int(s) for s in stacks_units)))
+    start = tuple(sorted(enumerate(_check_units(stacks_units))))
     return X[idx[start]][:]
 
 

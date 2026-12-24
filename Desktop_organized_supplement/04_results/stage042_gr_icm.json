@@ -1,0 +1,233 @@
+{
+ "iterative_vs_direct": [
+  {
+   "method": "gmres",
+   "tol": 1e-12,
+   "converged": true,
+   "iterations": 156,
+   "max_residual": 1.1613821015998838e-11,
+   "time_s": 0.00954569900000024,
+   "max_abs_vs_direct": 1.9518608951329952e-11,
+   "n_states": 66,
+   "stacks": [
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "method": "bicgstab",
+   "tol": 1e-12,
+   "converged": false,
+   "iterations": 94,
+   "max_residual": 3.581470515712226e-07,
+   "time_s": 0.002192488999980924,
+   "max_abs_vs_direct": 2.3534556632398562e-06,
+   "n_states": 66,
+   "stacks": [
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "method": "gmres",
+   "tol": 1e-12,
+   "converged": true,
+   "iterations": 228,
+   "max_residual": 1.481792466506704e-11,
+   "time_s": 0.030621696000025622,
+   "max_abs_vs_direct": 1.1098677532572765e-11,
+   "n_states": 286,
+   "stacks": [
+    4,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "method": "bicgstab",
+   "tol": 1e-12,
+   "converged": true,
+   "iterations": 100,
+   "max_residual": 1.7289281117882638e-11,
+   "time_s": 0.00280072299983658,
+   "max_abs_vs_direct": 2.496847173460992e-11,
+   "n_states": 286,
+   "stacks": [
+    4,
+    3,
+    2,
+    1
+   ]
+  }
+ ],
+ "permutation_invariance": [
+  {
+   "perm": [
+    2,
+    0,
+    1
+   ],
+   "max_deviation": 7.105427357601002e-15
+  },
+  {
+   "perm": [
+    1,
+    2,
+    0
+   ],
+   "max_deviation": 3.552713678800501e-15
+  },
+  {
+   "perm": [
+    2,
+    1,
+    0
+   ],
+   "max_deviation": 7.105427357601002e-15
+  }
+ ],
+ "boundary": {
+  "single_player_gr(5,[70,30,0])": [
+   70.0
+  ],
+  "single_player_icm": [
+   70.0
+  ],
+  "icm_zero_stack(10,0)": [
+   70.0,
+   30.0
+  ],
+  "icm_zero_stack(10,10,0)": [
+   50.0,
+   50.0,
+   0.0
+  ],
+  "gr_short_payouts(3,2,1,[10])": [
+   4.999999999999999,
+   3.3333333333333326,
+   1.6666666666666665
+  ],
+  "icm_short_payouts(3,2,1,[10])": [
+   5.0,
+   3.3333333333333335,
+   1.6666666666666667
+  ],
+  "gr_zero_stack": "raised ValueError: GR process requires every stack >= 1 unit: a player on 0 is already eliminated and the chip-transfer transition is undefined for them"
+ },
+ "scaling_5_3_2": [
+  {
+   "N": 1,
+   "stacks": [
+    5,
+    3,
+    2
+   ],
+   "gr": [
+    45.900907888029025,
+    32.273793826361384,
+    21.82529828560953
+   ],
+   "time_s": 0.0008975509999800124,
+   "n_states": 66,
+   "residual_after": 1.0658141036401503e-14
+  },
+  {
+   "N": 2,
+   "stacks": [
+    10,
+    6,
+    4
+   ],
+   "gr": [
+    45.90166777963873,
+    32.274889101080554,
+    21.823443119280483
+   ],
+   "time_s": 0.002631016999885105,
+   "n_states": 231,
+   "residual_after": 1.0658141036401503e-14
+  },
+  {
+   "N": 5,
+   "stacks": [
+    25,
+    15,
+    10
+   ],
+   "gr": [
+    45.9017197634738,
+    32.2749719326275,
+    21.823308303897335
+   ],
+   "time_s": 0.03273865799997111,
+   "n_states": 1326,
+   "residual_after": 1.5987211554602254e-14
+  },
+  {
+   "N": 10,
+   "stacks": [
+    50,
+    30,
+    20
+   ],
+   "gr": [
+    45.90172106055084,
+    32.2749740420219,
+    21.823304897421988
+   ],
+   "time_s": 0.08111451199988551,
+   "n_states": 5151,
+   "residual_after": 1.4210854715202004e-14
+  },
+  {
+   "N": 20,
+   "stacks": [
+    100,
+    60,
+    40
+   ],
+   "gr": [
+    45.90172114176378,
+    32.274974174446925,
+    21.82330468376804
+   ],
+   "time_s": 0.5500961379998444,
+   "n_states": 20301,
+   "residual_after": 1.9539925233402755e-14
+  }
+ ],
+ "richardson_5_3_2": [
+  {
+   "player": 0,
+   "v_inf": 45.90173385556876,
+   "C": -0.000821465347867775,
+   "p": 3.0,
+   "max_abs_fit_err": 3.6607238456554114e-05,
+   "extrapolated_limit": 45.90173385556876
+  },
+  {
+   "player": 1,
+   "v_inf": 32.27499080216577,
+   "C": -0.0011911687782297342,
+   "p": 3.0,
+   "max_abs_fit_err": 4.719501206551513e-05,
+   "extrapolated_limit": 32.27499080216577
+  },
+  {
+   "player": 2,
+   "v_inf": 21.82327534225795,
+   "C": 0.002012634134344098,
+   "p": 3.0,
+   "max_abs_fit_err": 8.380224425863503e-05,
+   "extrapolated_limit": 21.82327534225795
+  }
+ ],
+ "icm_scale_invariant": [
+  45.17857142857143,
+  32.25,
+  22.571428571428573
+ ]
+}

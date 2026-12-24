@@ -1,5 +1,5 @@
 diff --git a/code/b22/b22_engine.cpp b/code/b22/b22_engine.cpp
-index 6b628c4..3f21e6e 100644
+index 6b628c4..39489ac 100644
 --- a/code/b22/b22_engine.cpp
 +++ b/code/b22/b22_engine.cpp
 @@ -31,7 +31,35 @@ struct Rng{u64 s[4];
@@ -21,7 +21,7 @@ index 6b628c4..3f21e6e 100644
 + //           hands, L = number of live hands, nsur = surrendered hands, tbl = W-0.5*nsur.
 + //           loss is clamped into [0.5*nsur, tbl] and returned = tbl - loss.
 + // arm:      optional shorthand A,H,B,C,E,D that sets timing, peek and settle together.
-+ int timing=0,peek=1,settle=0,ledger=0;string arm="";};
++ int timing=0,peek=1,settle=0,ledger=0;string arm="";bool s4b_explicit=false;};
 +
 +// Stage 04B arm shorthand.  A: hole card plus peek.  H: hole card, no peek.  B: no
 +// hole card, all wagers exposed.  C: as B, with a policy supplied by the caller.  E: no
@@ -117,10 +117,28 @@ index 6b628c4..3f21e6e 100644
     r.net[b]=u;}
   }};
  
-@@ -178,5 +240,5 @@ static void runreplay(const Cfg&c){ifstream in(c.stream);string s((istreambuf_it
-  Table tb;tb.c=c;tb.st.init(c);tb.sh.file=&v;tb.log=true;Round q;printf("[");for(int i=0;i<c.rounds;i++){tb.round(q);printf("%s",i?",\n":"");pr(q,c.boxes);}printf("]\n");}
+@@ -172,11 +234,21 @@ static void runcount(const Cfg&c){int T=c.threads,K=c.batches;const int L=121;st
+ static void runpath(const Cfg&c){Table tb;tb.c=c;tb.c.boxes=1;tb.st.init(c);tb.sh.init(c.decks);Rng r;r.seed(c.seed);tb.sh.r=&r;Round q;FILE*f=fopen(c.out.c_str(),"wb");
+  for(u64 i=0;i<c.shoes;i++){tb.sh.shuffle();int rc=0,p=0;bool st=true;do{int16_t o[3]={(int16_t)st,(int16_t)floor(rc/2.0/(tb.sh.left()/52.0)),0};tb.round(q);o[2]=(int16_t)lround(2*q.net[0]);fwrite(o,2,3,f);st=false;for(;p<tb.sh.pos;p++)rc+=TAG2[0][tb.sh.c[p]];}while(tb.sh.left()>c.cut);}fclose(f);}
+ 
+-static void pr(const Round&r,int B){printf("{\"cards\":[");for(size_t i=0;i<r.cards.size();i++)printf("%s%d",i?",":"",r.cards[i]);printf("],\"events\":[");for(size_t i=0;i<r.ev.size();i++)printf("%s{\"total\":%d,\"soft\":%s,\"up\":%d,\"after_split\":%s,\"action\":\"%c\"}",i?",":"",r.ev[i].val,r.ev[i].soft=='s'?"true":"false",r.ev[i].up,r.ev[i].split?"true":"false",r.ev[i].act);printf("],\"net\":[%g",r.net[0]);if(B==2)printf(",%g",r.net[1]);printf("]}");}
++static void pr(const Round&r,int B,int led){printf("{\"cards\":[");for(size_t i=0;i<r.cards.size();i++)printf("%s%d",i?",":"",r.cards[i]);printf("],\"events\":[");for(size_t i=0;i<r.ev.size();i++)printf("%s{\"total\":%d,\"soft\":%s,\"up\":%d,\"after_split\":%s,\"action\":\"%c\"}",i?",":"",r.ev[i].val,r.ev[i].soft=='s'?"true":"false",r.ev[i].up,r.ev[i].split?"true":"false",r.ev[i].act);printf("]");
++ if(led){printf(",\"ledger\":[");for(int b=0;b<B;b++)printf("%s{\"initial\":%.0f,\"split_stakes\":%.0f,\"double_stakes\":%.0f,\"returned\":%.0f,\"finalized_losses\":%g,\"net\":%g,\"hands\":%d}",b?",":"",r.led_init[b],r.led_split[b],r.led_dbl[b],r.led_ret[b],r.led_loss[b],r.net[b],r.led_hands[b]);printf("]");}
++ printf(",\"net\":[%g",r.net[0]);if(B==2)printf(",%g",r.net[1]);printf("]");
++ if(led)printf(",\"dealer_bj\":%s",r.dbj?"true":"false");
++ printf("}");}
+ // Replay mode: cards come from a file (characters A,1-9,T), one endless stream, no reshuffle.
+ static void runreplay(const Cfg&c){ifstream in(c.stream);string s((istreambuf_iterator<char>(in)),{});vector<uint8_t>v;for(char x:s){if(x>='1'&&x<='9')v.push_back(x-'0');else if(x=='T')v.push_back(10);else if(x=='A')v.push_back(1);}
+- Table tb;tb.c=c;tb.st.init(c);tb.sh.file=&v;tb.log=true;Round q;printf("[");for(int i=0;i<c.rounds;i++){tb.round(q);printf("%s",i?",\n":"");pr(q,c.boxes);}printf("]\n");}
++ Table tb;tb.c=c;tb.st.init(c);tb.sh.file=&v;tb.log=true;Round q;printf("[");for(int i=0;i<c.rounds;i++){tb.round(q);printf("%s",i?",\n":"");pr(q,c.boxes,c.ledger);}printf("]\n");}
  
  int main(int n,char**a){Cfg c;for(int i=1;i<n;i++){string s=a[i];size_t e=s.find('=');string k=s.substr(0,e),v=s.substr(e+1);
 -  if(k=="decks")c.decks=stoi(v);else if(k=="h17")c.h17=stoi(v);else if(k=="das")c.das=stoi(v);else if(k=="ls")c.ls=stoi(v);else if(k=="rsa")c.rsa=stoi(v);else if(k=="hsa")c.hsa=stoi(v);else if(k=="maxh")c.maxh=stoi(v);else if(k=="boxes")c.boxes=stoi(v);else if(k=="cut")c.cut=stoi(v);else if(k=="enhc")c.enhc=stoi(v);else if(k=="csm")c.csm=stoi(v);else if(k=="split")c.splitboth=v=="both";else if(k=="dealerall")c.dealerall=stoi(v);else if(k=="bj")c.bj=stod(v);else if(k=="seed")c.seed=stoull(v);else if(k=="shoes")c.shoes=(u64)stod(v);else if(k=="threads")c.threads=stoi(v);else if(k=="batches")c.batches=stoi(v);else if(k=="ov")c.ov=v;else if(k=="mode")c.mode=v;else if(k=="out")c.out=v;else if(k=="stream")c.stream=v;else if(k=="rounds")c.rounds=stoi(v);else{fprintf(stderr,"unknown %s\n",k.c_str());return 2;}}
-+  if(k=="decks")c.decks=stoi(v);else if(k=="h17")c.h17=stoi(v);else if(k=="das")c.das=stoi(v);else if(k=="ls")c.ls=stoi(v);else if(k=="rsa")c.rsa=stoi(v);else if(k=="hsa")c.hsa=stoi(v);else if(k=="maxh")c.maxh=stoi(v);else if(k=="boxes")c.boxes=stoi(v);else if(k=="cut")c.cut=stoi(v);else if(k=="enhc")c.enhc=stoi(v);else if(k=="timing")c.timing=stoi(v);else if(k=="peek")c.peek=stoi(v);else if(k=="settle")c.settle=stoi(v);else if(k=="arm"){c.arm=v;applyArm(c);}else if(k=="ledger")c.ledger=stoi(v);else if(k=="csm")c.csm=stoi(v);else if(k=="split")c.splitboth=v=="both";else if(k=="dealerall")c.dealerall=stoi(v);else if(k=="bj")c.bj=stod(v);else if(k=="seed")c.seed=stoull(v);else if(k=="shoes")c.shoes=(u64)stod(v);else if(k=="threads")c.threads=stoi(v);else if(k=="batches")c.batches=stoi(v);else if(k=="ov")c.ov=v;else if(k=="mode")c.mode=v;else if(k=="out")c.out=v;else if(k=="stream")c.stream=v;else if(k=="rounds")c.rounds=stoi(v);else{fprintf(stderr,"unknown %s\n",k.c_str());return 2;}}
++  if(k=="decks")c.decks=stoi(v);else if(k=="h17")c.h17=stoi(v);else if(k=="das")c.das=stoi(v);else if(k=="ls")c.ls=stoi(v);else if(k=="rsa")c.rsa=stoi(v);else if(k=="hsa")c.hsa=stoi(v);else if(k=="maxh")c.maxh=stoi(v);else if(k=="boxes")c.boxes=stoi(v);else if(k=="cut")c.cut=stoi(v);else if(k=="enhc")c.enhc=stoi(v);else if(k=="timing"){c.timing=stoi(v);c.s4b_explicit=true;}else if(k=="peek"){c.peek=stoi(v);c.s4b_explicit=true;}else if(k=="settle"){c.settle=stoi(v);c.s4b_explicit=true;}else if(k=="arm"){c.arm=v;c.s4b_explicit=true;applyArm(c);}else if(k=="ledger")c.ledger=stoi(v);else if(k=="csm")c.csm=stoi(v);else if(k=="split")c.splitboth=v=="both";else if(k=="dealerall")c.dealerall=stoi(v);else if(k=="bj")c.bj=stod(v);else if(k=="seed")c.seed=stoull(v);else if(k=="shoes")c.shoes=(u64)stod(v);else if(k=="threads")c.threads=stoi(v);else if(k=="batches")c.batches=stoi(v);else if(k=="ov")c.ov=v;else if(k=="mode")c.mode=v;else if(k=="out")c.out=v;else if(k=="stream")c.stream=v;else if(k=="rounds")c.rounds=stoi(v);else{fprintf(stderr,"unknown %s\n",k.c_str());return 2;}}
++ // Stage 04B backward compatibility. enhc=1 predates the timing/peek/settle knobs and
++ // meant exactly "no hole card, every wager exposed on a dealer blackjack", which is
++ // timing=1, peek=0, settle=0. Honour it so that historical rows produced with enhc=1,
++ // such as the ENHC row in docs/reports/blackjack_rules.md, stay reproducible.
++ // An explicit arm/timing/peek/settle always wins over the legacy flag.
++ if(!c.s4b_explicit&&c.enhc){c.timing=1;c.peek=0;c.settle=0;}
   if(c.mode=="stats")runstats(c);else if(c.mode=="count")runcount(c);else if(c.mode=="path")runpath(c);else if(c.mode=="replay")runreplay(c);return 0;}

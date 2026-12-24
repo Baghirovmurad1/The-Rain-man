@@ -40,6 +40,21 @@ def ok(name, cond, detail=""):
         FAIL.append(name)
         print(f"  FAIL  {name}   {detail}")
 
+LEDGER_KEY_SUPPORTED = None
+
+def _supports_ledger_key():
+    # s04b_engine always emits the per-box ledger and does not accept a ledger= key;
+    # the patched pinned engine emits it only when explicitly asked.  Probe once so that
+    # this suite can validate either binary without changing what is asserted.
+    global LEDGER_KEY_SUPPORTED
+    if LEDGER_KEY_SUPPORTED is None:
+        p = os.path.join(HERE, "_t_probe.txt"); open(p, "w").write("23456789T" * 4)
+        r = subprocess.run([EXE, "mode=replay", "boxes=1", "decks=6", "das=1", "hsa=0",
+                            "rounds=1", "ledger=1", f"stream={p}"],
+                           capture_output=True, text=True)
+        LEDGER_KEY_SUPPORTED = (r.returncode == 0)
+    return LEDGER_KEY_SUPPORTED
+
 def cpp_replay(stream, arm, boxes=1, **kw):
     # Both engines must see the SAME card stream.  The C++ replay mode wraps around the
     # stream when it runs out, while reference.run_stream appends a fixed tail, so the
@@ -47,6 +62,8 @@ def cpp_replay(stream, arm, boxes=1, **kw):
     p = os.path.join(HERE, "_t_stream.txt"); open(p, "w").write(stream + "23456789T" * 8)
     cmd = [EXE, "mode=replay", f"boxes={boxes}", "decks=6", "das=1", "hsa=0", "rounds=1",
            f"arm={arm}", f"stream={p}"]
+    if _supports_ledger_key():
+        cmd.append("ledger=1")
     for k, v in kw.items():
         cmd.append(f"{k}={v}")
     return json.loads(subprocess.check_output(cmd, text=True))[0]

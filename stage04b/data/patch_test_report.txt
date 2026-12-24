@@ -1,0 +1,54 @@
+==============================================================================
+Stage 04B applied-patch validation
+==============================================================================
+  PASS  pinned engine builds from the pinned commit
+  PASS  patched engine builds
+
+P1 the patched engine reproduces the pinned engine exactly (stats mode)
+  PASS  every published configuration is byte-identical   identical=15/15
+
+P2 replay output is unchanged by default
+  PASS  replay records are byte-identical without ledger=1   identical=15/15
+
+P3 the legacy enhc=1 flag keeps its original meaning
+  PASS  enhc=1 still reproduces the pinned engine byte for byte
+  PASS  enhc=1 is the same rule as arm B   ev -0.00768898 vs -0.00768898
+  PASS  enhc=1 is NOT the American rule   enhc=1 ev -0.00768898 vs American ev -0.00394575
+
+P4 a dealer blackjack is charged as before under the legacy flag
+  PASS  double against a dealer blackjack loses two units, unchanged   [-2]
+
+P5 the published worked example, ledger included
+  PASS  arm B loses all four units   net=[-4]
+  PASS  arm E loses exactly the original unit   net=[-1]
+  PASS  arm B ledger: 1 initial + 2 split + 1 double, nothing returned   {"initial": 1, "split_stakes": 2, "double_stakes": 1, "returned": 0, "finalized_losses": 4, "net": -4, "hands": 3}
+  PASS  arm E ledger: 3 units returned, 1 unit finalized   {"initial": 1, "split_stakes": 2, "double_stakes": 1, "returned": 3, "finalized_losses": 1, "net": -1, "hands": 3}
+  PASS  three hands played in both arms
+
+P6 all four settlement modes on the worked example
+  PASS  settle=0   net=[-4] returned=0
+  PASS  settle=1   net=[-1] returned=3
+  PASS  settle=2   net=[-3] returned=1
+  PASS  settle=3   net=[-2] returned=2
+
+P7 the five supplied settlement fixtures
+  PASS  fixture peek enhc=0 stream=5T6A   expected=-1 got=[-1]
+  PASS  fixture double enhc=1 stream=5T65A   expected=-2 got=[-2]
+  PASS  fixture split enhc=1 stream=8T8TTA   expected=-2 got=[-2]
+  PASS  fixture natural_tie enhc=1 stream=ATTA   expected=0 got=[0]
+  PASS  fixture split_bust enhc=1 stream=8T85TTA   expected=-2 got=[-2]
+
+P8 arm definitions
+  PASS  all six arms run
+
+P9 two boxes
+  PASS  two boxes, arm B   net=[0, -2]
+  PASS  two boxes, arm E   net=[0, -1]
+  PASS  a ledger entry exists for each box
+
+P10 ledger invariants over random streams
+  PASS  ledger bounds and net reconciliation hold   ledger entries checked=3600, violations=0
+
+==============================================================================
+==== 27 checks passed, 0 failed ====
+==============================================================================

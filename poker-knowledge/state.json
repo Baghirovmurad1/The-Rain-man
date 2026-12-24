@@ -161,7 +161,8 @@
       "collected": 69,
       "passed_local": 69,
       "workflow": ".github/workflows/tests.yml",
-      "note": "Готового артефакта '69 тестов' в репозитории не было; набор собран заново. Внешние комплексы (OpenSpiel 31 + PokerKit 11 + freebj 66 = 108) в песочнице недоступны."
+      "note": "Готового артефакта '69 тестов' в репозитории не было; набор собран заново. Внешние комплексы (OpenSpiel 31 + PokerKit 11 + freebj 66 = 108) в песочнице недоступны.",
+      "external_ci": "GitHub Actions external-suites: open_spiel cfr_test (31) success, pokerkit test_lookups (11) success; freebj (66) not rerun (no Rust)"
     },
     "leduc3p_cfr": {
       "best_full_tree": "DCFR NashConv 0.0926 @1000 iter",

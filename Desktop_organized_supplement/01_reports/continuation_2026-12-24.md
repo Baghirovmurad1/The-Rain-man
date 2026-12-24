@@ -29,7 +29,7 @@ Kuhn-3p NashConv убывает; строки river-rake сохраняют де
 (зависимости `requirements-ci.txt`: pytest, numpy, scipy); отдельная
 best-effort работа `external-suites` (continue-on-error) ставит open_spiel и
 pokerkit и гоняет их 31+11 тестов — в песочнице этих бинарей нет (Python 3.11,
-нет Rust/freebj), поэтому внешние 108 тестов здесь не перезапускались.
+нет Rust/freebj), Локально в песочнице внешние комплексы недоступны, но в GitHub Actions работа external-suites установила open_spiel и pokerkit, и оба шага — OpenSpiel `cfr_test` (31) и PokerKit `test_lookups` (11) — завершились успешно; freebj (66) по-прежнему не перезапускался (нужен Rust).
 
 ## Шаг 2. CFR+, DCFR, LCFR, MCCFR на Leduc-3p
 

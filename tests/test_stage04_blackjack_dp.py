@@ -83,3 +83,25 @@ def test_finite_joint_eights_record(model):
         assert stats['ci95']==pytest.approx(r['ci95'],abs=1e-12)
         assert stats['ci95'][0] <= saved['dp'][key] <= stats['ci95'][1]
     assert saved['paired_mc']['delta']['ci95'][0]>0
+
+
+def test_joint_cap_and_independent_replication(model):
+    mod,exe=model
+    import eights_grid as grid
+    capped=grid.parse(mod.rows(exe,'eights',2,10,10,0,500),2,10,10,0,500)
+    assert capped['status']=='capped' and capped['n']==0 and 'dp' not in capped
+    data=json.loads((DATA/'eights_grid.json').read_text())
+    cases=data['cases']
+    assert len(cases)==len(grid.RUNS)
+    for r,params in zip(cases,grid.RUNS,strict=True):
+        assert (r['decks'],r['up'])==params[:2]
+        if r['status']=='capped':
+            assert 'dp' not in r and r['n']==0
+            assert max(r['player_entries'],r['dealer_entries'])==r['cap_per_cache']
+        else:
+            assert r['status']=='solved' and r['dp']['delta']>=0
+            assert r['n']==params[2] and r['engine_replay_mismatches']==0
+    assert cases[0]['dp']==cases[-1]['dp']
+    assert abs(cases[0]['paired_mc']['delta']['z'])>1.96
+    assert abs(cases[-1]['paired_mc']['delta']['z'])<1.96
+    assert grid.report(cases)['combined_1d_up6']==data['combined_1d_up6']

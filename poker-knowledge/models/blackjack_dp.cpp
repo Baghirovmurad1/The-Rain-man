@@ -394,18 +394,24 @@ EV joint_action(Joint& j, Cards c, Total h, bool two, bool pair, int pending, in
     return j.play(c,h,two,pair,pending,rem,0);
 }
 
-// A single joint-state stress case, conditional on 8,8 vs ten.
-void eights(int n,u64 seed) {
-    Joint j(1,10,8,18000000);
+// Conditional finite-shoe tests for 8,8. Dealer and player share the deck.
+void eights(int n,u64 seed,int decks=1,int up=10,size_t cap=18000000) {
+    Joint j(decks,up,8,cap);
     j.early=true;
-    Cards c=Cards(1).take(8).take(10).take(8);
-    EV v=j.solve(c);
+    Cards c=Cards(decks).take(8).take(up).take(8);
+    EV v;
+    try {
+        v=j.solve(c);
+    } catch (Limit&) {
+        cout<<"capped,,,,,"<<j.states()<<','<<j.s.dealer_cache.size()<<endl;
+        return;
+    }
     cout<<"solved,"<<v.base<<','<<v.best<<','<<v.tab<<','<<v.opt<<','
         <<j.states()<<','<<j.s.dealer_cache.size()<<endl;
-    vector<uint8_t> stream{8,10,8};
+    vector<uint8_t> stream{8,uint8_t(up),8};
     for (int k=1;k<=10;k++) stream.insert(stream.end(),c.count[k],k);
     Table t;
-    t.c=rules(1);
+    t.c=rules(decks);
     t.st.init(t.c);
     t.sh.file=&stream;
     Rng rng;
@@ -413,7 +419,7 @@ void eights(int n,u64 seed) {
     Stats results[3];
     Round round;
     for (int i=0;i<n;i++) {
-        for (int k=51;k>3;k--) swap(stream[k],stream[3+rng.below(k-2)]);
+        for (int k=int(stream.size())-1;k>3;k--) swap(stream[k],stream[3+rng.below(k-2)]);
         t.sh.fp=0;
         t.sh.stride=1;
         t.round(round);
@@ -491,6 +497,12 @@ int main(int argc,char** argv) {
         int d=stoi(argv[2]),u=stoi(argv[3]),a=stoi(argv[4]);
         if (d<1 || d>2 || u<1 || u>10 || a<1 || a>10 || !stoull(argv[5])) return 2;
         dp::boundary(d,u,a,stoull(argv[5]),string(argv[1])=="early");
+        return 0;
+    }
+    if (argc==7 && string(argv[1])=="eights") {
+        int d=stoi(argv[2]),u=stoi(argv[3]),n=stoi(argv[4]);
+        if (d<1 || d>2 || u<1 || u>10 || n<2 || !stoull(argv[6])) return 2;
+        dp::eights(n,stoull(argv[5]),d,u,stoull(argv[6]));
         return 0;
     }
     if (argc!=4) return 2;

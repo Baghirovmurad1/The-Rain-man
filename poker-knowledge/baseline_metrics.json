@@ -4,22 +4,22 @@
    ".": 9,
    ".github": 1,
    "Desktop_organized_supplement": 72,
-   "poker-knowledge": 66,
+   "poker-knowledge": 72,
    "stage2": 13,
-   "tests": 19,
+   "tests": 21,
    "uploads": 42
   },
   "bytes_by_top_dir": {
-   ".": 82424,
+   ".": 82837,
    ".github": 1652,
    "Desktop_organized_supplement": 3597361,
-   "poker-knowledge": 11795018,
+   "poker-knowledge": 11844769,
    "stage2": 178789,
-   "tests": 47018,
+   "tests": 52866,
    "uploads": 5807925
   },
-  "total_files": 222,
-  "total_bytes": 21510187,
+  "total_files": 230,
+  "total_bytes": 21566199,
   "sqlite_files": [
    "poker-knowledge/knowledge_base/knowledge.db"
   ],
@@ -31,8 +31,9 @@
   ]
  },
  "git": {
-  "commits": 23,
+  "commits": 24,
   "history": [
+   "e2e6dd4 Stage 04: reproduce AIVAT and blackjack DP, verify Leduc to 200 CFR+ steps and test GR symmetry",
    "fcb104a Stage 04 tranche 1 report: criteria checked, failures recorded, docs updated",
    "b5ef8ba Stage 04 tranche 5: generalised risk-constrained Kelly (BRB lambda bound)",
    "8803847 Stage 04 tranche 4: B22 paired NDAS rerun replicates and narrows the gap",
@@ -216,6 +217,8 @@
    "test_stage04_b22.py",
    "test_stage04_blackjack_dp.py",
    "test_stage04_gr_sparse.py",
+   "test_stage04_icm_unified.py",
+   "test_stage04_kelly_blocks.py",
    "test_stage04_multiplayer.py",
    "test_stage04_replication.py",
    "test_stage04_robust_kelly.py",
@@ -223,7 +226,7 @@
    "test_stage04_tranche_report.py",
    "test_static.py"
   ],
-  "test_functions": 50
+  "test_functions": 59
  },
  "claims": {
   "ps_records": 38,

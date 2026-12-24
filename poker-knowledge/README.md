@@ -16,7 +16,7 @@
 | `icm_property_check.py` / `.json` | Численная проверка теорем Гилберта (PS18): 2000 случайных турниров, seed 20261223 |
 | `gambler_ruin_icm_check.py` / `.json` | Точный решатель цепи разорения Диакониса–Этьера (PS21): GR vs ICM, асимптотика const/N³ |
 | `sources/` | Четыре полных текста PDF с хэшами (см. `sources/README.md`) |
-| [STAGE04_REPLICATION.md](STAGE04_REPLICATION.md) | Продолжение Этапа 04. Партиционный AIVAT, новые кривые Leduc-3p, проверка из файла, DP блэкджека и симметрия GR–ICM |
+| [STAGE04_REPLICATION.md](STAGE04_REPLICATION.md) | Продолжение Этапа 04. Партиционный AIVAT, новые кривые Leduc-3p, проверка из файла, DP блэкджека, единый ICM, симметрия GR–ICM и риск Келли на конечном горизонте |
 | [models/replication](models/replication/) | Стратегии с лучшими ответами, численные проверки OpenSpiel, результаты экспериментов, CSV и SHA-256 |
 | `STAGE04_TRANCHE1_REPORT.md` | Отчёт первого транша Этапа 04 (AIVAT-smoke, GR-sparse+регрессия, Kuhn/Leduc-3p, B22, робастный Келли) со сверкой по критериям реконструкции |
 | `models/` | Модули Этапа 04: `aivat_smoke.py`, `gambler_ruin_sparse.py`, `multiplayer_saved.py` (+сохранённые стратегии), `b22_ndas_check.py`, `robust_kelly.py` и их JSON-результаты |

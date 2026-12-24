@@ -55,6 +55,13 @@ def test_robust_fraction_beats_plugin_in_worst_case():
 def test_rck_fraction_below_full_kelly():
     f_rck = kd.rck_fraction_iid(0.55, 0.5, 0.1)
     assert 0 < f_rck < 2 * 0.55 - 1
+    # Block 6 extensions: large KL ambiguity kills the bet; CVaR cap binds mildly
+    import kelly_robust2 as kr
+
+    assert kr.kl_dro_fraction(eps=0.05)["f"] == 0.0
+    assert kr.kl_dro_fraction(eps=0.001)["f"] > 0.03
+    cv = kr.cvar_constrained(cvar_cap=0.02)
+    assert 0 < cv["f"] < 0.05 and cv["worst_cvar"] <= 0.02 + 1e-9
 
 
 def test_hypergeometric_growth_and_robust_ordering():

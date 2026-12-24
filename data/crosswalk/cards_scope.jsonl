@@ -1,0 +1,82 @@
+{"id": "M01", "claim": "Сравнимое время до порога требует одинаковой игры, дерева, нормировки ошибки и бюджета.", "topic": "Метрика и иерархия источников", "status": "извлечено из обзора", "source": "data/cards.jsonl"}
+{"id": "M02", "claim": "Публикация, реализация, собственное измерение и отзыв отвечают на разные вопросы.", "topic": "Метрика и иерархия источников", "status": "извлечено из обзора", "source": "data/cards.jsonl"}
+{"id": "M03", "claim": "Точность равновесия и выигрыш у выбранного соперника требуют разных контролей.", "topic": "Пять тезисов и два исследовательских трека", "status": "извлечено из обзора", "source": "data/cards.jsonl"}
+{"id": "A01", "claim": "NashConv складывает улучшения от лучших односторонних ответов.", "topic": "Игра, равновесие и единицы сравнения", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A02", "claim": "CFR+ обрезает отрицательное накопленное сожаление после добавления шага.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A03", "claim": "Внешняя выборка MCCFR выбирает исходы случайности и действия оппонента, обходя действия обновляемого игрока.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A04", "claim": "LCFR линейно взвешивает итерации. DCFR раздельно задаёт дисконт положительных, отрицательных сожалений и веса среднего.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A05", "claim": "PDCFR+ добавляет прогноз в выбор следующей стратегии и дисконтирует историю.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A06", "claim": "В Куне 30 терминальных историй и 12 информационных множеств. Ценность первого игрока равна −1/18.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A07", "claim": "При равномерной игре EV первого равен 1/8, NashConv равен 11/12.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A08", "claim": "Существует профиль с равновесным EV и NashConv 61/54.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A09", "claim": "Асимметрия шага, преобразование награды и регуляризация меняют разные части оптимизации.", "topic": "Табличные методы, дисконтирование и сэмплирование", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A10", "claim": "В DCFR+ и PDCFR+ положительная часть берётся после сложения дисконтированного прошлого с текущим сожалением.", "topic": "Оптимизация и переход к аппроксимации", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A11", "claim": "При малом внешнем сожалении обоих игроков в конечной двухсторонней игре с нулевой суммой средний профиль приближается к равновесию.", "topic": "Оптимизация и переход к аппроксимации", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A12", "claim": "Deep CFR обучает аппроксимацию преимуществ и отдельную среднюю политику.", "topic": "Поиск, абстракции и новые алгоритмы", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A13", "claim": "SD-CFR заменяет обучение сети среднего хранением снимков стратегий итераций.", "topic": "Поиск, абстракции и новые алгоритмы", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A14", "claim": "ReBeL сочетает поиск и обучение ценности публичных убеждений. Публичный репозиторий реализует Liar’s Dice.", "topic": "Поиск, абстракции и новые алгоритмы", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A15", "claim": "Ограничение модели оппонента меняет цели поиска в подыгре.", "topic": "Поиск, абстракции и новые алгоритмы", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A16", "claim": "RL-CFR оптимизирует выбор действий в абстракции через обучение с подкреплением.", "topic": "Поиск, абстракции и новые алгоритмы", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A17", "claim": "Для Parallel CFR авторы сообщают об ускорении 3,3–3,4 раза с пакетной GPU-оценкой листьев.", "topic": "Поиск, абстракции и новые алгоритмы", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A18", "claim": "Таблица содержит шесть полей и 15 методов.", "topic": "Сравнительная таблица методов покера", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A19", "claim": "DREAM использует выборку исходов с обучаемой поправкой для снижения дисперсии.", "topic": "Нейросетевые и гибридные архитектуры", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A20", "claim": "ESCHER оценивает сожаления через функцию ценности истории.", "topic": "Нейросетевые и гибридные архитектуры", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A21", "claim": "Student of Games сочетает управляемый поиск, игру с собой и обучение политики и ценностей.", "topic": "Нейросетевые и гибридные архитектуры", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A22", "claim": "Работа Xu et al. переносит дисконтированные методы в глубокое обучение.", "topic": "Нейросетевые и гибридные архитектуры", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A23", "claim": "В стандартном Leduc OpenSpiel найдено 5520 терминальных историй и 936 информационных множеств.", "topic": "Нейросетевые и гибридные архитектуры", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A24", "claim": "Одинаковая сумма выгод 0,06 допускает максимумы 0,02 и 0,04.", "topic": "Игра с несколькими участниками, ICM и адаптация", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A25", "claim": "При стеках 50, 30, 20 и выплатах 70, 30 сумма ICM равна 100.", "topic": "Игра с несколькими участниками, ICM и адаптация", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A26", "claim": "Для адаптации к показанным рукам следует измерять смещение отбора и худшую потерю относительно базовой стратегии.", "topic": "Игра с несколькими участниками, ICM и адаптация", "status": "извлечено из обзора", "source": "data/cards.jsonl"}
+{"id": "A27", "claim": "На Куне и Leduc CFR+ прошёл порог 0,02 раньше CFR по сетке контрольных точек.", "topic": "Задачи и ограничения покерных движков", "status": "воспроизведено экспериментом", "source": "data/cards.jsonl"}
+{"id": "A28", "claim": "В ограниченном ривере первым прошёл порог DCFR на десятой итерации.", "topic": "Задачи и ограничения покерных движков", "status": "воспроизведено экспериментом", "source": "data/cards.jsonl"}
+{"id": "A29", "claim": "При изменении единственной ставки с 1 до 2 ценность первого игрока упала с 1/17 до 1/34.", "topic": "Задачи и ограничения покерных движков", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "A30", "claim": "Прошли 11 тестов PokerKit lookups, 24 перестановки мастей, проверки блокеров и суммы весов.", "topic": "Инструменты и инженерные тесты", "status": "воспроизведено экспериментом", "source": "data/cards.jsonl"}
+{"id": "A31", "claim": "Автор сравнивает 172 с у TexasSolver 0.1.0 с 242 с у PioSolver 1.0.", "topic": "Инструменты и инженерные тесты", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "A32", "claim": "В комплекте OpenSpiel прошёл 31 тест модуля cfr_test.", "topic": "Инструменты и инженерные тесты", "status": "воспроизведено экспериментом", "source": "data/cards.jsonl"}
+{"id": "A33", "claim": "Открытый вопрос о быстродействии других реализаций на одном дереве и устройстве.", "topic": "Инструменты и инженерные тесты", "status": "открытый вопрос", "source": "data/cards.jsonl"}
+{"id": "A34", "claim": "Заявление GPU-CFR об ускорении до 80 раз требует независимого повтора на целевой GPU.", "topic": "Альтернативный обзор алгоритмов", "status": "открытый вопрос", "source": "data/cards.jsonl"}
+{"id": "A35", "claim": "Для нескольких игроков следует публиковать вектор выгод, метрики матчей и определение целевого равновесия.", "topic": "Альтернативный обзор алгоритмов", "status": "извлечено из обзора", "source": "data/cards.jsonl"}
+{"id": "C01", "claim": "WEVA кластеризует признаки ценности рук после короткого предварительного прохода CFR.", "topic": "Варианты оценок покерных методов", "status": "сверено с первоисточником", "source": "data/cards.jsonl"}
+{"id": "C02", "claim": "Опубликованная пара времён даёт отношение 1,41, формулировка про более чем пятикратное ускорение требует иного теста.", "topic": "Варианты оценок покерных методов", "status": "противоречие", "source": "data/cards.jsonl"}
+{"id": "C05", "claim": "Первый автор PDCFR+ — Hang Xu, фамилия Xu. Отдельная работа 2025 года относится к глубокому обучению.", "topic": "Повторное изложение и выводы по покеру", "status": "противоречие", "source": "data/cards.jsonl"}
+{"id": "C06", "claim": "Системы поиска, устройства и алгоритмы обновления требуют отдельных сравнений.", "topic": "Повторное изложение и выводы по покеру", "status": "извлечено из обзора", "source": "data/cards.jsonl"}
+{"id": "D01", "claim": "В испытанной конфигурации отправные методы — CFR+ в учебных играх и оба варианта CFR+ и DCFR на ривере.", "topic": "Сценарии применения и выбор инструментов", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "D03", "claim": "Две таблицы по 32 бита на действие требуют около 763 МиБ на 100 миллионов пар информационное множество — действие.", "topic": "Сценарии применения и выбор инструментов", "status": "проверено расчётом", "source": "data/cards.jsonl"}
+{"id": "P01", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P02", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P03", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P04", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P05", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P06", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P07", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P08", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P09", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P10", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P11", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P12", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P13", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P14", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P15", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P16", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P17", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P18", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P19", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P20", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P21", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P22", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P23", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P24", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P25", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P26", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P27", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P28", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P29", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P30", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P31", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P32", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P33", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P34", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P35", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P36", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P37", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}
+{"id": "P38", "claim": null, "topic": null, "status": "metadata-only", "source": "scope_v2.csv; card text not present in current working copy"}

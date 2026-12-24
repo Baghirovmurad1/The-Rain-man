@@ -1,0 +1,14 @@
+# Tested with Python 3.13 on Debian 13 (Linux x86_64)
+open_spiel==2.0.2
+pokerkit==0.7.9
+numpy==2.5.5
+scipy==1.18.1
+cvxpy==1.10.0
+torch==2.16.0
+dm-tree==0.1.10
+
+# External toolchains (installed separately):
+#   g++ 14.2        — code/b22/b22_engine.cpp
+#   Rust >= 1.85.1  — freebj, commit 91e9294
+#   TexasSolver, console branch, commit 02c8021 (AGPL-3.0),
+#   optionally patched with results/texassolver_console_46_to_44.patch

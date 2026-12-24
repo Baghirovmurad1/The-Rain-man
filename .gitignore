@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+*.o
+*.so
+b22_engine
+console_solver
+build/
+dist/
+
+# Generated data and logs
+*.log
+*.npz
+*.sqlite
+*.db
+replay_*/
+baseline_run_*/
+baseline_replay_*/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

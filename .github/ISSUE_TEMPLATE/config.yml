@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Методология и статусы
+    url: https://github.com/Baghirovmurad1/workspace-supplement/blob/master/docs/methodology.md
+    about: Правила проверки утверждений и формат карточек
+  - name: Границы результатов
+    url: https://github.com/Baghirovmurad1/workspace-supplement/blob/master/docs/limitations.md
+    about: Открытые вопросы и известные ограничения протоколов

@@ -1,0 +1,134 @@
+id,role,topic,status,depends_on,line,source,line_sha256
+M01,связанная,Метрика и иерархия источников,извлечено из обзора,,1,Poker_v2/output/knowledge.jsonl,06229531c703f2c9600601212f4191be964a80f5feb33db54d2bd94127b597d4
+M02,связанная,Метрика и иерархия источников,извлечено из обзора,,2,Poker_v2/output/knowledge.jsonl,d4a30e54b1b8cede4a62453503344a36ca2ce51b8a93fdda76e0c3012831ea91
+M03,связанная,Пять тезисов и два исследовательских трека,извлечено из обзора,M01,3,Poker_v2/output/knowledge.jsonl,5d2b41466af44c0970f06502247ed5ad82f3e2a594aa2cb8ca46c8ea805592ae
+M04,архив,Пять тезисов и два исследовательских трека,извлечено из обзора,,4,Poker_v2/output/knowledge.jsonl,60f0e51beb064293047bcb8c849875d03a36b3eefcd9d6430018eed91dd45e7b
+M05,архив,Варианты постановки задачи,проверено расчётом,M02,5,Poker_v2/output/knowledge.jsonl,c6f3d0de4e9ea7c248e6e7f87d9d1754012b2e7dc31614e91500dc067a1ba052
+A01,основная,"Игра, равновесие и единицы сравнения",сверено с первоисточником,M03,6,Poker_v2/output/knowledge.jsonl,106b266bfbf2019df42c1dab9542be332b257b428811a3ae0366cbeab6a81853
+B01,архив,"Условные выплаты, дисперсия и дистанция",проверено расчётом,M04,7,Poker_v2/output/knowledge.jsonl,4cb4d37d0d787ba962be1ea299b8a94c5f41e736f606f1577328d93c11326aca
+B02,архив,"Условные выплаты, дисперсия и дистанция",извлечено из обзора,B01,8,Poker_v2/output/knowledge.jsonl,947bbaf079a0c2e19b922b006cfc5f70b9045988a77657a0a1c3e3f52265c801
+A02,основная,"Табличные методы, дисконтирование и сэмплирование",сверено с первоисточником,,9,Poker_v2/output/knowledge.jsonl,ab58d2c5a55796a37dbe2951b76a7878ccaee2a6179f2dda541c03234a52a401
+A03,основная,"Табличные методы, дисконтирование и сэмплирование",сверено с первоисточником,,10,Poker_v2/output/knowledge.jsonl,c5ed8e75acf004623e6da9b055a6a9f00ae19cddbb853d79e5caaf32b625fe9d
+A04,основная,"Табличные методы, дисконтирование и сэмплирование",сверено с первоисточником,,11,Poker_v2/output/knowledge.jsonl,4c80218628454b23b5c4568a54550869b7d66b19e56b3b4c2fb4e3137d3d873c
+A05,основная,"Табличные методы, дисконтирование и сэмплирование",сверено с первоисточником,,12,Poker_v2/output/knowledge.jsonl,b627a047388223f2b396ff4c01c687c8e38b3e7c33d0466efff725febb72b235
+A06,основная,"Табличные методы, дисконтирование и сэмплирование",проверено расчётом,A01,13,Poker_v2/output/knowledge.jsonl,b78eae934479a09bd18a69b8aa4590cd586c12f39f363e6c04b5911410d97a22
+A07,основная,"Табличные методы, дисконтирование и сэмплирование",проверено расчётом,A06,14,Poker_v2/output/knowledge.jsonl,477c7205c63e5a3a53c5fa5b38ac3b429a1da0debdaac9fc04efe6ad90ca69b1
+A08,основная,"Табличные методы, дисконтирование и сэмплирование",проверено расчётом,A06,15,Poker_v2/output/knowledge.jsonl,6934ba7bd576d472f673ad22c1327c60d72b2695caa22bf27f52cadc0371f836
+A09,основная,"Табличные методы, дисконтирование и сэмплирование",сверено с первоисточником,,16,Poker_v2/output/knowledge.jsonl,88a37fdadc43afc51b0531a5e315502cd51f1868d45f80ee2598f14abae1f9d2
+A10,основная,Оптимизация и переход к аппроксимации,сверено с первоисточником,A05,17,Poker_v2/output/knowledge.jsonl,82b07de211f03d8b0a2456fcea05fba86cd1b1ab21e568ad86140027ccf91cfc
+A11,основная,Оптимизация и переход к аппроксимации,сверено с первоисточником,,18,Poker_v2/output/knowledge.jsonl,74b4b5c76a197b2bc172478d9873a4a91836dd1f5883542b32423d53f067cadc
+A12,основная,"Поиск, абстракции и новые алгоритмы",сверено с первоисточником,,19,Poker_v2/output/knowledge.jsonl,2c1a67075b33ba3723efc1c9fcc346034d486858b8e2fb897848085d8c7af66b
+A13,основная,"Поиск, абстракции и новые алгоритмы",сверено с первоисточником,,20,Poker_v2/output/knowledge.jsonl,cebb155edd90311b6ef3ca45e35ab78610b2f039436628f1d8fbe96d8f37df09
+A14,основная,"Поиск, абстракции и новые алгоритмы",сверено с первоисточником,,21,Poker_v2/output/knowledge.jsonl,dfb34e636b6e0892af2decbff412c7e3a3cdc40864a9d4f2d0d5e3c7e65f760b
+A15,основная,"Поиск, абстракции и новые алгоритмы",сверено с первоисточником,,22,Poker_v2/output/knowledge.jsonl,ef8d55f46165ca03a5afdb76b4a710d915b3c38f28f26f50fb876501bcb0110a
+A16,основная,"Поиск, абстракции и новые алгоритмы",сверено с первоисточником,,23,Poker_v2/output/knowledge.jsonl,7c3f1bfd6f47c2cde7e22162e4c699ff83147ac0e4a12a0a6196480c676c5040
+A17,основная,"Поиск, абстракции и новые алгоритмы",сверено с первоисточником,,24,Poker_v2/output/knowledge.jsonl,0a9a4882ae30d1148f56643539fbea1a08d4ecfa2439559be701273589011f65
+A18,основная,Сравнительная таблица методов покера,проверено расчётом,,25,Poker_v2/output/knowledge.jsonl,e6a5dbc22ebf7e5ab85b9e5a46bedc7c206c487872ca9f64316a219b96d792a2
+A19,основная,Нейросетевые и гибридные архитектуры,сверено с первоисточником,,26,Poker_v2/output/knowledge.jsonl,92aec48b3d48be8d4973b8b8307c714e8605a32782c7a7fe75d03c50de83067f
+A20,основная,Нейросетевые и гибридные архитектуры,сверено с первоисточником,,27,Poker_v2/output/knowledge.jsonl,8c416148d2a7603c6ac33ee4a9b0ab4f7f557b0bd6d026206864d52196ed9b26
+A21,основная,Нейросетевые и гибридные архитектуры,сверено с первоисточником,,28,Poker_v2/output/knowledge.jsonl,046bf1f515ac29ea445b1241faa6189caf6c8d7b8f954fce89e9b7b2488960f6
+A22,основная,Нейросетевые и гибридные архитектуры,сверено с первоисточником,,29,Poker_v2/output/knowledge.jsonl,9d14732a9a717f60c6927567621c6d1d317604b3dcda4edad86db94af272635c
+A23,основная,Нейросетевые и гибридные архитектуры,проверено расчётом,A06,30,Poker_v2/output/knowledge.jsonl,547241052df38b667662c74c2b626e315dd32c24451dbfd74c202f7470d65ac4
+A24,основная,"Игра с несколькими участниками, ICM и адаптация",проверено расчётом,A01,31,Poker_v2/output/knowledge.jsonl,a45854bd4333a10a964ec541e3184ac88a162db37c14eccf62dc7df1fac5ba36
+A25,основная,"Игра с несколькими участниками, ICM и адаптация",проверено расчётом,,32,Poker_v2/output/knowledge.jsonl,7431190b6c221826f6e0614137abfb6e64c578097a12162e35b8113e226c2d1f
+A26,основная,"Игра с несколькими участниками, ICM и адаптация",извлечено из обзора,A15,33,Poker_v2/output/knowledge.jsonl,2faf2f9450e07c61c4100ef8ebbf1c2eebb506e41c12356f7551b1076ee44ab1
+A27,основная,Задачи и ограничения покерных движков,воспроизведено экспериментом,A07 A23,34,Poker_v2/output/knowledge.jsonl,14b81cff48c7718b967dd78d6160771bfd669de94277b1a44f57dfef4acfbeb8
+A28,основная,Задачи и ограничения покерных движков,воспроизведено экспериментом,A04,35,Poker_v2/output/knowledge.jsonl,7732f3045ce3f248c21f698430cb5cd0bad53fa7910755bfb4b84bf0a13b56b8
+A29,основная,Задачи и ограничения покерных движков,проверено расчётом,A28,36,Poker_v2/output/knowledge.jsonl,e28c477ca4d51a8cbd145056f067d228fcd5b6c36efefb6fa1514c1848064036
+A30,основная,Инструменты и инженерные тесты,воспроизведено экспериментом,,37,Poker_v2/output/knowledge.jsonl,6f90f2c2c2a595c07bf4cc7a0ceb87dcbd86c4d1763ac9fcd2e18c9853a0a975
+A31,основная,Инструменты и инженерные тесты,сверено с первоисточником,,38,Poker_v2/output/knowledge.jsonl,ac2f2a62a2a8d7cd1adffb56078858bb88b98a72a2ed74d1c4635dd5fc55cb03
+A32,основная,Инструменты и инженерные тесты,воспроизведено экспериментом,,39,Poker_v2/output/knowledge.jsonl,09b23e002eb633d74e3e488dbe359a463c9a4458405a61a4db177dd65b97ad7e
+A33,основная,Инструменты и инженерные тесты,открытый вопрос,,40,Poker_v2/output/knowledge.jsonl,50b4dc50156c1999779664f20e013ab8abf27ed395e9855ac800e7ca0dc32a6d
+A34,основная,Альтернативный обзор алгоритмов,открытый вопрос,A17,41,Poker_v2/output/knowledge.jsonl,024371a46ab9ad19ca6c1e9ae0903b92346d275f3c6a7773e1f2f32a584bd3b3
+A35,основная,Альтернативный обзор алгоритмов,извлечено из обзора,A24,42,Poker_v2/output/knowledge.jsonl,6872da55ed9beb9baf45add9bd51e6522112acef9fb5fa08104f20a12b1666b5
+B03,архив,Правила блэкджека и перемешивание,проверено расчётом,M04,43,Poker_v2/output/knowledge.jsonl,d6e31dc5624c622fe8585e811f682d0f2a9405a71cc043a9b338d4213ead26b7
+B04,архив,Правила блэкджека и перемешивание,проверено расчётом,B03,44,Poker_v2/output/knowledge.jsonl,3a2e902d3a8357eeaf471991b8b51ccf30b63988002f28433d4a6e15e6cf6b64
+B05,архив,Правила блэкджека и перемешивание,проверено расчётом,B03 B04,45,Poker_v2/output/knowledge.jsonl,6e2e3b5a0f1c5ce008a3958a68f8c8a477e33bfd77f2e534e71d19e6e9d6a26d
+B06,архив,Правила блэкджека и перемешивание,проверено расчётом,,46,Poker_v2/output/knowledge.jsonl,a39914a935ff43e33920a4bad24ad55c64df17453b0478ab9e005f624e1cd128
+B07,архив,Правила блэкджека и перемешивание,проверено расчётом,,47,Poker_v2/output/knowledge.jsonl,1ed6803c21781796a1b7614777e30d4eb52d5805d3d5e5cdec8fca668d11a66d
+B08,архив,Правила блэкджека и перемешивание,сверено с первоисточником,,48,Poker_v2/output/knowledge.jsonl,f3fa9b396ee42187a08b1231e976d7d477dec874bcedf9afe0a4ff5ea6adecc4
+B09,архив,Правила блэкджека и перемешивание,извлечено из обзора,,49,Poker_v2/output/knowledge.jsonl,b9f10877214c6b002c82c1ade7bb996b94273af7bc00af3c4cefd21c462520f6
+B10,архив,"Комбинаторный анализ, счёт и ошибки",проверено расчётом,,50,Poker_v2/output/knowledge.jsonl,36d352cc13cd02be418e6644d0b9478241790fb17be340f9efbeb4d02559a45b
+B11,архив,"Комбинаторный анализ, счёт и ошибки",извлечено из обзора,,51,Poker_v2/output/knowledge.jsonl,61f4ebbe1bdfe3489282aecb0f4e2e4a6e5b2756fbf7f3d70d93542f2850e96a
+B12,архив,Сопоставление систем и условий,сверено с первоисточником,,52,Poker_v2/output/knowledge.jsonl,9f2bbc4619dedc72a80bfa263e714df2d1d36327b26467e4e0861131e325dca7
+B13,архив,Сопоставление систем и условий,воспроизведено экспериментом,B12,53,Poker_v2/output/knowledge.jsonl,b7f8d0a7b5ac17673b13d6ccbbcd16a0b55574baf0fc3c8196bbd5602a6b5289
+B14,архив,Сопоставление систем и условий,воспроизведено экспериментом,B13,54,Poker_v2/output/knowledge.jsonl,f87c0d1a10da7c6f16d0e4a2c23cb90a6717b7e577cc4ff2b8426ce4c6f6d51d
+B15,архив,Сопоставление систем и условий,открытый вопрос,,55,Poker_v2/output/knowledge.jsonl,c3154175daa4f9acea874e4386d473fafe161489b215035c2a6ecf1007f22ee3
+B16,архив,Сопоставление систем и условий,воспроизведено экспериментом,B12,56,Poker_v2/output/knowledge.jsonl,dcf0936eb6b3a09cc3976f31c97ac33b81e2edef8516e086eaf94197e1a3ce1a
+B17,архив,Сопоставление систем и условий,извлечено из обзора,,57,Poker_v2/output/knowledge.jsonl,705972cb786eed511b593914106766d87d680f62c6c9f39196826cc335a91f0a
+B18,архив,Аудит симуляторов блэкджека,воспроизведено экспериментом,B06,58,Poker_v2/output/knowledge.jsonl,c46f31d4cc7e9120ad0717ba2b0d756779cd702130f6173b79250bebda9b1b3d
+B19,архив,Аудит симуляторов блэкджека,воспроизведено экспериментом,B03,59,Poker_v2/output/knowledge.jsonl,b30865133eae3d4a7e658de5de6e2a8d8b143fb1623d6541580b511e1b9bbb3c
+B20,архив,Аудит симуляторов блэкджека,проверено расчётом,,60,Poker_v2/output/knowledge.jsonl,7318f5690df84951c10b5013ec2c5d7d0c766d443956f4337f542e7ed584d1a2
+B21,архив,Аудит симуляторов блэкджека,воспроизведено экспериментом,,61,Poker_v2/output/knowledge.jsonl,1f3d7ebb1aaf57135d06864a70d3090bd80dfe64990d15693948999f91cc5899
+B22,архив,Аудит симуляторов блэкджека,противоречие,B21,62,Poker_v2/output/knowledge.jsonl,d1dcdb6047c0a06a6c94e50c43d6b91f42b59b08bdbd94542a08f1a535828881
+B23,архив,Аудит симуляторов блэкджека,проверено расчётом,,63,Poker_v2/output/knowledge.jsonl,821a6d538adc746c1bd25b4f2041aec48cd4468d386c8a7db2a7a4c67119b413
+B24,архив,Аудит симуляторов блэкджека,сверено с первоисточником,,64,Poker_v2/output/knowledge.jsonl,70378ca90c170d4219a1d9f4aa511ff3191ca4ed552be88f08bb02821c83832d
+B25,архив,Управление риском и проверка моделей,проверено расчётом,B01,65,Poker_v2/output/knowledge.jsonl,4b4fc72c74a92a6246fe3a0f1195b9ca987a3d014ad79d7e53c07c5480f73f3c
+B26,архив,Управление риском и проверка моделей,проверено расчётом,,66,Poker_v2/output/knowledge.jsonl,8eca68c4bb54cd8a50e56c203858a5d6439d31351825aef7350cc6bcca0f2ad0
+B27,архив,Управление риском и проверка моделей,извлечено из обзора,,67,Poker_v2/output/knowledge.jsonl,5ce5934ffea3e54693738ec19ca9c301e546a4155234d5a20811b18063c24bba
+K01,архив,Базовый критерий Келли и ошибки оценки,проверено расчётом,,68,Poker_v2/output/knowledge.jsonl,832d7cbcaf4c96785a9167a3fdd89f130242b25bb719e7f91031b071e1b5718f
+K02,архив,Базовый критерий Келли и ошибки оценки,проверено расчётом,K01,69,Poker_v2/output/knowledge.jsonl,a0cdc11fcb25ab127d4e896ca9af116cae2241e48464ed82da167957f1521b49
+K03,архив,Базовый критерий Келли и ошибки оценки,проверено расчётом,K01,70,Poker_v2/output/knowledge.jsonl,6509ee0e5d85f5632adb77fef3dbbd36fb6adb3c41bcfa68e2f965313d2f7c02
+K04,архив,Базовый критерий Келли и ошибки оценки,проверено расчётом,K01,71,Poker_v2/output/knowledge.jsonl,76f6ee5de73223f1c85b6401e7b80b4f17664e769df3b1999301b3efce0bcd6e
+K05,архив,Базовый критерий Келли и ошибки оценки,воспроизведено экспериментом,K02,72,Poker_v2/output/knowledge.jsonl,c2693b31317701c812e5aeaafaac07eb1b33497abc09013aa40da67033638d69
+K06,архив,Базовый критерий Келли и ошибки оценки,проверено расчётом,B02,73,Poker_v2/output/knowledge.jsonl,eb0751169f64c7ec6bd3af6358c6877097373927250b44077ca57c1bff02d8ad
+K07,архив,Модификации Келли и ограничения риска,сверено с первоисточником,,74,Poker_v2/output/knowledge.jsonl,2ce9fb0b4d657b078fab42f5de9ac589c5ba1edc02439d80a86be1e03fa5bee1
+K08,архив,Модификации Келли и ограничения риска,проверено расчётом,K07,75,Poker_v2/output/knowledge.jsonl,c445027cb63fa0f881449974f2035d1ce56790a8fce6d495a899c721b2c0f873
+K09,архив,Модификации Келли и ограничения риска,сверено с первоисточником,,76,Poker_v2/output/knowledge.jsonl,e74aa0c830cb62610298ed9092e5f2483da7cf4f9a755d94fda37b271c26e0f7
+K10,архив,Зависимые выплаты и конечный горизонт,проверено расчётом,B21,77,Poker_v2/output/knowledge.jsonl,4bfdfa5c1f7f5894dd5c7c8c9a7292dffaa79ea33b75d64a7a2a48b3497117e7
+K11,архив,Зависимые выплаты и конечный горизонт,проверено расчётом,K10,78,Poker_v2/output/knowledge.jsonl,fee6e7b062050fbdf745fe09bbb7ef8669b54bcf65996a3ed6cab7cc2f2ce021
+K12,архив,Зависимые выплаты и конечный горизонт,проверено расчётом,K01,79,Poker_v2/output/knowledge.jsonl,693fddfd742362a797495e194f8273bae1d5b6dc15c4ad3f5f657a926896ba46
+K13,архив,Зависимые выплаты и конечный горизонт,проверено расчётом,K01,80,Poker_v2/output/knowledge.jsonl,411122d8a65645ed2f15032fdb62184835856c7d45d0027a429947783af18423
+K14,архив,Зависимые выплаты и конечный горизонт,проверено расчётом,K07,81,Poker_v2/output/knowledge.jsonl,7cd212f7c6201586372ccb9dc26760197b7452765da63b26d8ed307b0068389c
+K15,архив,Сопоставление моделей и ограничений,проверено расчётом,K09,82,Poker_v2/output/knowledge.jsonl,06fa54af55cb885cdffca79e3d7410a0fb41ed4577239abfdf7bae1f38ed9a30
+K16,архив,Сопоставление моделей и ограничений,проверено расчётом,K02,83,Poker_v2/output/knowledge.jsonl,1a0a97c23823b407a1a1d47192be5f28bb31484221f9a5a144c5b796bdddded6
+K17,архив,Сопоставление моделей и ограничений,открытый вопрос,,84,Poker_v2/output/knowledge.jsonl,ef1de02dfef79467cc33899ee2db5670b733b3c51b34f4ea28091716e334ffad
+C01,связанная,Варианты оценок покерных методов,сверено с первоисточником,,85,Poker_v2/output/knowledge.jsonl,5582ef392a3b4979d97c83a25cfa5280bd77e0615e9c2373148a9bb1147e01bb
+C02,связанная,Варианты оценок покерных методов,противоречие,A31,86,Poker_v2/output/knowledge.jsonl,431af3ea8a4835d9b2cff88b36ccc7d33f607a253ec984aa9f78f3945c066897
+C03,архив,Варианты расчётов блэкджека,сверено с первоисточником,B22,87,Poker_v2/output/knowledge.jsonl,72df7c92c12b96495464d33e099612cdaf6e33a0df5376f1caf12c25c9b6e5e8
+C04,архив,Варианты расчётов блэкджека,проверено расчётом,K04,88,Poker_v2/output/knowledge.jsonl,362ff3379e1e72e70e3ce76dc75418770838d23b39f1ae4fe2cc45ef61f021db
+C05,связанная,Повторное изложение и выводы по покеру,противоречие,A05,89,Poker_v2/output/knowledge.jsonl,dcfa81b51cc826e03b1687693a540bb5af45bd9c01eff8b992b8b1914437e4c3
+C06,связанная,Повторное изложение и выводы по покеру,извлечено из обзора,A35,90,Poker_v2/output/knowledge.jsonl,5784d238de1fc06b46e46475f27fc5d5f9eb67ca2799eadfff35f6ff50d4c089
+C07,архив,Фрагменты альтернативных моделей Келли,сверено с первоисточником,K07 K09,91,Poker_v2/output/knowledge.jsonl,29edf9fb0b4f3964cb1986dbb6107fed01e002c4315e938dd59867e3da4c4290
+D01,связанная,Сценарии применения и выбор инструментов,проверено расчётом,A27 A28 A29,92,Poker_v2/output/knowledge.jsonl,b184eccbf4a8bd10def4d6e09f9f4195beb190e6f2ded625b5a5927d0484fc96
+D02,архив,Сценарии применения и выбор инструментов,проверено расчётом,B03 B21 K07 K09,93,Poker_v2/output/knowledge.jsonl,34cf4da69ab6c5be931004b87dbdb6023c11b8246ae88fcf648a28d6fda16e64
+D03,связанная,Сценарии применения и выбор инструментов,проверено расчётом,D01,94,Poker_v2/output/knowledge.jsonl,566980634d0e3f71823da53b474043b45c852154f8c350024d9e8474f8893d4c
+D04,архив,Матрица обзора и критерии финальной проверки,проверено расчётом,D01 D02,95,Poker_v2/output/knowledge.jsonl,9cd52c489e842febeb1ccb7eb7c9d9b3567510a3b2a4a28f5d1616f748977cb9
+P01,основная,Поправка к стр. 18,проверено расчётом,M02,96,Poker_v2/output/knowledge.jsonl,9830ac8ba5d3b7c97d3b82c43fb2f490e6d9567309d7b49cccfa284bc4cf0019
+P02,основная,Уравнение для ATs,противоречие,M02,97,Poker_v2/output/knowledge.jsonl,467047401da6f7cbb32dec955c4b521ccfdef9e852174d174afe5087f74f4a8c
+P03,основная,Поправка к стр. 27,противоречие,M02,98,Poker_v2/output/knowledge.jsonl,5491670bf777981bd914fc93a7209340902c7d33ee0f29ed989bf0bf3074dd9a
+P04,основная,Порог колла,проверено расчётом,M02,99,Poker_v2/output/knowledge.jsonl,d5e0f8e6a7be7967a03bd9f6c82ff866b03923a8b3f095257d98445f1876e230
+P05,основная,Цена олл-ина,проверено расчётом,P04,100,Poker_v2/output/knowledge.jsonl,1a05011851d51858a9607221e1faab19f4c738d363d52a3200238c2e14b75214
+P06,основная,Условная вероятность,проверено расчётом,P04,101,Poker_v2/output/knowledge.jsonl,c0a5aaf822c954356621ad93674af82df2a67d6ee3afd5ae46cf118985e080d5
+P07,основная,Безразличие блеф-кетчера,проверено расчётом,P04,102,Poker_v2/output/knowledge.jsonl,0663fba5736a9839a73f2046418a0511cc925cc9be3429af8983a80bc26e857c
+P08,основная,Описание подыгры,сверено с первоисточником,M01,103,Poker_v2/output/knowledge.jsonl,d31b82020b0de3ca7e06d4f6f3f57399dc67ea8e0d99da037064075d8e61e345
+P09,основная,Эксплуатируемость,сверено с первоисточником,A11,104,Poker_v2/output/knowledge.jsonl,59830e776c5751cb32abba5092892dcec3e0dc34bf821a372018a1b4104e8ec4
+P10,основная,Несмещённость AIVAT,сверено с первоисточником,M03,105,Poker_v2/output/knowledge.jsonl,6ea121b1d51ba863d301c959a58e5e997d0718f1242c40b5fb3fb3f356c193f1
+P11,основная,Контрольная переменная,проверено расчётом,P10 A07,106,Poker_v2/output/knowledge.jsonl,51436539bc362216d4c734b33bdf3366ade1884c71824157a08c4befc57f9eff
+P12,основная,Результат DeepStack,сверено с первоисточником,P10,107,Poker_v2/output/knowledge.jsonl,de1f95bbef43f44cb1ce18a98fa9437d7006c4423abfdc384d5f07560145f096
+P13,основная,Полуширина доверительного интервала,проверено расчётом,P12,108,Poker_v2/output/knowledge.jsonl,bea096ea5d4c2a794734f0a35b8fac99b9d3870c478ed0605d79ddcdf4016158
+P14,основная,Размер выборки,проверено расчётом,P10,109,Poker_v2/output/knowledge.jsonl,ca676798c71e101931d9784ab8d950fff1150ba8cd64f591d73e980d545acee1
+P15,основная,DeepStack,сверено с первоисточником,A11 P08,110,Poker_v2/output/knowledge.jsonl,be0d12d7739e6a86606023b09a057d9701f5450c9e269757857e7e5b165135cd
+P16,основная,Результат Libratus,сверено с первоисточником,M03,111,Poker_v2/output/knowledge.jsonl,82a11f23466f9e44bcafff84e01b9df676d0216ea675f192756cfd0f2fe0f298
+P17,основная,Архитектура Libratus,сверено с первоисточником,P08,112,Poker_v2/output/knowledge.jsonl,9b61c912e443283cdd4e731e206c3c46fde3aa1b1201642783e1458572a853e7
+P18,основная,"Pluribus, один человек",проверено расчётом,A35,113,Poker_v2/output/knowledge.jsonl,35b8092a4151e2897a386f3f2af68a76de8118e66e72a2b2b44ab53ab5750330
+P19,основная,"Pluribus, пять человек",проверено расчётом,A35,114,Poker_v2/output/knowledge.jsonl,e23a8bc5c257dd7ea7831a09a1bf8eac2fc527dfd8157f169a04179446c01b32
+P20,основная,Порядок финиша,сверено с первоисточником,A25,115,Poker_v2/output/knowledge.jsonl,2c6bf802166c8c7a82551aab0cbb11ecf78d146c9d5dfb06b83f2d3ba41535b5
+P21,основная,Справедливая ставка,проверено расчётом,A25,116,Poker_v2/output/knowledge.jsonl,718a2dc0681f9d91ef6577427b2049c41e0a2c8c7d290147c984d1cc698a4014
+P22,основная,Пари троих,проверено расчётом,P21,117,Poker_v2/output/knowledge.jsonl,de8498bbb949a13659a20b66c188f2d2840a4834e69c0ce4e8e3b83d2e59eb0a
+P23,основная,Первое выбывание,проверено расчётом,A25,118,Poker_v2/output/knowledge.jsonl,97e767041173b2098620e5ee53e1cae628fb9dd194ddebfe7b7f9f35c150fd8f
+P24,основная,Масштабирование,проверено расчётом,P23,119,Poker_v2/output/knowledge.jsonl,e692282308c896631e6923bb1d2cb2886358895dce932b7ff13dea3595c7ef4c
+P25,основная,Относительное сокращение MSE,проверено расчётом,A25,120,Poker_v2/output/knowledge.jsonl,bc99743ad3635c10579038ef54bd810b068a42ab551b261a3fdc82387b4ecda2
+P26,основная,Средний остаток,сверено с первоисточником,P25,121,Poker_v2/output/knowledge.jsonl,84dcc840f2c964b9448f018f1f50281e4553b2c580990e3be23b5e6eb32cfc3d
+P27,основная,Порог по стеку,проверено расчётом,P08,122,Poker_v2/output/knowledge.jsonl,3c86aa5240ce5b8321f0f08599f084c2a2f05a39c915e88944b1efd7e7e84936
+P28,основная,Разрывы в стратегии,проверено расчётом,P27,123,Poker_v2/output/knowledge.jsonl,90c6e8aa702ba5a9a4678febf0365feaee79c005d18dd71203d55b1ea4ece595
+P29,основная,Покрытие таблицы,проверено расчётом,P28,124,Poker_v2/output/knowledge.jsonl,bd1e3316aec53e68acdeedbe8daff315293827b2581870551e5d3d04a8643f4f
+P30,основная,"CO, 15 BB",противоречие,P08,125,Poker_v2/output/knowledge.jsonl,1f857c68f503de69b5ecb822a02fe12c8b163b0f784ad9bcac6b5e8ae06adc83
+P31,основная,Линия малого блайнда,сверено с первоисточником,P08,126,Poker_v2/output/knowledge.jsonl,86330e9b27d33d7a09035add8725de4074e6bf0e2842dfedc7bbed5ada107c7f
+P32,основная,Перенос диапазона,сверено с первоисточником,P27 P30 P26,127,Poker_v2/output/knowledge.jsonl,622b72c96f44c7da9ca02a289aff2d88ea3d0d0e128e9e0a4e06a61af6241f48
+P33,основная,"Ривер, обе ставки",проверено расчётом,A29 A30 P08,128,Poker_v2/output/knowledge.jsonl,a2b984f59370444ef55055f2fa47c38757c1816c66b3a0c69ae4fbf58d0701a0
+P34,основная,Уязвимость при переносе,проверено расчётом,P33,129,Poker_v2/output/knowledge.jsonl,5256d115c5b4a817204b8c4d3e171ba8663b24784f63d3c5855c5b443406b502
+P35,основная,Замена ставки,проверено расчётом,P33,130,Poker_v2/output/knowledge.jsonl,0b43e1c887bd7bf2389c5aac293d6695762086f186ab57c2efadd09e60ca66ac
+P36,основная,Добавление ставки,проверено расчётом,P35,131,Poker_v2/output/knowledge.jsonl,5427c9648eafc0eabc15093c3b1d67f6ac62915eba656c9fcf0fb0ef3a5f84cc
+P37,основная,Одностороннее расширение,проверено расчётом,P35,132,Poker_v2/output/knowledge.jsonl,ca4d746584c7e0dbff2147f5bb0632b9e91b026de2bd440db22f889e3c5c9aa1
+P38,основная,Перенос при изменении весов,проверено расчётом,P36,133,Poker_v2/output/knowledge.jsonl,5f9b27930ffb6a40ec7b54d41cd2632f416bdceb7ec7f4b9b177f0e5359a0ba0

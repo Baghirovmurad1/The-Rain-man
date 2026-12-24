@@ -23,6 +23,8 @@ def test_state_controls_all_passed():
     state = json.loads((KB / "state.json").read_text(encoding="utf-8"))
     assert len(state["controls"]) == 6
     assert all(v["passed"] for v in state["controls"].values())
+    assert state["open_questions"] == []
+    assert state["failed_checks"] == []
 
 
 def test_fragments_and_progress_parse():

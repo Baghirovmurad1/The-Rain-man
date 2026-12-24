@@ -33,9 +33,15 @@ def test_registry_covers_p0_and_requested_files_without_fabricated_hashes():
     for sid in ("SRC-P0-LIBRATUS", "SRC-P0-PLURIBUS", "SRC-P0-DEEPSTACK", "SRC-P0-AIVAT",
                 "SRC-P0-GILBERT-ICM", "SRC-P0-DIACONIS-ETHIER", "SRC-P0-KIM-2025"):
         assert sid in p0
-    # full texts are not in this checkout: no source may claim a local file sha for a missing file
+    # four PDFs are now in checkout with real hashes; every other curated source stays null (no fabrication)
+    import hashlib
+    with_pdf = {s["id"] for s in sources if (s.get("local_file") or {}).get("path", "").endswith(".pdf")}
+    assert with_pdf == {"SRC-P0-PLURIBUS-SUPP", "SRC-P0-AIVAT", "SRC-P0-DIACONIS-ETHIER", "SRC-P0-KIM-2025"}
     for s in sources:
-        if s["id"].startswith("SRC-P0-") or s["id"].startswith("SRC-P1-"):
+        if s["id"] in with_pdf:
+            fp = ROOT / s["local_file"]["path"]
+            assert hashlib.sha256(fp.read_bytes()).hexdigest() == s["local_file_sha256"]
+        elif s["id"].startswith(("SRC-P0-", "SRC-P1-")):
             assert s["local_file_sha256"] is None, s["id"]
 
 
@@ -46,7 +52,7 @@ def test_decomposition_statuses_not_inflated():
         by_ps.setdefault(d["ps_id"], set()).add(d["verification_status"])
     assert by_ps["PS16"] == {"REPRODUCED"}
     assert by_ps["PS19"] == {"NUMERICALLY_VERIFIED"}
-    assert by_ps["PS21"] == {"PENDING"}
+    assert by_ps["PS21"] == {"NUMERICALLY_VERIFIED"}
     assert by_ps["PS34"] == {"AUTHOR_ESTIMATE"}
     all_statuses = {d["verification_status"] for d in dec}
     assert "FORMALLY_VERIFIED" not in all_statuses
@@ -71,3 +77,18 @@ def test_icm_property_check_small_run_and_matches_repo_icm():
     assert res["two_player"]["violations_T2"] == 0
     assert res["two_player"]["checked"] == 60
     assert res["multi_player"]["checked"] == 60
+
+
+def test_gambler_ruin_exact_vs_icm():
+    spec = importlib.util.spec_from_file_location("gambler_ruin_icm_check", PK / "gambler_ruin_icm_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    res = mod.run()
+    # win-all theorem (paper eq. 2.3 generalised) is asserted inside run(); check decay table
+    last = res["decay_1_1_nm2"][-1]
+    assert last["N"] == 30
+    assert last["ratio_icm_over_gr"] > 6.0
+    # GR*N^3 bounded (const/N^3) while ICM*N^3 grows ~2N
+    assert 8.0 < last["gr_times_N3"] < 10.0
+    assert last["icm_times_N3"] > 50.0
+    assert res["checks"]["max_icm_abs_diff_over_cases"] > 0.01

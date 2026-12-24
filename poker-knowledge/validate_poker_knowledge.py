@@ -41,9 +41,16 @@ def main():
         for field in ("title", "authors", "url", "reliability", "fulltext_status", "license"):
             assert field in s, (s["id"], field)
         assert canon_sha({k: v for k, v in s.items() if k != "record_sha256"}) == s["record_sha256"], s["id"]
-        # no fabricated file hashes: absent files must stay null
+        # no fabricated file hashes: absent files must stay null; present PDFs must hash-match
         if s.get("local_file") is None:
             assert s.get("local_file_sha256") is None, s["id"]
+        elif str(s["local_file"].get("path", "")).endswith(".pdf"):
+            fp = ROOT / s["local_file"]["path"]
+            assert fp.exists(), s["id"]
+            assert hashlib.sha256(fp.read_bytes()).hexdigest() == s["local_file_sha256"], s["id"]
+            assert fp.stat().st_size == s["local_file"]["bytes"], s["id"]
+            if s.get("manifest_reference"):
+                assert fp.stat().st_size == s["manifest_reference"]["bytes"], s["id"]
         mr = s.get("manifest_reference")
         if mr:
             m = m_by_idx[mr["index"]]
@@ -81,7 +88,7 @@ def main():
         by_ps_status.setdefault(d["ps_id"], set()).add(d["verification_status"])
     assert by_ps_status["PS16"] == {"REPRODUCED"}
     assert by_ps_status["PS19"] == {"NUMERICALLY_VERIFIED"}
-    assert by_ps_status["PS21"] == {"PENDING"}
+    assert by_ps_status["PS21"] == {"NUMERICALLY_VERIFIED"}
     assert by_ps_status["PS34"] == {"AUTHOR_ESTIMATE"}
     # code/result artifacts referenced by decomposition must exist (path part before :: or #)
     for d in decomposed:
@@ -110,7 +117,8 @@ def main():
         Counter(baseline["claims"]["by_verification_status"]) == statuses, "baseline status recount mismatch"
     assert baseline["desktop_sha256_manifest"]["failed"] == 0
     assert baseline["ps_index_line_sha256"]["matches"] == baseline["ps_index_line_sha256"]["records"] == 38
-    assert baseline["inventory"]["pdf_files"] == []
+    assert len(baseline["inventory"]["pdf_files"]) >= 4
+    assert baseline["sources"]["fulltext_in_checkout"] >= 4
     assert baseline["inventory"]["sqlite_files"] == []
 
     print(f"OK poker-knowledge: sources={len(sources)} (P0={len(p0)}), decomposed={len(decomposed)}, "

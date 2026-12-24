@@ -191,6 +191,13 @@ CURATED = [
          manifest_index=None, reliability="open-source framework; code+tests as primary artifact"),
 ]
 
+LOCAL_PDF = {  # source id -> (file in poker-knowledge/sources/, pages counted at ingest, licence note)
+    "SRC-P0-PLURIBUS-SUPP": ("23_19-Science-Superhuman_Supp.pdf", 30, "Science supplementary PDF; licence not recorded in repo"),
+    "SRC-P0-AIVAT": ("25_11481-13-15009-1-2-20201228.pdf", 8, "AAAI proceedings PDF; licence not recorded in repo"),
+    "SRC-P0-DIACONIS-ETHIER": ("28_GR-ICM-11b.pdf", 31, "author manuscript PDF (Statistical Science); licence not recorded in repo"),
+    "SRC-P0-KIM-2025": ("29_2506.pdf", 4, "arXiv PDF metadata license: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)"),
+}
+
 REQUESTED_FILES = {  # user-named materials -> manifest markdown / index in uploads manifest
     "29_2506.pdf": 29, "28_GR-ICM-11b.pdf": 28, "23_19-Science-Superhuman_Supp.pdf": 23,
     "25_11481-13-15009-1-2-20201228.pdf": 25, "34_hune.html": 34,
@@ -223,9 +230,21 @@ def build_sources(claims, manifest, abstracts):
             e["fulltext_status"] = "external software dependency; pinned version in requirements.txt (open_spiel==2.0.2)"
         else:
             e["fulltext_status"] = "not referenced by uploads manifest; file not in checkout"
-        e["local_file"] = None
-        e["local_file_sha256"] = None
-        e["license"] = "not recorded in repo (check publisher/arXiv terms before redistribution)"
+        if e["id"] in LOCAL_PDF:
+            fn, pages, lic = LOCAL_PDF[e["id"]]
+            fp = HERE / "sources" / fn
+            assert fp.exists(), f"LOCAL_PDF file missing: {fp}"
+            e["local_file"] = dict(path=f"poker-knowledge/sources/{fn}",
+                                   bytes=fp.stat().st_size, pages=pages)
+            e["local_file_sha256"] = sha_file(fp)
+            e["license"] = lic
+            e["fulltext_status"] = (f"full text in checkout: poker-knowledge/sources/{fn} "
+                                    f"({pages} pages, {fp.stat().st_size} bytes); read during Stage 02/03 pass; "
+                                    f"bytes match uploads manifest #{mi}")
+        else:
+            e["local_file"] = None
+            e["local_file_sha256"] = None
+            e["license"] = "not recorded in repo (check publisher/arXiv terms before redistribution)"
         out.append(e)
 
     for aid, meta in sorted(abstracts.items()):
@@ -254,7 +273,8 @@ def build_sources(claims, manifest, abstracts):
             if (e.get("manifest_reference") or {}).get("index") == idx:
                 e.setdefault("requested_local_files", []).append(
                     dict(requested_name=name, manifest_index=idx, markdown=m.get("markdown"),
-                         bytes=m.get("bytes"), present_in_checkout=False))
+                         bytes=m.get("bytes"),
+                         present_in_checkout=(HERE / "sources" / name).exists()))
     for e in out:
         e["record_sha256"] = canon_sha({k: v for k, v in e.items() if k != "record_sha256"})
     return out
@@ -297,6 +317,10 @@ ARTIFACTS = {  # ps_id -> (code, result #fragment) ; filled only where a local a
     "PS23": (["Desktop_organized_supplement/03_code/poker_supplement_experiments.py::safe",
               "Desktop_organized_supplement/03_code/safe_exploitation_extended.py"],
              "Desktop_organized_supplement/04_results/safe_exploitation_extended.json"),
+    "PS20": ([], "poker-knowledge/sources/29_2506.pdf"),
+    "PS21": (["poker-knowledge/gambler_ruin_icm_check.py"],
+             "poker-knowledge/gambler_ruin_icm_check.json"),
+    "PS31": ([], "poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf"),
     "PS34": (["Desktop_organized_supplement/03_code/run_solver_benchmark.py::main (local harness; authors' GPU code NOT run)"],
              "Desktop_organized_supplement/04_results/solver_benchmark.csv"),
     "PS35": (["Desktop_organized_supplement/03_code/run_solver_benchmark.py::main (local harness; authors' GPU code NOT run)"],
@@ -311,7 +335,7 @@ STATUS_BY_PS = {  # default for abstract-backed claims; overrides below
     "PS11": "AUTHOR_ESTIMATE", "PS15": "AUTHOR_ESTIMATE", "PS24": "AUTHOR_ESTIMATE",
     "PS27": "AUTHOR_ESTIMATE", "PS34": "AUTHOR_ESTIMATE", "PS35": "AUTHOR_ESTIMATE",
     "PS36": "AUTHOR_ESTIMATE", "PS37": "AUTHOR_ESTIMATE",
-    "PS21": "PENDING", "PS38": "HYPOTHESIS",
+    "PS21": "NUMERICALLY_VERIFIED", "PS38": "HYPOTHESIS",
 }
 
 PART_OVERRIDES = {  # ps_id -> (parts, statuses) where decomposition needs finer granularity
@@ -321,6 +345,20 @@ PART_OVERRIDES = {  # ps_id -> (parts, statuses) where decomposition needs finer
     "PS31": (["AIVAT — несмещённый оценщик (provably unbiased, свойство из источника)",
               "AIVAT снижает нужное число раздач более чем в 10 раз (эмпирическая оценка авторов)"],
              ["SOURCE_SUPPORTED", "AUTHOR_ESTIMATE"]),
+}
+
+
+EVIDENCE_BY_PS = {
+    "PS20": "full text read: poker-knowledge/sources/29_2506.pdf (4 pp., arXiv:2506.00180v2), Table III p.3; "
+            "dataset (Zenodo 15556774) NOT reproduced here",
+    "PS21": "full text read: poker-knowledge/sources/28_GR-ICM-11b.pdf (31 pp.) + own exact computation "
+            "poker-knowledge/gambler_ruin_icm_check.py (gambler_ruin_icm_check.json)",
+    "PS31": "full text read: poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf (AAAI, 8 pp.); "
+            "unbiasedness Theorem 1 p.5; empirical SD -85% / 44x fewer games pp.7-8 (authors' experiments)",
+}
+LIMITATIONS_EXTRA = {
+    "PS20": " Автор сам фиксирует нарушение независимости в t-тестах (выплаты одного события суммируются в 1) — p-значения занижены (раздел III.D).",
+    "PS21": " Точное вычисление проекта — в той же модели одинаковых случайных ставок; внешняя валидность для реального покера не показана.",
 }
 
 
@@ -346,7 +384,7 @@ def build_claims(claims, mapping, ps_index):
                 decomposition_id=f"{pid}.{k}", ps_id=pid, part_index=k,
                 statement=part, claim_kind=KIND.get(pid, "statement"),
                 verification_status=st,
-                evidence_basis=c["verified"],
+                evidence_basis=EVIDENCE_BY_PS.get(pid, c["verified"]),
                 source=dict(url=c["url"], doi=c["doi"], source_type=c["source_type"],
                             locator=(idx[pid]["locator"] if pid in idx else None),
                             version=(idx[pid]["version"] if pid in idx else None),
@@ -354,7 +392,7 @@ def build_claims(claims, mapping, ps_index):
                             page_or_section="not recorded in Stage 01/02 inputs (locator is file/abstract level)"),
                 linked_cards=m["linked_cards"], relation=m["relation"],
                 code_artifacts=code, result_artifact=result,
-                limitations=c["limitations"], next_check=m["next_check"],
+                limitations=c["limitations"] + LIMITATIONS_EXTRA.get(pid, ""), next_check=m["next_check"],
                 author_status=c["status"], evidence_level=c["evidence_level"],
             ))
     return out
@@ -470,7 +508,7 @@ def build_baseline(claims, decomposed, sources):
         by_priority=dict(Counter(s["priority"] for s in sources)),
         with_local_file=sum(1 for s in sources if s.get("local_file")),
         with_manifest_reference=sum(1 for s in sources if s.get("manifest_reference")),
-        fulltext_in_checkout=0)
+        fulltext_in_checkout=sum(1 for s in sources if (s.get("local_file") or {}).get("path", "").endswith(".pdf")))
     # Desktop SHA manifest integrity (recompute listed files)
     sums = (DESK / "00_admin/SHA256SUMS.txt").read_text(encoding="utf-8").strip().splitlines()
     ok = bad = 0
@@ -520,10 +558,10 @@ def build_audit_md(base, sources, decomposed, deps):
   (`stage2/input/cards_scope.jsonl` — 82 карточки; `poker_claims_supplement.jsonl` — 38 PS).
   Stage-01 материалы (`stage1_state.json`) фиксируют, что SQLite/JSONL совпадали в исходном архиве,
   но сам бинарный архив в репозиторий не входит.
-- PDF в checkout **нет** (`pdf_files=[]`): все «предоставленные материалы» из задания представлены
-  только манифестом `uploads/01_start_resource_manifest.json` (34 записи: URL, формат, байты, имя md) —
-  см. реестр источников. SHA256 самих PDF в репозитории не существует; выдумывать их нельзя,
-  поэтому в реестре `local_file_sha256=null`, а хэшируются сама запись реестра и файл аннотаций.
+- PDF в checkout: {len(inv['pdf_files'])} файла в `poker-knowledge/sources/` (Pluribus-Supp, AIVAT,
+  Diaconis-Ethier, Kim-2025; размеры байт-в-байт совпали с манифестом uploads, SHA256 посчитаны по файлам).
+  Остальные манифестные материалы (34 записи) представлены только манифестом `uploads/01_start_resource_manifest.json`;
+  для отсутствующих файлов `local_file_sha256=null` — хэши не выдумываются, хэшируется запись реестра.
 - JSONL/CSV активы: PS — 38 строк (хэши строк в `ps_index.csv` совпадают 38/38), карточек — 82,
   аннотаций arXiv — {sum(1 for s in sources if s['priority']=='PS-source')} записей в `arxiv_abstracts_supplement.json`, бенчмарк солверов — 1681 строка CSV.
 - Целостность Desktop-дополнения: `SHA256SUMS.txt` — {base['desktop_sha256_manifest']['ok']}/{base['desktop_sha256_manifest']['listed']} OK при пересчёте.
@@ -553,7 +591,7 @@ safe-exploitation LP, абстракция ставок, ICM (полный пе�
 Записей: {base['sources']['registry_records']} (P0/P1 курируемые + все записи аннотаций arXiv).
 С локальным файлом-«локатором»: {base['sources']['with_local_file']}; со ссылкой на uploads-манифест: {base['sources']['with_manifest_reference']}; полных текстов в checkout: 0.
 
-Запрошенные в задании материалы — все присутствуют только как манифестные ссылки (файлов нет):
+Запрошенные в задании материалы (present_in_checkout=True — четыре PDF загружены в poker-knowledge/sources/):
 """
     req_lines = []
     seen = set()
@@ -582,9 +620,9 @@ DOI не приписывались. Лицензии везде «not recorded�
 Правила, чтобы не завышать: FORMALLY_VERIFIED и EMPIRICALLY_VERIFIED не присваиваются никому (нет
 проверенных доказательств и турнирного датасета в репозитории). REPRODUCED — только PS06/07/16/22 с
 локальными артефактами; NUMERICALLY_VERIFIED — PS19 (перебор), PS23 (LP), PS18 (property-check ICM-свойств ниже).
-Аннотационные PS остаются SOURCE_SUPPORTED (аннотация — не доказательство); PS21 — PENDING (прочитана
-только первая страница); PS38 — HYPOTHESIS (пробел в просмотренных источниках). Скорости GPU (PS34-36) —
-AUTHOR_ESTIMATE: код авторов не запускался.
+Аннотационные PS остаются SOURCE_SUPPORTED (аннотация — не доказательство); PS20/PS31 — SOURCE_SUPPORTED уже по
+полному тексту; PS21 — NUMERICALLY_VERIFIED (полный текст + собственное точное вычисление GR-цепи);
+PS38 — HYPOTHESIS (пробел в просмотренных источниках). Скорости GPU (PS34-36) — AUTHOR_ESTIMATE: код авторов не запускался.
 
 ## 5. Карта зависимостей: `dependency_map.json/.csv`
 
@@ -596,7 +634,8 @@ AUTHOR_ESTIMATE: код авторов не запускался.
   выборке, связей с PS не имеют (обе в unmapped 52).
 - 52 карточки без связи с PS (очередь stage2b); 31 PS — только на уровне аннотации arXiv.
 - PS38: проверенной exploitability полного 3+ NLHE в просмотренных источниках нет — открыто.
-- Полные тексты P0-PDF отсутствуют; стр. 23/25/28/29 и т.п. нельзя цитировать по страницам, пока файлы не в checkout.
+- Полные тексты есть только у 4 из P0-источников (Pluribus-Supp 30 стр., AIVAT 8, Diaconis-Ethier 31, Kim 4);
+  остальные P0-PDF (Libratus, Pluribus main, DeepStack...) и HTML-материалы (34_hune, 14_expert) в checkout отсутствуют.
 - Эвристика split_parts (compound=8) не валидирована на размеченном подмножестве.
 - Известные дефекты/ограничения кода — AUDIT.md + AUDIT_MASTER.md (не дублируются здесь).
 
@@ -608,6 +647,9 @@ AUTHOR_ESTIMATE: код авторов не запускался.
 Многоигроковые ставки равной величины: контрпримеры к T1 (участник в выигрыше) — {mp.get('counterexample_T1','—')} из {mp.get('checked','—')};
 контрпримеров к T2 в этом семействе ставок не найдено (нужны неравные ставки вне семейства). Это численная
 верификация, а не доказательство: FORMALLY_VERIFIED по-прежнему не присваивается.
+Точное вычисление цепи разорения (`gambler_ruin_icm_check.py`, линейные уравнения поглощения):
+для капиталов (1,1,N-2) GR-вероятность первого вылета большого стека превышает ICM в 6,8 раза при N=30
+и GR*N^3 стабилизируется около 9,12 — асимптотика const/N^3 из статьи против ICM 2/(N(N-1)).
 
 ## 8. Команды
 

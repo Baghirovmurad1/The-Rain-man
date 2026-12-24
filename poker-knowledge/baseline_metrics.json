@@ -4,28 +4,34 @@
    ".": 9,
    ".github": 1,
    "Desktop_organized_supplement": 72,
-   "poker-knowledge": 11,
+   "poker-knowledge": 18,
    "stage2": 13,
    "tests": 10,
    "uploads": 42
   },
   "bytes_by_top_dir": {
-   ".": 73954,
+   ".": 76039,
    ".github": 1418,
    "Desktop_organized_supplement": 3597361,
-   "poker-knowledge": 248525,
+   "poker-knowledge": 3394271,
    "stage2": 178789,
-   "tests": 20336,
+   "tests": 21398,
    "uploads": 5807925
   },
-  "total_files": 158,
-  "total_bytes": 9928308,
+  "total_files": 165,
+  "total_bytes": 13077201,
   "sqlite_files": [],
-  "pdf_files": []
+  "pdf_files": [
+   "poker-knowledge/sources/23_19-Science-Superhuman_Supp.pdf",
+   "poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf",
+   "poker-knowledge/sources/28_GR-ICM-11b.pdf",
+   "poker-knowledge/sources/29_2506.pdf"
+  ]
  },
  "git": {
-  "commits": 9,
+  "commits": 10,
   "history": [
+   "94e4621 Poker knowledge stages 01-03: baseline audit, source registry, claim decomposition",
    "e9c3799 Stage 04: PS16 saved-strategy repro, SCORE robustness, extended safe exploitation",
    "cc61f2e Fix Kuhn/OpenSpiel test thresholds to measured CFR+ convergence",
    "5f376a2 Ignore egg-info build artifacts",
@@ -193,7 +199,7 @@
    "test_solver_tree.py",
    "test_static.py"
   ],
-  "test_functions": 22
+  "test_functions": 23
  },
  "claims": {
   "ps_records": 38,
@@ -208,8 +214,7 @@
    "SOURCE_SUPPORTED": 27,
    "REPRODUCED": 5,
    "AUTHOR_ESTIMATE": 10,
-   "NUMERICALLY_VERIFIED": 4,
-   "PENDING": 1,
+   "NUMERICALLY_VERIFIED": 5,
    "HYPOTHESIS": 1
   }
  },
@@ -220,9 +225,9 @@
    "P1": 7,
    "PS-source": 50
   },
-  "with_local_file": 50,
+  "with_local_file": 54,
   "with_manifest_reference": 18,
-  "fulltext_in_checkout": 0
+  "fulltext_in_checkout": 4
  },
  "desktop_sha256_manifest": {
   "listed": 71,

@@ -480,3 +480,19 @@ float-ошибки от 0); для многоигроковых равных с�
 к T2 в этом семействе не найдены. Валидатор `validate_poker_knowledge.py` + тесты
 `tests/test_poker_knowledge.py` (в т.ч. anti-inflation assert на статусы).
 Исходное задание оборвано на заголовке этапа 04 — его содержание не додумывалось.
+
+## Дополнение (poker-knowledge: загружены 4 первоисточника)
+
+В `poker-knowledge/sources/` добавлены предоставленные PDF (размеры совпали с манифестом
+uploads байт-в-байт; SHA256: Pluribus-Supp c135897c…, AIVAT 49f2d303…, Diaconis-Ethier
+fc72a0a4…, Kim 7a71431d…): реестр теперь хранит настоящие `local_file_sha256` для этих
+четырёх SRC-P0 (30/8/31/4 страниц), остальным по-прежнему null. По полному тексту:
+PS20 (Kim, табл. III: large +5,59e-3 p=0,004; small −4,44e-3 p<0,001; автор сам фиксирует
+нарушение независимости тестов) и PS31 (AIVAT, теорема 1 стр.5; SD −85%/44x стр.7-8 —
+эмпирика авторов остаётся AUTHOR_ESTIMATE) переведены на full-text evidence basis;
+PS21 поднят PENDING→NUMERICALLY_VERIFIED: добавлен `gambler_ruin_icm_check.py` —
+точный решатель цепи разорения (линейная система поглощения), сверка с теоремой 2.3
+(P(win all)=C/N) и ICM: для (1,1,N-2) GR*N^3→9,12 при ICM*N^3~2N (N=30: 59,3),
+т.е. асимптотика const/N^3 против ICM 2/(N(N-1)). Статусы теперь: REPRODUCED 5,
+NUMERICALLY_VERIFIED 5, SOURCE_SUPPORTED 27, AUTHOR_ESTIMATE 10, HYPOTHESIS 1, PENDING 0.
+Права на PDF — не MIT (THIRD_PARTY.md дополнен); Kim — CC BY 4.0 по метаданным arXiv.

@@ -217,6 +217,18 @@
    "exists_in_checkout": false
   },
   {
+   "id": "ART:poker-knowledge/gambler_ruin_icm_check.json",
+   "type": "artifact",
+   "label": "poker-knowledge/gambler_ruin_icm_check.json",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:poker-knowledge/gambler_ruin_icm_check.py",
+   "type": "artifact",
+   "label": "poker-knowledge/gambler_ruin_icm_check.py",
+   "exists_in_checkout": true
+  },
+  {
    "id": "ART:poker-knowledge/icm_property_check.json",
    "type": "artifact",
    "label": "poker-knowledge/icm_property_check.json",
@@ -226,6 +238,18 @@
    "id": "ART:poker-knowledge/icm_property_check.py",
    "type": "artifact",
    "label": "poker-knowledge/icm_property_check.py",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf",
+   "type": "artifact",
+   "label": "poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf",
+   "exists_in_checkout": true
+  },
+  {
+   "id": "ART:poker-knowledge/sources/29_2506.pdf",
+   "type": "artifact",
+   "label": "poker-knowledge/sources/29_2506.pdf",
    "exists_in_checkout": true
   },
   {
@@ -1328,6 +1352,11 @@
    "type": "claim->source"
   },
   {
+   "source": "PS20",
+   "target": "ART:poker-knowledge/sources/29_2506.pdf",
+   "type": "claim->result_artifact"
+  },
+  {
    "source": "PS21",
    "target": "A25",
    "type": "claim->card"
@@ -1340,6 +1369,16 @@
   {
    "source": "PS21",
    "target": "ART:https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+   "type": "claim->result_artifact"
+  },
+  {
+   "source": "PS21",
+   "target": "ART:poker-knowledge/gambler_ruin_icm_check.py",
+   "type": "claim->code"
+  },
+  {
+   "source": "PS21",
+   "target": "ART:poker-knowledge/gambler_ruin_icm_check.json",
    "type": "claim->result_artifact"
   },
   {
@@ -1516,6 +1555,11 @@
    "source": "PS31",
    "target": "SRC-ARXIV-1612.06915",
    "type": "claim->source"
+  },
+  {
+   "source": "PS31",
+   "target": "ART:poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf",
+   "type": "claim->result_artifact"
   },
   {
    "source": "PS32",

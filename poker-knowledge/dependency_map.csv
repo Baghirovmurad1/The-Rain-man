@@ -84,9 +84,12 @@ PS19,ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.js
 PS20,A25,claim->card
 PS20,A35,claim->card
 PS20,SRC-ARXIV-2506.00180,claim->source
+PS20,ART:poker-knowledge/sources/29_2506.pdf,claim->result_artifact
 PS21,A25,claim->card
 PS21,A35,claim->card
 PS21,ART:https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf,claim->result_artifact
+PS21,ART:poker-knowledge/gambler_ruin_icm_check.py,claim->code
+PS21,ART:poker-knowledge/gambler_ruin_icm_check.json,claim->result_artifact
 PS22,A29,claim->card
 PS22,M03,claim->card
 PS22,ART:04_results/poker_experiments_supplement.json,claim->result_artifact
@@ -122,6 +125,7 @@ PS31,A30,claim->card
 PS31,A32,claim->card
 PS31,M03,claim->card
 PS31,SRC-ARXIV-1612.06915,claim->source
+PS31,ART:poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf,claim->result_artifact
 PS32,A19,claim->card
 PS32,A20,claim->card
 PS32,A21,claim->card

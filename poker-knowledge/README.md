@@ -14,6 +14,8 @@
 | `claims_decomposed.jsonl` | Этап 03: 48 записей декомпозиции PS01–PS38 (составные расщеплены) со статусами таксономии задания |
 | `dependency_map.json` / `.csv` | Граф: claim → card/source/code/result_artifact (узлы и рёбра с типами) |
 | `icm_property_check.py` / `.json` | Численная проверка теорем Гилберта (PS18): 2000 случайных турниров, seed 20261223 |
+| `gambler_ruin_icm_check.py` / `.json` | Точный решатель цепи разорения Диакониса–Этьера (PS21): GR vs ICM, асимптотика const/N³ |
+| `sources/` | Четыре полных текста PDF с хэшами (см. `sources/README.md`) |
 | `build_poker_knowledge.py` | Офлайн-генератор всех артефактов выше из существующих входов репозитория |
 | `validate_poker_knowledge.py` | Валидатор целостности (stdlib, без сети) |
 
@@ -28,7 +30,7 @@ SOURCE_SUPPORTED · AUTHOR_ESTIMATE · HYPOTHESIS · CONFLICT · REFUTED · PEND
 - `NUMERICALLY_VERIFIED` — точный перебор/LP/property-check (PS19, PS23, часть PS18);
 - `SOURCE_SUPPORTED` — источник прочитан на записанном уровне (обычно аннотация arXiv) — это не доказательство;
 - `AUTHOR_ESTIMATE` — количественные заявления авторов без локального запуска (GPU-скорости PS34–36 и др.);
-- `PENDING` — PS21 (прочитана только первая страница);
+- `PENDING` — пока не используется (PS21 закрыта полным текстом и точным вычислением);
 - `HYPOTHESIS` — PS38 (пробел в просмотренных источниках);
 - `FORMALLY_VERIFIED`/`EMPIRICALLY_VERIFIED` сейчас не присваиваются никому: формально проверенных
   доказательств и турнирного датасета в репозитории нет. Валидатор это охраняет assert'ом.
@@ -45,7 +47,8 @@ python3 -m pytest tests/test_poker_knowledge.py -q
 ## Границы этого прохода
 
 - Текст исходного задания оборван на заголовке Этапа 04; этапы 04+ не додумывались.
-- Полные тексты P0 (в т.ч. запрошенные `29_2506.pdf`, `28_GR-ICM-11b.pdf`, `23_…Supp.pdf`,
-  `25_11481….pdf`, `34_hune.html`, `14_expert-…-volume-1.html`) в checkout отсутствуют —
-  представлены только манифестом uploads; постраничные ссылки появятся только после их загрузки.
+- Четыре PDF загружены в `sources/` (Pluribus-Supp, AIVAT, Diaconis-Ethier, Kim-2025) с настоящими
+  SHA256; PS21 поднят до NUMERICALLY_VERIFIED (полный текст + `gambler_ruin_icm_check.py`).
+  Остальные P0 (Libratus, Pluribus main, DeepStack...) и HTML (`34_hune`, `14_expert`) по-прежнему
+  только в манифесте uploads.
 - SQLite базы 2.0 в checkout нет (только JSONL-выборки Stage 01/02).

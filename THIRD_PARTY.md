@@ -11,6 +11,7 @@ This repository's own code and results are under the MIT License (see
 | Wizard of Odds basic-strategy tables / rule-variation numbers | Used as published reference values and strategy charts (GIF tables) encoded in `b22_engine.cpp`; numbers are cited as `wizardofodds.com/...` in reports. | Factual/reference data from the website; not redistributed as a copy of the site. |
 | arXiv abstracts (`Desktop_organized_supplement/07_archives_and_manifests/arxiv_abstracts_supplement.json`) | Stored metadata/abstract excerpts used for claim evidence levels. | Abstracts belong to the respective papers; see `stage2/` claim statuses for what was actually read (mostly abstracts only). |
 | `stage2/input/*` | Archived Stage-01/02 inputs (PS index, scope cards), kept byte-identical including CRLF/BOM. | Project inputs; historical snapshots. |
+| `poker-knowledge/sources/*.pdf` | Four primary-source PDFs supplied by the project owner (Pluribus supplement, AIVAT/AAAI, Diaconis–Ethier, Kim 2025), stored for claim verification; see `poker-knowledge/sources/README.md` for provenance and per-file license notes. | **Not MIT.** Publisher/author manuscripts (Kim arXiv PDF: CC BY 4.0 per its metadata). Check redistribution rights before publishing beyond this repository's research use. |
 
 If you redistribute a built TexasSolver binary from this patch, you must comply
 with AGPL-3.0 for that binary. Everything else in this repository remains MIT.

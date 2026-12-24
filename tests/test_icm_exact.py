@@ -103,9 +103,6 @@ def test_gr_large_stacks_solve_converges_and_sums():
     eq = icm.gr_icm([50, 30, 20], [70, 30, 0])
     assert sum(eq) == pytest.approx(100.0, abs=1e-6)
     assert all(x >= 0 for x in eq)
-
-
-def test_gr_boundary_and_permutation_invariants():
     # single player takes first place in both models
     assert icm.gr_icm([5], [70, 30, 0]) == pytest.approx([70.0], abs=1e-9)
     assert icm.exact_icm([5], [70, 30, 0]) == pytest.approx([70.0], abs=1e-12)

@@ -74,3 +74,21 @@ Clone the branch into a fresh directory, create a venv, install the pinned
 dependencies, and run the Block 1 commands; then spot-check Blocks 2–7
 commands above. Expected: identical deterministic outputs (CFR checkpoints,
 ICM/GR values, DP spot EVs, Gilbert fractions).
+
+## Verification record (24.12.2026, at commit c8a9679)
+
+Fresh clone plus a fresh venv installed from `requirements-ci.txt`
+(numpy 2.4.6, scipy 1.17.1, pytest 9.2.0):
+
+- `pytest tests -q`: 69 passed.
+- Root `SHA256SUMS` and the supplement manifest verify completely.
+- `gr_icm_scaling.py`: identical to the committed JSON except `time_s`
+  leaves. `gilbert_search.py` and `kelly_robust2.py`: byte-identical
+  results (0 differing leaves, timing fields excluded).
+- `blackjack_naive_check.py`: max |diff| 1.665e-16, as recorded.
+- C++ solver rebuilt from source: CFR@100 NashConv 0.9214463741,
+  DCFR(1.5,0,2)@1000 0.09259815544 — both reproduced exactly.
+
+Not rerun in the clean copy: the long Leduc runs (~55 min total) and the
+full single-process blackjack DP (235 s); their inputs (tree exporter,
+solver source, fixed seeds) are preserved above.

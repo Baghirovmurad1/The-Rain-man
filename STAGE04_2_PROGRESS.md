@@ -37,9 +37,11 @@ g++ 12.2, 2 CPU, 3.9 GiB RAM, no GPU.
 Baseline timings/RSS are in `STAGE04_2_BENCHMARKS.csv` (rows prefixed
 `baseline_`).
 
-## Block 2 — Leduc-3p optimization: in progress
-## Block 3 — Blackjack DP: pending
-## Block 4 — GR-ICM numerics: pending
-## Block 5 — AIVAT: pending
-## Block 6 — Robust Kelly extensions: pending
-## Block 7 — ICM / Gilbert theorems: pending
+## Block 2 — Leduc-3p optimization: RUNNING (C++ long runs; CFR@300k NashConv 0.107103 interim)
+## Block 3 — Blackjack DP: DONE (commit d2d25e1; see STAGE04_2_EXPERIMENTAL_REPORT.md)
+## Block 4 — GR-ICM numerics: DONE
+## Block 5 — AIVAT: DONE (variance ratios 1.6–4.8x; formulation mismatch open, audit F9)
+## Block 6 — Robust Kelly extensions: DONE (CVaR non-binding at cap .15; KL-DRO threshold eps*~0.007; bootstrap blocks matter)
+## Block 7 — ICM / Gilbert theorems: DONE (exact verification; 2p grid 0 violations; 3p generalizations fail generically)
+
+KB cards E05–E09 added; Block 2 card follows the long runs.

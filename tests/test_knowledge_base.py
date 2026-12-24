@@ -14,7 +14,7 @@ def test_knowledge_cards_parse_and_ids_unique():
     cards = _load_jsonl(KB / "knowledge.jsonl")
     assert len(cards) >= 95
     assert len({c["id"] for c in cards}) == len(cards)
-    assert {"E01", "E02", "E03", "E04"} <= {c["id"] for c in cards}
+    assert {"E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09"} <= {c["id"] for c in cards}
     for c in cards:
         assert {"id", "claim", "status"} <= set(c), c.get("id")
 

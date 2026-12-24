@@ -200,5 +200,43 @@
       "B15",
       "K17"
     ]
+  },
+  "stage042": {
+    "progress": "STAGE04_2_PROGRESS.md",
+    "audit": "STAGE04_2_MATHEMATICAL_AUDIT.md",
+    "benchmarks": "STAGE04_2_BENCHMARKS.csv",
+    "blackjack": {
+      "naive_max_absdiff": 1.7e-16,
+      "single_process": {
+        "time_s": 234.5,
+        "peak_rss_mib": 823,
+        "ev": -0.0049253127
+      }
+    },
+    "gr_icm": {
+      "scaling_limit": [
+        45.9017,
+        32.275,
+        21.8233
+      ],
+      "coarse_error_lt": 0.001
+    },
+    "aivat": {
+      "best_variance_ratio": 4.8,
+      "exact_heuristic_ratio": 2.1,
+      "unbiased_at_200k": true
+    },
+    "kelly": {
+      "kl_dro_threshold_eps": 0.007,
+      "bootstrap_iid_vs_true_drawdown": [
+        0.0007,
+        0.128
+      ]
+    },
+    "gilbert": {
+      "counterexample_verified": true,
+      "grid2p_violations": 0,
+      "grid3p_participant_gain": "665-803/846"
+    }
   }
 }

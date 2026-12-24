@@ -6,3 +6,19 @@ block,metric,method,config,value,unit,time_s,peak_rss_mib,note
 1,accuracy,pokerkit_test_lookups,11 tests,11/11 OK,-,41.8,,pokerkit 0.7.9
 1,performance,leduc3p_cfr,100 iter,NashConv=0.921446,-,10.7,85,python tree traversal baseline
 1,performance,blackjack_dealer_dist,vs 6 fresh 2D shoe,17:0.1155 bust:0.4388,-,0.00,56,int-encoded composition
+2,performance,cpp_cfr,100 iter,NashConv=0.9214463741,-,0.11,,matches python 0.921446
+2,performance,cpp_dcfr_std,1000 iter,NashConv=0.092598,-,1.1,,matches Stage04 record
+3,accuracy,blackjack_naive_check,10 non-pair hands,max_absdiff=1.7e-16,-,6.0,,13-rank independent implementation
+3,performance,blackjack_game_ev_single_process,2D H17 DAS no-peek,EV=-0.0049253127,-,234.5,823,peak RSS; dealer_play cache capped 1.5M
+3,performance,blackjack_a_upcard,after split-cache+hard21,contribution=-0.029302,-,49.2,704,baseline 50.4s (contention noise)
+4,accuracy,gr_gmres,units 5/3/2,residual=1.2e-11,-,0.01,,direct residual 1.1e-14
+4,accuracy,gr_bicgstab,units 5/3/2,not_converged_residual=3.6e-7,-,0.002,,
+4,accuracy,gr_scaling,N=1..20 proportions 5:3:2,limit=[45.9017,32.2750,21.8233],-,0.6,,
+4,accuracy,icm_zero_stack_convention,all-zero remainder,symmetric equal split,-,0.00,,
+5,accuracy,aivat_bias_check,n=200000,bias=+0.0019 se=0.0078,-,,,
+5,performance,aivat_variance,scaled heuristic 0.5,sd_ratio=5.1506/2.3567 var_ratio=4.8,-,,,
+6,accuracy,kl_dro_threshold,eps grid,f=0 for eps>=0.01; 0.035 at 0.003,-,14.0,,
+6,accuracy,block_bootstrap_drawdown,rho=0.6 series,iid 0.0007 vs block100 0.0727 vs true 0.1284,-,,,
+7,accuracy,gilbert_counterexample_exact,140/10/10/50 satellite,delta=[-0.003798,0.005965,0.005965,-0.008131],-,,,matches published 4dp table
+7,accuracy,grid_2player_bets,7560 bets,violations=0,-,2.0,,
+7,accuracy,grid_3player_bets,2538 bets,participant_gain=665-803/846 per structure,-,4.0,,

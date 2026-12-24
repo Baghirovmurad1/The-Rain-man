@@ -271,6 +271,12 @@ def main():
     # ---------------------------------------------------------------- 4. ported modes
     REF = os.path.join(HERE, "s04b_engine")
     if not os.path.exists(REF):
+        r = subprocess.run(["g++", "-O3", "-std=c++17", "-pthread",
+                            os.path.join(HERE, "s04b_engine.cpp"), "-o", REF],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            print("\nP12/P13 skipped: cannot build the reference engine:", r.stderr[:200])
+    if not os.path.exists(REF):
         print("\nP12/P13 skipped: reference engine s04b_engine not built")
     else:
         print("\nP12 the Stage 04B modes in the core match the reference engine exactly")
@@ -374,6 +380,56 @@ def main():
                    f"agreeing={inside}/7")
         else:
             print("        (derived policies or reported analysis missing, skipped)")
+
+    # ------------------------------------------- 5. the supplied Stage 04 verification package
+    print("\nP14 the supplied Stage 04 verification package runs on the modified engine")
+    uploads = "/tmp/arena-coding-uploads"
+    if not (os.path.exists(os.path.join(uploads, "reproduce.py"))
+            and os.path.exists(os.path.join(uploads, "verify_stage04.py"))):
+        print("        (supplied package not present, skipped)")
+    else:
+        try:
+            import numpy  # noqa: F401
+            import scipy  # noqa: F401
+            have = True
+        except ImportError:
+            have = False
+        if not have:
+            print("        (numpy/scipy not installed, skipped)")
+        else:
+            import shutil
+            results = {}
+            for label, engine_src in (("pinned", None), ("project core", PATCHED)):
+                work = tempfile.mkdtemp(prefix="s04verify_")
+                for f in os.listdir(uploads):
+                    src = os.path.join(uploads, f)
+                    if os.path.isfile(src):
+                        shutil.copy(src, work)
+                if engine_src is not None:
+                    shutil.copy(engine_src, os.path.join(work, "b22_engine.cpp"))
+                r1 = subprocess.run([sys.executable, "reproduce.py"], cwd=work,
+                                    capture_output=True, text=True, timeout=3600)
+                r2 = subprocess.run([sys.executable, "crosscheck.py"], cwd=work,
+                                    capture_output=True, text=True, timeout=3600)
+                results[label] = (work, r1, r2)
+                ok(f"reproduce.py passes with the {label} engine", r1.returncode == 0,
+                   (r1.stdout.strip().split(chr(10))[-1] if r1.stdout.strip() else r1.stderr[:80]))
+                ok(f"crosscheck.py passes with the {label} engine", r2.returncode == 0,
+                   r2.stdout.strip().split(chr(10))[-1] if r2.stdout.strip() else r2.stderr[:80])
+            same = 0
+            compared = 0
+            for f in ("B15_check.csv", "K17_check.csv", "K17_pairs.csv",
+                      "settlement_tests.json", "path.bin"):
+                a = os.path.join(results["pinned"][0], f)
+                b = os.path.join(results["project core"][0], f)
+                if os.path.exists(a) and os.path.exists(b):
+                    compared += 1
+                    if open(a, "rb").read() == open(b, "rb").read():
+                        same += 1
+                    else:
+                        print(f"        differs: {f}")
+            ok("the Stage 04 verification output is byte-identical with both engines",
+               same == compared and compared == 5, f"identical={same}/{compared}")
 
     print("\n" + "=" * 78)
     print(f"==== {len(PASS)} checks passed, {len(FAIL)} failed ====")

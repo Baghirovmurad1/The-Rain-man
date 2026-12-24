@@ -68,6 +68,13 @@ P13 the core reproduces the contrasts reported in REPORT_RU.md
         joint                  core +0.09624 +/- 0.00662   report +0.10954 +/- 0.00099   ok
   PASS  all seven contrasts agree with the reported values   agreeing=7/7
 
+P14 the supplied Stage 04 verification package runs on the modified engine
+  PASS  reproduce.py passes with the pinned engine   Checks passed.
+  PASS  crosscheck.py passes with the pinned engine   SE refit crosscheck max error: 1.559863349598345e-14
+  PASS  reproduce.py passes with the project core engine   Checks passed.
+  PASS  crosscheck.py passes with the project core engine   SE refit crosscheck max error: 1.559863349598345e-14
+  PASS  the Stage 04 verification output is byte-identical with both engines   identical=5/5
+
 ==============================================================================
-==== 33 checks passed, 0 failed ====
+==== 38 checks passed, 0 failed ====
 ==============================================================================

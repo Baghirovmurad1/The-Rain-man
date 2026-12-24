@@ -27,6 +27,21 @@ Usage:  python3 run_tests.py [--quick]
 import json, os, subprocess, sys, random, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXE = os.path.join(HERE, "s04b_engine")
+
+def ensure_engine():
+    # The engine binary is a build artifact and is deliberately not committed, so it
+    # may be absent in a fresh checkout. Build it rather than fail.
+    if os.path.exists(EXE):
+        return
+    src = os.path.join(HERE, "s04b_engine.cpp")
+    print("building the reference engine s04b_engine ...")
+    r = subprocess.run(["g++", "-O3", "-std=c++17", "-pthread", src, "-o", EXE],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print("cannot build s04b_engine:", r.stderr[:300])
+        sys.exit(2)
+
+ensure_engine()
 B22 = os.path.join(HERE, "b22_engine")
 FAIL = []
 PASS = 0
@@ -452,6 +467,16 @@ def t12_cutcard():
 # ---------------------------------------------------------------- T13
 def t13_b22_equivalence():
     print("\nT13 replay equivalence with the pinned repository engine b22_engine")
+    # b22_engine is a build artifact and is not committed, so build it from the pinned
+    # source when it is absent.
+    if not os.path.exists(B22):
+        src = os.path.join(HERE, "b22_engine_stage04b_patched.cpp")
+        if not os.path.exists(src):
+            src = os.path.join(REPO, "code", "b22", "b22_engine.cpp")
+        r = subprocess.run(["g++", "-O2", "-std=c++17", "-pthread", src, "-o", B22],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            ok("b22_engine built from source", False, r.stderr[:200]); return
     if not os.path.exists(B22):
         ok("b22_engine present", False, "binary missing"); return
     rnd = random.Random(13579)

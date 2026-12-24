@@ -261,6 +261,33 @@
         "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; applies to the pinned commit c9ba1a0 in a fresh clone, builds without warnings, reproduces the Wizard of Odds example and runs mode=paired"
       },
       "effect_on_stage04b_results": "none; no reported estimate changes. s04b_engine.cpp is retained as the independent reference implementation that the ported modes are compared against."
+    },
+    {
+      "id": "stage04_supplied_verification_run_2026_12_24",
+      "what": "numpy and scipy were installed (numpy 2.4.6, scipy 1.17.1) and the supplied verification package verify_stage04.py / crosscheck.py was executed. The previously declared smallest missing dependency is therefore resolved.",
+      "why": "Explicit instruction from the user.",
+      "scope": "The supplied package verifies the Stage 04 results of the project itself: B15 card-counting comparison, K17 drawdown along the bankroll path, and B22 settlement. It is separate from this Stage 04B study.",
+      "how": "Run in a copy of /tmp/arena-coding-uploads so the original checksums were preserved. Inputs cnt_*.json, card_counting_comparison.csv and kelly_sensitivity.json are as supplied; their SHA-256 digests were asserted by the script itself and additionally checked against data/SHA256SUMS.txt of the project, with all five matching.",
+      "results": {
+        "reproduce_py": "passed",
+        "crosscheck_py": "passed, max absolute error of the refitted standard error between two independent implementations 1.56e-14 against a tolerance of 1e-9",
+        "paired_comparisons": 20,
+        "se_increased_cases": 17,
+        "below_seven_cases": 5,
+        "largest_se_increase_percent": 148.43,
+        "ratio_refitted_range": [
+          5.2628923122841424,
+          12.65451206188411
+        ]
+      },
+      "run_on_the_modified_core": {
+        "why": "to confirm that the patch, the three defect fixes and the ported modes did not disturb the Stage 04 results of the project",
+        "outcome": "Both engines pass, and B15_check.csv, K17_check.csv, K17_pairs.csv, settlement_tests.json and the 51.7 MB path.bin are byte-for-byte identical between the pinned engine and the current code/b22/b22_engine.cpp."
+      },
+      "verification": {
+        "patch_suite": "run_patch_tests.py, 36 checks passed, 0 failed, including new section P14"
+      },
+      "effect_on_stage04b_results": "none; no reported Stage 04B estimate changes."
     }
   ]
 }

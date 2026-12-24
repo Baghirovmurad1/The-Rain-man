@@ -1,3 +1,4 @@
+building the reference engine s04b_engine ...
 
 T1 official settlement fixtures (settlement_tests.json)
   PASS  official peek arm=A net   stream=5T6A expected=-1 got=-1

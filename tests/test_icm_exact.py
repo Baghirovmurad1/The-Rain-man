@@ -22,6 +22,17 @@ def test_exact_icm_fractions():
 def test_exact_icm_sums_to_payout_pool():
     assert sum(icm.exact_icm(STACKS, PAYOUTS)) == pytest.approx(100.0, abs=1e-12)
     assert sum(icm.exact_icm([4, 3, 2, 1], [50, 30, 20, 0])) == pytest.approx(100.0, abs=1e-12)
+    # Gilbert (2009) satellite counterexample, exact fractions: B and C gain
+    # from a chip-fair three-way bet, uninvolved D loses (see gilbert_search.py)
+    import gilbert_search as gs
+
+    res = gs.verify_gilbert_counterexample()
+    assert res["initial_float"] == pytest.approx([0.9952, 0.5256, 0.5256, 0.9536], abs=5e-5)
+    assert res["after_float"] == pytest.approx([0.9914, 0.5316, 0.5316, 0.9455], abs=5e-5)
+    assert res["participant_gains"] == [1, 2] and res["bystander_loses"]
+    # two-player fair bets: both participants lose ICM equity, bystander gains
+    delta, _, _ = gs.fair_bet_delta([50, 30, 20], [70, 30, 0], 0, 1, 20)
+    assert delta[0] < 0 and delta[1] < 0 and delta[2] > 0
 
 
 def test_exact_icm_symmetric_equal_stacks():

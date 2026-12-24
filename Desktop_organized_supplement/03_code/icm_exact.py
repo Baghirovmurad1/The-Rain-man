@@ -45,6 +45,13 @@ def _icm_from_place(active: List[int], stacks: Dict[int, Fraction],
     if len(active) == 1:
         return {active[0]: payouts[place]}
     total = sum(stacks[i] for i in active)
+    if total == 0:
+        # Все оставшиеся на нуле: порядок мест между ними не определён рекурсией.
+        # Симметричный предел: поровну делят оставшиеся выплаты своих мест.
+        rest_payouts = list(payouts[place:place + len(active)])
+        rest_payouts += [Fraction(0)] * (len(active) - len(rest_payouts))
+        share = sum(rest_payouts) / len(active)
+        return {i: share for i in active}
     # Для каждого возможного победителя места j игрок i≠j продолжает борьбу
     # за места place+1... с теми же стеками.
     out = {i: (stacks[i] / total) * payouts[place] for i in active}

@@ -12,14 +12,14 @@
 
 | Каталог/файл | Файлов | Байт |
 |---|---:|---:|
-| . | 9 | 80164 |
-| .github | 1 | 1454 |
+| . | 9 | 81403 |
+| .github | 1 | 1482 |
 | Desktop_organized_supplement | 72 | 3597361 |
-| poker-knowledge | 31 | 5459028 |
+| poker-knowledge | 43 | 11011711 |
 | stage2 | 13 | 178789 |
-| tests | 10 | 26211 |
+| tests | 16 | 36849 |
 | uploads | 42 | 5807925 |
-| **Итого (без .git/кэшей)** | **178** | **15150932** |
+| **Итого (без .git/кэшей)** | **196** | **20715520** |
 
 - SQLite в checkout: ['poker-knowledge/knowledge_base/knowledge.db'] — `poker-knowledge/knowledge_base/knowledge.db`,
   построенная генератором из поставленного экспорта `knowledge.md` (95 карточек + таблицы приложения;
@@ -34,7 +34,7 @@
 - JSONL/CSV активы: PS — 38 строк (хэши строк в `ps_index.csv` совпадают 38/38), карточек — 82,
   аннотаций arXiv — 50 записей в `arxiv_abstracts_supplement.json`, бенчмарк солверов — 1681 строка CSV.
 - Целостность Desktop-дополнения: `SHA256SUMS.txt` — 71/71 OK при пересчёте.
-- Git: 12 коммитов в --all; история — аудиты и перепрогоны (см. baseline_metrics.json).
+- Git: 21 коммитов в --all; история — аудиты и перепрогоны (см. baseline_metrics.json).
 
 ## 2. Математические модели и алгоритмы в коде (инвентарь)
 
@@ -56,7 +56,7 @@ safe-exploitation LP, абстракция ставок, ICM (полный пе�
 | river | 307 | 24 | 445 | os-cpp-cfr+: 0.0079 с (50 итер.) |
 | turn | 40699 | 3336 | 425 | tensor-cfr+: 0.1223 с (100 итер.) |
 Пик RSS по бенчмарку: max 400.7 MiB, медиана 82.7 MiB.
-Тестов: 26 функций в 10 файлах (см. baseline_metrics.json).
+Тестов: 40 функций в 16 файлах (см. baseline_metrics.json).
 
 ## 3. Реестр источников (Stage 02): `sources_registry.jsonl`
 

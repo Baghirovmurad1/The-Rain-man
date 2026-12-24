@@ -1,0 +1,143 @@
+{
+  "game": "kuhn_poker",
+  "players": 3,
+  "open_spiel": "2.0.2",
+  "terminals": 312,
+  "information_states": 48,
+  "target": 1e-06,
+  "metric": "NashConv",
+  "checkpoints": [
+    {
+      "game": "kuhn_poker",
+      "iterations": 5,
+      "num_information_states": 48,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.07280360805188356,
+        0.01295172380231882,
+        0.05985188424956495
+      ],
+      "best_response_values": [
+        0.08892313074319347,
+        0.07753134665851211,
+        0.15341785131960448
+      ],
+      "gains": [
+        0.16172673879507704,
+        0.06457962285619329,
+        0.09356596707003953
+      ],
+      "nash_conv": 0.3198723287213099,
+      "status": "budget_limited",
+      "strategy_sha256": "fe81e87adc411636b392bfbe1a0be1ca1042bb756a429d178436ab18338a50a0"
+    },
+    {
+      "game": "kuhn_poker",
+      "iterations": 100,
+      "num_information_states": 48,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.0269664660379402,
+        -0.020905245368265275,
+        0.04787171140620543
+      ],
+      "best_response_values": [
+        -0.026166799030221344,
+        -0.019387176316698645,
+        0.04850896898226156
+      ],
+      "gains": [
+        0.0007996670077188572,
+        0.0015180690515666298,
+        0.0006372575760561355
+      ],
+      "nash_conv": 0.0029549936353416226,
+      "status": "budget_limited",
+      "strategy_sha256": "85fb3545e3725e9e74837fa6c88153f1e36efaf5c130205eda6ed3e5192cd8fb"
+    },
+    {
+      "game": "kuhn_poker",
+      "iterations": 50000,
+      "num_information_states": 48,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.026721565956706602,
+        -0.0208333316941092,
+        0.04755489765081594
+      ],
+      "best_response_values": [
+        -0.02672155078820826,
+        -0.02083314228071334,
+        0.04755490041163346
+      ],
+      "gains": [
+        1.5168498342793546e-08,
+        1.894133958603439e-07,
+        2.7608175190430018e-09
+      ],
+      "nash_conv": 2.0734271172218044e-07,
+      "status": "converged",
+      "strategy_sha256": "6f9583ad6a97c1f7b8b22f78f6a77617b2910a166fc2193c6ba9186b9e89746f"
+    },
+    {
+      "game": "kuhn_poker",
+      "iterations": 100,
+      "num_information_states": 48,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        0.032260221067309525,
+        -0.13503005391631798,
+        0.10276983284900866
+      ],
+      "best_response_values": [
+        0.17573216491450727,
+        0.1344950113239674,
+        0.2576297731503707
+      ],
+      "gains": [
+        0.14347194384719775,
+        0.2695250652402854,
+        0.15485994030136208
+      ],
+      "nash_conv": 0.5678569493888452,
+      "status": "budget_limited",
+      "strategy_sha256": "ecf21e9497d80672608fd32fc14f73eed0f3da0d5c954f7ef5baad83ccb2867e"
+    },
+    {
+      "game": "kuhn_poker",
+      "iterations": 500,
+      "num_information_states": 48,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        -0.05888131544999998,
+        0.00066284959487112,
+        0.05821846585512886
+      ],
+      "best_response_values": [
+        0.005711232539004518,
+        0.05390664205540299,
+        0.10721248010129267
+      ],
+      "gains": [
+        0.06459254798900449,
+        0.053243792460531875,
+        0.04899401424616381
+      ],
+      "nash_conv": 0.16683035469570018,
+      "status": "budget_limited",
+      "strategy_sha256": "2b2c1ffd6aafb9980198e5db91a46e458643b7d4ed9a9260cba109a189e72376"
+    }
+  ],
+  "best_file": "kuhn_poker_best.json.xz",
+  "sha256": "56d88b5601cf331430334600547d68733f339148a1b83753da0dc85f1e3cf03b"
+}

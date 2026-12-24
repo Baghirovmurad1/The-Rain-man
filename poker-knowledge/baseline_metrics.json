@@ -4,35 +4,36 @@
    ".": 9,
    ".github": 1,
    "Desktop_organized_supplement": 72,
-   "poker-knowledge": 43,
+   "poker-knowledge": 66,
    "stage2": 13,
-   "tests": 16,
+   "tests": 19,
    "uploads": 42
   },
   "bytes_by_top_dir": {
-   ".": 81403,
-   ".github": 1482,
+   ".": 82424,
+   ".github": 1652,
    "Desktop_organized_supplement": 3597361,
-   "poker-knowledge": 11011711,
+   "poker-knowledge": 11795018,
    "stage2": 178789,
-   "tests": 36849,
+   "tests": 47018,
    "uploads": 5807925
   },
-  "total_files": 196,
-  "total_bytes": 20715520,
+  "total_files": 222,
+  "total_bytes": 21510187,
   "sqlite_files": [
    "poker-knowledge/knowledge_base/knowledge.db"
   ],
   "pdf_files": [
    "poker-knowledge/sources/23_19-Science-Superhuman_Supp.pdf",
-   "poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf",
    "poker-knowledge/sources/28_GR-ICM-11b.pdf",
+   "poker-knowledge/sources/25_11481-13-15009-1-2-20201228.pdf",
    "poker-knowledge/sources/29_2506.pdf"
   ]
  },
  "git": {
-  "commits": 21,
+  "commits": 23,
   "history": [
+   "fcb104a Stage 04 tranche 1 report: criteria checked, failures recorded, docs updated",
    "b5ef8ba Stage 04 tranche 5: generalised risk-constrained Kelly (BRB lambda bound)",
    "8803847 Stage 04 tranche 4: B22 paired NDAS rerun replicates and narrows the gap",
    "37e1195 Stage 04 tranche 3: 3-player Kuhn/Leduc saved strategies + verify-from-file",
@@ -53,7 +54,8 @@
    "a2a7d8b Restore second-pass Kelly/counting/AUDIT addendum lost in rebase (from 271ec91)",
    "b55f347 Second pass: auto-CLIP Kelly exp2, counting variance smoothing, solver wall-clock, per-deck/ENHC strategies in b22_engine",
    "f702d6e Audit repo: findings + P0 fixes (SHA/CRLF, Kelly clip, solver wall-time, counting ramp)",
-   "f230d1b Add Stage 02 poker claim crosswalk"
+   "f230d1b Add Stage 02 poker claim crosswalk",
+   "2651b68 Initial commit: workspace supplement with blackjack/poker analysis and organized desktop files"
   ]
  },
  "solver_baseline": {
@@ -212,13 +214,16 @@
    "test_solver_tree.py",
    "test_stage04_aivat.py",
    "test_stage04_b22.py",
+   "test_stage04_blackjack_dp.py",
    "test_stage04_gr_sparse.py",
    "test_stage04_multiplayer.py",
+   "test_stage04_replication.py",
    "test_stage04_robust_kelly.py",
+   "test_stage04_symmetry.py",
    "test_stage04_tranche_report.py",
    "test_static.py"
   ],
-  "test_functions": 40
+  "test_functions": 50
  },
  "claims": {
   "ps_records": 38,

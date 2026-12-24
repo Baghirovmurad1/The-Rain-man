@@ -1,0 +1,107 @@
+{
+  "training": 60,
+  "degree": 6,
+  "tolerance": 1e-12,
+  "units": "absolute probability error",
+  "grids": [
+    {
+      "total": 60,
+      "triples": 343,
+      "order_count": 2058,
+      "icm": {
+        "max_error": 0.018609636604949464,
+        "rmse": 0.010931748510377363,
+        "worse_triples": 0,
+        "worse_orders": 0,
+        "largest_increase": 0.0,
+        "example": null
+      },
+      "original": {
+        "max_error": 0.0066397551353256645,
+        "rmse": 0.0005919679284062066,
+        "worse_triples": 1,
+        "worse_orders": 78,
+        "largest_increase": 6.271727262116555e-05,
+        "example": [
+          20,
+          20,
+          20
+        ]
+      },
+      "symmetric": {
+        "max_error": 0.006512683420678789,
+        "rmse": 0.0005881931115911895,
+        "worse_triples": 0,
+        "worse_orders": 72,
+        "largest_increase": 0.0,
+        "example": null
+      }
+    },
+    {
+      "total": 90,
+      "triples": 3916,
+      "order_count": 23496,
+      "icm": {
+        "max_error": 0.018614788509117713,
+        "rmse": 0.010868250224533403,
+        "worse_triples": 0,
+        "worse_orders": 0,
+        "largest_increase": 0.0,
+        "example": null
+      },
+      "original": {
+        "max_error": 0.008992359582200488,
+        "rmse": 0.0006255528437027283,
+        "worse_triples": 1,
+        "worse_orders": 366,
+        "largest_increase": 6.271727261447646e-05,
+        "example": [
+          30,
+          30,
+          30
+        ]
+      },
+      "symmetric": {
+        "max_error": 0.008876734775082024,
+        "rmse": 0.0006238966442453698,
+        "worse_triples": 0,
+        "worse_orders": 366,
+        "largest_increase": 0.0,
+        "example": null
+      }
+    },
+    {
+      "total": 120,
+      "triples": 7021,
+      "order_count": 42126,
+      "icm": {
+        "max_error": 0.01861577408838913,
+        "rmse": 0.010826359163939602,
+        "worse_triples": 0,
+        "worse_orders": 0,
+        "largest_increase": 0.0,
+        "example": null
+      },
+      "original": {
+        "max_error": 0.010896208935144314,
+        "rmse": 0.0006561363522627391,
+        "worse_triples": 3,
+        "worse_orders": 636,
+        "largest_increase": 6.271727260631632e-05,
+        "example": [
+          40,
+          40,
+          40
+        ]
+      },
+      "symmetric": {
+        "max_error": 0.010796063259020078,
+        "rmse": 0.0006545673235583223,
+        "worse_triples": 0,
+        "worse_orders": 630,
+        "largest_increase": 0.0,
+        "example": null
+      }
+    }
+  ]
+}

@@ -23,6 +23,8 @@ jobs:
       - name: SHA-256 manifest
         working-directory: Desktop_organized_supplement
         run: sha256sum -c 00_admin/SHA256SUMS.txt
+      - name: Stage 04 artifacts
+        run: sha256sum -c poker-knowledge/models/replication/SHA256SUMS.txt
       - name: Tests (engine smoke, Kelly exact vs MC, ICM, solver CSV rebuild)
         run: python -m pytest tests -q --ignore=tests/test_solver_tree.py
 
@@ -35,5 +37,5 @@ jobs:
           python-version: "3.11"
       - name: Install OpenSpiel stack
         run: pip install open_spiel==2.0.2 numpy scipy pytest
-      - name: Tree vs OpenSpiel on Kuhn + PS16 saved strategies + safe exploitation frontier
-        run: python -m pytest tests/test_solver_tree.py tests/test_ps16_saved.py tests/test_safe_exploitation_extended.py -q
+      - name: OpenSpiel, PS16, safe exploitation, AIVAT and three-player verification
+        run: python -m pytest tests/test_solver_tree.py tests/test_ps16_saved.py tests/test_safe_exploitation_extended.py tests/test_stage04_multiplayer.py tests/test_stage04_replication.py -q

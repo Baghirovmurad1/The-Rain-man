@@ -1,0 +1,351 @@
+{
+  "game": "leduc_poker",
+  "players": 3,
+  "open_spiel": "2.0.2",
+  "terminals": 1043952,
+  "information_states": 25800,
+  "target": 1e-06,
+  "metric": "NashConv",
+  "checkpoints": [
+    {
+      "game": "leduc_poker",
+      "iterations": 1,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.15861304012345528,
+        -0.01909722222222109,
+        0.17771026234567996
+      ],
+      "best_response_values": [
+        3.834936135912697,
+        4.07680569334215,
+        4.699479511133158
+      ],
+      "gains": [
+        3.993549176036152,
+        4.095902915564372,
+        4.5217692487874785
+      ],
+      "nash_conv": 12.611221340388003,
+      "status": "budget_limited",
+      "strategy_sha256": "8b8fa75c6f0fdfeea8f8edd0b8997411a7079c095e1b44e9a49c5cd5b776f467"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 10,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.3775838915445263,
+        0.05541010013900109,
+        0.32217379140552466
+      ],
+      "best_response_values": [
+        0.44223271383379364,
+        0.704736637890047,
+        0.8761723352267163
+      ],
+      "gains": [
+        0.81981660537832,
+        0.649326537751046,
+        0.5539985438211916
+      ],
+      "nash_conv": 2.0231416869505576,
+      "status": "budget_limited",
+      "strategy_sha256": "684a56941cd98d27cec6599d30a73141a7f70cb82780c32aa9d61b7b93b43715"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 25,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.1243960110851001,
+        -0.03044914018969183,
+        0.1548451512747924
+      ],
+      "best_response_values": [
+        0.14655582110743182,
+        0.1528878199739297,
+        0.3017934236121248
+      ],
+      "gains": [
+        0.27095183219253194,
+        0.18333696016362153,
+        0.1469482723373324
+      ],
+      "nash_conv": 0.6012370646934859,
+      "status": "budget_limited",
+      "strategy_sha256": "52c9d117d1e25d91c69d9f094c630f3be6b159d748f5a1f37f85f13d44f3a0ec"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 50,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.09416861280997528,
+        -0.021197105093721635,
+        0.11536571790369715
+      ],
+      "best_response_values": [
+        0.022278047846994636,
+        0.05015094896706075,
+        0.16651492388349
+      ],
+      "gains": [
+        0.11644666065696992,
+        0.07134805406078239,
+        0.05114920597979286
+      ],
+      "nash_conv": 0.23894392069754516,
+      "status": "budget_limited",
+      "strategy_sha256": "875d0e28d950217a52ab058fcf67c013c21191eb430d75e598bb12e41a9f18ca"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 100,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.08825527968997246,
+        -0.017721302676541404,
+        0.10597658236651626
+      ],
+      "best_response_values": [
+        -0.04745297074991381,
+        0.00593844865484168,
+        0.12723816482049033
+      ],
+      "gains": [
+        0.04080230894005865,
+        0.023659751331383084,
+        0.021261582453974068
+      ],
+      "nash_conv": 0.0857236427254158,
+      "status": "budget_limited",
+      "strategy_sha256": "dc1f21b1345a552e3e400a2218508dba2993479dc3251f9e57ab8283f1c42ef9"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 125,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.08681398053726752,
+        -0.017570158613350918,
+        0.10438413915061906
+      ],
+      "best_response_values": [
+        -0.058964851415026664,
+        -0.0008133496729749168,
+        0.12024649225446257
+      ],
+      "gains": [
+        0.027849129122240857,
+        0.016756808940376,
+        0.015862353103843513
+      ],
+      "nash_conv": 0.06046829116646037,
+      "status": "budget_limited",
+      "strategy_sha256": "ccefb48a7448d631812174f4194b33bdab29e901264c653c480da114a620ad06"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 150,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.08661816709050037,
+        -0.015966120790503975,
+        0.10258428788100601
+      ],
+      "best_response_values": [
+        -0.06603997628015554,
+        -0.0021342207676348646,
+        0.11747487524236401
+      ],
+      "gains": [
+        0.02057819081034483,
+        0.01383190002286911,
+        0.014890587361357996
+      ],
+      "nash_conv": 0.049300678194571936,
+      "status": "budget_limited",
+      "strategy_sha256": "8259151efe837d555fcf62bb5347b868e7a0a3bbeaced3594a324e8e17d3e1a8"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 200,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": null,
+      "solver": "cfrplus",
+      "expected_returns": [
+        -0.08691201776760947,
+        -0.012448620664695523,
+        0.09936063843230718
+      ],
+      "best_response_values": [
+        -0.07252416610671142,
+        -0.0022747637944655896,
+        0.11531996131624965
+      ],
+      "gains": [
+        0.014387851660898052,
+        0.010173856870229933,
+        0.015959322883942473
+      ],
+      "nash_conv": 0.040521031415070456,
+      "status": "budget_limited",
+      "strategy_sha256": "c4aa8f65290b37f33e42c9ad5aa07d4eb04ffd52228ef78ace554ad74c51419c"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 10000,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        -0.12495211336243658,
+        -0.05737823883102188,
+        0.18233035219346022
+      ],
+      "best_response_values": [
+        0.7539048166699753,
+        0.9334546698147551,
+        1.2384659052428832
+      ],
+      "gains": [
+        0.8788569300324119,
+        0.990832908645777,
+        1.056135553049423
+      ],
+      "nash_conv": 2.925825391727612,
+      "status": "budget_limited",
+      "strategy_sha256": "1b06725a0c479bc6bfd6545cf9b91ecb7cf70598c0aaae1041cb6a6f7e1aeb64"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 200000,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        -0.08283048013175204,
+        -0.013716185615500547,
+        0.0965466657472522
+      ],
+      "best_response_values": [
+        0.20071896010944423,
+        0.16759078577947983,
+        0.29926723617484535
+      ],
+      "gains": [
+        0.28354944024119627,
+        0.1813069713949804,
+        0.20272057042759317
+      ],
+      "nash_conv": 0.6675769820637698,
+      "status": "budget_limited",
+      "strategy_sha256": "60fb214ce3f86f4d065024cbe9f64a4336a3501f6f5ff258c76e1df09f830260"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 500000,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        -0.08165559573310824,
+        -0.014916891341729266,
+        0.09657248707483765
+      ],
+      "best_response_values": [
+        0.0995102882348041,
+        0.092799951739274,
+        0.21393236143295505
+      ],
+      "gains": [
+        0.18116588396791233,
+        0.10771684308100327,
+        0.1173598743581174
+      ],
+      "nash_conv": 0.406242601407033,
+      "status": "budget_limited",
+      "strategy_sha256": "6b557886fc83d8c285e74ddff5f29aac45960a99d556e332378bb14a913c6f65"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 1000000,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        -0.08166664311742845,
+        -0.014216636502630909,
+        0.09588327962005798
+      ],
+      "best_response_values": [
+        0.0653346465691019,
+        0.06319959983621928,
+        0.1809925238263398
+      ],
+      "gains": [
+        0.14700128968653037,
+        0.0774162363388502,
+        0.08510924420628181
+      ],
+      "nash_conv": 0.30952677023166236,
+      "status": "budget_limited",
+      "strategy_sha256": "bb93e1123d1dea38f0af2370297b298b24ebbf45fcecf68697fe3e48e7f6b525"
+    },
+    {
+      "game": "leduc_poker",
+      "iterations": 2000000,
+      "num_information_states": 25800,
+      "players": 3,
+      "seed": 0,
+      "solver": "mccfr_ext",
+      "expected_returns": [
+        -0.08144096884828304,
+        -0.012708132313610117,
+        0.09414910116189298
+      ],
+      "best_response_values": [
+        0.051855703872025025,
+        0.048782016565962885,
+        0.15613965572828936
+      ],
+      "gains": [
+        0.13329667272030807,
+        0.061490148879573006,
+        0.06199055456639638
+      ],
+      "nash_conv": 0.25677737616627744,
+      "status": "budget_limited",
+      "strategy_sha256": "eaaa3b8c1a22009850744e1c507deab57d3ef8704a0ecb52d52a18b47072d0fd"
+    }
+  ],
+  "best_file": "leduc_poker_best.json.xz",
+  "sha256": "901380697451c75188190990befd04795e1130abd3d0b22cb595a5116bd9aed7"
+}

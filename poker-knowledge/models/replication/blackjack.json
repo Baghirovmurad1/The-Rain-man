@@ -1,0 +1,952 @@
+{
+  "rules": "one box, first round, S17 DAS peek, max 4, sequential, no LS/RSA/HSA, 3:2",
+  "unit": "net profit per original bet, conditional on scope",
+  "confidence": "pointwise normal 95%, paired differences by round",
+  "finite_policy": "keep table on all pairs, optimise all nonpairs",
+  "smoke": [
+    {
+      "decks": "iid",
+      "scope": "all",
+      "roots": 550,
+      "mass": 1.0000000000000002,
+      "initial_action_changes": 2,
+      "cache_sizes_up_player_dealer": [
+        [
+          1,
+          80,
+          11
+        ],
+        [
+          2,
+          80,
+          23
+        ],
+        [
+          3,
+          80,
+          21
+        ],
+        [
+          4,
+          80,
+          19
+        ],
+        [
+          5,
+          80,
+          17
+        ],
+        [
+          6,
+          80,
+          15
+        ],
+        [
+          7,
+          80,
+          14
+        ],
+        [
+          8,
+          80,
+          13
+        ],
+        [
+          9,
+          80,
+          12
+        ],
+        [
+          10,
+          80,
+          10
+        ]
+      ],
+      "dp": {
+        "table": -0.0051254716621893315,
+        "best": -0.005117336368389397,
+        "delta": 8.135293799934294e-06
+      },
+      "gain_per_initial_bet": 8.135293799934296e-06,
+      "seed": 717,
+      "n": 10000,
+      "engine_replay_mismatches": 0,
+      "paired_mc": {
+        "table": {
+          "mean": 0.0127,
+          "se": 0.011542408488672194,
+          "ci95": [
+            -0.0099231206377975,
+            0.035323120637797495
+          ],
+          "z": 1.544345937824275,
+          "total": 127.0,
+          "squares": 13323.0
+        },
+        "best": {
+          "mean": 0.0124,
+          "se": 0.01151511544833046,
+          "ci95": [
+            -0.010169626278727703,
+            0.034969626278727704
+          ],
+          "z": 1.5212471335603654,
+          "total": 124.0,
+          "squares": 13260.0
+        },
+        "delta": {
+          "mean": -0.0003,
+          "se": 0.0006708472282124747,
+          "ci95": [
+            -0.0016148605672964501,
+            0.0010148605672964503
+          ],
+          "z": -0.45932260109501394,
+          "total": -3.0,
+          "squares": 45.0
+        }
+      }
+    },
+    {
+      "decks": 1,
+      "scope": "nonpairs",
+      "roots": 450,
+      "mass": 0.8687782805429864,
+      "initial_action_changes": 12,
+      "cache_sizes_up_player_dealer": [
+        [
+          1,
+          6518,
+          76546
+        ],
+        [
+          2,
+          6925,
+          149875
+        ],
+        [
+          3,
+          7223,
+          130264
+        ],
+        [
+          4,
+          7419,
+          110945
+        ],
+        [
+          5,
+          7501,
+          91525
+        ],
+        [
+          6,
+          7513,
+          73507
+        ],
+        [
+          7,
+          7516,
+          59010
+        ],
+        [
+          8,
+          7516,
+          46708
+        ],
+        [
+          9,
+          7516,
+          36776
+        ],
+        [
+          10,
+          7516,
+          27068
+        ]
+      ],
+      "dp": {
+        "table": -0.05830512747908619,
+        "best": -0.05785121885961807,
+        "delta": 0.0004539086194681255
+      },
+      "gain_per_initial_bet": 0.0003943459499451588,
+      "seed": 717,
+      "n": 10000,
+      "engine_replay_mismatches": 0,
+      "paired_mc": {
+        "table": {
+          "mean": -0.06135,
+          "se": 0.011426468140568052,
+          "ci95": [
+            -0.08374587755551338,
+            -0.03895412244448662
+          ],
+          "z": -0.26647538709738505,
+          "total": -613.5,
+          "squares": 13092.75
+        },
+        "best": {
+          "mean": -0.05845,
+          "se": 0.01146512122266769,
+          "ci95": [
+            -0.08092163759642867,
+            -0.03597836240357133
+          ],
+          "z": -0.05222632441060324,
+          "total": -584.5,
+          "squares": 13177.75
+        },
+        "delta": {
+          "mean": 0.0029,
+          "se": 0.0027184366812193694,
+          "ci95": [
+            -0.0024281358951899644,
+            0.008228135895189965
+          ],
+          "z": 0.899815470204245,
+          "total": 29.0,
+          "squares": 739.0
+        }
+      }
+    },
+    {
+      "decks": 2,
+      "scope": "nonpairs",
+      "roots": 450,
+      "mass": 0.8603435399551905,
+      "initial_action_changes": 3,
+      "cache_sizes_up_player_dealer": [
+        [
+          1,
+          10544,
+          145727
+        ],
+        [
+          2,
+          10910,
+          289019
+        ],
+        [
+          3,
+          10969,
+          238768
+        ],
+        [
+          4,
+          10969,
+          193290
+        ],
+        [
+          5,
+          10969,
+          153813
+        ],
+        [
+          6,
+          10969,
+          121347
+        ],
+        [
+          7,
+          10969,
+          96333
+        ],
+        [
+          8,
+          10969,
+          75357
+        ],
+        [
+          9,
+          10969,
+          58728
+        ],
+        [
+          10,
+          10969,
+          42710
+        ]
+      ],
+      "dp": {
+        "table": -0.06277387679185108,
+        "best": -0.0626248836257329,
+        "delta": 0.0001489931661181748
+      },
+      "gain_per_initial_bet": 0.00012818530796724226,
+      "seed": 717,
+      "n": 10000,
+      "engine_replay_mismatches": 0,
+      "paired_mc": {
+        "table": {
+          "mean": -0.0746,
+          "se": 0.011356336585275368,
+          "ci95": [
+            -0.09685841970713972,
+            -0.052341580292860276
+          ],
+          "z": -1.0413677966786121,
+          "total": -746.0,
+          "squares": 12951.0
+        },
+        "best": {
+          "mean": -0.0703,
+          "se": 0.0113480689488074,
+          "ci95": [
+            -0.0925422151396625,
+            -0.0480577848603375
+          ],
+          "z": -0.6763367766701575,
+          "total": -703.0,
+          "squares": 12926.0
+        },
+        "delta": {
+          "mean": 0.0043,
+          "se": 0.0017856286979617848,
+          "ci95": [
+            0.0008001677519949017,
+            0.007799832248005099
+          ],
+          "z": 2.3246752466624296,
+          "total": 43.0,
+          "squares": 319.0
+        }
+      }
+    }
+  ],
+  "full": [
+    {
+      "decks": "iid",
+      "scope": "all",
+      "roots": 550,
+      "mass": 1.0000000000000002,
+      "initial_action_changes": 2,
+      "cache_sizes_up_player_dealer": [
+        [
+          1,
+          80,
+          11
+        ],
+        [
+          2,
+          80,
+          23
+        ],
+        [
+          3,
+          80,
+          21
+        ],
+        [
+          4,
+          80,
+          19
+        ],
+        [
+          5,
+          80,
+          17
+        ],
+        [
+          6,
+          80,
+          15
+        ],
+        [
+          7,
+          80,
+          14
+        ],
+        [
+          8,
+          80,
+          13
+        ],
+        [
+          9,
+          80,
+          12
+        ],
+        [
+          10,
+          80,
+          10
+        ]
+      ],
+      "dp": {
+        "table": -0.0051254716621893315,
+        "best": -0.005117336368389397,
+        "delta": 8.135293799934294e-06
+      },
+      "gain_per_initial_bet": 8.135293799934296e-06,
+      "seed": 20261224,
+      "n": 10000000,
+      "engine_replay_mismatches": 0,
+      "paired_mc": {
+        "table": {
+          "mean": -0.00562215,
+          "se": 0.0003656778705568171,
+          "ci95": [
+            -0.006338878626291362,
+            -0.004905421373708639
+          ],
+          "z": -1.3582400735772648,
+          "total": -56221.5,
+          "squares": 13372345.25
+        },
+        "best": {
+          "mean": -0.00559785,
+          "se": 0.0003649080736614743,
+          "ci95": [
+            -0.006313069824376489,
+            -0.00488263017562351
+          ],
+          "z": -1.3168073448996243,
+          "total": -55978.5,
+          "squares": 13316102.25
+        },
+        "delta": {
+          "mean": 2.43e-05,
+          "se": 1.9538934953778773e-05,
+          "ci95": [
+            -1.3996312509406393e-05,
+            6.25963125094064e-05
+          ],
+          "z": 0.827307437089323,
+          "total": 243.0,
+          "squares": 38177.0
+        }
+      }
+    },
+    {
+      "decks": 1,
+      "scope": "nonpairs",
+      "roots": 450,
+      "mass": 0.8687782805429864,
+      "initial_action_changes": 12,
+      "cache_sizes_up_player_dealer": [
+        [
+          1,
+          6518,
+          76546
+        ],
+        [
+          2,
+          6925,
+          149875
+        ],
+        [
+          3,
+          7223,
+          130264
+        ],
+        [
+          4,
+          7419,
+          110945
+        ],
+        [
+          5,
+          7501,
+          91525
+        ],
+        [
+          6,
+          7513,
+          73507
+        ],
+        [
+          7,
+          7516,
+          59010
+        ],
+        [
+          8,
+          7516,
+          46708
+        ],
+        [
+          9,
+          7516,
+          36776
+        ],
+        [
+          10,
+          7516,
+          27068
+        ]
+      ],
+      "dp": {
+        "table": -0.05830512747908619,
+        "best": -0.05785121885961807,
+        "delta": 0.0004539086194681255
+      },
+      "gain_per_initial_bet": 0.0003943459499451588,
+      "seed": 20261225,
+      "n": 10000000,
+      "engine_replay_mismatches": 0,
+      "paired_mc": {
+        "table": {
+          "mean": -0.05818915,
+          "se": 0.0003621970567258913,
+          "ci95": [
+            -0.05889905623118275,
+            -0.05747924376881725
+          ],
+          "z": 0.3202054708411441,
+          "total": -581891.5,
+          "squares": 13152529.25
+        },
+        "best": {
+          "mean": -0.05778825,
+          "se": 0.00036322765245727986,
+          "ci95": [
+            -0.05850017619881627,
+            -0.05707632380118373
+          ],
+          "z": 0.17335921203156107,
+          "total": -577882.5,
+          "squares": 13226826.25
+        },
+        "delta": {
+          "mean": 0.0004009,
+          "se": 8.624844735876969e-05,
+          "ci95": [
+            0.0002318530431768114,
+            0.0005699469568231886
+          ],
+          "z": -0.6146037533594583,
+          "total": 4009.0,
+          "squares": 743881.0
+        }
+      }
+    },
+    {
+      "decks": 2,
+      "scope": "nonpairs",
+      "roots": 450,
+      "mass": 0.8603435399551905,
+      "initial_action_changes": 3,
+      "cache_sizes_up_player_dealer": [
+        [
+          1,
+          10544,
+          145727
+        ],
+        [
+          2,
+          10910,
+          289019
+        ],
+        [
+          3,
+          10969,
+          238768
+        ],
+        [
+          4,
+          10969,
+          193290
+        ],
+        [
+          5,
+          10969,
+          153813
+        ],
+        [
+          6,
+          10969,
+          121347
+        ],
+        [
+          7,
+          10969,
+          96333
+        ],
+        [
+          8,
+          10969,
+          75357
+        ],
+        [
+          9,
+          10969,
+          58728
+        ],
+        [
+          10,
+          10969,
+          42710
+        ]
+      ],
+      "dp": {
+        "table": -0.06277387679185108,
+        "best": -0.0626248836257329,
+        "delta": 0.0001489931661181748
+      },
+      "gain_per_initial_bet": 0.00012818530796724226,
+      "seed": 20261226,
+      "n": 10000000,
+      "engine_replay_mismatches": 0,
+      "paired_mc": {
+        "table": {
+          "mean": -0.0624653,
+          "se": 0.0003608324287665885,
+          "ci95": [
+            -0.06317253156038251,
+            -0.06175806843961749
+          ],
+          "z": 0.8551803198672163,
+          "total": -624653.0,
+          "squares": 13059022.0
+        },
+        "best": {
+          "mean": -0.0622732,
+          "se": 0.0003603391289335711,
+          "ci95": [
+            -0.0629794646927098,
+            -0.0615669353072902
+          ],
+          "z": 0.9759795634010502,
+          "total": -622732.0,
+          "squares": 13023207.0
+        },
+        "delta": {
+          "mean": 0.0001921,
+          "se": 5.7594154577245634e-05,
+          "ci95": [
+            7.921545702859857e-05,
+            0.00030498454297140146
+          ],
+          "z": 0.7484584885087607,
+          "total": 1921.0,
+          "squares": 331709.0
+        }
+      }
+    }
+  ],
+  "permutations": [
+    {
+      "pair": 8,
+      "up": 10,
+      "permutations": 77220,
+      "engine": -1.5804195804195804,
+      "table_dp": -1.5804195804195806,
+      "best_dp": -0.9935897435897436
+    },
+    {
+      "pair": 1,
+      "up": 1,
+      "permutations": 22680,
+      "engine": -0.08465608465608465,
+      "table_dp": -0.08465608465608465,
+      "best_dp": 0.0357142857142857
+    },
+    {
+      "pair": 5,
+      "up": 6,
+      "permutations": 22680,
+      "engine": 0.5238095238095238,
+      "table_dp": 0.5238095238095237,
+      "best_dp": 0.6648148148148147
+    }
+  ],
+  "finite_pair_probes": [
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 1,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 2800,
+      "dealer_entries": 29527,
+      "table": "P",
+      "best": "P",
+      "table_ev": -0.17571966729372088,
+      "best_ev": -0.17571966729372088
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 2,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3532,
+      "dealer_entries": 70837,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.5657038024896087,
+      "best_ev": 0.5657038024896087
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 3,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3680,
+      "dealer_entries": 61281,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.612855953983348,
+      "best_ev": 0.612855953983348
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 4,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3767,
+      "dealer_entries": 51957,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.6685819322667246,
+      "best_ev": 0.6685819322667246
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 5,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3801,
+      "dealer_entries": 42737,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.7321603576085904,
+      "best_ev": 0.7321603576085904
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 6,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3806,
+      "dealer_entries": 34144,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.7582760188523014,
+      "best_ev": 0.7582760188523014
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 7,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3807,
+      "dealer_entries": 27093,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.5407116175209579,
+      "best_ev": 0.5407116175209579
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 8,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3807,
+      "dealer_entries": 21216,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.4064677815173387,
+      "best_ev": 0.4064677815173387
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 9,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3807,
+      "dealer_entries": 16484,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.28976965626232176,
+      "best_ev": 0.28976965626232176
+    },
+    {
+      "decks": 1,
+      "pair": 1,
+      "up": 10,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 3807,
+      "dealer_entries": 12128,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.14550648486157935,
+      "best_ev": 0.14550648486157935
+    },
+    {
+      "decks": 1,
+      "pair": 8,
+      "up": 10,
+      "status": "capped",
+      "cap_per_cache": 500000,
+      "player_entries": 500000,
+      "dealer_entries": 262023
+    },
+    {
+      "decks": 1,
+      "pair": 8,
+      "up": 6,
+      "status": "capped",
+      "cap_per_cache": 500000,
+      "player_entries": 197453,
+      "dealer_entries": 500000
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 1,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6348,
+      "dealer_entries": 87588,
+      "table": "P",
+      "best": "P",
+      "table_ev": -0.20441785592453315,
+      "best_ev": -0.20441785592453315
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 2,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6768,
+      "dealer_entries": 181278,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.5170504912602711,
+      "best_ev": 0.5170504912602711
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 3,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 148863,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.5644815597637359,
+      "best_ev": 0.5644815597637359
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 4,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 119939,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.6165455112095917,
+      "best_ev": 0.6165455112095917
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 5,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 94978,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.6727979009210152,
+      "best_ev": 0.6727979009210152
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 6,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 74596,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.7125617830972504,
+      "best_ev": 0.7125617830972504
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 7,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 58775,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.5013472026568632,
+      "best_ev": 0.5013472026568632
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 8,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 45642,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.37807540626285724,
+      "best_ev": 0.37807540626285724
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 9,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 35281,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.2581207334773811,
+      "best_ev": 0.2581207334773811
+    },
+    {
+      "decks": 2,
+      "pair": 1,
+      "up": 10,
+      "status": "solved",
+      "cap_per_cache": 500000,
+      "player_entries": 6797,
+      "dealer_entries": 25546,
+      "table": "P",
+      "best": "P",
+      "table_ev": 0.11623328847108413,
+      "best_ev": 0.11623328847108413
+    },
+    {
+      "decks": 2,
+      "pair": 8,
+      "up": 10,
+      "status": "capped",
+      "cap_per_cache": 500000,
+      "player_entries": 299625,
+      "dealer_entries": 500000
+    },
+    {
+      "decks": 2,
+      "pair": 8,
+      "up": 6,
+      "status": "capped",
+      "cap_per_cache": 500000,
+      "player_entries": 58398,
+      "dealer_entries": 500000
+    }
+  ]
+}

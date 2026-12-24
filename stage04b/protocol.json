@@ -1,293 +1,376 @@
 {
-  "stage": "04B",
-  "title": "Isolate blackjack rule effects: dealer-card timing, peek, settlement of additional wagers, policy adaptation",
-  "date": "2026-12-24",
-  "baseline_commit": "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
-  "default_branch_checked": "master",
-  "default_branch_head_equals_baseline": true,
-  "protocol_rules": {
-    "decks": 6,
-    "dealer_stands_soft_17": true,
-    "double_after_split": true,
-    "natural_payout": 1.5,
-    "surrender": "none",
-    "insurance": "none",
-    "resplit_aces": false,
-    "one_card_to_split_aces": true,
-    "max_hands_per_box": 4,
-    "cut_cards": 78,
-    "boxes_first_experiment": 1,
-    "boxes_baseline_replication": 2,
-    "units": "one original stake of 1 per box; the pooled estimator divides total net by the total number of original stakes observed"
+ "stage": "04B",
+ "title": "Isolate blackjack rule effects: dealer-card timing, peek, settlement of additional wagers, policy adaptation",
+ "date": "2026-12-24",
+ "baseline_commit": "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
+ "default_branch_checked": "master",
+ "default_branch_head_equals_baseline": true,
+ "protocol_rules": {
+  "decks": 6,
+  "dealer_stands_soft_17": true,
+  "double_after_split": true,
+  "natural_payout": 1.5,
+  "surrender": "none",
+  "insurance": "none",
+  "resplit_aces": false,
+  "one_card_to_split_aces": true,
+  "max_hands_per_box": 4,
+  "cut_cards": 78,
+  "boxes_first_experiment": 1,
+  "boxes_baseline_replication": 2,
+  "units": "one original stake of 1 per box; the pooled estimator divides total net by the total number of original stakes observed"
+ },
+ "arms": {
+  "A": {
+   "timing": "hole card dealt with the initial cards",
+   "peek": true,
+   "settlement": "dealer blackjack resolved before any player action; original stake lost, player natural pushes",
+   "policy": "American reference (Wizard of Odds 4-8 deck S17 DAS chart, no surrender)"
   },
-  "arms": {
-    "A": {
-      "timing": "hole card dealt with the initial cards",
-      "peek": true,
-      "settlement": "dealer blackjack resolved before any player action; original stake lost, player natural pushes",
-      "policy": "American reference (Wizard of Odds 4-8 deck S17 DAS chart, no surrender)"
-    },
-    "H": {
-      "timing": "hole card dealt with the initial cards",
-      "peek": false,
-      "settlement": "all exposed wagers lost on dealer blackjack",
-      "policy": "same observable action map as A"
-    },
-    "B": {
-      "timing": "dealer second card dealt after all player actions",
-      "peek": false,
-      "settlement": "all exposed wagers lost on dealer blackjack (ENHC)",
-      "policy": "same observable action map as A"
-    },
-    "C": {
-      "timing": "dealer second card dealt after all player actions",
-      "peek": false,
-      "settlement": "all exposed wagers lost on dealer blackjack (ENHC)",
-      "policy": "independently derived ENHC policy, derived from the ENHC rules alone by the Stage 04B procedure recorded under policy_derivation"
-    },
-    "E": {
-      "timing": "dealer second card dealt after all player actions",
-      "peek": false,
-      "settlement": "strict original-bet-only (OBO): one original stake per box lost on dealer blackjack, double and split stakes returned",
-      "policy": "same observable action map as A"
-    },
-    "D": {
-      "timing": "dealer second card dealt after all player actions",
-      "peek": false,
-      "settlement": "strict original-bet-only (OBO)",
-      "policy": "independently derived OBO policy, derived from the OBO rules alone by the same procedure"
-    }
+  "H": {
+   "timing": "hole card dealt with the initial cards",
+   "peek": false,
+   "settlement": "all exposed wagers lost on dealer blackjack",
+   "policy": "same observable action map as A"
   },
-  "settlement_modes_modelled_separately": {
-    "all_exposed": "ENHC: every exposed wager, including double and split stakes, is lost to a dealer blackjack. Source: Wizard of Odds, Blackjack Rule Variations, note 7.",
-    "obo_strict": "Exactly one original stake per box is lost; double and split stakes are returned. Source: Wizard of Odds, Australian Blackjack, 'OBO (Dealer takes original bets only)'.",
-    "obbo": "Each live hand loses its own original bet (split children each have one); double stakes returned; busted hands keep their loss. Source: Wizard of Odds, Australian Blackjack, 'OBBO (Original and Busted Bets Only)' and Blackjack Rule Variations note 4.",
-    "bb1": "Busted bets plus one: busted hands keep their loss and exactly one unit is taken from the live wagers, the rest returned. Source: Wizard of Odds, Australian Blackjack, 'BB+1 (Busted Bets Plus One)' and Blackjack Rule Variations note 3."
+  "B": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "all exposed wagers lost on dealer blackjack (ENHC)",
+   "policy": "same observable action map as A"
   },
-  "busted_split_hand_declaration": "A split hand that busts before the dealer blackjack is settled at the moment it busts and KEEPS its loss under every arm and every settlement mode. Declared explicitly in the engine header, exercised by fixtures 23-28, and never undone by a later dealer blackjack. Under this rule set a doubled hand can never bust (doubling is available only on two-card hard totals of 11 or less, or soft totals where the ace absorbs the draw), so a 'busted double' cannot arise; this was verified by exhaustive enumeration.",
-  "pre_registered_analysis": {
-    "primary_estimand": "EV per original stake, pooled: total net over all box-rounds divided by total number of original stakes, in percentage points",
-    "contrasts": [
-      {
-        "name": "peek",
-        "expression": "H - A",
-        "conditional_on": "hole-card timing, all-exposed settlement, American action map"
-      },
-      {
-        "name": "timing",
-        "expression": "B - H",
-        "conditional_on": "no peek, all-exposed settlement, American action map"
-      },
-      {
-        "name": "settlement",
-        "expression": "E - B",
-        "conditional_on": "ENHC timing, American action map"
-      },
-      {
-        "name": "adaptation_enhc",
-        "expression": "C - B",
-        "conditional_on": "ENHC timing, all-exposed settlement"
-      },
-      {
-        "name": "adaptation_obo",
-        "expression": "D - E",
-        "conditional_on": "ENHC timing, strict OBO settlement"
-      },
-      {
-        "name": "full_matched_policy",
-        "expression": "C - A",
-        "conditional_on": "ENHC timing, all-exposed settlement, each arm using its own matched policy"
-      },
-      {
-        "name": "joint",
-        "expression": "D - C",
-        "conditional_on": "ENHC timing, derived policies on both sides"
-      }
+  "C": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "all exposed wagers lost on dealer blackjack (ENHC)",
+   "policy": "independently derived ENHC policy, derived from the ENHC rules alone by the Stage 04B procedure recorded under policy_derivation"
+  },
+  "E": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "strict original-bet-only (OBO): one original stake per box lost on dealer blackjack, double and split stakes returned",
+   "policy": "same observable action map as A"
+  },
+  "D": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "strict original-bet-only (OBO)",
+   "policy": "independently derived OBO policy, derived from the OBO rules alone by the same procedure"
+  }
+ },
+ "settlement_modes_modelled_separately": {
+  "all_exposed": "ENHC: every exposed wager, including double and split stakes, is lost to a dealer blackjack. Source: Wizard of Odds, Blackjack Rule Variations, note 7.",
+  "obo_strict": "Exactly one original stake per box is lost; double and split stakes are returned. Source: Wizard of Odds, Australian Blackjack, 'OBO (Dealer takes original bets only)'.",
+  "obbo": "Each live hand loses its own original bet (split children each have one); double stakes returned; busted hands keep their loss. Source: Wizard of Odds, Australian Blackjack, 'OBBO (Original and Busted Bets Only)' and Blackjack Rule Variations note 4.",
+  "bb1": "Busted bets plus one: busted hands keep their loss and exactly one unit is taken from the live wagers, the rest returned. Source: Wizard of Odds, Australian Blackjack, 'BB+1 (Busted Bets Plus One)' and Blackjack Rule Variations note 3."
+ },
+ "busted_split_hand_declaration": "A split hand that busts before the dealer blackjack is settled at the moment it busts and KEEPS its loss under every arm and every settlement mode. Declared explicitly in the engine header, exercised by fixtures 23-28, and never undone by a later dealer blackjack. Under this rule set a doubled hand can never bust (doubling is available only on two-card hard totals of 11 or less, or soft totals where the ace absorbs the draw), so a 'busted double' cannot arise; this was verified by exhaustive enumeration.",
+ "pre_registered_analysis": {
+  "primary_estimand": "EV per original stake, pooled: total net over all box-rounds divided by total number of original stakes, in percentage points",
+  "contrasts": [
+   {
+    "name": "peek",
+    "expression": "H - A",
+    "conditional_on": "hole-card timing, all-exposed settlement, American action map"
+   },
+   {
+    "name": "timing",
+    "expression": "B - H",
+    "conditional_on": "no peek, all-exposed settlement, American action map"
+   },
+   {
+    "name": "settlement",
+    "expression": "E - B",
+    "conditional_on": "ENHC timing, American action map"
+   },
+   {
+    "name": "adaptation_enhc",
+    "expression": "C - B",
+    "conditional_on": "ENHC timing, all-exposed settlement"
+   },
+   {
+    "name": "adaptation_obo",
+    "expression": "D - E",
+    "conditional_on": "ENHC timing, strict OBO settlement"
+   },
+   {
+    "name": "full_matched_policy",
+    "expression": "C - A",
+    "conditional_on": "ENHC timing, all-exposed settlement, each arm using its own matched policy"
+   },
+   {
+    "name": "joint",
+    "expression": "D - C",
+    "conditional_on": "ENHC timing, derived policies on both sides"
+   }
+  ],
+  "crossed_policy_evaluations": [
+   "American action map under all four timing/settlement combinations",
+   "derived ENHC policy under all-exposed and OBO settlement",
+   "derived OBO policy under OBO and all-exposed settlement"
+  ],
+  "minimum_effect_of_interest_pp": 0.02,
+  "precision_target_pp": 0.004,
+  "alpha_familywise": 0.05,
+  "multiplicity_treatment": "Holm-Bonferroni across the seven primary contrasts; both unadjusted and Holm-adjusted intervals are reported",
+  "interval_method": "paired whole-batch bootstrap, 2000 resamples of the K paired batches, recomputing the pooled ratio in each arm and taking the difference; 95% percentile intervals",
+  "stopping_rule": "fixed design. The pilot is used only to confirm throughput and to fix the number of shoes; the main run is executed once with the pre-declared shoe count and is not extended on the basis of interim results. No sequential testing.",
+  "pairing": "fresh independent batches of shuffled shoes, paired across arms: for each batch and each shoe a single six-deck sequence is materialised once and every arm replays that identical sequence from position zero, aligned at the shoe boundary",
+  "first_divergence": "for every adjacent arm pair the engine logs the first round in the paired shoes where the decision sequence or the settlement differs"
+ },
+ "published_values_kept_separate": {
+  "woo_rule_variations_enhc_pp": -0.11,
+  "woo_rule_variations_enhc_doubling_pp": -0.08,
+  "woo_rule_variations_enhc_splitting_pp": -0.03,
+  "woo_australian_obo_vs_bb1_pp": 0.03,
+  "woo_australian_obbo_vs_bb1_pp": -0.02,
+  "woo_australian_enhc_vs_bb1_pp": -0.1,
+  "woo_european_house_edge_pct": 0.62,
+  "project_baseline_report_enhc_pp": -0.171,
+  "note": "These are historical published or previously simulated values and are reported separately from the new simulations. Wizard of Odds values are quoted for eight decks with dealer standing on soft 17, double on any first two cards, double after split, split to four hands, and take proper basic strategy adjustments into account; they are not directly comparable to this six-deck protocol without the matched-policy comparison reported below."
+ },
+ "policy_derivation": {
+  "procedure": "simulation-based policy improvement on the six-deck game itself, using the engine's mode=cellev roll-out instrument",
+  "instrument": "For a candidate decision cell, every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions. The difference of the two outcomes is a paired hand-level observation of the value of the deviation, which is far less noisy than comparing whole-batch EVs.",
+  "candidate_set": "fixed in advance and not tuned: every double, split and close standing decision against a dealer ten or an ace, 46 cells in all, including negative controls that must not change. The reference action for each cell was read from the engine itself (dump_chart.py) rather than copied by hand.",
+  "adoption_rule": "adopt a deviation when the paired t statistic reaches 3.0 and the gain exceeds 0.002 units per decision",
+  "control": "the procedure is run on arm A first. It must adopt nothing, because the American reference chart is optimal under American rules. It adopted nothing, which calibrates the instrument.",
+  "results_so_far": {
+   "arm_A": "no deviation adopted (control passed)",
+   "arm_B (ENHC, all wagers exposed)": "H11v10 -> hit, and P1vA -> hit, adopted",
+   "arm_E (strict OBO)": "no deviation adopted"
+  },
+  "why_not_dynamic_programming": "An infinite-deck dynamic-programming derivation was implemented first (derive_policies.py) and reproduced two published facts: the OBO policy is identical to the American policy, and ENHC differs in exactly one cell, hard 11 against a ten. However, when the derived tables were evaluated in the six-deck simulator they were far worse than the reference chart (arm B: -0.950% against -0.598% per stake), because the dynamic program's recursive split valuation is not reliable in this implementation. The dynamic-programming tables were therefore NOT used as policies; they are retained only as an independent qualitative cross-check of WHICH cells can deviate. The policies actually used in arms C and D come from the measured procedure above.",
+  "two_box_replication": {
+   "arm_B_ENHC_two_boxes": "adopted exactly the same four deviations as at one box: H11v10:H, P1vA:H, P8v10:H, P8vA:H",
+   "arm_E_OBO_two_boxes": "no deviation adopted, as at one box",
+   "interpretation": "the derived policy does not depend on the number of boxes in this ruleset, which is expected because each box's decision value is independent of how many boxes are played apart from a second-order finite-shoe consumption effect"
+  }
+ },
+ "amendments": [
+  {
+   "date": "2026-12-24",
+   "item": "policy derivation",
+   "change": "infinite-deck dynamic programming replaced by measured simulation-based policy improvement. Reason recorded in policy_derivation.why_not_dynamic_programming. The contrast definitions, estimand, precision target, multiplicity treatment and stopping rule are unchanged."
+  },
+  {
+   "date": "2026-12-24",
+   "item": "strict OBO settlement",
+   "change": "the strict-OBO rule was corrected to loss = max(B,1) at box level, following the Wizard of Odds Australian pontoon worked example ('The remaining $30 on the table would push, because the player already lost $10 on the hand that busted'). Any arm E or arm D value computed before this correction is invalid and was discarded. The correction was made before any main run."
+  },
+  {
+   "id": "stage04b_patch_applied_2026_12_24",
+   "what": "The minimal patch was applied to code/b22/b22_engine.cpp, after Stage 04B had been completed on a scratch copy and delivered as a patch file.",
+   "why": "Explicit instruction from the user.",
+   "defects_found_before_applying": [
+    "The legacy flag enhc=1 was parsed but no longer read in the round logic, so enhc=1 silently produced the American peek rule while still printing enhc:1 in its JSON. This would have made the published ENHC row in docs/reports/blackjack_rules.md (-0.171 +/- 0.009) unreproducible and would have hidden the corruption. Fixed by mapping the legacy flag to timing=1, peek=0, settle=0, with an explicit arm/timing/peek/settle taking priority.",
+    "The per-box ledger was computed into the round structure but never printed, and the key ledger= was parsed but never used, so the explicit ledger requirement was not actually delivered by the patch. Fixed by extending the replay printer; default output is unchanged and the extra fields appear only when ledger=1."
+   ],
+   "verification": {
+    "suite": "run_patch_tests.py",
+    "checks_passed": 27,
+    "checks_failed": 0,
+    "backward_compatibility": "engine output is byte-for-byte identical to the engine built from the pinned commit c9ba1a07c91cb6551c2f18a449c390ac56fc93b0 in 15 rule-matrix configurations from code/b22/scripts/rows4.sh and in 15 replay runs",
+    "historical_values_reproduced": {
+     "base_6d_s17_das_ev_pct_per_box": [
+      -0.427649,
+      0.006212
+     ],
+     "published_base": [
+      -0.428,
+      0.006
+     ],
+     "enhc_ev_pct_per_box": [
+      -0.598696,
+      0.006144
+     ],
+     "enhc_difference_pp": -0.171047,
+     "published_enhc_pp": [
+      -0.171,
+      0.009
+     ],
+     "settings": "10,000,000 shoes, seed 24, boxes=2, exactly as code/b22/scripts/rows4.sh"
+    },
+    "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; verified to apply cleanly to the pinned commit in a fresh clone, build, and reproduce the Wizard of Odds example and the legacy enhc=1 behaviour"
+   },
+   "effect_on_stage04b_results": "none; no Stage 04B estimate changes. The 71-check suite still passes and all reported contrasts are computed from the unchanged reference engine s04b_engine.cpp and reference.py."
+  },
+  {
+   "id": "stage04b_core_completed_2026_12_24",
+   "what": "Both remaining items were carried out at the user's request: the three defects reported in the pinned engine were fixed, and the Stage 04B experiment modes were ported into the project core code/b22/b22_engine.cpp.",
+   "why": "Explicit instruction from the user.",
+   "defects_fixed": [
+    "mode=path without out= crashed with a segmentation fault because the result of fopen was never checked. It now prints an error and returns 2.",
+    "An unknown mode silently did nothing and returned 0, while an unknown key was correctly rejected with code 2. An unknown mode is now rejected with code 2 as well.",
+    "Four -Wmisleading-indentation warnings were removed. The engine now compiles under -Wall -Wextra with no warnings at all, against four before."
+   ],
+   "modes_ported": [
+    "paired",
+    "diverge",
+    "cellev",
+    "cutdiag",
+    "batches"
+   ],
+   "backward_compatibility": "Unchanged. Engine output is byte-for-byte identical to the engine built from the pinned commit c9ba1a07c91cb6551c2f18a449c390ac56fc93b0 in 15 rule-matrix configurations from code/b22/scripts/rows4.sh, in 15 replay runs, in two count runs, and in mode=path (1,295,682 bytes).",
+   "ported_mode_equivalence": "Each ported mode produces byte-for-byte the same output as the reference engine s04b_engine.cpp; checked on eight runs covering paired, diverge, cellev, cutdiag and batches.",
+   "end_to_end_reproduction": {
+    "how": "The project core alone ran mode=paired with 2,000,000 shoes, seed 20261226, boxes=1, six decks, das=1, cut=78 and the derived policies, and its output was analysed with the same analyse.py used for the report.",
+    "outcome": "All seven contrasts were reproduced, and every reported point estimate lies inside the 95 percent confidence interval computed from that run.",
+    "values_pp": {
+     "peek": {
+      "core": -0.16807,
+      "se": 0.01047,
+      "report": -0.17353
+     },
+     "timing": {
+      "core": -0.0184,
+      "se": 0.02185,
+      "report": 0.00075
+     },
+     "settlement": {
+      "core": 0.17169,
+      "se": 0.00065,
+      "report": 0.17174
+     },
+     "adaptation_enhc": {
+      "core": 0.07545,
+      "se": 0.00639,
+      "report": 0.0622
+     },
+     "adaptation_obo": {
+      "core": 0.0,
+      "se": 0.0,
+      "report": 0.0
+     },
+     "full_matched_policy": {
+      "core": -0.11102,
+      "se": 0.02077,
+      "report": -0.11058
+     },
+     "joint": {
+      "core": 0.09624,
+      "se": 0.00662,
+      "report": 0.10954
+     }
+    },
+    "tolerance_rule_in_the_test": "4 * sqrt(se_repro^2 + se_report^2); two independent Monte Carlo estimates are compared, so the tolerance must come from the uncertainty of both."
+   },
+   "verification": {
+    "patch_suite": "run_patch_tests.py, 33 checks passed, 0 failed",
+    "stage_suite": "run_tests.py, 71 checks passed, 0 failed",
+    "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; applies to the pinned commit c9ba1a0 in a fresh clone, builds without warnings, reproduces the Wizard of Odds example and runs mode=paired"
+   },
+   "effect_on_stage04b_results": "none; no reported estimate changes. s04b_engine.cpp is retained as the independent reference implementation that the ported modes are compared against."
+  },
+  {
+   "id": "stage04_supplied_verification_run_2026_12_24",
+   "what": "numpy and scipy were installed (numpy 2.4.6, scipy 1.17.1) and the supplied verification package verify_stage04.py / crosscheck.py was executed. The previously declared smallest missing dependency is therefore resolved.",
+   "why": "Explicit instruction from the user.",
+   "scope": "The supplied package verifies the Stage 04 results of the project itself: B15 card-counting comparison, K17 drawdown along the bankroll path, and B22 settlement. It is separate from this Stage 04B study.",
+   "how": "Run in a copy of /tmp/arena-coding-uploads so the original checksums were preserved. Inputs cnt_*.json, card_counting_comparison.csv and kelly_sensitivity.json are as supplied; their SHA-256 digests were asserted by the script itself and additionally checked against data/SHA256SUMS.txt of the project, with all five matching.",
+   "results": {
+    "reproduce_py": "passed",
+    "crosscheck_py": "passed, max absolute error of the refitted standard error between two independent implementations 1.56e-14 against a tolerance of 1e-9",
+    "paired_comparisons": 20,
+    "se_increased_cases": 17,
+    "below_seven_cases": 5,
+    "largest_se_increase_percent": 148.43,
+    "ratio_refitted_range": [
+     5.2628923122841424,
+     12.65451206188411
+    ]
+   },
+   "run_on_the_modified_core": {
+    "why": "to confirm that the patch, the three defect fixes and the ported modes did not disturb the Stage 04 results of the project",
+    "outcome": "Both engines pass, and B15_check.csv, K17_check.csv, K17_pairs.csv, settlement_tests.json and the 51.7 MB path.bin are byte-for-byte identical between the pinned engine and the current code/b22/b22_engine.cpp."
+   },
+   "verification": {
+    "patch_suite": "run_patch_tests.py, 36 checks passed, 0 failed, including new section P14"
+   },
+   "effect_on_stage04b_results": "none; no reported Stage 04B estimate changes."
+  },
+  {
+   "id": "research_tails_closed_and_assistant_built_2026_12_24",
+   "what": "The two tails left open by the previous amendment were closed, and a playing assistant was built on the verified basis.",
+   "why": "The user asked to continue the work and bring the project to a state in which an assistant guarantees winning. That cannot be done and was stated plainly, grounded in this project's own measurements. The user then chose to close the research tails first and build the assistant on the verified basis.",
+   "impossibility_of_a_guaranteed_win": {
+    "flat_basic_strategy_ev_per_original_stake_pct": -0.428,
+    "variance_per_box": 1.332,
+    "probability_ahead_after": {
+     "1000_hands": 0.4533,
+     "10000_hands": 0.3554,
+     "100000_hands": 0.1205
+    },
+    "best_measured_ramp": "Wong Halves, back-count 0/1-12, SCORE 30.31",
+    "probability_behind_after_10000_rounds_under_that_ramp": 0.291,
+    "k17_drawdown_above_20pct_blocks": "471 of 500 under a full Kelly fraction, median drawdown 0.38957",
+    "statement": "No decision rule turns a negative expectation into a guaranteed profit. The assistant guarantees the quality of every decision and reports the true risk; it does not guarantee a winning session, and it never claims to."
+   },
+   "precision_target_closed": {
+    "declared_target_pp": 0.004,
+    "previously_short": "full_matched_policy at one box (0.00403); timing (0.00574) and full_matched_policy (0.00564) at two boxes",
+    "design": "48,000,000 shoes per box, six arms, 200 paired batches, new independent seeds 20261227 and 20261229, run by the project core in mode=paired",
+    "result": "14 of 14 contrasts meet the declared target",
+    "se_after": {
+     "prec_b1.peek": 0.001551,
+     "prec_b1.timing": 0.003368,
+     "prec_b1.settlement": 9.5e-05,
+     "prec_b1.adaptation_enhc": 0.000864,
+     "prec_b1.adaptation_obo": 0.0,
+     "prec_b1.full_matched_policy": 0.003239,
+     "prec_b1.joint": 0.000865,
+     "prec_b2.peek": 0.001687,
+     "prec_b2.timing": 0.003431,
+     "prec_b2.settlement": 8.8e-05,
+     "prec_b2.adaptation_enhc": 0.001152,
+     "prec_b2.adaptation_obo": 0.0,
+     "prec_b2.full_matched_policy": 0.00335,
+     "prec_b2.joint": 0.001144
+    },
+    "stability": "every point estimate stayed within the confidence band of the previous extended run, and every shift is smaller than one standard error of that run",
+    "timing_reinforced": "timing remains indistinguishable from zero in both runs, -0.00107 (Holm p 1.000) at one box and -0.00343 (Holm p 0.646) at two boxes; five independent estimates of this effect now exist and all agree with zero",
+    "box_discrepancy_resolved": "full_matched_policy at two boxes is -0.11047 se 0.00335, now agreeing with -0.11140 at one box and inside the published Wizard of Odds value of -0.11"
+   },
+   "portability_checked": {
+    "why": "the supplied Stage 04 verification package states that checking whether its conclusions carry over to new data requires an independent generation of shoes",
+    "how": "the project core in mode=count generated 10,000,000 shoes in 40 fresh batches for each of the five archived B15 scenarios with seeds 77000 to 77400, and the estimator was imported directly from the supplied verify_stage04.py so that only the data differ",
+    "comparisons": 20,
+    "positive_differences": 20,
+    "above_seven_errors": 13,
+    "above_seven_errors_in_archive": 5,
+    "ratio_refitted_range": [
+     5.3823,
+     13.2421
     ],
-    "crossed_policy_evaluations": [
-      "American action map under all four timing/settlement combinations",
-      "derived ENHC policy under all-exposed and OBO settlement",
-      "derived OBO policy under OBO and all-exposed settlement"
+    "ratio_refitted_range_in_archive": [
+     5.26,
+     12.65
     ],
-    "minimum_effect_of_interest_pp": 0.02,
-    "precision_target_pp": 0.004,
-    "alpha_familywise": 0.05,
-    "multiplicity_treatment": "Holm-Bonferroni across the seven primary contrasts; both unadjusted and Holm-adjusted intervals are reported",
-    "interval_method": "paired whole-batch bootstrap, 2000 resamples of the K paired batches, recomputing the pooled ratio in each arm and taking the difference; 95% percentile intervals",
-    "stopping_rule": "fixed design. The pilot is used only to confirm throughput and to fix the number of shoes; the main run is executed once with the pre-declared shoe count and is not extended on the basis of interim results. No sequential testing.",
-    "pairing": "fresh independent batches of shuffled shoes, paired across arms: for each batch and each shoe a single six-deck sequence is materialised once and every arm replays that identical sequence from position zero, aligned at the shoe boundary",
-    "first_divergence": "for every adjacent arm pair the engine logs the first round in the paired shoes where the decision sequence or the settlement differs"
-  },
-  "published_values_kept_separate": {
-    "woo_rule_variations_enhc_pp": -0.11,
-    "woo_rule_variations_enhc_doubling_pp": -0.08,
-    "woo_rule_variations_enhc_splitting_pp": -0.03,
-    "woo_australian_obo_vs_bb1_pp": 0.03,
-    "woo_australian_obbo_vs_bb1_pp": -0.02,
-    "woo_australian_enhc_vs_bb1_pp": -0.1,
-    "woo_european_house_edge_pct": 0.62,
-    "project_baseline_report_enhc_pp": -0.171,
-    "note": "These are historical published or previously simulated values and are reported separately from the new simulations. Wizard of Odds values are quoted for eight decks with dealer standing on soft 17, double on any first two cards, double after split, split to four hands, and take proper basic strategy adjustments into account; they are not directly comparable to this six-deck protocol without the matched-policy comparison reported below."
-  },
-  "policy_derivation": {
-    "procedure": "simulation-based policy improvement on the six-deck game itself, using the engine's mode=cellev roll-out instrument",
-    "instrument": "For a candidate decision cell, every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions. The difference of the two outcomes is a paired hand-level observation of the value of the deviation, which is far less noisy than comparing whole-batch EVs.",
-    "candidate_set": "fixed in advance and not tuned: every double, split and close standing decision against a dealer ten or an ace, 46 cells in all, including negative controls that must not change. The reference action for each cell was read from the engine itself (dump_chart.py) rather than copied by hand.",
-    "adoption_rule": "adopt a deviation when the paired t statistic reaches 3.0 and the gain exceeds 0.002 units per decision",
-    "control": "the procedure is run on arm A first. It must adopt nothing, because the American reference chart is optimal under American rules. It adopted nothing, which calibrates the instrument.",
-    "results_so_far": {
-      "arm_A": "no deviation adopted (control passed)",
-      "arm_B (ENHC, all wagers exposed)": "H11v10 -> hit, and P1vA -> hit, adopted",
-      "arm_E (strict OBO)": "no deviation adopted"
-    },
-    "why_not_dynamic_programming": "An infinite-deck dynamic-programming derivation was implemented first (derive_policies.py) and reproduced two published facts: the OBO policy is identical to the American policy, and ENHC differs in exactly one cell, hard 11 against a ten. However, when the derived tables were evaluated in the six-deck simulator they were far worse than the reference chart (arm B: -0.950% against -0.598% per stake), because the dynamic program's recursive split valuation is not reliable in this implementation. The dynamic-programming tables were therefore NOT used as policies; they are retained only as an independent qualitative cross-check of WHICH cells can deviate. The policies actually used in arms C and D come from the measured procedure above.",
-    "two_box_replication": {
-      "arm_B_ENHC_two_boxes": "adopted exactly the same four deviations as at one box: H11v10:H, P1vA:H, P8v10:H, P8vA:H",
-      "arm_E_OBO_two_boxes": "no deviation adopted, as at one box",
-      "interpretation": "the derived policy does not depend on the number of boxes in this ruleset, which is expected because each box's decision value is independent of how many boxes are played apart from a second-order finite-shoe consumption effect"
-    }
-  },
-  "amendments": [
-    {
-      "date": "2026-12-24",
-      "item": "policy derivation",
-      "change": "infinite-deck dynamic programming replaced by measured simulation-based policy improvement. Reason recorded in policy_derivation.why_not_dynamic_programming. The contrast definitions, estimand, precision target, multiplicity treatment and stopping rule are unchanged."
-    },
-    {
-      "date": "2026-12-24",
-      "item": "strict OBO settlement",
-      "change": "the strict-OBO rule was corrected to loss = max(B,1) at box level, following the Wizard of Odds Australian pontoon worked example ('The remaining $30 on the table would push, because the player already lost $10 on the hand that busted'). Any arm E or arm D value computed before this correction is invalid and was discarded. The correction was made before any main run."
-    },
-    {
-      "id": "stage04b_patch_applied_2026_12_24",
-      "what": "The minimal patch was applied to code/b22/b22_engine.cpp, after Stage 04B had been completed on a scratch copy and delivered as a patch file.",
-      "why": "Explicit instruction from the user.",
-      "defects_found_before_applying": [
-        "The legacy flag enhc=1 was parsed but no longer read in the round logic, so enhc=1 silently produced the American peek rule while still printing enhc:1 in its JSON. This would have made the published ENHC row in docs/reports/blackjack_rules.md (-0.171 +/- 0.009) unreproducible and would have hidden the corruption. Fixed by mapping the legacy flag to timing=1, peek=0, settle=0, with an explicit arm/timing/peek/settle taking priority.",
-        "The per-box ledger was computed into the round structure but never printed, and the key ledger= was parsed but never used, so the explicit ledger requirement was not actually delivered by the patch. Fixed by extending the replay printer; default output is unchanged and the extra fields appear only when ledger=1."
-      ],
-      "verification": {
-        "suite": "run_patch_tests.py",
-        "checks_passed": 27,
-        "checks_failed": 0,
-        "backward_compatibility": "engine output is byte-for-byte identical to the engine built from the pinned commit c9ba1a07c91cb6551c2f18a449c390ac56fc93b0 in 15 rule-matrix configurations from code/b22/scripts/rows4.sh and in 15 replay runs",
-        "historical_values_reproduced": {
-          "base_6d_s17_das_ev_pct_per_box": [
-            -0.427649,
-            0.006212
-          ],
-          "published_base": [
-            -0.428,
-            0.006
-          ],
-          "enhc_ev_pct_per_box": [
-            -0.598696,
-            0.006144
-          ],
-          "enhc_difference_pp": -0.171047,
-          "published_enhc_pp": [
-            -0.171,
-            0.009
-          ],
-          "settings": "10,000,000 shoes, seed 24, boxes=2, exactly as code/b22/scripts/rows4.sh"
-        },
-        "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; verified to apply cleanly to the pinned commit in a fresh clone, build, and reproduce the Wizard of Odds example and the legacy enhc=1 behaviour"
-      },
-      "effect_on_stage04b_results": "none; no Stage 04B estimate changes. The 71-check suite still passes and all reported contrasts are computed from the unchanged reference engine s04b_engine.cpp and reference.py."
-    },
-    {
-      "id": "stage04b_core_completed_2026_12_24",
-      "what": "Both remaining items were carried out at the user's request: the three defects reported in the pinned engine were fixed, and the Stage 04B experiment modes were ported into the project core code/b22/b22_engine.cpp.",
-      "why": "Explicit instruction from the user.",
-      "defects_fixed": [
-        "mode=path without out= crashed with a segmentation fault because the result of fopen was never checked. It now prints an error and returns 2.",
-        "An unknown mode silently did nothing and returned 0, while an unknown key was correctly rejected with code 2. An unknown mode is now rejected with code 2 as well.",
-        "Four -Wmisleading-indentation warnings were removed. The engine now compiles under -Wall -Wextra with no warnings at all, against four before."
-      ],
-      "modes_ported": [
-        "paired",
-        "diverge",
-        "cellev",
-        "cutdiag",
-        "batches"
-      ],
-      "backward_compatibility": "Unchanged. Engine output is byte-for-byte identical to the engine built from the pinned commit c9ba1a07c91cb6551c2f18a449c390ac56fc93b0 in 15 rule-matrix configurations from code/b22/scripts/rows4.sh, in 15 replay runs, in two count runs, and in mode=path (1,295,682 bytes).",
-      "ported_mode_equivalence": "Each ported mode produces byte-for-byte the same output as the reference engine s04b_engine.cpp; checked on eight runs covering paired, diverge, cellev, cutdiag and batches.",
-      "end_to_end_reproduction": {
-        "how": "The project core alone ran mode=paired with 2,000,000 shoes, seed 20261226, boxes=1, six decks, das=1, cut=78 and the derived policies, and its output was analysed with the same analyse.py used for the report.",
-        "outcome": "All seven contrasts were reproduced, and every reported point estimate lies inside the 95 percent confidence interval computed from that run.",
-        "values_pp": {
-          "peek": {
-            "core": -0.16807,
-            "se": 0.01047,
-            "report": -0.17353
-          },
-          "timing": {
-            "core": -0.0184,
-            "se": 0.02185,
-            "report": 0.00075
-          },
-          "settlement": {
-            "core": 0.17169,
-            "se": 0.00065,
-            "report": 0.17174
-          },
-          "adaptation_enhc": {
-            "core": 0.07545,
-            "se": 0.00639,
-            "report": 0.0622
-          },
-          "adaptation_obo": {
-            "core": 0.0,
-            "se": 0.0,
-            "report": 0.0
-          },
-          "full_matched_policy": {
-            "core": -0.11102,
-            "se": 0.02077,
-            "report": -0.11058
-          },
-          "joint": {
-            "core": 0.09624,
-            "se": 0.00662,
-            "report": 0.10954
-          }
-        },
-        "tolerance_rule_in_the_test": "4 * sqrt(se_repro^2 + se_report^2); two independent Monte Carlo estimates are compared, so the tolerance must come from the uncertainty of both."
-      },
-      "verification": {
-        "patch_suite": "run_patch_tests.py, 33 checks passed, 0 failed",
-        "stage_suite": "run_tests.py, 71 checks passed, 0 failed",
-        "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; applies to the pinned commit c9ba1a0 in a fresh clone, builds without warnings, reproduces the Wizard of Odds example and runs mode=paired"
-      },
-      "effect_on_stage04b_results": "none; no reported estimate changes. s04b_engine.cpp is retained as the independent reference implementation that the ported modes are compared against."
-    },
-    {
-      "id": "stage04_supplied_verification_run_2026_12_24",
-      "what": "numpy and scipy were installed (numpy 2.4.6, scipy 1.17.1) and the supplied verification package verify_stage04.py / crosscheck.py was executed. The previously declared smallest missing dependency is therefore resolved.",
-      "why": "Explicit instruction from the user.",
-      "scope": "The supplied package verifies the Stage 04 results of the project itself: B15 card-counting comparison, K17 drawdown along the bankroll path, and B22 settlement. It is separate from this Stage 04B study.",
-      "how": "Run in a copy of /tmp/arena-coding-uploads so the original checksums were preserved. Inputs cnt_*.json, card_counting_comparison.csv and kelly_sensitivity.json are as supplied; their SHA-256 digests were asserted by the script itself and additionally checked against data/SHA256SUMS.txt of the project, with all five matching.",
-      "results": {
-        "reproduce_py": "passed",
-        "crosscheck_py": "passed, max absolute error of the refitted standard error between two independent implementations 1.56e-14 against a tolerance of 1e-9",
-        "paired_comparisons": 20,
-        "se_increased_cases": 17,
-        "below_seven_cases": 5,
-        "largest_se_increase_percent": 148.43,
-        "ratio_refitted_range": [
-          5.2628923122841424,
-          12.65451206188411
-        ]
-      },
-      "run_on_the_modified_core": {
-        "why": "to confirm that the patch, the three defect fixes and the ported modes did not disturb the Stage 04 results of the project",
-        "outcome": "Both engines pass, and B15_check.csv, K17_check.csv, K17_pairs.csv, settlement_tests.json and the 51.7 MB path.bin are byte-for-byte identical between the pinned engine and the current code/b22/b22_engine.cpp."
-      },
-      "verification": {
-        "patch_suite": "run_patch_tests.py, 36 checks passed, 0 failed, including new section P14"
-      },
-      "effect_on_stage04b_results": "none; no reported Stage 04B estimate changes."
-    }
-  ]
+    "agreement_with_archive": "all 20 regenerated SCORE values agree with the archived ones within two standard errors, max |z| 1.46, mean -0.37",
+    "conclusion": "the B15 conclusion carries over to independently generated shoes",
+    "underpowered_pilot_recorded_and_not_used": "a 200,000-shoe pilot gave ratios from -0.23 to 2.34 and had no power; it is evidence neither for nor against and is not cited in the report"
+   },
+   "assistant": {
+    "location": "assistant/bjassist.py, assistant/test_assistant.py, assistant/README_RU.md",
+    "what_is_guaranteed": "the recommended action is exactly the action the project engine takes in the same state, and the legal-action fallbacks are the engine's own",
+    "how_verified": "assistant/test_assistant.py compares the advisor with reference.py and with the C++ engine over 24 rule sets and several contexts: 41,280 first decisions, 7,162 decisions after a hit, 591 states against the C++ engine directly, 378 cells against the effective actions dumped from the engine, and the counting tags against the TAG2 table parsed from the engine source",
+    "mismatches": 0,
+    "checks_passed": 13,
+    "checks_failed": 0,
+    "not_derived_from_measurement": "the default betting ramp in bet_units is set by hand and is documented as illustrative; it is not offered as a recommendation"
+   },
+   "artifacts_added": [
+    "data/paired_prec_b1.json",
+    "data/paired_prec_b1_batches.csv",
+    "data/paired_prec_b2.json",
+    "data/paired_prec_b2_batches.csv",
+    "data/analysis_prec.json",
+    "data/portability_check.json",
+    "data/portability_vs_archive.json",
+    "assistant/bjassist.py",
+    "assistant/test_assistant.py",
+    "assistant/README_RU.md"
+   ]
+  }
+ ]
 }

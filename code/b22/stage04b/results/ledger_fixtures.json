@@ -1,0 +1,1850 @@
+[
+  {
+    "label": "positive peek T",
+    "arm": "A",
+    "boxes": 1,
+    "stream": "5T6A",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "5T6A",
+      "events": [],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "positive peek A",
+    "arm": "A",
+    "boxes": 1,
+    "stream": "8A8T",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8A8T",
+      "events": [],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "negative peek T",
+    "arm": "A",
+    "boxes": 1,
+    "stream": "5T69T",
+    "expected": [
+      2
+    ],
+    "observed": {
+      "cards": "5T69T",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 2,
+          "lost": 0,
+          "profit_2": 4,
+          "net_2": 4
+        }
+      ]
+    }
+  },
+  {
+    "label": "negative peek A",
+    "arm": "A",
+    "boxes": 1,
+    "stream": "9A773",
+    "expected": [
+      1
+    ],
+    "observed": {
+      "cards": "9A773",
+      "events": [
+        [
+          16,
+          0,
+          1,
+          0,
+          "H"
+        ],
+        [
+          19,
+          0,
+          1,
+          0,
+          "S"
+        ]
+      ],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 2,
+          "net_2": 2
+        }
+      ]
+    }
+  },
+  {
+    "label": "hidden blackjack",
+    "arm": "H",
+    "boxes": 1,
+    "stream": "5T6A5",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "5T6A5",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "double",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "5T65A",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "5T65A",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "double",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "5T65A",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "5T65A",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "double",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "5T65A",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "5T65A",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "double upcard T adapted",
+    "arm": "C",
+    "boxes": 1,
+    "stream": "5T6TA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "5T6TA",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "H"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "double upcard T adapted",
+    "arm": "D",
+    "boxes": 1,
+    "stream": "5T6TA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "5T6TA",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "natural tie",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "ATTA",
+    "expected": [
+      0
+    ],
+    "observed": {
+      "cards": "ATTA",
+      "events": [],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 0,
+          "net_2": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "natural tie",
+    "arm": "D",
+    "boxes": 1,
+    "stream": "ATTA",
+    "expected": [
+      0
+    ],
+    "observed": {
+      "cards": "ATTA",
+      "events": [],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 0,
+          "net_2": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "natural paid",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "ATTT",
+    "expected": [
+      1.5
+    ],
+    "observed": {
+      "cards": "ATTT",
+      "events": [],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 3,
+          "net_2": 3
+        }
+      ]
+    }
+  },
+  {
+    "label": "split 21",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "ATATTA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "ATATTA",
+      "events": [
+        [
+          12,
+          1,
+          10,
+          0,
+          "P"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "split 21",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "ATATTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "ATATTA",
+      "events": [
+        [
+          12,
+          1,
+          10,
+          0,
+          "P"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "split 21",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "ATATTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "ATATTA",
+      "events": [
+        [
+          12,
+          1,
+          10,
+          0,
+          "P"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "split 21 even money",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "ATATT9",
+    "expected": [
+      2
+    ],
+    "observed": {
+      "cards": "ATATT9",
+      "events": [
+        [
+          12,
+          1,
+          10,
+          0,
+          "P"
+        ]
+      ],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 2,
+          "lost": 0,
+          "profit_2": 4,
+          "net_2": 4
+        }
+      ]
+    }
+  },
+  {
+    "label": "split aces one card",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "ATAATA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "ATAATA",
+      "events": [
+        [
+          12,
+          1,
+          10,
+          0,
+          "P"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "resplit",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "8T88TTTA",
+    "expected": [
+      -3
+    ],
+    "observed": {
+      "cards": "8T88TTTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 2,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 3,
+          "profit_2": 0,
+          "net_2": -6
+        }
+      ]
+    }
+  },
+  {
+    "label": "resplit",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "8T88TTTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T88TTTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 2,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 2,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "resplit",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "8T88TTTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T88TTTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 2,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 2,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "four hand cap",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "8T8888TTTTA",
+    "expected": [
+      -4
+    ],
+    "observed": {
+      "cards": "8T8888TTTTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 3,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 0,
+          "lost": 4,
+          "profit_2": 0,
+          "net_2": -8
+        }
+      ]
+    }
+  },
+  {
+    "label": "four hand cap",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "8T8888TTTTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T8888TTTTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 3,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 3,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "four hand cap",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "8T8888TTTTA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "8T8888TTTTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "P"
+        ],
+        [
+          16,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 3,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 2,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "one bust",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "8T85TTA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "8T85TTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "one bust",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "8T85TTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T85TTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "one bust",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "8T85TTA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "8T85TTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "two bust",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "8T85T5TA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "8T85T5TA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 2,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "two bust",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "8T85T5TA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T85T5TA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 2,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "two bust",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "8T85T5TA",
+    "expected": [
+      -2
+    ],
+    "observed": {
+      "cards": "8T85T5TA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 2,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "double after split",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "8T83TTA",
+    "expected": [
+      -3
+    ],
+    "observed": {
+      "cards": "8T83TTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          11,
+          0,
+          10,
+          1,
+          "D"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 0,
+          "lost": 3,
+          "profit_2": 0,
+          "net_2": -6
+        }
+      ]
+    }
+  },
+  {
+    "label": "double after split",
+    "arm": "E",
+    "boxes": 1,
+    "stream": "8T83TTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T83TTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          11,
+          0,
+          10,
+          1,
+          "D"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 2,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "double after split",
+    "arm": "F",
+    "boxes": 1,
+    "stream": "8T83TTA",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8T83TTA",
+      "events": [
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          11,
+          0,
+          10,
+          1,
+          "D"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 2,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "two boxes double and split",
+    "arm": "B",
+    "boxes": 2,
+    "stream": "58T6855TTA",
+    "expected": [
+      -2,
+      -2
+    ],
+    "observed": {
+      "cards": "58T6855TTA",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ],
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        },
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "two boxes double and split",
+    "arm": "E",
+    "boxes": 2,
+    "stream": "58T6855TTA",
+    "expected": [
+      -1,
+      -1
+    ],
+    "observed": {
+      "cards": "58T6855TTA",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ],
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        },
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "two boxes double and split",
+    "arm": "F",
+    "boxes": 2,
+    "stream": "58T6855TTA",
+    "expected": [
+      -1,
+      -2
+    ],
+    "observed": {
+      "cards": "58T6855TTA",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ],
+        [
+          16,
+          0,
+          10,
+          0,
+          "P"
+        ],
+        [
+          13,
+          0,
+          10,
+          1,
+          "H"
+        ],
+        [
+          18,
+          0,
+          10,
+          1,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        },
+        {
+          "initial": 1,
+          "split": 1,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "two boxes natural and double",
+    "arm": "B",
+    "boxes": 2,
+    "stream": "A5TT65A",
+    "expected": [
+      0,
+      -2
+    ],
+    "observed": {
+      "cards": "A5TT65A",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 0,
+          "net_2": 0
+        },
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 0,
+          "lost": 2,
+          "profit_2": 0,
+          "net_2": -4
+        }
+      ]
+    }
+  },
+  {
+    "label": "two boxes natural and double",
+    "arm": "E",
+    "boxes": 2,
+    "stream": "A5TT65A",
+    "expected": [
+      0,
+      -1
+    ],
+    "observed": {
+      "cards": "A5TT65A",
+      "events": [
+        [
+          11,
+          0,
+          10,
+          0,
+          "D"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 0,
+          "net_2": 0
+        },
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 1,
+          "bust": 0,
+          "returned": 1,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "soft 17 dealer",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "TAA6",
+    "expected": [
+      1.5
+    ],
+    "observed": {
+      "cards": "TAA6",
+      "events": [],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 3,
+          "net_2": 3
+        }
+      ]
+    }
+  },
+  {
+    "label": "stand on soft 17",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "TA86",
+    "expected": [
+      1
+    ],
+    "observed": {
+      "cards": "TA86",
+      "events": [
+        [
+          18,
+          0,
+          1,
+          0,
+          "S"
+        ]
+      ],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 1,
+          "lost": 0,
+          "profit_2": 2,
+          "net_2": 2
+        }
+      ]
+    }
+  },
+  {
+    "label": "hit instead of split",
+    "arm": "C",
+    "boxes": 1,
+    "stream": "8A82T",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "8A82T",
+      "events": [
+        [
+          16,
+          0,
+          1,
+          0,
+          "H"
+        ],
+        [
+          18,
+          0,
+          1,
+          0,
+          "S"
+        ]
+      ],
+      "bj": 1,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 0,
+          "returned": 0,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  },
+  {
+    "label": "dealer skipped after bust",
+    "arm": "B",
+    "boxes": 1,
+    "stream": "T76T5",
+    "expected": [
+      -1
+    ],
+    "observed": {
+      "cards": "T76T5",
+      "events": [
+        [
+          16,
+          0,
+          7,
+          0,
+          "H"
+        ]
+      ],
+      "bj": 0,
+      "ledger": [
+        {
+          "initial": 1,
+          "split": 0,
+          "doubles": 0,
+          "bust": 1,
+          "returned": 0,
+          "lost": 1,
+          "profit_2": 0,
+          "net_2": -2
+        }
+      ]
+    }
+  }
+]

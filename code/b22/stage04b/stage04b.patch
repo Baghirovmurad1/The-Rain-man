@@ -1,0 +1,52 @@
+--- a/code/b22/b22_engine.cpp
++++ b/code/b22/b22_engine.cpp
+@@ -73,7 +73,21 @@
+ 
+ struct Ev{int up,val;char soft,act;bool split;};
+-struct Round{double net[2];int cat[2];/*0 hit/stand/surrender 1 double 2 split*/bool dbj;vector<int>cards;vector<Ev>ev;int doubles=0,splits=0;bool sur[2];};
++// Stage 04B: parallel settlements for S17, no surrender, 3:2.
++struct Ledger {
++ int initial=1, split=0, doubles=0, bust=0, returned=0, lost=0, profit2=0;
++ int posted() const {return initial+split+doubles;}
++ int net2() const {return profit2-2*lost;}
++ Ledger settle(bool dbj,int rule) const {
++  Ledger x=*this;
++  if(dbj && lost && rule){ // natural pushes have lost=0
++   x.lost=rule==1?1:bust+(bust<posted()); // strict OBO or BB+1
++   x.returned=posted()-x.lost;
++  }
++  return x;
++ }
++};
++struct Round{Ledger ledger[2];double net[2];int cat[2];/*0 hit/stand/surrender 1 double 2 split*/bool dbj;vector<int>cards;vector<Ev>ev;int doubles=0,splits=0;bool sur[2];};
+ 
+-struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
++struct Table{bool blind=false,stage04b=false;Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
+  int up=0,hole=0;
+  int draw(){int k=sh.draw();if(log)R->cards.push_back(k);return k;}
+@@ -111,5 +125,5 @@
+   bool dbj=!c.enhc&&d.val()==21;r.cat[0]=r.cat[1]=0;bool live=false;bool nat[2]={0,0};
+   for(int b=0;b<B;b++)nat[b]=hs[b][0].val()==21;
+-  if(!dbj)for(int b=0;b<B;b++)if(!nat[b])play(hs[b],0,b,true);
++  if(!dbj||blind)for(int b=0;b<B;b++)if(!nat[b])play(hs[b],0,b,true);
+   for(int b=0;b<B;b++)for(auto&h:hs[b])if(!h.sur&&h.val()<=21&&!(nat[b]))live=true;
+   if(c.enhc){d.add(draw());dbj=d.val()==21;}
+@@ -120,5 +134,17 @@
+    else for(auto&h:hs[b]){double w=h.dbl?2:1;int v=h.val();
+     if(h.sur)u-=0.5;else if(v>21)u-=w;else if(dbj)u-=w;else if(dv>21||v>dv)u+=w;else if(v<dv)u-=w;}
+-   r.net[b]=u;}
++   r.net[b]=u;
++   if(stage04b){
++    Ledger x; x.split=(int)hs[b].size()-1;
++    for(auto &h:hs[b]){
++     int w=1+h.dbl,v=h.val();x.doubles+=h.dbl;
++     if(v>21)x.bust+=w;
++     if(nat[b]){x.returned=1;x.profit2=dbj?0:3;}
++     else if(dbj||v>21||(dv<=21&&v<dv))x.lost+=w;
++     else {x.returned+=w;if(v!=dv)x.profit2+=2*w;}
++    }
++    if(x.net2()!=2*u||x.posted()!=x.lost+x.returned)abort();
++    r.ledger[b]=x;
++   }}
+  }};
+ 

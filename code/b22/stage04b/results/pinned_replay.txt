@@ -1,0 +1,5 @@
+PASS peek 5T6A [-1]
+PASS double 5T65A [-2]
+PASS split 8T8TTA [-2]
+PASS natural_tie ATTA [0]
+PASS split_bust 8T85TTA [-2]

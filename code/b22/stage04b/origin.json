@@ -1,0 +1,18 @@
+{
+  "as_of":"2026-12-24",
+  "repo":"Baghirovmurad1/The-Rain-man",
+  "commit":"c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
+  "github_blob_ids":{
+    "code/b22/b22_engine.cpp":"6b628c4765b1a08148677be5a64f66168c73d1df",
+    "code/b22/b22_reproduction.py":"8a5ffd76cf9ca5f32495fef1d7757b371299755a",
+    "code/experiments/blackjack_matrix.py":"8becb18da738c2b0fb25a295a12629a5131c7b6c",
+    "docs/reports/blackjack_rules.md":"273087d96027267b710708f0f7cc195b823aa3a4",
+    "results/b22_raw/rows4.jsonl":"fa7d861b4f8b662f1e712eb39dc34797d2d7bad4"
+  },
+  "uploaded_sha256":{
+    "Stage_04_Replication_B15_K17.zip":"c802142e283da2b3a1cb8ab12e03e1ff622066baecd3293fdd34177a72790d3e",
+    "Stage_04B_ENHC_Prompt.md":"56f54b82f74061f9305bfcf04aafaba9c6478ff71bd88408dd9729358c0878e4"
+  },
+  "included_archive_members":["LICENSE","settlement_tests.json"],
+  "runtime":{"python":"3.12.16","numpy":"2.3.5","g++":"14.2.0","git":"2.56.1","OS":"Linux","threads":8}
+}

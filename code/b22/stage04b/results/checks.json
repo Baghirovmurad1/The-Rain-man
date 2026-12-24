@@ -1,0 +1,8 @@
+{
+  "manual_ledgers": 42,
+  "suffix_permutations": 4554,
+  "hidden_replays": 3800,
+  "random_replays": 18000,
+  "cpp_python_replays": 30950,
+  "mismatches": 0
+}

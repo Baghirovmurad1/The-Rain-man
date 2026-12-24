@@ -1,0 +1,793 @@
+{
+  "seed": 41042001,
+  "boxes": 1,
+  "indexing": "zero based: batch, shoe, round, positions, event. left minus right",
+  "pairs": [
+    {
+      "pair": "H-A",
+      "batch": 0,
+      "shoe": 0,
+      "round": 15,
+      "positions": [
+        81,
+        81
+      ],
+      "deck": "2636323434T54495T59225T4867TTAA22TT354A4799T33T27TT8772TT8TA5TTTT89A369TA2746TTA8TATTT479T427TTTT927TTTA9548TTTTT72A3T79523T8TT83T3T68956662536TA482T5TTTT6737A472TTT968T93A5T8TATT78TT299TAA9T88TT45328785TA5595TTTA357T4ATTT54775T882T94A6379TATT368T4T66T58T6T8TT46374A76T859T5T982T4T9A6TT2T69322T5364923T34T776A64T",
+      "reason": "decision",
+      "event": 0,
+      "left": {
+        "cards": "TATT",
+        "events": [
+          [
+            20,
+            0,
+            1,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      },
+      "right": {
+        "cards": "TATT",
+        "events": [],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      }
+    },
+    {
+      "pair": "B-H",
+      "batch": 0,
+      "shoe": 0,
+      "round": 0,
+      "positions": [
+        0,
+        0
+      ],
+      "deck": "2636323434T54495T59225T4867TTAA22TT354A4799T33T27TT8772TT8TA5TTTT89A369TA2746TTA8TATTT479T427TTTT927TTTA9548TTTTT72A3T79523T8TT83T3T68956662536TA482T5TTTT6737A472TTT968T93A5T8TATT78TT299TAA9T88TT45328785TA5595TTTA357T4ATTT54775T882T94A6379TATT368T4T66T58T6T8TT46374A76T859T5T982T4T9A6TT2T69322T5364923T34T776A64T",
+      "reason": "decision",
+      "event": 1,
+      "left": {
+        "cards": "263632343",
+        "events": [
+          [
+            5,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            11,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            14,
+            0,
+            6,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      },
+      "right": {
+        "cards": "263632343",
+        "events": [
+          [
+            5,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            8,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            10,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            13,
+            0,
+            6,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      }
+    },
+    {
+      "pair": "E-B",
+      "batch": 0,
+      "shoe": 5,
+      "round": 27,
+      "positions": [
+        158,
+        158
+      ],
+      "deck": "69862AA947TT7428T3A32T743T5344524T643A96T762TT53T32T45TT2994A8T66AT6A8TTT4T8T84A27T25376734TTT32TT8T6TTT6T73TT5T72962TTT2A9T65T8AT876T957AA79ATTTT9T933TT48A998T39A3T4357T3T8T65245685TT49TT2T4TT8T6T575TT5TT5T75T7AT62TTA8T37T3AT479T36T8T9684T8AA879632TTT558T87T72A7T6245A3388A4T2598TT2TT9957293T9669T44TT5TA2TT5274",
+      "reason": "settlement",
+      "event": null,
+      "left": {
+        "cards": "8T39A",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "D"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 1,
+            "bust": 0,
+            "returned": 1,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      },
+      "right": {
+        "cards": "8T39A",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "D"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 1,
+            "bust": 0,
+            "returned": 0,
+            "lost": 2,
+            "profit_2": 0,
+            "net_2": -4
+          }
+        ]
+      }
+    },
+    {
+      "pair": "C-B",
+      "batch": 0,
+      "shoe": 1,
+      "round": 10,
+      "positions": [
+        55,
+        55
+      ],
+      "deck": "84ATTT79T8728A5298TT6T3933224T8T34287A6565T85TT2TAT94T95T6777T3A729478646T2AT6453AT625TT5T5T87829349TT78259T7249893T8T8AATA453T268TA37T865T5542T7TT365T86TT72TTTT4898TT953TT53T49734A2T72T7A2T7T5T39T723TT58A244T63T4TT88TTT799T24TTTTT59T84ATA6962TT9A4T66973T47T59T6T3AATT26T379T846TT6AA653T3TTA64A3T9T6TT5ATT5T7342T",
+      "reason": "decision",
+      "event": 0,
+      "left": {
+        "cards": "5T677",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "H"
+          ],
+          [
+            18,
+            0,
+            10,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 1,
+            "lost": 0,
+            "profit_2": 2,
+            "net_2": 2
+          }
+        ]
+      },
+      "right": {
+        "cards": "5T677",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "D"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 1,
+            "bust": 0,
+            "returned": 2,
+            "lost": 0,
+            "profit_2": 4,
+            "net_2": 4
+          }
+        ]
+      }
+    },
+    {
+      "pair": "D-E",
+      "reason": "identical effective charts, timing and settlement",
+      "event": null
+    },
+    {
+      "pair": "C-A",
+      "batch": 0,
+      "shoe": 0,
+      "round": 0,
+      "positions": [
+        0,
+        0
+      ],
+      "deck": "2636323434T54495T59225T4867TTAA22TT354A4799T33T27TT8772TT8TA5TTTT89A369TA2746TTA8TATTT479T427TTTT927TTTA9548TTTTT72A3T79523T8TT83T3T68956662536TA482T5TTTT6737A472TTT968T93A5T8TATT78TT299TAA9T88TT45328785TA5595TTTA357T4ATTT54775T882T94A6379TATT368T4T66T58T6T8TT46374A76T859T5T982T4T9A6TT2T69322T5364923T34T776A64T",
+      "reason": "decision",
+      "event": 1,
+      "left": {
+        "cards": "263632343",
+        "events": [
+          [
+            5,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            11,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            14,
+            0,
+            6,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      },
+      "right": {
+        "cards": "263632343",
+        "events": [
+          [
+            5,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            8,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            10,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            13,
+            0,
+            6,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      }
+    },
+    {
+      "pair": "D-C",
+      "batch": 0,
+      "shoe": 1,
+      "round": 10,
+      "positions": [
+        55,
+        55
+      ],
+      "deck": "84ATTT79T8728A5298TT6T3933224T8T34287A6565T85TT2TAT94T95T6777T3A729478646T2AT6453AT625TT5T5T87829349TT78259T7249893T8T8AATA453T268TA37T865T5542T7TT365T86TT72TTTT4898TT953TT53T49734A2T72T7A2T7T5T39T723TT58A244T63T4TT88TTT799T24TTTTT59T84ATA6962TT9A4T66973T47T59T6T3AATT26T379T846TT6AA653T3TTA64A3T9T6TT5ATT5T7342T",
+      "reason": "decision",
+      "event": 0,
+      "left": {
+        "cards": "5T677",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "D"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 1,
+            "bust": 0,
+            "returned": 2,
+            "lost": 0,
+            "profit_2": 4,
+            "net_2": 4
+          }
+        ]
+      },
+      "right": {
+        "cards": "5T677",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "H"
+          ],
+          [
+            18,
+            0,
+            10,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 1,
+            "lost": 0,
+            "profit_2": 2,
+            "net_2": 2
+          }
+        ]
+      }
+    },
+    {
+      "pair": "F-E",
+      "batch": 0,
+      "shoe": 190,
+      "round": 35,
+      "positions": [
+        196,
+        196
+      ],
+      "deck": "6A6TT5T325TT574TTAATT9989TT5T3T84873T9284896A9TT294AT25T3A5T5TAT8T2TT853ATA9A7TTT88T34686A8674TT3TTT48A5TA749T752TT63743355T2TT8T874T625TTTTT4T4T7TT69678T93T64766839T2T839736222T33T4A59T5T7479ATT48A87TTT58542327TT76T2TAT387TTTT9632TT3495TTAT7TT7A5T46895T6T729AT93T6368TA75245A42TT47T9T2T32T892T62T694A53T729564A6",
+      "reason": "settlement",
+      "event": null,
+      "left": {
+        "cards": "8A87TTT",
+        "events": [
+          [
+            16,
+            0,
+            1,
+            0,
+            "P"
+          ],
+          [
+            15,
+            0,
+            1,
+            1,
+            "H"
+          ],
+          [
+            18,
+            0,
+            1,
+            1,
+            "S"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 1,
+            "doubles": 0,
+            "bust": 1,
+            "returned": 0,
+            "lost": 2,
+            "profit_2": 0,
+            "net_2": -4
+          }
+        ]
+      },
+      "right": {
+        "cards": "8A87TTT",
+        "events": [
+          [
+            16,
+            0,
+            1,
+            0,
+            "P"
+          ],
+          [
+            15,
+            0,
+            1,
+            1,
+            "H"
+          ],
+          [
+            18,
+            0,
+            1,
+            1,
+            "S"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 1,
+            "doubles": 0,
+            "bust": 1,
+            "returned": 1,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      }
+    },
+    {
+      "pair": "X-C",
+      "batch": 0,
+      "shoe": 83,
+      "round": 4,
+      "positions": [
+        23,
+        23
+      ],
+      "deck": "667466T268T8T3T84482374ATA75AA73576T2T5TT922885T7T5T3TT99A599A67T9T8T42463TT527456T728237TT425T9T3TT9TT3TTTTTTT4TT2T94T249T6T37T58A262TA3T67473TT25468T2655523A462T9T6T29TT5TTT864A64TT4T47T48T3TT9T658TT8TA979T26T9T34TTTT98922AT97TA7T5TT9T8T4TT5AA3T7TAA38T87TTT83443A5536397TTT9832T368368874T755A9A67T25359AA8A7TAT",
+      "reason": "settlement",
+      "event": null,
+      "left": {
+        "cards": "ATA75A",
+        "events": [
+          [
+            12,
+            1,
+            10,
+            0,
+            "P"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 1,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 1,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      },
+      "right": {
+        "cards": "ATA75A",
+        "events": [
+          [
+            12,
+            1,
+            10,
+            0,
+            "P"
+          ]
+        ],
+        "bj": 1,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 1,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 2,
+            "profit_2": 0,
+            "net_2": -4
+          }
+        ]
+      }
+    },
+    {
+      "pair": "D-X",
+      "batch": 0,
+      "shoe": 1,
+      "round": 10,
+      "positions": [
+        55,
+        55
+      ],
+      "deck": "84ATTT79T8728A5298TT6T3933224T8T34287A6565T85TT2TAT94T95T6777T3A729478646T2AT6453AT625TT5T5T87829349TT78259T7249893T8T8AATA453T268TA37T865T5542T7TT365T86TT72TTTT4898TT953TT53T49734A2T72T7A2T7T5T39T723TT58A244T63T4TT88TTT799T24TTTTT59T84ATA6962TT9A4T66973T47T59T6T3AATT26T379T846TT6AA653T3TTA64A3T9T6TT5ATT5T7342T",
+      "reason": "decision",
+      "event": 0,
+      "left": {
+        "cards": "5T677",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "D"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 1,
+            "bust": 0,
+            "returned": 2,
+            "lost": 0,
+            "profit_2": 4,
+            "net_2": 4
+          }
+        ]
+      },
+      "right": {
+        "cards": "5T677",
+        "events": [
+          [
+            11,
+            0,
+            10,
+            0,
+            "H"
+          ],
+          [
+            18,
+            0,
+            10,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 1,
+            "lost": 0,
+            "profit_2": 2,
+            "net_2": 2
+          }
+        ]
+      }
+    },
+    {
+      "pair": "Y-B",
+      "reason": "identical effective charts, timing and settlement",
+      "event": null
+    },
+    {
+      "pair": "B-A",
+      "batch": 0,
+      "shoe": 0,
+      "round": 0,
+      "positions": [
+        0,
+        0
+      ],
+      "deck": "2636323434T54495T59225T4867TTAA22TT354A4799T33T27TT8772TT8TA5TTTT89A369TA2746TTA8TATTT479T427TTTT927TTTA9548TTTTT72A3T79523T8TT83T3T68956662536TA482T5TTTT6737A472TTT968T93A5T8TATT78TT299TAA9T88TT45328785TA5595TTTA357T4ATTT54775T882T94A6379TATT368T4T66T58T6T8TT46374A76T859T5T982T4T9A6TT2T69322T5364923T34T776A64T",
+      "reason": "decision",
+      "event": 1,
+      "left": {
+        "cards": "263632343",
+        "events": [
+          [
+            5,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            11,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            14,
+            0,
+            6,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      },
+      "right": {
+        "cards": "263632343",
+        "events": [
+          [
+            5,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            8,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            10,
+            0,
+            6,
+            0,
+            "H"
+          ],
+          [
+            13,
+            0,
+            6,
+            0,
+            "S"
+          ]
+        ],
+        "bj": 0,
+        "ledger": [
+          {
+            "initial": 1,
+            "split": 0,
+            "doubles": 0,
+            "bust": 0,
+            "returned": 0,
+            "lost": 1,
+            "profit_2": 0,
+            "net_2": -2
+          }
+        ]
+      }
+    }
+  ]
+}

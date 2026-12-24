@@ -1,0 +1,150 @@
+[
+  {
+    "case": "peek",
+    "enhc": 0,
+    "stream": "5T6A",
+    "expected_net": -1,
+    "observed": {
+      "cards": [
+        5,
+        10,
+        6,
+        1
+      ],
+      "events": [],
+      "net": [
+        -1
+      ]
+    }
+  },
+  {
+    "case": "double",
+    "enhc": 1,
+    "stream": "5T65A",
+    "expected_net": -2,
+    "observed": {
+      "cards": [
+        5,
+        10,
+        6,
+        5,
+        1
+      ],
+      "events": [
+        {
+          "total": 11,
+          "soft": false,
+          "up": 10,
+          "after_split": false,
+          "action": "D"
+        }
+      ],
+      "net": [
+        -2
+      ]
+    }
+  },
+  {
+    "case": "split",
+    "enhc": 1,
+    "stream": "8T8TTA",
+    "expected_net": -2,
+    "observed": {
+      "cards": [
+        8,
+        10,
+        8,
+        10,
+        10,
+        1
+      ],
+      "events": [
+        {
+          "total": 16,
+          "soft": false,
+          "up": 10,
+          "after_split": false,
+          "action": "P"
+        },
+        {
+          "total": 18,
+          "soft": false,
+          "up": 10,
+          "after_split": true,
+          "action": "S"
+        },
+        {
+          "total": 18,
+          "soft": false,
+          "up": 10,
+          "after_split": true,
+          "action": "S"
+        }
+      ],
+      "net": [
+        -2
+      ]
+    }
+  },
+  {
+    "case": "natural_tie",
+    "enhc": 1,
+    "stream": "ATTA",
+    "expected_net": 0,
+    "observed": {
+      "cards": [
+        1,
+        10,
+        10,
+        1
+      ],
+      "events": [],
+      "net": [
+        0
+      ]
+    }
+  },
+  {
+    "case": "split_bust",
+    "enhc": 1,
+    "stream": "8T85TTA",
+    "expected_net": -2,
+    "observed": {
+      "cards": [
+        8,
+        10,
+        8,
+        5,
+        10,
+        10,
+        1
+      ],
+      "events": [
+        {
+          "total": 16,
+          "soft": false,
+          "up": 10,
+          "after_split": false,
+          "action": "P"
+        },
+        {
+          "total": 13,
+          "soft": false,
+          "up": 10,
+          "after_split": true,
+          "action": "H"
+        },
+        {
+          "total": 18,
+          "soft": false,
+          "up": 10,
+          "after_split": true,
+          "action": "S"
+        }
+      ],
+      "net": [
+        -2
+      ]
+    }
+  }
+]

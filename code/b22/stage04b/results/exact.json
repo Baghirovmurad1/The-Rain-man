@@ -1,0 +1,59 @@
+[
+  {
+    "boxes": 1,
+    "prefix": "5T6",
+    "suffix": "A678TT",
+    "permutations": 360,
+    "joint_outcomes": 21,
+    "EV_H": "-4/15",
+    "EV_B": "-4/15"
+  },
+  {
+    "boxes": 1,
+    "prefix": "8A8",
+    "suffix": "567TTTT",
+    "permutations": 210,
+    "joint_outcomes": 26,
+    "EV_H": "-34/35",
+    "EV_B": "-34/35"
+  },
+  {
+    "boxes": 1,
+    "prefix": "T65",
+    "suffix": "2347999",
+    "permutations": 840,
+    "joint_outcomes": 16,
+    "EV_H": "-1/5",
+    "EV_B": "-1/5"
+  },
+  {
+    "boxes": 2,
+    "prefix": "58T68",
+    "suffix": "A567TTTTT",
+    "permutations": 3024,
+    "joint_outcomes": 113,
+    "EV_H": "-64/189",
+    "EV_B": "-64/189"
+  },
+  {
+    "boxes": 1,
+    "prefix": "A9A",
+    "suffix": "234TTT",
+    "permutations": 120,
+    "joint_outcomes": 21,
+    "EV_H": "1/2",
+    "EV_B": "1/2"
+  },
+  {
+    "up": "A",
+    "excluded_hole": "T",
+    "negative_peek_next": "2/3",
+    "blind_next": "1/2"
+  },
+  {
+    "up": "T",
+    "excluded_hole": "A",
+    "negative_peek_next": "2/3",
+    "blind_next": "1/2"
+  }
+]

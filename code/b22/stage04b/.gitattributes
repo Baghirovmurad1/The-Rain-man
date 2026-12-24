@@ -1,0 +1,2 @@
+# Preserve the exact bytes covered by the package checksums on Windows.
+** -text

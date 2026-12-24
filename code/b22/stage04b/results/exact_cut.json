@@ -1,0 +1,16 @@
+{
+  "deck": "7799TTTTTTTTTT",
+  "cut": 5,
+  "arms": [
+    "H",
+    "B"
+  ],
+  "orders": 6006,
+  "full_law_equal": true,
+  "distinct_paths_with_tail": 449,
+  "fixed_rounds": 12012,
+  "cut_rounds": 16722,
+  "fixed_ev": "-2/3003",
+  "cut_ev": "-2/2787",
+  "cut_minus_fixed_pp": -0.005161684386657476
+}

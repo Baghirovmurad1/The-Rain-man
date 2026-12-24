@@ -1,0 +1,17 @@
+{
+  "stage": "04B",
+  "design": "fixed, conditional on a total-dependent policy class; one box then independent two-box replication",
+  "minimum_effect_pp": 0.05,
+  "target_halfwidth_pp": 0.025,
+  "primary": ["H-A","B-H","E-B","C-B","D-E","C-A","D-C"],
+  "family": "14 contrasts: 7 per box count, two-sided Bonferroni percentile at family alpha 0.05",
+  "secondary": "nominal 95 percent paired percentile; exploratory only",
+  "pilot": {"batches": 48, "shoes_per_batch": 1000, "seed_by_boxes":[41041101,41041102]},
+  "main": {"batches": 400, "shoes_per_batch": 40000, "seed_by_boxes":[41042001,41042002]},
+  "stopping": "Exclude pilot from inference. Run the fixed main count once. No result-based extension. Flag misses. Fail on dry shoe, imbalance, or replay error.",
+  "bootstrap": {"reps": 100000, "seed_by_boxes":[41043001,41043002], "generator":"numpy PCG64, paired multinomial weights, linear quantiles"},
+  "windows": ["cut78","first","cut156","fixed"],
+  "fixed_rounds_by_boxes": [32,21],
+  "rng": "B22 xoshiro256**, SplitMix64 init: 1000003*seed + batch (zero based). Unbiased rejection, full Fisher-Yates from sorted deck per shoe.",
+  "precision_check": "maximum distance to either interval endpoint. Pilot planning via linearized paired ratio SE and Bonferroni z. Minimum effect is a relevance threshold, not a guaranteed power."
+}

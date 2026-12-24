@@ -1,0 +1,27 @@
+{
+  "repository":"https://github.com/Baghirovmurad1/The-Rain-man",
+  "commit":"c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
+  "default_branch":"master",
+  "default_sha_at_read":"c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
+  "rules":{"decks":6,"h17":0,"das":1,"ls":0,"es":0,"insurance":false,"rsa":0,"hsa":0,"maxh":4,"cut":78,"bj":1.5,"split":"seq","dealerall":0,"burn":0,"csm":0,"boxes":[1,2],"initial_units_per_box":1},
+  "timing":"one card to each box, dealer up, second to each box. Hole next or deferred until all boxes complete. Always take the second dealer card. Further draws only for live non-natural hands. Start if remaining > cut.",
+  "arms": {
+    "A":["hole","peek","ALL","US"],
+    "H":["hole","blind","ALL","US"],
+    "B":["late","blind","ALL","US"],
+    "C":["late","blind","ALL","ENHC"],
+    "E":["late","blind","OBO","US"],
+    "D":["late","blind","OBO","OBO"],
+    "X":["late","blind","OBO","ENHC"],
+    "Y":["late","blind","ALL","OBO"],
+    "F":["late","blind","BB1","US"]
+  },
+  "dealer_blackjack": {
+    "natural":"push, only original unsplit two-card 21",
+    "ALL":"all posted stakes lost, including busted stakes; A stops before actions",
+    "OBO":"one original lost per non-natural box, including when all split hands bust. Return all extras",
+    "BB1":"all bust stakes lost plus one if a non-bust hand remains in the non-natural box"
+  },
+  "policy":"Pinned S17 DAS no surrender for US. For ENHC/OBO recompute all cells against A and T with replacement DP, then evaluate on finite shoes. Upcards 2..9 are fixed B22 controls since dealer natural is impossible. No access to the actual hole. P if permitted, else totals. D else hit, d else stand. Split aces stop after one card. Four hands per box.",
+  "ledger":"amounts in initial units except *_2 (integer half-units). Returned is principal on pushes, wins and refunds. Profit excludes principal. Finalized loss includes forfeited principal."
+}

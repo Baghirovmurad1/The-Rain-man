@@ -1,0 +1,812 @@
+[
+ {
+  "label": "01_A_dealer_AT_peek",
+  "arm": "A",
+  "stream": "5T6A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm A, dealer ace and ten: the hole card is dealt with the initial cards and the dealer peeks, so the blackjack ends the round before any player action and exactly one original stake is lost."
+ },
+ {
+  "label": "02_H_dealer_AT_nopeek",
+  "arm": "H",
+  "stream": "5T6A",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm H, dealer ace and ten, no peek: the hole card sits in the same position as in A but is never checked, so the player still acts (11 against ten doubles) and the dealer blackjack then takes both exposed stakes."
+ },
+ {
+  "label": "03_B_dealer_AT_late",
+  "arm": "B",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm B, dealer ace and ten: the dealer's second card is dealt only after the player acts; on this stream it completes blackjack and both exposed stakes are lost."
+ },
+ {
+  "label": "04_E_dealer_AT_obo",
+  "arm": "E",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm E, dealer ace and ten, strict original-bet-only: the actions and the observable state are identical to arm B on the same stream, but only the original stake is lost and the doubled stake is returned."
+ },
+ {
+  "label": "05_A_negative_peek",
+  "arm": "A",
+  "stream": "5T657",
+  "boxes": 1,
+  "expect_net": [
+   2.0
+  ],
+  "expect_dbj": false,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm A, negative peek: the dealer shows ten with a non-blackjack hole card, so the check is negative and the hand is played out, the double wins two units."
+ },
+ {
+  "label": "06_A_negative_peek_stand",
+  "arm": "A",
+  "stream": "8T9TT889",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": false,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm A, negative peek on a standing hand: one original stake changes hands in the ordinary way."
+ },
+ {
+  "label": "07_B_natural_tie",
+  "arm": "B",
+  "stream": "ATTA",
+  "boxes": 1,
+  "expect_net": [
+   0.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 0.0,
+    "hands": 0
+   }
+  ],
+  "note": "Player natural against dealer natural pushes under every arm; no additional wager exists, so the settlement rule is never engaged."
+ },
+ {
+  "label": "08_B_natural_pays_3to2",
+  "arm": "B",
+  "stream": "A5T7",
+  "boxes": 1,
+  "expect_net": [
+   1.5
+  ],
+  "expect_dbj": false,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 1.5,
+    "hands": 0
+   }
+  ],
+  "note": "Player natural paid 3:2 when the dealer has no blackjack; the ENHC settlement of additional wagers does not touch the natural payout."
+ },
+ {
+  "label": "09_B_split_hand_21_not_natural",
+  "arm": "B",
+  "stream": "8T8TTA",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "A 21 made by a split hand is not a natural: 8,8 against ten splits into two 18s and the dealer's ace-ten takes both exposed stakes."
+ },
+ {
+  "label": "10_E_split_hand_21_not_natural_obo",
+  "arm": "E",
+  "stream": "8T8TTA",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "The same deal under strict original-bet-only: one original stake is lost and the split stake is returned."
+ },
+ {
+  "label": "11_B_two_box_natural_and_split",
+  "arm": "B",
+  "stream": "A8AT8T74T6",
+  "boxes": 2,
+  "expect_net": [
+   0.0,
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 0.0,
+    "hands": 0
+   },
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "Two boxes under ENHC timing: box 1 holds a natural and pushes the dealer natural, while box 2 split its hand and loses both exposed stakes."
+ },
+ {
+  "label": "12_E_two_box_natural_and_split_obo",
+  "arm": "E",
+  "stream": "A8AT8T74T6",
+  "boxes": 2,
+  "expect_net": [
+   0.0,
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 0.0,
+    "hands": 0
+   },
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "The same deal under strict original-bet-only: box 2 loses only its original stake, the split stake is returned, and the ledger is kept per box."
+ },
+ {
+  "label": "13_A_two_box_peek_ends_round",
+  "arm": "A",
+  "stream": "T4TATA",
+  "boxes": 2,
+  "expect_net": [
+   0.0,
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 0.0,
+    "hands": 0
+   },
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "Two boxes under the American peek: the dealer's ace-ten blackjack is found before any action, the natural in box 1 pushes and box 2 loses exactly one stake."
+ },
+ {
+  "label": "14_B_double_all_exposed",
+  "arm": "B",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm B, double: 11 against ten doubles, draws five, and the dealer makes ace-ten; the original stake and the doubled stake are both lost."
+ },
+ {
+  "label": "15_E_double_strict_obo",
+  "arm": "E",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "Arm E, double under strict original-bet-only: the doubled stake is returned to the player."
+ },
+ {
+  "label": "16_E_double_obbo",
+  "arm": "E",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "OBBO settlement on the same deal: one live hand loses one unit and the doubled stake is returned, which coincides with strict OBO when the box was never split.",
+  "settle": 2,
+  "settle_override": 1
+ },
+ {
+  "label": "17_E_double_bb1",
+  "arm": "E",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "BB+1 settlement on the same deal: exactly one unit is taken from the live wagers and the doubled stake is returned.",
+  "settle": 3,
+  "settle_override": 1
+ },
+ {
+  "label": "18_B_double_no_dealer_bj",
+  "arm": "B",
+  "stream": "A653TT4",
+  "boxes": 1,
+  "expect_net": [
+   2.0
+  ],
+  "expect_dbj": false,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 0.0,
+    "net": 2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Control for the double: the same kind of double when the dealer does not have blackjack, which is where the double earns its value."
+ },
+ {
+  "label": "19_B_resplit_all_exposed",
+  "arm": "B",
+  "stream": "8T88TT9A",
+  "boxes": 1,
+  "expect_net": [
+   -3.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 2,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 3.0,
+    "net": -3.0,
+    "hands": 3
+   }
+  ],
+  "note": "Arm B, re-split: 8,8 against ten splits, the first child receives another eight and re-splits within the four-hand cap (aces are not resplit), making three hands; the dealer blackjack takes all three exposed stakes."
+ },
+ {
+  "label": "20_E_resplit_strict_obo",
+  "arm": "E",
+  "stream": "8T88TT9A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 2,
+    "double_stakes": 0,
+    "returned": 2.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 3
+   }
+  ],
+  "note": "Arm E, re-split under strict original-bet-only: exactly one original stake is lost for the box and the two added split stakes are returned."
+ },
+ {
+  "label": "21_E_resplit_obbo",
+  "arm": "E",
+  "stream": "8T88TT9A",
+  "boxes": 1,
+  "expect_net": [
+   -3.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 2,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 3.0,
+    "net": -3.0,
+    "hands": 3
+   }
+  ],
+  "note": "OBBO, re-split: three live hands each lose their own original bet, so three units are lost and nothing is returned.",
+  "settle": 2,
+  "settle_override": 1
+ },
+ {
+  "label": "22_E_resplit_bb1",
+  "arm": "E",
+  "stream": "8T88TT9A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 2,
+    "double_stakes": 0,
+    "returned": 2.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 3
+   }
+  ],
+  "note": "BB+1, re-split: exactly one unit is taken from the live wagers and the other two stakes are returned.",
+  "settle": 3,
+  "settle_override": 1
+ },
+ {
+  "label": "23_B_busted_split_hand_all_exposed",
+  "arm": "B",
+  "stream": "8T85TTA",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "Arm B, one busted split hand: 8,8 against ten splits, the first hand hits 13 and busts at 23, the second stands on 18 and the dealer makes ace-ten; the busted hand keeps its loss and the live hand loses its stake, two units in total."
+ },
+ {
+  "label": "24_E_busted_split_hand_strict_obo",
+  "arm": "E",
+  "stream": "8T85TTA",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Arm E, strict original-bet-only with one busted split hand: the busted hand keeps its loss and the box still loses its original stake, so nothing is returned and the total loss is also two units. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+ },
+ {
+  "label": "25_E_busted_split_hand_obbo",
+  "arm": "E",
+  "stream": "8T85TTA",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "OBBO with one busted split hand: the busted hand keeps its loss and the live hand loses one unit.",
+  "settle": 2,
+  "settle_override": 1
+ },
+ {
+  "label": "26_E_busted_split_hand_bb1",
+  "arm": "E",
+  "stream": "8T85TTA",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "BB+1 with one busted split hand: the busted hand keeps its loss and exactly one unit is taken from the live wagers.",
+  "settle": 3,
+  "settle_override": 1
+ },
+ {
+  "label": "27_B_busted_and_doubled_split_hand",
+  "arm": "B",
+  "stream": "8T8593TA8T",
+  "boxes": 1,
+  "expect_net": [
+   -3.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 3.0,
+    "net": -3.0,
+    "hands": 2
+   }
+  ],
+  "note": "Arm B, a box with one busted split hand and one doubled split hand: the busted hand keeps its loss, the doubled hand is an exposed wager, and the dealer blackjack takes all three stakes."
+ },
+ {
+  "label": "28_E_busted_and_doubled_split_hand_obo",
+  "arm": "E",
+  "stream": "8T8593TA8T",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Arm E, the same deal under strict original-bet-only: the actions are identical to arm B, the busted hand keeps its loss, and the doubled stake on the live hand is returned. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+ },
+ {
+  "label": "29_B_two_box_both_double_exposed",
+  "arm": "B",
+  "stream": "55T6655A",
+  "boxes": 2,
+  "expect_net": [
+   -2.0,
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 1
+   },
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Two boxes both double 11 against ten and the dealer then makes ace-ten; each box loses two units and the ledger records the boxes separately."
+ },
+ {
+  "label": "30_E_two_box_both_double_obo",
+  "arm": "E",
+  "stream": "55T6655A",
+  "boxes": 2,
+  "expect_net": [
+   -1.0,
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   },
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "The same deal under strict original-bet-only: each box loses one original stake and receives its doubled stake back."
+ },
+ {
+  "label": "31_B_obssuff_double",
+  "arm": "B",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 1
+   }
+  ],
+  "note": "Observable-state sufficiency control: with the American action map, arm B's decision depends only on the player's cards and the dealer's upcard."
+ },
+ {
+  "label": "32_E_obssuff_double",
+  "arm": "E",
+  "stream": "5T65A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 0,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 1
+   }
+  ],
+  "note": "Observable-state sufficiency control: arm E logs exactly the same action sequence as arm B on the same stream, so E minus B isolates the settlement alone."
+ },
+ {
+  "label": "33_B_obssuff_split_bust_double",
+  "arm": "B",
+  "stream": "8T8593TA8T",
+  "boxes": 1,
+  "expect_net": [
+   -3.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 3.0,
+    "net": -3.0,
+    "hands": 2
+   }
+  ],
+  "note": "Observable-state sufficiency control with a split, a bust and a double: arm B's action sequence is a function of the observable state only."
+ },
+ {
+  "label": "34_E_obssuff_split_bust_double",
+  "arm": "E",
+  "stream": "8T8593TA8T",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 1,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Observable-state sufficiency control with a split, a bust and a double: arm E reproduces arm B's action sequence exactly, and only the settlement differs. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+ }
+]

@@ -1,0 +1,162 @@
+{
+ "stage": "04B",
+ "title": "Isolate blackjack rule effects: dealer-card timing, peek, settlement of additional wagers, policy adaptation",
+ "date": "2026-12-24",
+ "baseline_commit": "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
+ "default_branch_checked": "master",
+ "default_branch_head_equals_baseline": true,
+ "protocol_rules": {
+  "decks": 6,
+  "dealer_stands_soft_17": true,
+  "double_after_split": true,
+  "natural_payout": 1.5,
+  "surrender": "none",
+  "insurance": "none",
+  "resplit_aces": false,
+  "one_card_to_split_aces": true,
+  "max_hands_per_box": 4,
+  "cut_cards": 78,
+  "boxes_first_experiment": 1,
+  "boxes_baseline_replication": 2,
+  "units": "one original stake of 1 per box; the pooled estimator divides total net by the total number of original stakes observed"
+ },
+ "arms": {
+  "A": {
+   "timing": "hole card dealt with the initial cards",
+   "peek": true,
+   "settlement": "dealer blackjack resolved before any player action; original stake lost, player natural pushes",
+   "policy": "American reference (Wizard of Odds 4-8 deck S17 DAS chart, no surrender)"
+  },
+  "H": {
+   "timing": "hole card dealt with the initial cards",
+   "peek": false,
+   "settlement": "all exposed wagers lost on dealer blackjack",
+   "policy": "same observable action map as A"
+  },
+  "B": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "all exposed wagers lost on dealer blackjack (ENHC)",
+   "policy": "same observable action map as A"
+  },
+  "C": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "all exposed wagers lost on dealer blackjack (ENHC)",
+   "policy": "independently derived ENHC policy, derived from the ENHC rules alone by the Stage 04B procedure recorded under policy_derivation"
+  },
+  "E": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "strict original-bet-only (OBO): one original stake per box lost on dealer blackjack, double and split stakes returned",
+   "policy": "same observable action map as A"
+  },
+  "D": {
+   "timing": "dealer second card dealt after all player actions",
+   "peek": false,
+   "settlement": "strict original-bet-only (OBO)",
+   "policy": "independently derived OBO policy, derived from the OBO rules alone by the same procedure"
+  }
+ },
+ "settlement_modes_modelled_separately": {
+  "all_exposed": "ENHC: every exposed wager, including double and split stakes, is lost to a dealer blackjack. Source: Wizard of Odds, Blackjack Rule Variations, note 7.",
+  "obo_strict": "Exactly one original stake per box is lost; double and split stakes are returned. Source: Wizard of Odds, Australian Blackjack, 'OBO (Dealer takes original bets only)'.",
+  "obbo": "Each live hand loses its own original bet (split children each have one); double stakes returned; busted hands keep their loss. Source: Wizard of Odds, Australian Blackjack, 'OBBO (Original and Busted Bets Only)' and Blackjack Rule Variations note 4.",
+  "bb1": "Busted bets plus one: busted hands keep their loss and exactly one unit is taken from the live wagers, the rest returned. Source: Wizard of Odds, Australian Blackjack, 'BB+1 (Busted Bets Plus One)' and Blackjack Rule Variations note 3."
+ },
+ "busted_split_hand_declaration": "A split hand that busts before the dealer blackjack is settled at the moment it busts and KEEPS its loss under every arm and every settlement mode. Declared explicitly in the engine header, exercised by fixtures 23-28, and never undone by a later dealer blackjack. Under this rule set a doubled hand can never bust (doubling is available only on two-card hard totals of 11 or less, or soft totals where the ace absorbs the draw), so a 'busted double' cannot arise; this was verified by exhaustive enumeration.",
+ "pre_registered_analysis": {
+  "primary_estimand": "EV per original stake, pooled: total net over all box-rounds divided by total number of original stakes, in percentage points",
+  "contrasts": [
+   {
+    "name": "peek",
+    "expression": "H - A",
+    "conditional_on": "hole-card timing, all-exposed settlement, American action map"
+   },
+   {
+    "name": "timing",
+    "expression": "B - H",
+    "conditional_on": "no peek, all-exposed settlement, American action map"
+   },
+   {
+    "name": "settlement",
+    "expression": "E - B",
+    "conditional_on": "ENHC timing, American action map"
+   },
+   {
+    "name": "adaptation_enhc",
+    "expression": "C - B",
+    "conditional_on": "ENHC timing, all-exposed settlement"
+   },
+   {
+    "name": "adaptation_obo",
+    "expression": "D - E",
+    "conditional_on": "ENHC timing, strict OBO settlement"
+   },
+   {
+    "name": "full_matched_policy",
+    "expression": "C - A",
+    "conditional_on": "ENHC timing, all-exposed settlement, each arm using its own matched policy"
+   },
+   {
+    "name": "joint",
+    "expression": "D - C",
+    "conditional_on": "ENHC timing, derived policies on both sides"
+   }
+  ],
+  "crossed_policy_evaluations": [
+   "American action map under all four timing/settlement combinations",
+   "derived ENHC policy under all-exposed and OBO settlement",
+   "derived OBO policy under OBO and all-exposed settlement"
+  ],
+  "minimum_effect_of_interest_pp": 0.02,
+  "precision_target_pp": 0.004,
+  "alpha_familywise": 0.05,
+  "multiplicity_treatment": "Holm-Bonferroni across the seven primary contrasts; both unadjusted and Holm-adjusted intervals are reported",
+  "interval_method": "paired whole-batch bootstrap, 2000 resamples of the K paired batches, recomputing the pooled ratio in each arm and taking the difference; 95% percentile intervals",
+  "stopping_rule": "fixed design. The pilot is used only to confirm throughput and to fix the number of shoes; the main run is executed once with the pre-declared shoe count and is not extended on the basis of interim results. No sequential testing.",
+  "pairing": "fresh independent batches of shuffled shoes, paired across arms: for each batch and each shoe a single six-deck sequence is materialised once and every arm replays that identical sequence from position zero, aligned at the shoe boundary",
+  "first_divergence": "for every adjacent arm pair the engine logs the first round in the paired shoes where the decision sequence or the settlement differs"
+ },
+ "published_values_kept_separate": {
+  "woo_rule_variations_enhc_pp": -0.11,
+  "woo_rule_variations_enhc_doubling_pp": -0.08,
+  "woo_rule_variations_enhc_splitting_pp": -0.03,
+  "woo_australian_obo_vs_bb1_pp": 0.03,
+  "woo_australian_obbo_vs_bb1_pp": -0.02,
+  "woo_australian_enhc_vs_bb1_pp": -0.1,
+  "woo_european_house_edge_pct": 0.62,
+  "project_baseline_report_enhc_pp": -0.171,
+  "note": "These are historical published or previously simulated values and are reported separately from the new simulations. Wizard of Odds values are quoted for eight decks with dealer standing on soft 17, double on any first two cards, double after split, split to four hands, and take proper basic strategy adjustments into account; they are not directly comparable to this six-deck protocol without the matched-policy comparison reported below."
+ },
+ "policy_derivation": {
+  "procedure": "simulation-based policy improvement on the six-deck game itself, using the engine's mode=cellev roll-out instrument",
+  "instrument": "For a candidate decision cell, every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions. The difference of the two outcomes is a paired hand-level observation of the value of the deviation, which is far less noisy than comparing whole-batch EVs.",
+  "candidate_set": "fixed in advance and not tuned: every double, split and close standing decision against a dealer ten or an ace, 46 cells in all, including negative controls that must not change. The reference action for each cell was read from the engine itself (dump_chart.py) rather than copied by hand.",
+  "adoption_rule": "adopt a deviation when the paired t statistic reaches 3.0 and the gain exceeds 0.002 units per decision",
+  "control": "the procedure is run on arm A first. It must adopt nothing, because the American reference chart is optimal under American rules. It adopted nothing, which calibrates the instrument.",
+  "results_so_far": {
+   "arm_A": "no deviation adopted (control passed)",
+   "arm_B (ENHC, all wagers exposed)": "H11v10 -> hit, and P1vA -> hit, adopted",
+   "arm_E (strict OBO)": "no deviation adopted"
+  },
+  "why_not_dynamic_programming": "An infinite-deck dynamic-programming derivation was implemented first (derive_policies.py) and reproduced two published facts: the OBO policy is identical to the American policy, and ENHC differs in exactly one cell, hard 11 against a ten. However, when the derived tables were evaluated in the six-deck simulator they were far worse than the reference chart (arm B: -0.950% against -0.598% per stake), because the dynamic program's recursive split valuation is not reliable in this implementation. The dynamic-programming tables were therefore NOT used as policies; they are retained only as an independent qualitative cross-check of WHICH cells can deviate. The policies actually used in arms C and D come from the measured procedure above.",
+  "two_box_replication": {
+   "arm_B_ENHC_two_boxes": "adopted exactly the same four deviations as at one box: H11v10:H, P1vA:H, P8v10:H, P8vA:H",
+   "arm_E_OBO_two_boxes": "no deviation adopted, as at one box",
+   "interpretation": "the derived policy does not depend on the number of boxes in this ruleset, which is expected because each box's decision value is independent of how many boxes are played apart from a second-order finite-shoe consumption effect"
+  }
+ },
+ "amendments": [
+  {
+   "date": "2026-12-24",
+   "item": "policy derivation",
+   "change": "infinite-deck dynamic programming replaced by measured simulation-based policy improvement. Reason recorded in policy_derivation.why_not_dynamic_programming. The contrast definitions, estimand, precision target, multiplicity treatment and stopping rule are unchanged."
+  },
+  {
+   "date": "2026-12-24",
+   "item": "strict OBO settlement",
+   "change": "the strict-OBO rule was corrected to loss = max(B,1) at box level, following the Wizard of Odds Australian pontoon worked example ('The remaining $30 on the table would push, because the player already lost $10 on the hand that busted'). Any arm E or arm D value computed before this correction is invalid and was discarded. The correction was made before any main run."
+  }
+ ]
+}

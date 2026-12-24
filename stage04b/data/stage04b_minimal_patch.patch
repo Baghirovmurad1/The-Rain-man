@@ -1,0 +1,126 @@
+diff --git a/code/b22/b22_engine.cpp b/code/b22/b22_engine.cpp
+index 6b628c4..3f21e6e 100644
+--- a/code/b22/b22_engine.cpp
++++ b/code/b22/b22_engine.cpp
+@@ -31,7 +31,35 @@ struct Rng{u64 s[4];
+  uint32_t below(uint32_t n){return(uint32_t)(((unsigned __int128)next()*n)>>64);}};
+ 
+ struct Cfg{int decks=6,h17=0,das=0,ls=0,es=0,rsa=0,hsa=0,maxh=4,boxes=2,cut=78,enhc=0,csm=0,splitboth=0,dealerall=0;double bj=1.5;
+- u64 seed=1,shoes=100000;int threads=2,batches=100;string ov="",mode="stats",out="",stream="";int rounds=0;};
++ u64 seed=1,shoes=100000;int threads=2,batches=100;string ov="",mode="stats",out="",stream="";int rounds=0;
++ // ---- Stage 04B additions -------------------------------------------------------
++ // timing=0: the dealer takes the hole card before the player acts.
++ // timing=1: the dealer's second card is taken after all player actions.
++ // peek=1:   a dealer blackjack found at once ends the round before any player action.
++ // settle:   how a dealer blackjack settles the box.
++ //             0 all wagers exposed (ENHC)   loss = B + V
++ //             1 strict original bet only    loss = max(B, 1)          (OBO)
++ //             2 OBBO, one unit per live hand  loss = B + L
++ //             3 BB+1, busted bets plus one    loss = B + (L ? 1 : 0)
++ //           W = all wagers on the box, B = wagers of busted hands, V = wagers of live
++ //           hands, L = number of live hands, nsur = surrendered hands, tbl = W-0.5*nsur.
++ //           loss is clamped into [0.5*nsur, tbl] and returned = tbl - loss.
++ // arm:      optional shorthand A,H,B,C,E,D that sets timing, peek and settle together.
++ int timing=0,peek=1,settle=0,ledger=0;string arm="";};
++
++// Stage 04B arm shorthand.  A: hole card plus peek.  H: hole card, no peek.  B: no
++// hole card, all wagers exposed.  C: as B, with a policy supplied by the caller.  E: no
++// hole card, strict original bet only.  D: as E, with a policy supplied by the caller.
++static void applyArm(Cfg&c){
++ if(c.arm.empty())return;
++ if(c.arm=="A"){c.timing=0;c.peek=1;c.settle=0;}
++ else if(c.arm=="H"){c.timing=0;c.peek=0;c.settle=0;}
++ else if(c.arm=="B"){c.timing=1;c.peek=0;c.settle=0;}
++ else if(c.arm=="C"){c.timing=1;c.peek=0;c.settle=0;}
++ else if(c.arm=="E"){c.timing=1;c.peek=0;c.settle=1;}
++ else if(c.arm=="D"){c.timing=1;c.peek=0;c.settle=1;}
++ else {fprintf(stderr,"unknown arm %s\n",c.arm.c_str());exit(2);}
++ c.enhc=(c.timing==1);}
+ 
+ // Strategy: Wizard of Odds "4-8 decks" charts (S17 and H17), read from bj_4d_s17.gif / bj_4d_h17.gif.
+ // Codes: H hit, S stand, D double else hit, d double else stand, P split, p split only with DAS,
+@@ -69,10 +97,14 @@ struct Shoe{vector<uint8_t>c;int pos=0,n=0;Rng*r=nullptr;const vector<uint8_t>*f
+ 
+ struct Hand{int low=0,ace=0,n=0,first=0;bool split=false,dbl=false,sur=false,done=false;
+  void add(int k){low+=k;ace|=k==1;if(!n)first=k;n++;}
+- int soft()const{return ace&&low<=11;}int val()const{return soft()?low+10:low;}};
++ int soft()const{return ace&&low<=11;}int val()const{return soft()?low+10:low;}bool natural()const{return n==2&&ace&&low==11;}};
+ 
+ struct Ev{int up,val;char soft,act;bool split;};
+-struct Round{double net[2];int cat[2];/*0 hit/stand/surrender 1 double 2 split*/bool dbj;vector<int>cards;vector<Ev>ev;int doubles=0,splits=0;bool sur[2];};
++struct Round{double net[2];int cat[2];/*0 hit/stand/surrender 1 double 2 split*/bool dbj;vector<int>cards;vector<Ev>ev;int doubles=0,splits=0;bool sur[2];
++ // Stage 04B per-box ledger and the early-peek flag.
++ bool dbj_early=false;
++ double led_init[2]={{0}},led_split[2]={{0}},led_dbl[2]={{0}},led_ret[2]={{0}},led_loss[2]={{0}};
++ int led_hands[2]={{0}};};
+ 
+ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
+  int up=0,hole=0;
+@@ -105,20 +137,50 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
+    else{x.add(draw());hs[i]=x;hs.push_back(y);size_t j=hs.size()-1;play(hs,i,box,false);hs[j].add(draw());play(hs,j,box,false);}
+    return;}}
+  void round(Round&r){R=&r;r.doubles=r.splits=0;r.cards.clear();r.ev.clear();r.sur[0]=r.sur[1]=false;int B=c.boxes;vector<Hand>hs[2];
++  r.dbj_early=false;
++  for(int b=0;b<2;b++){r.led_init[b]=1;r.led_split[b]=0;r.led_dbl[b]=0;r.led_ret[b]=0;r.led_loss[b]=0;r.led_hands[b]=0;}
+   for(int b=0;b<B;b++){hs[b].reserve(8);hs[b].push_back(Hand());hs[b][0].add(draw());}
+   up=draw();for(int b=0;b<B;b++)hs[b][0].add(draw());
+-  Hand d;d.add(up);if(!c.enhc){hole=draw();d.add(hole);}
+-  bool dbj=!c.enhc&&d.val()==21;r.cat[0]=r.cat[1]=0;bool live=false;bool nat[2]={0,0};
+-  for(int b=0;b<B;b++)nat[b]=hs[b][0].val()==21;
+-  if(!dbj)for(int b=0;b<B;b++)if(!nat[b])play(hs[b],0,b,true);
++  Hand d;d.add(up);
++  // Stage 04B: the dealer's second card is taken at the start only when timing==0.
++  if(c.timing==0){hole=draw();d.add(hole);}
++  // peek decides only whether a dealer blackjack ends the round before the player acts.
++  bool dbj_early=(c.timing==0&&c.peek&&d.val()==21);
++  r.dbj_early=dbj_early;
++  r.cat[0]=r.cat[1]=0;bool live=false;bool nat[2]={0,0};
++  for(int b=0;b<B;b++)nat[b]=hs[b][0].natural();
++  if(!dbj_early)for(int b=0;b<B;b++)if(!nat[b])play(hs[b],0,b,true);
+   for(int b=0;b<B;b++)for(auto&h:hs[b])if(!h.sur&&h.val()<=21&&!(nat[b]))live=true;
+-  if(c.enhc){d.add(draw());dbj=d.val()==21;}
+-  if(live||c.dealerall)while(d.val()<17||(d.val()==17&&d.soft()&&c.h17))d.add(draw());
++  if(c.timing==1){hole=draw();d.add(hole);}    // dealer's second card after the player acts
++  bool dbj=d.val()==21;                        // true two-card 21, whether or not revealed early
++  if(c.timing==1){if(live||c.dealerall)while(d.val()<17||(d.val()==17&&d.soft()&&c.h17))d.add(draw());}
++  else {if(!dbj_early&&(live||c.dealerall))while(d.val()<17||(d.val()==17&&d.soft()&&c.h17))d.add(draw());}
+   r.dbj=dbj;int dv=d.val();
+-  for(int b=0;b<B;b++){double u=0;
+-   if(nat[b])u=dbj?0:c.bj;
+-   else for(auto&h:hs[b]){double w=h.dbl?2:1;int v=h.val();
+-    if(h.sur)u-=0.5;else if(v>21)u-=w;else if(dbj)u-=w;else if(dv>21||v>dv)u+=w;else if(v<dv)u-=w;}
++  for(int b=0;b<B;b++){double u=0,loss=0,returned=0;int hands=0,dbls=0;
++   if(nat[b]){u=dbj?0:c.bj;}
++   else{
++    double W=0,Bw=0,V=0;int L=0,nsur=0;
++    vector<double>w(hs[b].size());vector<bool>bust(hs[b].size());
++    for(size_t i=0;i<hs[b].size();i++){Hand&h=hs[b][i];w[i]=h.dbl?2:1;bust[i]=h.val()>21;hands++;if(h.dbl)dbls++;
++     W+=w[i];if(h.sur){nsur++;continue;}if(bust[i])Bw+=w[i];else{V+=w[i];L++;}}
++    if(!dbj){
++     for(size_t i=0;i<hs[b].size();i++){Hand&h=hs[b][i];double ww=w[i];int v=h.val();
++      if(h.sur){u-=0.5;loss+=0.5;}
++      else if(bust[i]){u-=ww;loss+=ww;}
++      else if(dv>21||v>dv)u+=ww;
++      else if(v<dv){u-=ww;loss+=ww;}}
++    }else{
++     // A hand that busted KEEPS its loss in every settlement mode; the bust is settled
++     // when it happens and is never reversed by a later dealer blackjack.
++     double tbl=W-nsur*0.5,tot;
++     if(c.settle==0)tot=Bw+V;                    // all wagers exposed (ENHC)
++     else if(c.settle==1)tot=(Bw>1?Bw:1.0);      // strict original bet only (OBO)
++     else if(c.settle==2)tot=Bw+L;               // OBBO, one unit per live hand
++     else tot=Bw+(L>0?1.0:0.0);                  // BB+1, busted bets plus one unit
++     if(tot>tbl)tot=tbl;
++     if(tot<nsur*0.5)tot=nsur*0.5;
++     u-=tot;loss+=tot;returned=tbl-tot;}
++    r.led_hands[b]=hands;r.led_dbl[b]=dbls;r.led_split[b]=hands-1;r.led_ret[b]=returned;r.led_loss[b]=loss;}
+    r.net[b]=u;}
+  }};
+ 
+@@ -178,5 +240,5 @@ static void runreplay(const Cfg&c){ifstream in(c.stream);string s((istreambuf_it
+  Table tb;tb.c=c;tb.st.init(c);tb.sh.file=&v;tb.log=true;Round q;printf("[");for(int i=0;i<c.rounds;i++){tb.round(q);printf("%s",i?",\n":"");pr(q,c.boxes);}printf("]\n");}
+ 
+ int main(int n,char**a){Cfg c;for(int i=1;i<n;i++){string s=a[i];size_t e=s.find('=');string k=s.substr(0,e),v=s.substr(e+1);
+-  if(k=="decks")c.decks=stoi(v);else if(k=="h17")c.h17=stoi(v);else if(k=="das")c.das=stoi(v);else if(k=="ls")c.ls=stoi(v);else if(k=="rsa")c.rsa=stoi(v);else if(k=="hsa")c.hsa=stoi(v);else if(k=="maxh")c.maxh=stoi(v);else if(k=="boxes")c.boxes=stoi(v);else if(k=="cut")c.cut=stoi(v);else if(k=="enhc")c.enhc=stoi(v);else if(k=="csm")c.csm=stoi(v);else if(k=="split")c.splitboth=v=="both";else if(k=="dealerall")c.dealerall=stoi(v);else if(k=="bj")c.bj=stod(v);else if(k=="seed")c.seed=stoull(v);else if(k=="shoes")c.shoes=(u64)stod(v);else if(k=="threads")c.threads=stoi(v);else if(k=="batches")c.batches=stoi(v);else if(k=="ov")c.ov=v;else if(k=="mode")c.mode=v;else if(k=="out")c.out=v;else if(k=="stream")c.stream=v;else if(k=="rounds")c.rounds=stoi(v);else{fprintf(stderr,"unknown %s\n",k.c_str());return 2;}}
++  if(k=="decks")c.decks=stoi(v);else if(k=="h17")c.h17=stoi(v);else if(k=="das")c.das=stoi(v);else if(k=="ls")c.ls=stoi(v);else if(k=="rsa")c.rsa=stoi(v);else if(k=="hsa")c.hsa=stoi(v);else if(k=="maxh")c.maxh=stoi(v);else if(k=="boxes")c.boxes=stoi(v);else if(k=="cut")c.cut=stoi(v);else if(k=="enhc")c.enhc=stoi(v);else if(k=="timing")c.timing=stoi(v);else if(k=="peek")c.peek=stoi(v);else if(k=="settle")c.settle=stoi(v);else if(k=="arm"){c.arm=v;applyArm(c);}else if(k=="ledger")c.ledger=stoi(v);else if(k=="csm")c.csm=stoi(v);else if(k=="split")c.splitboth=v=="both";else if(k=="dealerall")c.dealerall=stoi(v);else if(k=="bj")c.bj=stod(v);else if(k=="seed")c.seed=stoull(v);else if(k=="shoes")c.shoes=(u64)stod(v);else if(k=="threads")c.threads=stoi(v);else if(k=="batches")c.batches=stoi(v);else if(k=="ov")c.ov=v;else if(k=="mode")c.mode=v;else if(k=="out")c.out=v;else if(k=="stream")c.stream=v;else if(k=="rounds")c.rounds=stoi(v);else{fprintf(stderr,"unknown %s\n",k.c_str());return 2;}}
+  if(c.mode=="stats")runstats(c);else if(c.mode=="count")runcount(c);else if(c.mode=="path")runpath(c);else if(c.mode=="replay")runreplay(c);return 0;}

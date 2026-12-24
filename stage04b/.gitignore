@@ -1,0 +1,10 @@
+# Compiled engines are build artifacts, following the repository convention
+# (the pinned code/b22/b22_engine is ignored the same way in the root .gitignore).
+s04b_engine
+b22_engine
+
+# Transient scratch files produced by the test and derivation harnesses
+_*.txt
+_*.json
+_*.log
+*.bak

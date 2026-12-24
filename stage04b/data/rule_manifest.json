@@ -1,0 +1,119 @@
+{
+ "stage": "04B",
+ "title": "Isolate blackjack rule effects",
+ "generated_utc": "2026-12-24T19:36:43.703242Z",
+ "baseline_repository": {
+  "url": "https://github.com/Baghirovmurad1/The-Rain-man",
+  "pinned_commit": "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
+  "default_branch_checked": "master",
+  "default_branch_head_equals_pinned": true,
+  "work_isolation": "the pinned checkout was never modified; all Stage 04B code lives in stage04b/"
+ },
+ "rules_common_to_every_arm": {
+  "decks": 6,
+  "dealer_stands_on_soft_17": true,
+  "double_on_any_first_two_cards": true,
+  "double_after_split": true,
+  "late_surrender": false,
+  "insurance": false,
+  "resplit_aces": false,
+  "split_aces_receive_one_card_only": true,
+  "max_hands_per_box": 4,
+  "cut_cards": 78,
+  "reshuffle_rule": "a shoe is discarded as soon as the number of cards remaining is at or below cut_cards",
+  "natural_payout": "3:2",
+  "split_21_is_not_a_natural": true,
+  "deal_order_peek_arms": "box card 1, [box 2 card 1,] dealer upcard, box card 2, [box 2 card 2,] dealer hole card",
+  "deal_order_no_hole_card_arms": "box card 1, [box 2 card 1,] dealer upcard, box card 2, [box 2 card 2,] player actions, then dealer second card"
+ },
+ "arms": {
+  "A": {
+   "name": "reference American",
+   "dealer_second_card": "dealt at the start",
+   "peek": true,
+   "dealer_blackjack_settlement": "round ends before any player action; original stake lost, player natural pushes",
+   "policy": "American reference chart (Wizard of Odds 4-8 deck S17 DAS, surrender removed)"
+  },
+  "H": {
+   "name": "hole card, no peek",
+   "dealer_second_card": "dealt at the start",
+   "peek": false,
+   "dealer_blackjack_settlement": "all wagers on the box are lost",
+   "policy": "American reference chart",
+   "observable_action_map_identical_to": "A"
+  },
+  "B": {
+   "name": "no hole card, all wagers exposed (ENHC)",
+   "dealer_second_card": "dealt after all player actions",
+   "peek": false,
+   "dealer_blackjack_settlement": "all wagers on the box are lost (ENHC)",
+   "policy": "American reference chart",
+   "observable_action_map_identical_to": "A"
+  },
+  "C": {
+   "name": "ENHC with derived policy",
+   "dealer_second_card": "dealt after all player actions",
+   "peek": false,
+   "dealer_blackjack_settlement": "all wagers on the box are lost (ENHC)",
+   "policy": "derived by the Stage 04B procedure from the ENHC rules alone"
+  },
+  "E": {
+   "name": "no hole card, strict OBO",
+   "dealer_second_card": "dealt after all player actions",
+   "peek": false,
+   "dealer_blackjack_settlement": "strict original bet only",
+   "policy": "American reference chart",
+   "observable_action_map_identical_to": "A"
+  },
+  "D": {
+   "name": "strict OBO with derived policy",
+   "dealer_second_card": "dealt after all player actions",
+   "peek": false,
+   "dealer_blackjack_settlement": "strict original bet only",
+   "policy": "derived by the Stage 04B procedure from the OBO rules alone"
+  }
+ },
+ "settlement_modes": {
+  "variable_definitions": "per box, on a dealer blackjack: W = all wagers on the box, B = wagers of hands that busted, V = wagers of hands still live, L = number of live hands, nsur = number of surrendered hands, tbl = W - 0.5*nsur",
+  "settle=0": {
+   "name": "all exposed (ENHC)",
+   "finalized_loss": "B + V",
+   "returned": "0",
+   "primary_source": "Wizard of Odds, Blackjack Rule Variations, note 7: 'European no hole card: the dealer takes no hole card; on a dealer blackjack the player loses all bets including doubling and splitting, except a blackjack tie pushes.' https://wizardofodds.com/games/blackjack/rule-variations/",
+   "second_source": "Wizard of Odds, Australian Blackjack: 'ENHC (European No Hole Card): Under this rule, the dealer will take the total amount the player bet, including doubles and splits, if the dealer gets a blackjack.' https://wizardofodds.com/games/australian-blackjack/"
+  },
+  "settle=1": {
+   "name": "strict original bet only (OBO)",
+   "finalized_loss": "max(B, 1)",
+   "returned": "tbl - finalized_loss",
+   "primary_source": "Wizard of Odds, Australian Blackjack, OBO worked example: bet 10, split eights against a ten making a live 18, a busted hand and a doubled 20, dealer blackjack: 'The remaining $30 on the table would push, because the player already lost $10 on the hand that busted.' https://wizardofodds.com/games/australian-blackjack/",
+   "second_source": "Wizard of Odds, Australian Blackjack: 'OBO (Dealer takes original bets only): Under this rule, the dealer will take the player's original bet only, regardless of what the player did. The player may split and/or double under this rule, without fear of losing more than the initial bet. Mathematically speaking, this is equivalent to the American rule where the dealer peeks for blackjack.'"
+  },
+  "settle=2": {
+   "name": "OBBO (original bets per hand)",
+   "finalized_loss": "B + L",
+   "returned": "tbl - finalized_loss",
+   "primary_source": "Wizard of Odds, Australian Blackjack: OBBO 'the dealer will take any busted bets, and one unit from each un-busted hand on the table.' https://wizardofodds.com/games/australian-blackjack/",
+   "second_source": "Wizard of Odds, Blackjack Rule Variations, note 4: 'Original Bets means each original bet per split hand'; the worked example loses 3 units with split eights making a 20, a doubled 19 and one busted hand against a dealer blackjack."
+  },
+  "settle=3": {
+   "name": "BB+1 (busted bets plus one)",
+   "finalized_loss": "B + (1 if L > 0 else 0)",
+   "returned": "tbl - finalized_loss",
+   "primary_source": "Wizard of Odds, Australian Blackjack: BB+1, dealer 'will take all busted bets, plus one more unit from everything else the player may have bet from doubling and/or splitting.' https://wizardofodds.com/games/australian-blackjack/",
+   "second_source": "Wizard of Odds, Blackjack Rule Variations, note 3."
+  },
+  "clamping": "finalized_loss is clamped into [0.5*nsur, tbl]; returned = tbl - finalized_loss and is therefore never negative"
+ },
+ "declaration_busted_split_hand": {
+  "statement": "In every settlement mode modelled here, a split hand that busted before a dealer blackjack KEEPS its loss. The bust is settled when it occurs and is never reversed by a later dealer blackjack.",
+  "basis": "Wizard of Odds Australian Blackjack, OBO worked example: the busted hand's 10 units are lost and the remaining 30 units push; the same convention appears in the BB+1 and OBBO definitions, which both take 'any/all busted bets' first.",
+  "unreachable_case": "Under S17 with doubling on any first two cards and double after split, a doubled hand can never bust, so the phrase 'busted double' has no reachable instance in this ruleset. This was verified by exhaustive search over all two-card starts and all possible drawn cards."
+ },
+ "estimand": "return per original stake, pooled as total net over total original stakes, in percentage points",
+ "units": "one unit is one original bet on one box",
+ "built_from": {
+  "s04b_engine.cpp_sha256": "f44461b83d1d923361fb7dd3b3a56a26c74f8f807db0913a073110e7652ac5ac",
+  "reference_py_sha256": "d1569e1aa95f008ad8040ff7fabfa670c377417d4d65f117d9bc1cd3da0ed515"
+ }
+}

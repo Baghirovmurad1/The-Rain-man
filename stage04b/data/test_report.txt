@@ -1,0 +1,121 @@
+
+T1 official settlement fixtures (settlement_tests.json)
+  PASS  official peek arm=A net   stream=5T6A expected=-1 got=-1
+  PASS  official double arm=B net   stream=5T65A expected=-2 got=-2
+  PASS  official split arm=B net   stream=8T8TTA expected=-2 got=-2
+  PASS  official natural_tie arm=B net   stream=ATTA expected=0 got=0
+  PASS  official split_bust arm=B net   stream=8T85TTA expected=-2 got=-2
+
+T2 ledger fixtures, C++ vs Python reference
+  PASS  34 ledger fixtures agree in both engines   mismatches=0
+
+T2b Wizard of Odds Australian pontoon worked example
+  PASS  WoO example: ENHC/arm B loses all four units   net=[-4]
+  PASS  WoO example: strict OBO/arm E loses exactly the original unit   net=[-1]
+  PASS  WoO example: three hands, two split stakes, one double stake   hands=3 split=2 dbl=1
+  PASS  WoO example: 3 units returned under strict OBO   returned=3
+  PASS  WoO example: dealer blackjack recorded
+  PASS  WoO example: identical action sequence in both arms   [(16, 'P'), (16, 'P'), (13, 'H'), (18, 'S'), (11, 'D')]
+
+T3/T4 dealer ace and ten upcards, positive and negative peek
+  PASS  ace up, dealer BJ, arm A: round ends, net -1, no player events   [-1] dbj=True
+  PASS  ace up, dealer BJ, arm H: player still acts, then loses   [-1] dbj=True ev=[(11, 'H'), (13, 'H'), (16, 'H'), (20, 'S')]
+  PASS  ten up, dealer BJ, arm A: net -1, no player events   [-1]
+  PASS  ten up, dealer BJ, arm B (no hole card): player acts, loses 1 on a stand   [-1] ev=1
+  PASS  negative peek (ace up, no BJ): play continues, no dealer_bj   dbj=False ev=[(18, 'S')] net=[0]
+  PASS  negative peek (ten up, no BJ): play continues, no dealer_bj   dbj=False ev=1 net=[0]
+  PASS  negative peek on an ace after the player draws a card: no dealer blackjack   dbj=False net=[-1] ev=[(11, 'H'), (18, 'S')]
+
+T5/T6 natural vs split 21, double, re-split, busted split hand, two boxes
+  PASS  natural pays 3:2   [1.5]
+  PASS  natural ties dealer natural   [0]
+  PASS  two boxes: natural box and split box, dealer BJ, arm B all exposed   [0, -2] dbj=True
+  PASS  two boxes: same stream, arm E strict OBO   [0, -1]
+  PASS  double then dealer BJ, arm B loses 2   [-2]
+  PASS  double then dealer BJ, arm E loses 1   [-1]
+  PASS  re-split eights to three hands, arm B   [{'initial': 1, 'split_stakes': 2, 'double_stakes': 0, 'returned': 0, 'finalized_losses': 3, 'net': -3, 'hands': 3}]
+  PASS  re-split, dealer BJ, arm B loses 3   [-3]
+  PASS  re-split, dealer BJ, arm E loses 1   [-1]
+  PASS  busted split hand + live hand, arm B loses 2   [-2]
+  PASS  busted split hand + live hand, arm E loses 1 (the busted hand's own unit)   [-1]
+  PASS  busted hand + doubled hand, arm B loses 3   [-3]
+  PASS  busted hand + doubled hand, arm E loses 1   [-1]
+  PASS  control: double wins, no dealer BJ   [2]
+  PASS  two boxes both double, dealer BJ, arm B   [-2, -2]
+  PASS  two boxes both double, dealer BJ, arm E   [-1, -1]
+
+T7 four settlement modes on one stream, with the per-box ledger
+  PASS  settle=0 all exposed (ENHC): net=-4.0   cpp=-4 py=-4.0 returned=0
+  PASS  settle=1 strict OBO: net=-1.0   cpp=-1 py=-1.0 returned=3
+  PASS  settle=2 OBBO: net=-3.0   cpp=-3 py=-3.0 returned=1
+  PASS  settle=3 BB+1: net=-2.0   cpp=-2 py=-2.0 returned=2
+  PASS  settle=0: busted split hand keeps its loss (loss>=1, returned>=0)   loss=2 returned=0 net=-2
+  PASS  settle=1: busted split hand keeps its loss (loss>=1, returned>=0)   loss=1 returned=1 net=-1
+  PASS  settle=2: busted split hand keeps its loss (loss>=1, returned>=0)   loss=2 returned=0 net=-2
+  PASS  settle=3: busted split hand keeps its loss (loss>=1, returned>=0)   loss=2 returned=0 net=-2
+
+T8 observable-state sufficiency
+  PASS  same policy object used for arms A and H   single american_policy instance
+  PASS  same cards, no dealer blackjack: arms A and H take identical actions and win the same   compared=3785 differing=0
+  PASS  same cards, dealer blackjack: arm A never takes a decision   bj_rounds=215 naturals_among_them=11 bad=0
+  PASS  the two arms agree on whether the dealer has blackjack in every trial
+
+T9 settlement invariants over many random streams
+  PASS  4000 random streams x 4 arms x 2 box counts: no ledger invariant violated   violations=0 []
+
+T9b a busted split hand always keeps its loss (declaration check)
+  PASS  dealer-blackjack split boxes found and checked   cases=184
+  PASS  in every settlement mode the busted hand's loss is kept and returned >= 0   bad=0
+
+T10 shoe conservation and cut-card accounting
+  PASS  cut card: cards left in the shoe never fall below the cut threshold   cards_used_per_shoe=236.336 of 312, cut=78
+  PASS  rounds per shoe is in the expected range   rounds_per_shoe=43.1340
+  PASS  cards per round positive and plausible   cards_per_round=5.4791
+
+T11 card-placement exchangeability: derived conditions, exact test, simulation test
+    CLAIM.  Fix the rules, the settlement and the action map, and consider a
+    single round played from a uniformly random position of a uniformly
+    shuffled shoe.  Suppose (i) the shoe order is exchangeable, (ii) the
+    player's action depends only on the observable state (own cards plus the
+    dealer upcard), and (iii) the settlement rule does not refer to the
+    position of a card in the deal order.  Then moving the dealer's second
+    card from position 4 (dealt at the start) to a later position (dealt
+    after the player has acted) leaves the joint distribution of the round
+    unchanged, because under exchangeability any two draw positions have the
+    same conditional law given the preceding draws.  Hence the single-round
+    marginal EV is unchanged.  Arms H and B are exactly this pair: identical
+    information set (no peek), identical settlement (all wagers exposed),
+    identical action map; only the placement of the dealer's second card differs.
+  PASS  exact enumeration over all 8! orderings: swapping draw positions 4 and 5 leaves the joint distribution unchanged   orderings=40320 distinct=6720 equal=True
+    (b) simulation test on the engines, arms H (hole card at position 4) and
+        B (hole card after the player's actions), same action map and settlement
+        arm H: ev/stake=-0.60468% se=0.00961 rounds=128300847 cards/round=5.527046
+        arm B: ev/stake=-0.61200% se=0.00967 rounds=128298614 cards/round=5.527134
+  PASS  card placement alone (H vs B) leaves the marginal EV unchanged   B-H = -0.00732 pp, se=0.01363, |z|=0.54
+  PASS  round-by-round on one fixed stream, H and B do NOT always consume the same number of cards (drift is expected)   same card count in 662/2000 rounds
+  PASS  distributionally, card placement alone leaves the mean number of cards per round unchanged   H=5.527046 B=5.527134 diff=+8.80e-05 bound=2.12e-03
+  PASS  distributionally, card placement alone leaves the dealer-blackjack frequency unchanged   H=0.047431 B=0.047450 diff=+1.92e-05 se=2.65e-05 |z|=0.72
+  PASS  distributionally, card placement alone leaves the number of rounds per shoe unchanged   H=128300847 B=128298614
+  PASS  negative control: changing the SETTLEMENT (E vs B) does change the EV   E-B = +0.17126 pp, se=0.01363, |z|=12.56
+
+T12 cut-card effect measured separately
+    cut=  26 ev/stake=-0.40769% se=0.02498 rounds=21041144
+    cut=  78 ev/stake=-0.42905% se=0.02944 rounds=17249797
+    cut= 156 ev/stake=-0.45957% se=0.02742 rounds=11556140
+  PASS  cut=26 vs cut=78: no detectable EV change beyond noise   difference=+0.02137 pp, se=0.03861, |z|=0.55
+  PASS  cut=156 vs cut=78: no detectable EV change beyond noise   difference=-0.03051 pp, se=0.04023, |z|=0.76
+
+T13 replay equivalence with the pinned repository engine b22_engine
+  PASS  b22 equivalence boxes=1 timing=0 peek=1 (enhc=0)   mismatches=0/2000
+  PASS  b22 equivalence boxes=2 timing=0 peek=1 (enhc=0)   mismatches=0/2000
+  PASS  b22 equivalence boxes=1 timing=1 peek=0 (enhc=1)   mismatches=0/2000
+  PASS  b22 equivalence boxes=2 timing=1 peek=0 (enhc=1)   mismatches=0/2000
+
+T14 arms agree wherever their rules agree
+  PASS  settlement mode never changes a round without a dealer blackjack   non-blackjack rounds=1926 differing=0
+  PASS  settlement mode DOES change some dealer-blackjack rounds (the contrast is real)   blackjack rounds=74 differing=2
+  PASS  settlement mode never changes a non-blackjack round in arm B   differing=0
+  PASS  arms B and E are identical except in dealer-blackjack rounds   differing=0
+  PASS  arm B with no override equals arm B
+
+==== 71 checks passed, 0 failed ====

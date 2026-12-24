@@ -1,0 +1,4 @@
+# Hashes in SHA256SUMS manifests are computed on LF-normalized text (Stage 04.2 audit).
+*.csv text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf

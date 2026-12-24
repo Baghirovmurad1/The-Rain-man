@@ -182,7 +182,7 @@ def _ev_stand(code, up, low, aces, peek=False):
     return _stand_payoff(best, dealer_dist(code, up), peek)
 
 
-def _ev_split_hand(code, up, pair_idx, splits_left, peek=False):
+def _ev_split_hand_uncached(code, up, pair_idx, splits_left, peek=False):
     """EV одной руки после сплита пары pair_idx (code — после удаления пары)."""
     tot = total_cards(code)
     ev = 0.0
@@ -208,6 +208,15 @@ def _ev_split_hand(code, up, pair_idx, splits_left, peek=False):
 
 
 @lru_cache(maxsize=1500000)
+def _ev_split_hand_cached(code, up, pair_idx, splits_left, peek=False):
+    return _ev_split_hand_uncached(code, up, pair_idx, splits_left, peek)
+
+
+def _ev_split_hand(code, up, pair_idx, splits_left, peek=False):
+    return _ev_split_hand_cached(code, up, pair_idx, splits_left, peek)
+
+
+@lru_cache(maxsize=1500000)
 def _player_opt(code: int, up: int, low: int, aces: int,
                 can_double: bool, pair_rank: int, splits_left: int,
                 peek: bool = False) -> float:
@@ -215,6 +224,9 @@ def _player_opt(code: int, up: int, low: int, aces: int,
 
     pair_rank >= 0 означает: рука — пара типа pair_rank и сплит ещё возможен.
     """
+    if low == 21 and aces == 0:
+        # жёсткие 21: любая добрая карта — перебор; оптимально стоять
+        return _ev_stand(code, up, low, aces, peek)
     best = _ev_stand(code, up, low, aces, peek)
     hit = _ev_after_draw_hit(code, up, low, aces, pair_rank, splits_left, peek)
     if hit > best:
@@ -306,6 +318,15 @@ def basic_strategy(decks: int = 2):
                 best = max(acts, key=acts.get)
                 out[f"{labels[i1]},{labels[i2]} vs {labels[up]}"] = best
     return out
+
+
+def clear_caches():
+    """Сброс всех кэшей DP (освобождение памяти между задачами)."""
+    _dealer_play.cache_clear()
+    dealer_dist.cache_clear()
+    _player_opt.cache_clear()
+    _ev_split_hand_cached.cache_clear()
+    _naive_dealer.cache_clear()
 
 
 # --------------------------------------------------------------------------- #

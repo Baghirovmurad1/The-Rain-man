@@ -1040,8 +1040,8 @@
   },
   {
    "path": "01_reports/blackjack_supplement.md",
-   "sha256": "fbe67cb825b1384c0ecba1f7f2be77890952dee7517c98432535f6836f68d665",
-   "bytes": 8251
+   "sha256": "15e9941d32eb79c1eb4d52900a93e746500db0906fe335a9548a6f5d1a6d1465",
+   "bytes": 8700
   },
   {
    "path": "01_reports/kelly_supplement.md",
@@ -1050,8 +1050,13 @@
   },
   {
    "path": "01_reports/poker_supplement.md",
-   "sha256": "cd9a3c56aa3db7287b645f1e1b585f9506e4f9213133ec4f53d7994a27169ea9",
-   "bytes": 11187
+   "sha256": "fe73004eeceb6b393002271e71f8e2c5d87788bc10bd11f1ac77cd50bafc786f",
+   "bytes": 12313
+  },
+  {
+   "path": "01_reports/stage04_ps16_score_safeexploit.md",
+   "sha256": "7e9472ebd1b51019c56881f9547c167f31845aa732513c5733ad1164b8b5a9f6",
+   "bytes": 12531
   },
   {
    "path": "03_code/b22_engine.cpp",
@@ -1134,6 +1139,11 @@
    "bytes": 7869
   },
   {
+   "path": "03_code/ps16_saved_strategies.py",
+   "sha256": "a4a844a6a0695b2809c863f4818cfadd413dce47688f8452d462469242dfbce9",
+   "bytes": 13659
+  },
+  {
    "path": "03_code/replay_base.py",
    "sha256": "d450ae04b94e21f27520600d9076f658f0fd2ea3633ed56a89bf509b7ece8811",
    "bytes": 3256
@@ -1149,9 +1159,19 @@
    "bytes": 27812
   },
   {
+   "path": "03_code/safe_exploitation_extended.py",
+   "sha256": "c3e2cab4ba5572e49a281974fb0246d64087d1395b2b5fae44271a1bfef622a6",
+   "bytes": 14493
+  },
+  {
+   "path": "03_code/score_robustness.py",
+   "sha256": "89d3ef964f61435353b7a7c4ae90ab11daec437b5e54b24aebc4b3fe11872975",
+   "bytes": 21899
+  },
+  {
    "path": "04_results/RERUN_REPORT.md",
-   "sha256": "33baa663b9c3795cc2be866759a539be49428424e8b0804769fc29a9446a67df",
-   "bytes": 5614
+   "sha256": "4d6c7251ba8d400046ca264b37ba3c4828ada0becbea445591e25eacda73a555",
+   "bytes": 6945
   },
   {
    "path": "04_results/b22_external_engine_comparison.md",
@@ -1279,6 +1299,11 @@
    "bytes": 6388
   },
   {
+   "path": "04_results/ps16_saved_strategies.json",
+   "sha256": "d4c66ee184b684ee545398091815a0ddeeed1345d2e6bd5014a2b579fdea9ce7",
+   "bytes": 45010
+  },
+  {
    "path": "04_results/replay_base.json",
    "sha256": "a97b97219e70edb3856e3af6f89842d02d2d077daffe8777b9bcbd5bb3db5afd",
    "bytes": 3491
@@ -1287,6 +1312,26 @@
    "path": "04_results/replay_base_bench.json",
    "sha256": "b07ed4c41fee8ad0090a9315228728a51501dc3b1353ccb4bcd64b26055ec4cf",
    "bytes": 1840
+  },
+  {
+   "path": "04_results/safe_exploitation_extended.json",
+   "sha256": "3d8624a05b6ec836a8bc3838f1a64164724c025ce34b85c063acf0bd30fb5a39",
+   "bytes": 94760
+  },
+  {
+   "path": "04_results/safe_exploitation_extended.md",
+   "sha256": "1ff33aaa6c54cab8619dde1d4205c4225e847b8fd8cf8ce2d927e9c74c235bce",
+   "bytes": 5055
+  },
+  {
+   "path": "04_results/score_robustness.csv",
+   "sha256": "7c8cb2d80c0ec7f94e8682a0cf748590f86f574ebc72e89813ad70afb74bbfcf",
+   "bytes": 71363
+  },
+  {
+   "path": "04_results/score_robustness.md",
+   "sha256": "fcc029eca6a048f30288adece73a2b4950a8fe1dec53993f3bae960c48a0bf03",
+   "bytes": 4880
   },
   {
    "path": "04_results/solver_benchmark.csv",

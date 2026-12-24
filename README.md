@@ -61,6 +61,12 @@ python3 blackjack_matrix.py ../04_results                                  # м�
 
 python3 run_solver_benchmark.py --out ../04_results --quick                # быстрый smoke солверов
 python3 run_solver_benchmark.py --out ../04_results --rebuild-csv          # CSV из сохранённого JSON без перепрогона
+
+# этап 04: PS16 по сохранённым стратегиям, устойчивость SCORE, безопасная эксплуатация
+python3 ps16_saved_strategies.py generate ../04_results/ps16_saved_strategies.json   # нужен pyspiel
+python3 ps16_saved_strategies.py verify ../04_results/ps16_saved_strategies.json     # без перерешения
+python3 score_robustness.py ../04_results/b22_raw ../04_results          # только numpy
+python3 safe_exploitation_extended.py ../04_results                      # нужен pyspiel
 ```
 
 Полные прогоны (бенчмарк солверов ~40 мин, B22 `--full` ~12 мин) описаны в

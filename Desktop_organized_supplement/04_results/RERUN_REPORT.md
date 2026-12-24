@@ -47,6 +47,18 @@ Halves против Hi-Lo после перепрогона: минимальн�
 
 Seed-sensitivity базы (10 млн шузов): seed24 −0,4276%, seed25 −0,4281%, seed26 −0,4222%, seed27 −0,4164% (SE одного прогона ≈0,006 п.п.) — headline −0,428% устойчив.
 
+## Дополнение (этап 04, 2026-12-24)
+
+| Блок | Команда | Seed / размер | Артефакты |
+|---|---|---|---|
+| PS16 сохранённые стратегии | `ps16_saved_strategies.py generate|verify ../04_results/ps16_saved_strategies.json` | CFR+ 20000 итераций, детерминированно; verify без перерешения | `ps16_saved_strategies.json`; полные 0,102925/0,123484 (было 0,103023/0,123222 при TensorCFR-5000), своя ~5e-8 |
+| Устойчивость SCORE | `score_robustness.py <b22_raw> <04_results>` | split seeds 0–4, бутстрэп B=1000 seed 12345; канон. репликация max Δ 5,3e-15 | `score_robustness.csv` (260 строк), `score_robustness.md` |
+| Безопасная эксплуатация расширенная | `safe_exploitation_extended.py ../04_results` | 6 моделей P2 × eps-сетка, игры с 1 и 2 ставками; CFR+ 20000 | `safe_exploitation_extended.json/.md`; uniform eps=0: 0,308823 (как раньше) |
+
+Сводка и выводы: `../01_reports/stage04_ps16_score_safeexploit.md`. Этапы
+16Б–16Д (400 досок, эмпирика ICM, AIVAT, CPU/GPU на OMEN) не выполнялись —
+статусы прежней таблицы не менялись.
+
 ## Что НЕ перегенерировано (TODO)
 
 - Бенчмарк солверов целиком: нужен бинарь TexasSolver (console, AGPL) и среда OpenSpiel/PokerKit/Torch; `--rebuild-csv` только привёл CSV в соответствие JSON (LP и wall_seconds). Полный перепрогон — отдельная задача на машине с TexasSolver.

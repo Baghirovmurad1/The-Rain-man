@@ -35,5 +35,5 @@ jobs:
           python-version: "3.11"
       - name: Install OpenSpiel stack
         run: pip install open_spiel==2.0.2 numpy scipy pytest
-      - name: Tree vs OpenSpiel on Kuhn
-        run: python -m pytest tests/test_solver_tree.py -q
+      - name: Tree vs OpenSpiel on Kuhn + PS16 saved strategies + safe exploitation frontier
+        run: python -m pytest tests/test_solver_tree.py tests/test_ps16_saved.py tests/test_safe_exploitation_extended.py -q

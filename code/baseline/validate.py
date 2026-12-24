@@ -55,4 +55,7 @@ def corpus():
   for r in a:assert r['chosen'] in 'SHDPNI' and r[r['chosen']]!=''
  out=dict(blocks=len(p),cards=len(ids),statuses=Counter(x['status'] for x in cards),lines=len(ns),cited_lines=len({n for c in cards for n in c['corpus_lines']}),fragments=len(fr),numeric_fragments=sum(bool(x['numeric_tokens']) for x in fr),index_rows=len(a),index_changes=sum(r['neutral']!=r['chosen'] for r in a))
  save('coverage',out);print(out)
-if __name__=='__main__':controls();corpus()
+if __name__=='__main__':
+ controls()
+ if '--original-corpus' in sys.argv:
+  corpus()  # Requires the historical 29-block dataset. Current KB has its own validator.

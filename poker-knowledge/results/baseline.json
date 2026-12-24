@@ -1,0 +1,147 @@
+{
+  "python": "3.12.16",
+  "results": [
+    {
+      "script": "blackjack",
+      "seconds": 8.5687,
+      "files": [
+        {
+          "file": "blackjack.json",
+          "compared": 79,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "poker",
+      "seconds": 1.0265,
+      "files": [
+        {
+          "file": "poker.json",
+          "compared": 41,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "river",
+      "seconds": 4.6392,
+      "files": [
+        {
+          "file": "river.json",
+          "compared": 105,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "counts",
+      "seconds": 1.7517,
+      "files": [
+        {
+          "file": "counts.json",
+          "compared": 420,
+          "max_abs_diff": 0.0
+        },
+        {
+          "file": "count_bins.csv",
+          "compared": 5383,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "pair",
+      "seconds": 2.2886,
+      "files": [
+        {
+          "file": "pair.json",
+          "compared": 70,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "shoe",
+      "seconds": 10.5854,
+      "files": [
+        {
+          "file": "shoe.json",
+          "compared": 20,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "trace",
+      "seconds": 0.1318,
+      "files": [
+        {
+          "file": "first_difference.json",
+          "compared": 76,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "sensitivity",
+      "seconds": 17.4171,
+      "files": [
+        {
+          "file": "sensitivity.json",
+          "compared": 29,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "indices",
+      "seconds": 11.7424,
+      "files": [
+        {
+          "file": "indices.csv",
+          "compared": 971184,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "risk",
+      "seconds": 1.3153,
+      "files": [
+        {
+          "file": "risk.json",
+          "compared": 213,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "regress",
+      "seconds": 0.8045,
+      "files": [
+        {
+          "file": "regress.json",
+          "compared": 50,
+          "max_abs_diff": 0.0
+        }
+      ]
+    },
+    {
+      "script": "validate",
+      "seconds": 0.205,
+      "files": [
+        {
+          "file": "comparison.json",
+          "compared": 44,
+          "max_abs_diff": 0.0
+        },
+        {
+          "file": "barrier.json",
+          "compared": 12,
+          "max_abs_diff": 0.0
+        }
+      ]
+    }
+  ]
+}

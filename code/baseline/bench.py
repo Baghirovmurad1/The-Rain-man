@@ -38,7 +38,7 @@ def run(game,method):
 if __name__=='__main__':
  if len(sys.argv)>1:print(json.dumps(run(*sys.argv[1:])))
  else:
-  out=Path('results');out.mkdir(exist_ok=True)
+  out=Path(__file__).resolve().parents[2]/'results'/'baseline';out.mkdir(parents=True, exist_ok=True)
   allruns=[]
   for game in ['kuhn_poker','leduc_poker','river']:
    methods=['CFR','CFR+']+(['DCFR'] if game=='river' else [])

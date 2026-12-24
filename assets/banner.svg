@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Покер, блэкджек и критерий Келли">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1623"/>
+      <stop offset="0.55" stop-color="#132236"/>
+      <stop offset="1" stop-color="#0f1b2b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4cc9f0"/>
+      <stop offset="1" stop-color="#80ed99"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="260" fill="url(#bg)"/>
+  <rect width="1200" height="260" fill="url(#grid)"/>
+  <path d="M 700 220 C 780 210, 820 165, 880 150 S 990 120, 1140 108" fill="none" stroke="url(#accent)" stroke-width="3" stroke-opacity="0.9"/>
+  <path d="M 700 232 C 800 225, 860 198, 930 190 S 1040 175, 1140 168" fill="none" stroke="#4cc9f0" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 6"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2">
+    <rect x="918" y="52" width="72" height="100" rx="10" transform="rotate(12 954 102)"/>
+    <rect x="1000" y="40" width="72" height="100" rx="10" transform="rotate(-8 1036 90)"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="38" fill="#ffffff" fill-opacity="0.22" text-anchor="middle">
+    <text x="954" y="116" transform="rotate(12 954 102)">&#9824;</text>
+    <text x="1036" y="107" transform="rotate(-8 1036 90)">&#9829;</text>
+  </g>
+  <rect x="64" y="56" width="4" height="148" rx="2" fill="url(#accent)"/>
+  <text x="92" y="104" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="42" font-weight="650" fill="#f2f6fb">Покер, блэкджек и критерий Келли</text>
+  <text x="94" y="146" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#a9bdd4">Проверяемая база знаний · воспроизводимые расчёты · открытые данные</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#80ed99">
+    <text x="94" y="190">95 карточек</text>
+    <text x="228" y="190">860 фрагментов</text>
+    <text x="386" y="190">38 утверждений PS</text>
+    <text x="566" y="190">10 воспроизведённых расчётов</text>
+  </g>
+</svg>

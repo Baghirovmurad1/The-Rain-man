@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python sources
+        run: python3 -m compileall -q code
+      - name: Validate JSON, JSONL and CSV
+        run: |
+          python3 - <<'PY'
+          import csv, json
+          from pathlib import Path
+          root = Path('.')
+          counts = {'json': 0, 'jsonl': 0, 'csv': 0}
+          for p in sorted(root.rglob('*')):
+              if not p.is_file() or '.git' in p.parts:
+                  continue
+              if p.suffix == '.json':
+                  json.loads(p.read_text(encoding='utf-8'))
+                  counts['json'] += 1
+              elif p.suffix == '.jsonl':
+                  for line in p.read_text(encoding='utf-8').splitlines():
+                      if line.strip():
+                          json.loads(line)
+                  counts['jsonl'] += 1
+              elif p.suffix == '.csv':
+                  with p.open(encoding='utf-8-sig', newline='') as f:
+                      for _ in csv.reader(f):
+                          pass
+                  counts['csv'] += 1
+          print('Validated:', counts)
+          PY
+      - name: Validate crosswalk
+        run: python3 code/crosswalk/validate_crosswalk.py
+      - name: Verify checksums
+        run: |
+          sha256sum -c data/SHA256SUMS.txt
+          sha256sum -c references/SHA256SUMS.txt

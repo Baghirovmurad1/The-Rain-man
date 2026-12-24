@@ -1,0 +1,996 @@
+{
+ "question": "B22",
+ "status": "частично: WoO не публикует стратегию, отсечку, порядок карт и журнал раздач",
+ "date": "2026-12-23",
+ "platform": "Linux-6.1.190+-x86_64-with-glibc2.41",
+ "gxx": "g++ (Debian 14.2.0-19) 14.2.0",
+ "local_protocol": {
+  "engine": "code/b22/b22_engine.cpp",
+  "rng": "xoshiro/seed на пакет, перетасовка Фишера-Йетса",
+  "units": "начальных ставок на раунд",
+  "box_order": "карта бокс 1, карта бокс 2, открытая дилера, вторые карты боксов, закрытая дилера",
+  "peek": true,
+  "burn_card": 0,
+  "max_hands": 4,
+  "split_aces_one_card": true,
+  "dealer_draws_only_if_live": true,
+  "reshuffle": "новый шуз, если осталось <= cut_cards",
+  "se": "jackknife по 100 группам целых шузов"
+ },
+ "comparison_with_woo": [
+  {
+   "woo_row": "6D S17 DAS LS RSA",
+   "woo": {
+    "ev": -0.00281,
+    "var": 1.303,
+    "cov": 0.479
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 115787459,
+   "ev": -0.00278892,
+   "se_ev": 9.391e-05,
+   "var": 1.30341706,
+   "se_var": 7.9e-05,
+   "cov": 0.47917916,
+   "se_cov": 0.0001051,
+   "d_ev": 2.1080000000000144e-05,
+   "d_var": 0.0004170599999999691,
+   "d_cov": 0.00017916000000001153,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D S17 NDAS",
+   "woo": {
+    "ev": -0.00573,
+    "var": 1.295,
+    "cov": 0.478
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 114672588,
+   "ev": -0.0056373,
+   "se_ev": 9.422e-05,
+   "var": 1.28735518,
+   "se_var": 6.567e-05,
+   "cov": 0.47355742,
+   "se_cov": 0.00011338,
+   "d_ev": 9.270000000000025e-05,
+   "d_var": -0.007644819999999886,
+   "d_cov": -0.004442579999999974,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "6D S17 NDAS",
+   "woo": {
+    "ev": -0.00573,
+    "var": 1.295,
+    "cov": 0.478
+   },
+   "strategy": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P",
+   "seed": 22,
+   "shoes": 4000000,
+   "rounds": 114456800,
+   "ev": -0.00586514,
+   "se_ev": 9.479e-05,
+   "var": 1.29557601,
+   "se_var": 7.717e-05,
+   "cov": 0.47793139,
+   "se_cov": 0.00012067,
+   "d_ev": -0.00013513999999999974,
+   "d_var": 0.0005760100000000712,
+   "d_cov": -6.860999999996897e-05,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D S17 NDAS",
+   "woo": {
+    "ev": -0.00573,
+    "var": 1.295,
+    "cov": 0.478
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 24,
+   "shoes": 10000000,
+   "rounds": 286688948,
+   "ev": -0.00563404,
+   "se_ev": 5.261e-05,
+   "var": 1.28733909,
+   "se_var": 5.265e-05,
+   "cov": 0.47361232,
+   "se_cov": 6.955e-05,
+   "d_ev": 9.595999999999997e-05,
+   "d_var": -0.007660910000000021,
+   "d_cov": -0.004387680000000005,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "6D H17 DAS LS RSA",
+   "woo": {
+    "ev": -0.00473,
+    "var": 1.312,
+    "cov": 0.487
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 115628932,
+   "ev": -0.00482544,
+   "se_ev": 8.589e-05,
+   "var": 1.31209358,
+   "se_var": 9.399e-05,
+   "cov": 0.48679365,
+   "se_cov": 0.00012037,
+   "d_ev": -9.544000000000046e-05,
+   "d_var": 9.35799999999265e-05,
+   "d_cov": -0.00020634999999996628,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D H17 NDAS",
+   "woo": {
+    "ev": -0.00787,
+    "var": 1.308,
+    "cov": 0.488
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 114315841,
+   "ev": -0.00774564,
+   "se_ev": 9.434e-05,
+   "var": 1.3004816,
+   "se_var": 6.75e-05,
+   "cov": 0.48338498,
+   "se_cov": 0.00010404,
+   "d_ev": 0.00012436000000000044,
+   "d_var": -0.007518400000000147,
+   "d_cov": -0.00461501999999997,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "6D H17 NDAS",
+   "woo": {
+    "ev": -0.00787,
+    "var": 1.308,
+    "cov": 0.488
+   },
+   "strategy": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P",
+   "seed": 22,
+   "shoes": 4000000,
+   "rounds": 114099275,
+   "ev": -0.00791614,
+   "se_ev": 9.199e-05,
+   "var": 1.3088997,
+   "se_var": 7.121e-05,
+   "cov": 0.48812002,
+   "se_cov": 0.00010812,
+   "d_ev": -4.614000000000007e-05,
+   "d_var": 0.0008996999999999478,
+   "d_cov": 0.00012001999999999846,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D H17 DAS",
+   "woo": {
+    "ev": -0.00628,
+    "var": 1.346,
+    "cov": 0.499
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 114114490,
+   "ev": -0.00641583,
+   "se_ev": 8.34e-05,
+   "var": 1.34641412,
+   "se_var": 8.055e-05,
+   "cov": 0.49883125,
+   "se_cov": 0.00011071,
+   "d_ev": -0.00013582999999999998,
+   "d_var": 0.0004141199999998513,
+   "d_cov": -0.0001687499999999953,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D H17 DAS",
+   "woo": {
+    "ev": -0.00628,
+    "var": 1.346,
+    "cov": 0.499
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 24,
+   "shoes": 10000000,
+   "rounds": 285289598,
+   "ev": -0.00644457,
+   "se_ev": 6.264e-05,
+   "var": 1.34645779,
+   "se_var": 5.83e-05,
+   "cov": 0.4989417,
+   "se_cov": 8.258e-05,
+   "d_ev": -0.00016457000000000017,
+   "d_var": 0.00045779000000001346,
+   "d_cov": -5.830000000001112e-05,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D H17 NDAS LS",
+   "woo": {
+    "ev": -0.00699,
+    "var": 1.272,
+    "cov": 0.475
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 115881929,
+   "ev": -0.00707755,
+   "se_ev": 9.036e-05,
+   "var": 1.26417181,
+   "se_var": 7.774e-05,
+   "cov": 0.47090498,
+   "se_cov": 0.00010638,
+   "d_ev": -8.755000000000047e-05,
+   "d_var": -0.007828190000000124,
+   "d_cov": -0.004095020000000005,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "6D H17 NDAS LS",
+   "woo": {
+    "ev": -0.00699,
+    "var": 1.272,
+    "cov": 0.475
+   },
+   "strategy": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P",
+   "seed": 22,
+   "shoes": 4000000,
+   "rounds": 115657938,
+   "ev": -0.00701338,
+   "se_ev": 7.581e-05,
+   "var": 1.27266019,
+   "se_var": 7.094e-05,
+   "cov": 0.47555137,
+   "se_cov": 0.00011524,
+   "d_ev": -2.337999999999993e-05,
+   "d_var": 0.0006601900000000605,
+   "d_cov": 0.0005513699999999955,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "6D H17 NDAS RSA",
+   "woo": {
+    "ev": -0.00717,
+    "var": 1.311,
+    "cov": 0.488
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 114268420,
+   "ev": -0.0071195,
+   "se_ev": 8.875e-05,
+   "var": 1.30252361,
+   "se_var": 6.949e-05,
+   "cov": 0.48377616,
+   "se_cov": 0.00011942,
+   "d_ev": 5.05000000000002e-05,
+   "d_var": -0.00847639,
+   "d_cov": -0.004223839999999979,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "6D H17 NDAS RSA",
+   "woo": {
+    "ev": -0.00717,
+    "var": 1.311,
+    "cov": 0.488
+   },
+   "strategy": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P",
+   "seed": 22,
+   "shoes": 4000000,
+   "rounds": 114051804,
+   "ev": -0.0073958,
+   "se_ev": 8.688e-05,
+   "var": 1.31094409,
+   "se_var": 8.075e-05,
+   "cov": 0.48852406,
+   "se_cov": 0.00010472,
+   "d_ev": -0.00022579999999999996,
+   "d_var": -5.5909999999936844e-05,
+   "d_cov": 0.0005240599999999929,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "8D H17 NDAS",
+   "woo": {
+    "ev": -0.00812,
+    "var": 1.309,
+    "cov": 0.489
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 151779865,
+   "ev": -0.00795973,
+   "se_ev": 8.374e-05,
+   "var": 1.30088859,
+   "se_var": 6.598e-05,
+   "cov": 0.48378543,
+   "se_cov": 0.00010879,
+   "d_ev": 0.00016027000000000055,
+   "d_var": -0.00811140999999993,
+   "d_cov": -0.005214569999999974,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "8D H17 NDAS",
+   "woo": {
+    "ev": -0.00812,
+    "var": 1.309,
+    "cov": 0.489
+   },
+   "strategy": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P",
+   "seed": 22,
+   "shoes": 4000000,
+   "rounds": 151494748,
+   "ev": -0.00824817,
+   "se_ev": 8.157e-05,
+   "var": 1.30941018,
+   "se_var": 6.593e-05,
+   "cov": 0.4885353,
+   "se_cov": 0.00010185,
+   "d_ev": -0.00012817000000000037,
+   "d_var": 0.00041018000000003774,
+   "d_cov": -0.00046469999999998457,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "WoO 4-8D по правилам",
+   "seed": 21,
+   "shoes": 4000000,
+   "rounds": 39342125,
+   "ev": -0.00416806,
+   "se_ev": 0.00015755,
+   "var": 1.33743338,
+   "se_var": 0.00013251,
+   "cov": 0.49390342,
+   "se_cov": 0.00019553,
+   "d_ev": -0.0001880600000000003,
+   "d_var": -0.003566619999999965,
+   "d_cov": -0.0010965800000000137,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "H9v2:D,P6v7:P,P7v8:P",
+   "seed": 22,
+   "shoes": 4000000,
+   "rounds": 39323770,
+   "ev": -0.0043063,
+   "se_ev": 0.00015171,
+   "var": 1.34857531,
+   "se_var": 0.00014538,
+   "cov": 0.49865,
+   "se_cov": 0.00021239,
+   "d_ev": -0.00032629999999999985,
+   "d_var": 0.007575310000000002,
+   "d_cov": 0.0036499999999999866,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "H9v2:D",
+   "seed": 23,
+   "shoes": 3000000,
+   "rounds": 29508621,
+   "ev": -0.00453709,
+   "se_ev": 0.00018564,
+   "var": 1.34660346,
+   "se_var": 0.00015746,
+   "cov": 0.49765008,
+   "se_cov": 0.00022314,
+   "d_ev": -0.0005570899999999997,
+   "d_var": 0.005603460000000116,
+   "d_cov": 0.002650079999999999,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "P6v7:P",
+   "seed": 23,
+   "shoes": 3000000,
+   "rounds": 29496811,
+   "ev": -0.00435249,
+   "se_ev": 0.00017719,
+   "var": 1.33843248,
+   "se_var": 0.00018649,
+   "cov": 0.49374673,
+   "se_cov": 0.00022041,
+   "d_ev": -0.0003724899999999996,
+   "d_var": -0.0025675199999999343,
+   "d_cov": -0.001253269999999973,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "P7v8:P",
+   "seed": 23,
+   "shoes": 3000000,
+   "rounds": 29500442,
+   "ev": -0.00469638,
+   "se_ev": 0.00020047,
+   "var": 1.33838654,
+   "se_var": 0.00015605,
+   "cov": 0.49390267,
+   "se_cov": 0.00023924,
+   "d_ev": -0.00071638,
+   "d_var": -0.0026134600000000674,
+   "d_cov": -0.0010973300000000075,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "S14v4:D",
+   "seed": 24,
+   "shoes": 6000000,
+   "rounds": 59015683,
+   "ev": -0.00456767,
+   "se_ev": 0.0001192,
+   "var": 1.34024565,
+   "se_var": 0.00012299,
+   "cov": 0.49515189,
+   "se_cov": 0.00015432,
+   "d_ev": -0.0005876700000000002,
+   "d_var": -0.0007543500000000147,
+   "d_cov": 0.00015188999999998787,
+   "moments_match_to_3_digits": true
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "S14v4:D,P6v7:P,P7v8:P",
+   "seed": 24,
+   "shoes": 6000000,
+   "rounds": 58979700,
+   "ev": -0.00455895,
+   "se_ev": 0.0001363,
+   "var": 1.34281699,
+   "se_var": 0.00011507,
+   "cov": 0.49555211,
+   "se_cov": 0.00017106,
+   "d_ev": -0.00057895,
+   "d_var": 0.0018169900000000183,
+   "d_cov": 0.0005521099999999945,
+   "moments_match_to_3_digits": false
+  },
+  {
+   "woo_row": "2D H17 DAS",
+   "woo": {
+    "ev": -0.00398,
+    "var": 1.341,
+    "cov": 0.495
+   },
+   "strategy": "P6v7:P,P7v8:P",
+   "seed": 24,
+   "shoes": 6000000,
+   "rounds": 58978675,
+   "ev": -0.00449158,
+   "se_ev": 0.00011655,
+   "var": 1.33959281,
+   "se_var": 0.00011502,
+   "cov": 0.49426421,
+   "se_cov": 0.00018676,
+   "d_ev": -0.0005115800000000002,
+   "d_var": -0.0014071899999998916,
+   "d_cov": -0.0007357900000000139,
+   "moments_match_to_3_digits": false
+  }
+ ],
+ "traces": [
+  {
+   "a": "shoe.py базы",
+   "b": "b22_engine",
+   "rules": "6D S17 NDAS NRSA, 2 бокса",
+   "rounds_equal_before_difference": 120000,
+   "first_difference": null
+  },
+  {
+   "a": "freebj 1.2.2 (91e9294)",
+   "b": "b22_engine",
+   "rules": "S17 NDAS",
+   "rounds_equal_before_difference": 1000000,
+   "first_difference": null
+  },
+  {
+   "a": "freebj 1.2.2 (91e9294)",
+   "b": "b22_engine",
+   "rules": "--das",
+   "rounds_equal_before_difference": 1000000,
+   "first_difference": null
+  },
+  {
+   "a": "freebj 1.2.2 (91e9294)",
+   "b": "b22_engine",
+   "rules": "--h17",
+   "rounds_equal_before_difference": 2417,
+   "first_difference": {
+    "round_index_from_zero": 2417,
+    "cards_in_deal_order": [
+     8,
+     1,
+     8,
+     6,
+     10,
+     10,
+     9,
+     10
+    ],
+    "decisions": [
+     {
+      "total": 16,
+      "soft": false,
+      "up": 1,
+      "after_split": false,
+      "action": "P"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 1,
+      "after_split": true,
+      "action": "S"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 1,
+      "after_split": true,
+      "action": "S"
+     }
+    ],
+    "net": [
+     2
+    ],
+    "other": {
+     "net": -1.0
+    }
+   }
+  },
+  {
+   "a": "freebj 1.2.2 (91e9294)",
+   "b": "b22_engine",
+   "rules": "--h17 --das",
+   "rounds_equal_before_difference": 2412,
+   "first_difference": {
+    "round_index_from_zero": 2412,
+    "cards_in_deal_order": [
+     8,
+     1,
+     8,
+     6,
+     10,
+     10,
+     9,
+     10
+    ],
+    "decisions": [
+     {
+      "total": 16,
+      "soft": false,
+      "up": 1,
+      "after_split": false,
+      "action": "P"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 1,
+      "after_split": true,
+      "action": "S"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 1,
+      "after_split": true,
+      "action": "S"
+     }
+    ],
+    "net": [
+     2
+    ],
+    "other": {
+     "net": -1.0
+    }
+   }
+  },
+  {
+   "a": "freebj 1.2.2 (91e9294)",
+   "b": "b22_engine",
+   "rules": "--das --lsurr",
+   "rounds_equal_before_difference": 333,
+   "first_difference": {
+    "round_index_from_zero": 333,
+    "cards_in_deal_order": [
+     8,
+     10,
+     8,
+     6,
+     8,
+     5,
+     8,
+     2,
+     10,
+     10,
+     2,
+     1,
+     10,
+     3,
+     3,
+     10
+    ],
+    "decisions": [
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": false,
+      "action": "P"
+     },
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "P"
+     },
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "P"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "S"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "S"
+     },
+     {
+      "total": 10,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 12,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 13,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 13,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 19,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "S"
+     }
+    ],
+    "net": [
+     2
+    ],
+    "other": {
+     "net": -0.5
+    }
+   }
+  },
+  {
+   "a": "freebj 1.2.2 (91e9294)",
+   "b": "b22_engine",
+   "rules": "--h17 --das --lsurr",
+   "rounds_equal_before_difference": 332,
+   "first_difference": {
+    "round_index_from_zero": 332,
+    "cards_in_deal_order": [
+     8,
+     10,
+     8,
+     6,
+     8,
+     5,
+     8,
+     2,
+     10,
+     10,
+     2,
+     1,
+     10,
+     3,
+     3,
+     10
+    ],
+    "decisions": [
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": false,
+      "action": "P"
+     },
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "P"
+     },
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "P"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "S"
+     },
+     {
+      "total": 18,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "S"
+     },
+     {
+      "total": 10,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 12,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 13,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 13,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 16,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "H"
+     },
+     {
+      "total": 19,
+      "soft": false,
+      "up": 10,
+      "after_split": true,
+      "action": "S"
+     }
+    ],
+    "net": [
+     2
+    ],
+    "other": {
+     "net": -0.5
+    }
+   }
+  },
+  {
+   "a": "freebj без пересплита тузов",
+   "b": "b22_engine с пересплитом тузов",
+   "rules": "S17 NDAS",
+   "rounds_equal_before_difference": 95,
+   "first_difference": {
+    "round_index_from_zero": 95,
+    "cards_in_deal_order": [
+     1,
+     6,
+     1,
+     8,
+     2,
+     1,
+     2,
+     10,
+     10
+    ],
+    "decisions": [
+     {
+      "total": 12,
+      "soft": true,
+      "up": 6,
+      "after_split": false,
+      "action": "P"
+     },
+     {
+      "total": 12,
+      "soft": true,
+      "up": 6,
+      "after_split": true,
+      "action": "P"
+     }
+    ],
+    "net": [
+     3
+    ],
+    "other": {
+     "net": 2.0
+    }
+   }
+  },
+  {
+   "a": "пары NDAS",
+   "b": "пары по таблице DAS",
+   "rules": "6D S17 NDAS",
+   "rounds_equal_before_difference": 132,
+   "first_difference": {
+    "round_index_from_zero": 132,
+    "cards_in_deal_order": [
+     2,
+     2,
+     2,
+     6,
+     10,
+     9
+    ],
+    "decisions": [
+     {
+      "total": 4,
+      "soft": false,
+      "up": 2,
+      "after_split": false,
+      "action": "H"
+     },
+     {
+      "total": 14,
+      "soft": false,
+      "up": 2,
+      "after_split": false,
+      "action": "S"
+     }
+    ],
+    "net": [
+     -1
+    ],
+    "other": {
+     "decisions": [
+      {
+       "total": 4,
+       "soft": false,
+       "up": 2,
+       "after_split": false,
+       "action": "P"
+      },
+      {
+       "total": 12,
+       "soft": false,
+       "up": 2,
+       "after_split": true,
+       "action": "H"
+      },
+      {
+       "total": 7,
+       "soft": false,
+       "up": 2,
+       "after_split": true,
+       "action": "H"
+      },
+      {
+       "total": 16,
+       "soft": false,
+       "up": 2,
+       "after_split": true,
+       "action": "S"
+      }
+     ],
+     "cards": [
+      2,
+      2,
+      2,
+      6,
+      10,
+      9,
+      5,
+      9,
+      8,
+      5
+     ],
+     "net": [
+      -1
+     ]
+    }
+   }
+  }
+ ]
+}

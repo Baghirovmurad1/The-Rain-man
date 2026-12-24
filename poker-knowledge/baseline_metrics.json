@@ -4,22 +4,22 @@
    ".": 9,
    ".github": 1,
    "Desktop_organized_supplement": 72,
-   "poker-knowledge": 30,
+   "poker-knowledge": 31,
    "stage2": 13,
    "tests": 10,
    "uploads": 42
   },
   "bytes_by_top_dir": {
-   ".": 76039,
+   ".": 80164,
    ".github": 1454,
    "Desktop_organized_supplement": 3597361,
-   "poker-knowledge": 5418226,
+   "poker-knowledge": 5459028,
    "stage2": 178789,
-   "tests": 24712,
+   "tests": 26211,
    "uploads": 5807925
   },
-  "total_files": 177,
-  "total_bytes": 15104506,
+  "total_files": 178,
+  "total_bytes": 15150932,
   "sqlite_files": [
    "poker-knowledge/knowledge_base/knowledge.db"
   ],
@@ -31,8 +31,9 @@
   ]
  },
  "git": {
-  "commits": 11,
+  "commits": 12,
   "history": [
+   "09d6199 Knowledge base: ingest supplied 95-card export (JSONL+SQLite), reconcile vs stage2 scope",
    "aec1dbc Poker sources: ingest 4 primary PDFs, resolve PS21 via exact gambler's-ruin computation",
    "94e4621 Poker knowledge stages 01-03: baseline audit, source registry, claim decomposition",
    "e9c3799 Stage 04: PS16 saved-strategy repro, SCORE robustness, extended safe exploitation",
@@ -202,7 +203,7 @@
    "test_solver_tree.py",
    "test_static.py"
   ],
-  "test_functions": 25
+  "test_functions": 26
  },
  "claims": {
   "ps_records": 38,

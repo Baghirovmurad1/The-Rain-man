@@ -16,6 +16,7 @@
 | `icm_property_check.py` / `.json` | Численная проверка теорем Гилберта (PS18): 2000 случайных турниров, seed 20261223 |
 | `gambler_ruin_icm_check.py` / `.json` | Точный решатель цепи разорения Диакониса–Этьера (PS21): GR vs ICM, асимптотика const/N³ |
 | `sources/` | Четыре полных текста PDF с хэшами (см. `sources/README.md`) |
+| `STAGES_04_10_RECONSTRUCTION.md` | Реконструкция (не оригинал) программы этапов 04–10: задачи, мат. требования, протоколы, критерии приёмки, артефакты по каждому этапу; поиск дословного оригинала по истории Git — раздел 0 документа |
 | `knowledge_base/` | Экспорт базы знаний `knowledge.md`: 95 карточек (51 отсутствовали в stage2-выборке) + 6 таблиц приложения в JSONL и SQLite (`knowledge.db`), reconciliation против `cards_scope.jsonl` (см. `knowledge_base/README.md`) |
 | `build_poker_knowledge.py` | Офлайн-генератор всех артефактов выше из существующих входов репозитория |
 | `validate_poker_knowledge.py` | Валидатор целостности (stdlib, без сети) |

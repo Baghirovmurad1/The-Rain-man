@@ -140,3 +140,24 @@ def test_knowledge_base_sqlite_and_appendix_integrity():
         assert con.execute("SELECT status FROM cards WHERE id='B22'").fetchone()[0] == "противоречие"
     finally:
         con.close()
+
+
+def test_stages_04_10_reconstruction_is_labelled_and_complete():
+    doc = PK / "STAGES_04_10_RECONSTRUCTION.md"
+    text = doc.read_text(encoding="utf-8")
+    # reconstruction, NOT a recovered original: the disclaimer must stay explicit
+    assert "предложенная реконструкция" in text
+    assert "не восстановленный оригинал" in text
+    assert "Дословное продолжение исходного задания" in text
+    # git-history search provenance is recorded
+    for needle in ("git rev-list --all", "git fsck", "MK_POKER_AI_PLAN.md", "POKER_UNIFIED.md"):
+        assert needle in text, needle
+    # every proposed stage 04-10 carries the full required structure
+    for n in range(4, 11):
+        assert f"Этап 0{n} —" in text or f"Этап {n} —" in text, n
+    for section in ("Задачи", "Критерии приёмки", "Выходные артефакты", "Условие завершения"):
+        assert section in text, section
+    for direction in ("алгоритмического ядра", "Независимая экспериментальная верификация",
+                      "CPU/GPU", "Сравнительное тестирование", "единую базу знаний",
+                      "Регрессионное тестирование", "Финальный научно-технический аудит"):
+        assert direction in text, direction

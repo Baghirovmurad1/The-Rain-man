@@ -154,5 +154,50 @@
     "index_rows": 60698,
     "index_changes": 4285
   },
-  "next_research": "B22. Для повторения стороннего результата запросить эквивалентные правила, таблицу решений, отсечку и трассу. Для A33, A34, B15 и K17 см. conflicts.md."
+  "next_research": "B22. Для повторения стороннего результата запросить эквивалентные правила, таблицу решений, отсечку и трассу. Для A33, A34, B15 и K17 см. conflicts.md. Продолжение 24.12.2026: см. continuation_2026_12_24 в state.json и отчёт 01_reports/continuation_2026-12-24.md.",
+  "continuation_2026_12_24": {
+    "report": "Desktop_organized_supplement/01_reports/continuation_2026-12-24.md",
+    "tests": {
+      "collected": 69,
+      "passed_local": 69,
+      "workflow": ".github/workflows/tests.yml",
+      "note": "Готового артефакта '69 тестов' в репозитории не было; набор собран заново. Внешние комплексы (OpenSpiel 31 + PokerKit 11 + freebj 66 = 108) в песочнице недоступны."
+    },
+    "leduc3p_cfr": {
+      "best_full_tree": "DCFR NashConv 0.0926 @1000 iter",
+      "mccfr_external_300k": 1.8174,
+      "uniform_nashconv": 10.5799,
+      "file": "04_results/leduc3p_cfr.json"
+    },
+    "blackjack_2d": {
+      "ev_no_peek": -0.004925,
+      "ev_peek": -0.003754,
+      "woo_published": -0.00398,
+      "dealer_benchmark_speedup": 3.21,
+      "file": "04_results/blackjack2deck_dp_peek.json"
+    },
+    "gr_icm": {
+      "max_abs_diff_5_3_2": 0.746,
+      "max_abs_diff_4_3_2_1": 1.164,
+      "residual_after_refinement": "~1e-14",
+      "file": "04_results/icm_gr_comparison.json"
+    },
+    "kelly_dependent": {
+      "robust_block_f": 0.01149,
+      "plugin_block_f": 0.09901,
+      "file": "04_results/kelly_dependent.json"
+    },
+    "icm_validation": {
+      "gr_vs_icm_coverage_failures": "7/10 проверок",
+      "gr_vs_exact_gr_coverage": "7/7",
+      "pl_control_coverage": "9/10",
+      "file": "04_results/icm_validation.json"
+    },
+    "open_questions_unchanged": [
+      "A33",
+      "A34",
+      "B15",
+      "K17"
+    ]
+  }
 }

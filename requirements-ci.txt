@@ -1,0 +1,5 @@
+# Минимальные зависимости CI (шаг 1): только то, что нужно тестам в tests/.
+# Полный исследовательский стек (Python 3.13) — Desktop_organized_supplement/03_code/requirements_supplement.txt
+pytest
+numpy
+scipy

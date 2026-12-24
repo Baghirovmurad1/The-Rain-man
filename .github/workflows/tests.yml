@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: "pytest (python ${{ matrix.python-version }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Run test suite (69 tests)
+        env:
+          PYTHONUTF8: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python -m pytest tests -q
+
+  external-suites:
+    name: "external suites (open_spiel / pokerkit), best effort"
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install external engines
+        run: python -m pip install pokerkit open_spiel
+      - name: OpenSpiel CFR tests (31)
+        run: python -m open_spiel.python.algorithms.cfr_test
+      - name: PokerKit lookup tests (11)
+        run: python -m unittest pokerkit.tests.test_lookups

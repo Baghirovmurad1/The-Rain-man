@@ -496,3 +496,23 @@ PS21 поднят PENDING→NUMERICALLY_VERIFIED: добавлен `gambler_ruin
 т.е. асимптотика const/N^3 против ICM 2/(N(N-1)). Статусы теперь: REPRODUCED 5,
 NUMERICALLY_VERIFIED 5, SOURCE_SUPPORTED 27, AUTHOR_ESTIMATE 10, HYPOTHESIS 1, PENDING 0.
 Права на PDF — не MIT (THIRD_PARTY.md дополнен); Kim — CC BY 4.0 по метаданным arXiv.
+
+## Дополнение (knowledge_base: поставлен экспорт базы знаний)
+
+В репозиторий принят поставленный экспорт `knowledge.md` (95 карточек + приложение из
+6 таблиц SQLite; SHA256 0b0cf246…). Детерминированный парсер
+`poker-knowledge/knowledge_base/build_knowledge_base.py` раскладывает его в JSONL
+(cards 95, blocks 29, sources 49, dependencies 59, links 417, origin 540, fragments 1104)
+и собирает SQLite `knowledge_base/knowledge.db` — первую SQLite в checkout
+(baseline-инвентарь теперь видит `*.db`). Сверка с историческим входом Stage 02:
+44 карточки `stage2/input/cards_scope.jsonl` совпадают с экспортом дословно
+(claim/topic/status); экспорт поставляет 51 отсутствовавшую карточку (B01–B27, K01–K17,
+M04/M05, C03/C04/C07, D02/D04); 38 P-заглушек выборки остаются metadata-only.
+Целостность экспорта подтверждена инвариантами: счётчики приложения = объявленным,
+коды источников карточек ↔ таблица sources биективны, зависимости карточек ==
+таблице dependencies (59 рёбер, ациклично), строки корпуса == таблице links (417).
+Статусы карточек экспорта (авторские: противоречие B22/C02/C05, открытый вопрос
+A33/A34/B15/K17 и пр.) в таксономию Stage 03 не переносятся; новых PS→card связей
+для 51 карточки не утверждается — это очередь будущего stage2b. Исторический
+`cards_scope.jsonl` не изменён. Детали: `poker-knowledge/knowledge_base/README.md`,
+`reconciliation.json`.

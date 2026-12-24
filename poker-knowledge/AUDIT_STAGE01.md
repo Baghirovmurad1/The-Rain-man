@@ -11,18 +11,20 @@
 | Каталог/файл | Файлов | Байт |
 |---|---:|---:|
 | . | 9 | 76039 |
-| .github | 1 | 1418 |
+| .github | 1 | 1454 |
 | Desktop_organized_supplement | 72 | 3597361 |
-| poker-knowledge | 18 | 3394271 |
+| poker-knowledge | 30 | 5418226 |
 | stage2 | 13 | 178789 |
-| tests | 10 | 21398 |
+| tests | 10 | 24712 |
 | uploads | 42 | 5807925 |
-| **Итого (без .git/кэшей)** | **165** | **13077201** |
+| **Итого (без .git/кэшей)** | **177** | **15104506** |
 
-- SQLite в checkout **нет** (`sqlite_files=[]`): база 2.0 присутствует только как JSONL-выборки
-  (`stage2/input/cards_scope.jsonl` — 82 карточки; `poker_claims_supplement.jsonl` — 38 PS).
-  Stage-01 материалы (`stage1_state.json`) фиксируют, что SQLite/JSONL совпадали в исходном архиве,
-  но сам бинарный архив в репозиторий не входит.
+- SQLite в checkout: ['poker-knowledge/knowledge_base/knowledge.db'] — `poker-knowledge/knowledge_base/knowledge.db`,
+  построенная генератором из поставленного экспорта `knowledge.md` (95 карточек + таблицы приложения;
+  см. `poker-knowledge/knowledge_base/README.md` и reconciliation.json). До этого экспорта checkout
+  содержал только JSONL-выборки (`stage2/input/cards_scope.jsonl` — 82 карточки: 44 реальные карточки
+  экспорта + 38 metadata-only P-заглушек; `poker_claims_supplement.jsonl` — 38 PS).
+  Stage-01 материалы (`stage1_state.json`) фиксируют, что SQLite/JSONL совпадали в исходном архиве.
 - PDF в checkout: 4 файла в `poker-knowledge/sources/` (Pluribus-Supp, AIVAT,
   Diaconis-Ethier, Kim-2025; размеры байт-в-байт совпали с манифестом uploads, SHA256 посчитаны по файлам).
   Остальные манифестные материалы (34 записи) представлены только манифестом `uploads/01_start_resource_manifest.json`;
@@ -30,7 +32,7 @@
 - JSONL/CSV активы: PS — 38 строк (хэши строк в `ps_index.csv` совпадают 38/38), карточек — 82,
   аннотаций arXiv — 50 записей в `arxiv_abstracts_supplement.json`, бенчмарк солверов — 1681 строка CSV.
 - Целостность Desktop-дополнения: `SHA256SUMS.txt` — 71/71 OK при пересчёте.
-- Git: 10 коммитов в --all; история — аудиты и перепрогоны (см. baseline_metrics.json).
+- Git: 11 коммитов в --all; история — аудиты и перепрогоны (см. baseline_metrics.json).
 
 ## 2. Математические модели и алгоритмы в коде (инвентарь)
 
@@ -52,20 +54,20 @@ safe-exploitation LP, абстракция ставок, ICM (полный пе�
 | river | 307 | 24 | 445 | os-cpp-cfr+: 0.0079 с (50 итер.) |
 | turn | 40699 | 3336 | 425 | tensor-cfr+: 0.1223 с (100 итер.) |
 Пик RSS по бенчмарку: max 400.7 MiB, медиана 82.7 MiB.
-Тестов: 23 функций в 10 файлах (см. baseline_metrics.json).
+Тестов: 25 функций в 10 файлах (см. baseline_metrics.json).
 
 ## 3. Реестр источников (Stage 02): `sources_registry.jsonl`
 
 Записей: 69 (P0/P1 курируемые + все записи аннотаций arXiv).
-С локальным файлом-«локатором»: 54; со ссылкой на uploads-манифест: 18; полных текстов в checkout: 0.
+С локальным файлом-«локатором»: 54; со ссылкой на uploads-манифест: 18; полных текстов в checkout: 4.
 
 Запрошенные в задании материалы (present_in_checkout=True — четыре PDF загружены в poker-knowledge/sources/):
-- `23_19-Science-Superhuman_Supp.pdf` → manifest #23 (23_19-Science-Superhuman_Supp.md, 577404 байт), present_in_checkout=False
-- `25_11481-13-15009-1-2-20201228.pdf` → manifest #25 (25_11481-13-15009-1-2-20201228.md, 524957 байт), present_in_checkout=False
-- `28_GR-ICM-11b.pdf` → manifest #28 (28_GR-ICM-11b.md, 1741211 байт), present_in_checkout=False
-- `29_2506.pdf` → manifest #29 (29_2506.md, 277443 байт), present_in_checkout=False
-- `14_expert-heads-up-no-limit-holdem-volume-1.html` → manifest #14 (14_expert-heads-up-no-limit-holdem-volume-1.md, 321097 байт), present_in_checkout=False
-- `34_hune.html` → manifest #34 (34_hune.md, 35053 байт), present_in_checkout=False
+- `23_19-Science-Superhuman_Supp.pdf` → manifest #23 (23_19-Science-Superhuman_Supp.md, 577404 байт), present_in_checkout=True)
+- `25_11481-13-15009-1-2-20201228.pdf` → manifest #25 (25_11481-13-15009-1-2-20201228.md, 524957 байт), present_in_checkout=True)
+- `28_GR-ICM-11b.pdf` → manifest #28 (28_GR-ICM-11b.md, 1741211 байт), present_in_checkout=True)
+- `29_2506.pdf` → manifest #29 (29_2506.md, 277443 байт), present_in_checkout=True)
+- `14_expert-heads-up-no-limit-holdem-volume-1.html` → manifest #14 (14_expert-heads-up-no-limit-holdem-volume-1.md, 321097 байт), present_in_checkout=False)
+- `34_hune.html` → manifest #34 (34_hune.md, 35053 байт), present_in_checkout=False)
 
 Приоритетные источники P0 (Libratus, Pluribus + supplement, DeepStack, AIVAT, Gilbert, Diaconis–Ethier,
 Kim-2025, Tipton vol.1-2, HoldemResources HUNE, Kill Everyone) и P1 (Acevedo, Janda, Brokos, Sklansky,
@@ -99,8 +101,13 @@ PS38 — HYPOTHESIS (пробел в просмотренных источник
 
 ## 6. Открытые противоречия и задачи (Stage 01)
 
-- Карточки-противоречия C02 (пара времён даёт 1,41x, а не >5x) и C05 (авторство PDCFR+) — в 82-карточной
-  выборке, связей с PS не имеют (обе в unmapped 52).
+- Карточки-противоречия C02 (пара времён даёт 1,41x, а не >5x), C05 (авторство PDCFR+) и B22
+  (внешние var/cov 1,295/0,478 вне интервалов базового прогона) — связей с PS не имеют
+  (C02/C05 — в unmapped 52 старой выборки; B22 получена из knowledge_base-экспорта).
+- Экспорт knowledge_base поставляет 51 карточку, отсутствовавших в `cards_scope.jsonl`
+  (B01-B27 блэкджек, K01-K17 Келли, M04/M05, C03/C04/C07, D02/D04): 44 пересекающиеся карточки
+  совпадают с выборкой stage2 байт-в-байт по claim/topic/status (reconciliation.json).
+  Новых PS→card связей без отдельного stage2b-прохода не утверждается.
 - 52 карточки без связи с PS (очередь stage2b); 31 PS — только на уровне аннотации arXiv.
 - PS38: проверенной exploitability полного 3+ NLHE в просмотренных источниках нет — открыто.
 - Полные тексты есть только у 4 из P0-источников (Pluribus-Supp 30 стр., AIVAT 8, Diaconis-Ethier 31, Kim 4);

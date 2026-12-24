@@ -464,7 +464,8 @@ def build_baseline(claims, decomposed, sources):
     base["inventory"] = dict(files_by_top_dir=dict(sorted(inv.items())),
                              bytes_by_top_dir=dict(sorted(sizes.items())),
                              total_files=sum(inv.values()), total_bytes=sum(sizes.values()),
-                             sqlite_files=[str(p) for p in ROOT.rglob("*.sqlite*") if ".git" not in str(p)],
+                             sqlite_files=sorted(str(p.relative_to(ROOT)) for pat in ("*.sqlite*", "*.db")
+                                                  for p in ROOT.rglob(pat) if ".git" not in str(p)),
                              pdf_files=[str(p.relative_to(ROOT)) for p in ROOT.rglob("*.pdf") if ".git" not in str(p)])
     try:
         log = subprocess.run(["git", "log", "--oneline", "--all"], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip().splitlines()
@@ -554,10 +555,12 @@ def build_audit_md(base, sources, decomposed, deps):
 """ + "\n".join(f"| {k} | {v} | {inv['bytes_by_top_dir'].get(k,0)} |" for k, v in inv["files_by_top_dir"].items()) + f"""
 | **Итого (без .git/кэшей)** | **{inv['total_files']}** | **{inv['total_bytes']}** |
 
-- SQLite в checkout **нет** (`sqlite_files=[]`): база 2.0 присутствует только как JSONL-выборки
-  (`stage2/input/cards_scope.jsonl` — 82 карточки; `poker_claims_supplement.jsonl` — 38 PS).
-  Stage-01 материалы (`stage1_state.json`) фиксируют, что SQLite/JSONL совпадали в исходном архиве,
-  но сам бинарный архив в репозиторий не входит.
+- SQLite в checkout: {inv['sqlite_files']} — `poker-knowledge/knowledge_base/knowledge.db`,
+  построенная генератором из поставленного экспорта `knowledge.md` (95 карточек + таблицы приложения;
+  см. `poker-knowledge/knowledge_base/README.md` и reconciliation.json). До этого экспорта checkout
+  содержал только JSONL-выборки (`stage2/input/cards_scope.jsonl` — 82 карточки: 44 реальные карточки
+  экспорта + 38 metadata-only P-заглушек; `poker_claims_supplement.jsonl` — 38 PS).
+  Stage-01 материалы (`stage1_state.json`) фиксируют, что SQLite/JSONL совпадали в исходном архиве.
 - PDF в checkout: {len(inv['pdf_files'])} файла в `poker-knowledge/sources/` (Pluribus-Supp, AIVAT,
   Diaconis-Ethier, Kim-2025; размеры байт-в-байт совпали с манифестом uploads, SHA256 посчитаны по файлам).
   Остальные манифестные материалы (34 записи) представлены только манифестом `uploads/01_start_resource_manifest.json`;
@@ -589,7 +592,7 @@ safe-exploitation LP, абстракция ставок, ICM (полный пе�
 ## 3. Реестр источников (Stage 02): `sources_registry.jsonl`
 
 Записей: {base['sources']['registry_records']} (P0/P1 курируемые + все записи аннотаций arXiv).
-С локальным файлом-«локатором»: {base['sources']['with_local_file']}; со ссылкой на uploads-манифест: {base['sources']['with_manifest_reference']}; полных текстов в checkout: 0.
+С локальным файлом-«локатором»: {base['sources']['with_local_file']}; со ссылкой на uploads-манифест: {base['sources']['with_manifest_reference']}; полных текстов в checkout: {len(inv['pdf_files'])}.
 
 Запрошенные в задании материалы (present_in_checkout=True — четыре PDF загружены в poker-knowledge/sources/):
 """
@@ -599,7 +602,7 @@ safe-exploitation LP, абстракция ставок, ICM (полный пе�
         for r in s.get("requested_local_files", []):
             if r["requested_name"] not in seen:
                 seen.add(r["requested_name"])
-                req_lines.append(f"- `{r['requested_name']}` → manifest #{r['manifest_index']} ({r['markdown']}, {r['bytes']} байт), present_in_checkout=False")
+                req_lines.append(f"- `{r['requested_name']}` → manifest #{r['manifest_index']} ({r['markdown']}, {r['bytes']} байт), present_in_checkout={r['present_in_checkout']})")
     text += "\n".join(req_lines) + f"""
 
 Приоритетные источники P0 (Libratus, Pluribus + supplement, DeepStack, AIVAT, Gilbert, Diaconis–Ethier,
@@ -630,8 +633,13 @@ PS38 — HYPOTHESIS (пробел в просмотренных источник
 
 ## 6. Открытые противоречия и задачи (Stage 01)
 
-- Карточки-противоречия C02 (пара времён даёт 1,41x, а не >5x) и C05 (авторство PDCFR+) — в 82-карточной
-  выборке, связей с PS не имеют (обе в unmapped 52).
+- Карточки-противоречия C02 (пара времён даёт 1,41x, а не >5x), C05 (авторство PDCFR+) и B22
+  (внешние var/cov 1,295/0,478 вне интервалов базового прогона) — связей с PS не имеют
+  (C02/C05 — в unmapped 52 старой выборки; B22 получена из knowledge_base-экспорта).
+- Экспорт knowledge_base поставляет 51 карточку, отсутствовавших в `cards_scope.jsonl`
+  (B01-B27 блэкджек, K01-K17 Келли, M04/M05, C03/C04/C07, D02/D04): 44 пересекающиеся карточки
+  совпадают с выборкой stage2 байт-в-байт по claim/topic/status (reconciliation.json).
+  Новых PS→card связей без отдельного stage2b-прохода не утверждается.
 - 52 карточки без связи с PS (очередь stage2b); 31 PS — только на уровне аннотации arXiv.
 - PS38: проверенной exploitability полного 3+ NLHE в просмотренных источниках нет — открыто.
 - Полные тексты есть только у 4 из P0-источников (Pluribus-Supp 30 стр., AIVAT 8, Diaconis-Ethier 31, Kim 4);

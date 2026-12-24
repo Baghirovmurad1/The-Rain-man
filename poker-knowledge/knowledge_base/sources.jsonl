@@ -1,0 +1,49 @@
+{"code": "CFR", "entry": "[Zinkevich, Johanson, Bowling, Piccione, 2007](https://proceedings.neurips.cc/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf) | Теоремы 2–3, средняя стратегия, локальное сожаление |"}
+{"code": "KUHN", "entry": "[Neller и Lanctot, 2013](https://modelai.gettysburg.edu/2013/cfr/cfr.pdf) | Учебная постановка, разделы 2–3. Цены и лучшие ответы рассчитаны отдельно |"}
+{"code": "CFRP", "entry": "[Tammelin, 2014](https://arxiv.org/abs/1407.5042) | CFR+, также таблица 1 PDC |"}
+{"code": "MCC", "entry": "[Lanctot и соавторы, 2009](https://proceedings.neurips.cc/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html) | Семейство MCCFR, выборка исходов и внешняя выборка |"}
+{"code": "DCFR", "entry": "[Brown и Sandholm, 2019](https://arxiv.org/pdf/1809.04040) | Дисконтирование. Первая версия препринта 2018 года |"}
+{"code": "PDC", "entry": "[Xu и соавторы, IJCAI 2024](https://www.ijcai.org/proceedings/2024/0583.pdf) | Таблица 1, накопление и предсказание, авторство по [карточке публикации](https://www.ijcai.org/proceedings/2024/0583) |"}
+{"code": "APC", "entry": "[Meng и соавторы, 2503.12770](https://arxiv.org/abs/2503.12770) | Название и асимметрия шага, по аннотации |"}
+{"code": "RT", "entry": "[2509.13653](https://arxiv.org/abs/2509.13653) | Адаптивное преобразование и последняя итерация, по аннотации |"}
+{"code": "MMD", "entry": "[Sokota и соавторы, 2206.05825](https://arxiv.org/abs/2206.05825) | Цель регуляризации и постановка, по аннотации |"}
+{"code": "DEEP", "entry": "[Brown и соавторы, ICML 2019](https://proceedings.mlr.press/v97/brown19b.html) | Нейросетевая аппроксимация CFR |"}
+{"code": "SD", "entry": "[Steinberger, 1901.07621](https://arxiv.org/abs/1901.07621) | Хранение сетей итераций |"}
+{"code": "DREAM", "entry": "[Steinberger и соавторы, 2006.10410](https://arxiv.org/abs/2006.10410) | Advantage baselines и разные целевые равновесия |"}
+{"code": "ESCHER", "entry": "[McAleer и соавторы, 2206.04122](https://arxiv.org/abs/2206.04122) | Оценка истории |"}
+{"code": "REBEL", "entry": "[Brown и соавторы, 2007.13544](https://arxiv.org/abs/2007.13544) | Область теоретического результата и поиск |"}
+{"code": "RIMPL", "entry": "[facebookresearch/rebel](https://github.com/facebookresearch/rebel) | README, Liar’s Dice и дата архивирования |"}
+{"code": "SOG", "entry": "[Schmid и соавторы, 2112.03178](https://arxiv.org/abs/2112.03178) | Сочетание управляемого поиска и игры с собой |"}
+{"code": "VR", "entry": "[Xu и соавторы, 2511.08174](https://arxiv.org/abs/2511.08174) | Идентификатор и название, по аннотации |"}
+{"code": "OLSS", "entry": "[Liu и соавторы, ICML 2023](https://proceedings.mlr.press/v202/liu23k.html) | Поиск с ограничением поведения оппонента |"}
+{"code": "RL", "entry": "[Li, Fang, Huang, ICML 2024](https://proceedings.mlr.press/v235/li24t.html) | Выбор абстракции действий |"}
+{"code": "WEVA", "entry": "[Li и Huang, 2605.10900](https://arxiv.org/abs/2605.10900) | Предварительный проход и построение признаков, по аннотации |"}
+{"code": "PAR", "entry": "[Li и Huang, 2605.19928](https://arxiv.org/abs/2605.19928) | Показатель ускорения из индексированной аннотации |"}
+{"code": "GPU", "entry": "[GPU-CFR, 2609.11923](https://arxiv.org/abs/2609.11923) | Идентификация работы и заявления из заголовка. Численная проверка открыта |"}
+{"code": "OS", "entry": "[OpenSpiel 2.0.2](https://pypi.org/project/open-spiel/2.0.2/) | Локально установлены pyspiel и модуль тестов. [Определение метрики](https://github.com/google-deepmind/open_spiel/blob/master/open_spiel/python/algorithms/exploitability.py) сверено с установленным кодом. [Python CFR](https://github.com/google-deepmind/open_spiel/blob/master/open_spiel/python/algorithms/cfr.py) и C++ различаются |"}
+{"code": "PK", "entry": "[PokerKit 0.7.9](https://pypi.org/project/pokerkit/0.7.9/) | Запущены lookup-тесты и StandardHighHand |"}
+{"code": "TEX", "entry": "[TexasSolver](https://github.com/bupticybee/TexasSolver) и [выпуски](https://github.com/bupticybee/TexasSolver/releases) | README, benchmark для 0.1.0 и наличие v0.2.0 |"}
+{"code": "WO9", "entry": "[Wizard of Odds, приложение 9](https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/) | Шесть колод, S17. Две строки B1 и правила расчёта сплитов |"}
+{"code": "WOV", "entry": "[Wizard of Odds, дисперсия](https://wizardofodds.com/games/blackjack/variance/) | Summary Table и метод оценки по нескольким рукам |"}
+{"code": "PEN", "entry": "[Blackjack in Color, глава 4](https://www.blackjackincolor.com/penetration3.htm) | Глубина, сценарий Hi-Lo и крайние значения графика |"}
+{"code": "TAG", "entry": "[QFIT, сравнение систем](https://qfit.com/card-counting.htm) | Теги по рангам, типы шкал |"}
+{"code": "TC", "entry": "[QFIT, пересчёт true count](https://www.qfit.com/CalculatingTrueCounts.htm) | Знаменатели и округление |"}
+{"code": "REKO", "entry": "[Начальный счёт](https://www.qfit.com/book/ModernBlackjackPage71.htm) и [стратегия REKO](https://www.qfit.com/cardcounting/REKO/) | Шесть колод и единый индекс |"}
+{"code": "HILO", "entry": "[Wizard of Odds, Hi-Lo](https://wizardofodds.com/games/blackjack/card-counting/high-low/) | Сверены числовые пороги Illustrious 18 и Fab 4 |"}
+{"code": "FREE", "entry": "[FreeBJ 1.2.2](https://docs.rs/freebj/1.2.2/freebj/) и [проект](https://github.com/kevin-lesenechal/freebj) | Интерфейс и каталог тестов, только обзор документации |"}
+{"code": "RCK", "entry": "[Busseti, Ryu и Boyd, 2016](https://web.stanford.edu/~boyd/papers/kelly.html) и [статья](https://arxiv.org/pdf/1603.06183) | Разделы 4–5.1, достаточная граница риска, исходная модель IID |"}
+{"code": "DR", "entry": "[Sun и Boyd, 1812.10371](https://arxiv.org/abs/1812.10371) | Максимум худшего роста и множество допустимых законов, по аннотации |"}
+{"code": "KIT", "entry": "Исходный архив версии 1 | Нумерация строк корпуса, справочники и соответствия origin.jsonl |"}
+{"code": "KITCHECK", "entry": "code/check_kit.py и code/tables.py | Контрольная сумма, порядок и структура |"}
+{"code": "MATH", "entry": "poker.md и blackjack_kelly.md | Вывод формул и подстановки |"}
+{"code": "POKER", "entry": "code/poker.py | Кун, Leduc, ICM и P2 |"}
+{"code": "RIVER", "entry": "code/river.py | Лучшие ответы, LP, перестановки, блокеры |"}
+{"code": "BENCH", "entry": "code/bench.py | Независимые процессы и измерения времени |"}
+{"code": "BJ", "entry": "code/blackjack.py | Рекурсия и два теста Монте-Карло |"}
+{"code": "PAIR", "entry": "code/pair.py | Полное распределение после одного сплита |"}
+{"code": "SHOE", "entry": "code/shoe.py | Два бокса, срез, статистика по шузам |"}
+{"code": "SENS", "entry": "code/sensitivity.py | Парный повтор при ином решении |"}
+{"code": "COUNT", "entry": "code/counts.py | Калибровка и отложенная проверка |"}
+{"code": "IND", "entry": "code/indices.py | Условные модельные таблицы |"}
+{"code": "RISK", "entry": "code/risk.py и code/validate.py | Келли, пути, точная проверка барьера |"}
+{"code": "TEST", "entry": "code/regress.py | Восемь групп тестов по строке 405 |"}

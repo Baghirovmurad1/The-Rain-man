@@ -119,10 +119,49 @@ def main():
     assert baseline["ps_index_line_sha256"]["matches"] == baseline["ps_index_line_sha256"]["records"] == 38
     assert len(baseline["inventory"]["pdf_files"]) >= 4
     assert baseline["sources"]["fulltext_in_checkout"] >= 4
-    assert baseline["inventory"]["sqlite_files"] == []
+    assert baseline["inventory"]["sqlite_files"] == ["poker-knowledge/knowledge_base/knowledge.db"], baseline["inventory"]["sqlite_files"]
+
+    # --- knowledge_base (supplied knowledge.md export: 95 cards + SQLite appendix) ---
+    import sqlite3
+    kb = HERE / "knowledge_base"
+    kb_cards = load_jsonl(kb / "cards.jsonl")
+    kb_tables = {name: load_jsonl(kb / f"{name}.jsonl")
+                 for name in ("blocks", "sources", "dependencies", "links", "origin", "fragments")}
+    rec = json.loads((kb / "reconciliation.json").read_text(encoding="utf-8"))
+    kb_md = (kb / "knowledge.md").read_bytes()
+    assert hashlib.sha256(kb_md).hexdigest() == rec["source_sha256"] and len(kb_md) == rec["source_bytes"]
+    assert len(kb_cards) == 95 and len({c["id"] for c in kb_cards}) == 95
+    assert {n: len(r) for n, r in kb_tables.items()} == rec["appendix_rows"] == {
+        "blocks": 29, "sources": 49, "dependencies": 59, "links": 417, "origin": 540, "fragments": 1104}
+    scope_by_id = {c["id"]: c for c in cards}
+    kb_by_id = {c["id"]: c for c in kb_cards}
+    overlap_rec = rec["reconciliation_vs_stage2_cards_scope"]
+    assert sorted(set(kb_by_id) & set(scope_by_id)) == overlap_rec["overlap_identical"]
+    assert len(overlap_rec["overlap_identical"]) == 44 and len(overlap_rec["new_cards_supplied_by_export"]) == 51
+    for cid in overlap_rec["overlap_identical"]:
+        assert scope_by_id[cid]["claim"] == kb_by_id[cid]["claim"]
+        assert scope_by_id[cid]["topic"] == kb_by_id[cid]["topic"]
+        assert scope_by_id[cid]["status"] == kb_by_id[cid]["status"]
+    assert {r["code"] for r in kb_tables["sources"]} == {code for c in kb_cards for code in c["source_codes"]}
+    assert {(r["id"], r["requires"]) for r in kb_tables["dependencies"]} == {
+        (c["id"], d) for c in kb_cards for d in c["depends_on"]}
+    link_lines = {}
+    for r in kb_tables["links"]:
+        link_lines.setdefault(r["id"], set()).add(r["line"])
+    for c in kb_cards:
+        assert set(c["corpus_lines"]) == link_lines[c["id"]], c["id"]
+    con = sqlite3.connect(f"file:{kb / 'knowledge.db'}?mode=ro", uri=True)
+    try:
+        for name, rows in kb_tables.items():
+            assert con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0] == len(rows), name
+        assert con.execute("SELECT COUNT(*) FROM cards").fetchone()[0] == 95
+        assert con.execute("SELECT COUNT(*) FROM dependencies d JOIN cards c ON c.id = d.id "
+                           "JOIN cards p ON p.id = d.requires").fetchone()[0] == 59
+    finally:
+        con.close()
 
     print(f"OK poker-knowledge: sources={len(sources)} (P0={len(p0)}), decomposed={len(decomposed)}, "
-          f"edges={len(deps['edges'])}, statuses={dict(statuses)}")
+          f"edges={len(deps['edges'])}, statuses={dict(statuses)}, knowledge_base_cards=95")
     return 0
 
 

@@ -92,3 +92,51 @@ def test_gambler_ruin_exact_vs_icm():
     assert 8.0 < last["gr_times_N3"] < 10.0
     assert last["icm_times_N3"] > 50.0
     assert res["checks"]["max_icm_abs_diff_over_cases"] > 0.01
+
+
+def test_knowledge_base_export_reconciles_with_stage2_scope():
+    kb = PK / "knowledge_base"
+    cards_kb = [json.loads(x) for x in (kb / "cards.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert len(cards_kb) == 95 and len({c["id"] for c in cards_kb}) == 95
+    kb_by_id = {c["id"]: c for c in cards_kb}
+    scope = {json.loads(l)["id"]: json.loads(l)
+             for l in (ROOT / "stage2/input/cards_scope.jsonl").read_text(encoding="utf-8-sig").splitlines() if l.strip()}
+    overlap = sorted(set(kb_by_id) & set(scope))
+    assert overlap == [f"A{i:02d}" for i in range(1, 36)] + ["C01", "C02", "C05", "C06", "D01", "D03", "M01", "M02", "M03"]
+    for cid in overlap:  # historical stage2 input and the export agree byte-for-byte on these fields
+        assert scope[cid]["claim"] == kb_by_id[cid]["claim"], cid
+        assert scope[cid]["topic"] == kb_by_id[cid]["topic"], cid
+        assert scope[cid]["status"] == kb_by_id[cid]["status"], cid
+    new_cards = sorted(set(kb_by_id) - set(scope))
+    assert len(new_cards) == 51
+    assert {"B01", "B22", "B27", "K01", "K17", "M04", "M05", "C03", "C04", "C07", "D02", "D04"} <= set(new_cards)
+    rec = json.loads((kb / "reconciliation.json").read_text(encoding="utf-8"))
+    assert rec["reconciliation_vs_stage2_cards_scope"]["new_cards_supplied_by_export"] == new_cards
+    assert rec["reconciliation_vs_stage2_cards_scope"]["claim_topic_status_mismatches"] == []
+    # contradiction/open-question cards carried by the export (author statuses, not Stage-03 statuses)
+    assert sorted(c["id"] for c in cards_kb if c["status"] == "противоречие") == ["B22", "C02", "C05"]
+    assert sorted(c["id"] for c in cards_kb if c["status"] == "открытый вопрос") == ["A33", "A34", "B15", "K17"]
+
+
+def test_knowledge_base_sqlite_and_appendix_integrity():
+    import sqlite3
+    kb = PK / "knowledge_base"
+    tables = {n: [json.loads(x) for x in (kb / f"{n}.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+              for n in ("blocks", "sources", "dependencies", "links", "origin", "fragments")}
+    assert {n: len(r) for n, r in tables.items()} == {
+        "blocks": 29, "sources": 49, "dependencies": 59, "links": 417, "origin": 540, "fragments": 1104}
+    cards_kb = [json.loads(x) for x in (kb / "cards.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert {r["code"] for r in tables["sources"]} == {code for c in cards_kb for code in c["source_codes"]}
+    assert {(r["id"], r["requires"]) for r in tables["dependencies"]} == {
+        (c["id"], d) for c in cards_kb for d in c["depends_on"]}
+    con = sqlite3.connect(f"file:{kb / 'knowledge.db'}?mode=ro", uri=True)
+    try:
+        assert con.execute("SELECT COUNT(*) FROM cards").fetchone()[0] == 95
+        for name, rows in tables.items():
+            assert con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0] == len(rows), name
+        # every dependency joins to real cards on both ends
+        assert con.execute("SELECT COUNT(*) FROM dependencies d JOIN cards c ON c.id=d.id "
+                           "JOIN cards p ON p.id=d.requires").fetchone()[0] == 59
+        assert con.execute("SELECT status FROM cards WHERE id='B22'").fetchone()[0] == "противоречие"
+    finally:
+        con.close()

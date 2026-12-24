@@ -16,6 +16,7 @@
 | `icm_property_check.py` / `.json` | Численная проверка теорем Гилберта (PS18): 2000 случайных турниров, seed 20261223 |
 | `gambler_ruin_icm_check.py` / `.json` | Точный решатель цепи разорения Диакониса–Этьера (PS21): GR vs ICM, асимптотика const/N³ |
 | `sources/` | Четыре полных текста PDF с хэшами (см. `sources/README.md`) |
+| `knowledge_base/` | Экспорт базы знаний `knowledge.md`: 95 карточек (51 отсутствовали в stage2-выборке) + 6 таблиц приложения в JSONL и SQLite (`knowledge.db`), reconciliation против `cards_scope.jsonl` (см. `knowledge_base/README.md`) |
 | `build_poker_knowledge.py` | Офлайн-генератор всех артефактов выше из существующих входов репозитория |
 | `validate_poker_knowledge.py` | Валидатор целостности (stdlib, без сети) |
 
@@ -51,4 +52,4 @@ python3 -m pytest tests/test_poker_knowledge.py -q
   SHA256; PS21 поднят до NUMERICALLY_VERIFIED (полный текст + `gambler_ruin_icm_check.py`).
   Остальные P0 (Libratus, Pluribus main, DeepStack...) и HTML (`34_hune`, `14_expert`) по-прежнему
   только в манифесте uploads.
-- SQLite базы 2.0 в checkout нет (только JSONL-выборки Stage 01/02).
+- SQLite теперь есть: `knowledge_base/knowledge.db`, лабораторно построенная генератором из поставленного экспорта `knowledge.md` (не исходный бинарный архив 2.0). Исходные тексты корпуса (6 md ресёрча из origin.jsonl) в checkout отсутствуют.

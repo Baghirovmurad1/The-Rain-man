@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """04_results/kelly_comparison.csv из kelly_sensitivity.json:  python kelly_table.py ../04_results"""
 import csv, json, os, sys
+if len(sys.argv) != 2:
+    print(__doc__); raise SystemExit(2)
 d = json.load(open(os.path.join(sys.argv[1], "kelly_sensitivity.json"))); E = d["experiment3_fractions"]
 rows = next(v for v in E.values() if isinstance(v, list) and v and "rule" in v[0])
 def num(rule):
@@ -26,4 +28,6 @@ out = []
 for m in M: r = dict(zip(K, m)); r.update(num(m[-1]) if m[-1] else {}); out.append(r)
 keys = list(dict.fromkeys(k for r in out for k in r)); w = csv.DictWriter(open(os.path.join(sys.argv[1], "kelly_comparison.csv"), "w", newline="", encoding="utf-8"), keys, lineterminator="\n")  # AUDIT P0-1
 w.writeheader(); w.writerows(out)
+tw = csv.DictWriter(open(os.path.join(sys.argv[1], "kelly_comparison_tidy.csv"), "w", newline="", encoding="utf-8"), ["rule", "p_true", "fraction", "growth_per_bet", "se_growth", "p_min_below_half", "p_drawdown50"], lineterminator="\n")  # AUDIT P2: машинная tidy-версия рядом с широкой отчётной
+tw.writeheader(); tw.writerows(dict(rule=r["rule"], p_true=r["p_true"], fraction=("" if r.get("f") is None else r["f"]), growth_per_bet=r["growth"], se_growth=r["se_growth"], p_min_below_half=r.get("exact_p_min", r["p_min_below_half"]), p_drawdown50=r["p_drawdown50"]) for r in rows)
 for r in out: print(r["модель"], r.get("доля_капитала"), {k: v for k, v in r.items() if "p=" in k and "SE" not in k})

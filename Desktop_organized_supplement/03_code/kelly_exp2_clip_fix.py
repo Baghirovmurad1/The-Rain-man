@@ -73,6 +73,36 @@ def fit_edge_by_tc(tc, x, fit_mask, clip0=10, min_n=500):
     return clip, edge, var, n_by, tab
 
 
+def exact_kelly_fraction(xs):
+    """Точная Келли f* = argmax E[log(1+fX)] по эмпирическому распределению исходов ставки X."""
+    xs = np.asarray(xs, dtype=float)
+    if len(xs) == 0 or xs.max() <= 0:
+        return 0.0
+    vals, counts = np.unique(xs, return_counts=True)
+    w = counts / counts.sum()
+    fmax = 0.99
+    neg = vals[vals < 0]
+    if len(neg):
+        fmax = min(fmax, 0.999 / abs(neg.min()))
+    if fmax <= 0:
+        return 0.0
+    from scipy.optimize import minimize_scalar
+    obj = lambda f: float(-(w * np.log1p(f * vals)).sum())
+    r = minimize_scalar(obj, bounds=(0.0, fmax), method="bounded", options=dict(xatol=1e-10))
+    return float(r.x) if r.fun < obj(0.0) else 0.0
+
+
+def fit_exact_kelly_by_tc(tc, x, fit_mask, clip, tab_fallback, min_n_exact=500):
+    """По-биновая точная Келли на тех же CLIP-бинах; редкие бины — фолбэк edge/var."""
+    T = np.clip(tc, -clip, clip)
+    out = np.array(tab_fallback, dtype=float, copy=True)
+    for j, t in enumerate(range(-clip, clip + 1)):
+        m = fit_mask & (T == t)
+        if m.sum() >= min_n_exact:
+            out[j] = exact_kelly_fraction(x[m])
+    return out
+
+
 def _synthetic(hands=300_000, seed=7):
     """Синтетика в духе проверки автора: TC блуждает, edge линейно растёт."""
     rng = np.random.default_rng(seed)

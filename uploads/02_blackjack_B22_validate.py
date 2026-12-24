@@ -41,6 +41,11 @@ def controls():
  save('barrier',dp)
  print('Controls 6/6; groups 8/8; barrier',dp)
 def corpus():
+ _req=['knowledge.jsonl','progress.jsonl','fragments.jsonl','results/indices.csv']
+ _miss=[n for n in _req if not Path(n).exists()]
+ if _miss:
+  print('SKIP corpus(): отсутствуют',_miss,'— корпусная проверка пропущена (файлы не входят в загрузку, см. README); controls() при этом уже выполнен')
+  return
  read=lambda n:[json.loads(x) for x in Path(n+'.jsonl').read_text().splitlines()]
  cards=read('knowledge');p=read('progress');fr=read('fragments');ids={x['id'] for x in cards};ns={x['line'] for x in fr}
  assert len(ids)==len(cards) and len(set(x['block'] for x in p))==29

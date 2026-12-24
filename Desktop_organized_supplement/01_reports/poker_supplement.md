@@ -1,6 +1,6 @@
 # Покер: дополнение
 
-Дата: 2026-12-23. Утверждения с источниками: `04_results/poker_claims_supplement.jsonl` (38 записей). Список работ: `05_resources_markdown/poker_sources_supplement.md`. Опыты: `03_code/poker_supplement_experiments.py`, результат в `04_results/poker_experiments_supplement.json`. Сравнение решателей: `04_results/solver_comparison.md`.
+Дата: 2026-12-23. Утверждения с источниками: `../../stage2/input/poker_claims_supplement.jsonl` (38 записей; канонический путь после дедупликации, копия в `04_results/` удалена). Список работ: `05_resources_markdown/poker_sources_supplement.md`. Опыты: `03_code/poker_supplement_experiments.py`, результат в `04_results/poker_experiments_supplement.json`. Сравнение решателей: `04_results/solver_comparison.md`.
 
 ## Выводы
 

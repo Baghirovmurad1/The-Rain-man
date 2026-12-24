@@ -145,9 +145,9 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
    r.net[b]=u;}
  }};
 
-struct Acc{double n=0,s[2]={0},ss[2]={0},xy=0,shoes=0,dbj=0,dbl=0,spl=0;double hist[80]={0};double cat[3]={0},catsum[3]={0},cathist[3][80]={{0}};double pairh[160]={0};double dblwin=0,cards=0,sur=0;
+struct Acc{double n=0,s[2]={0},ss[2]={0},xy=0,shoes=0,dbj=0,dbl=0,spl=0;double hist[240]={0};double cat[3]={0},catsum[3]={0},cathist[3][240]={{0}};double pairh[480]={0};double dblwin=0,cards=0,sur=0;
  void add(const Acc&o){n+=o.n;for(int i=0;i<2;i++){s[i]+=o.s[i];ss[i]+=o.ss[i];}xy+=o.xy;shoes+=o.shoes;dbj+=o.dbj;dbl+=o.dbl;spl+=o.spl;cards+=o.cards;sur+=o.sur;
-  for(int i=0;i<80;i++)hist[i]+=o.hist[i];for(int i=0;i<160;i++)pairh[i]+=o.pairh[i];for(int k=0;k<3;k++){cat[k]+=o.cat[k];catsum[k]+=o.catsum[k];for(int i=0;i<80;i++)cathist[k][i]+=o.cathist[k][i];}}};
+  for(int i=0;i<240;i++)hist[i]+=o.hist[i];for(int i=0;i<480;i++)pairh[i]+=o.pairh[i];for(int k=0;k<3;k++){cat[k]+=o.cat[k];catsum[k]+=o.catsum[k];for(int i=0;i<240;i++)cathist[k][i]+=o.cathist[k][i];}}};
 struct Mom{double ev,var,cov;};
 static Mom mom(const Acc&a,int B){double n=a.n;if(B==1){double m=a.s[0]/n;return{m,a.ss[0]/n-m*m,0};}
  double m1=a.s[0]/n,m2=a.s[1]/n;double m=(m1+m2)/2;return{m,(a.ss[0]/n-m1*m1+a.ss[1]/n-m2*m2)/2,a.xy/n-m1*m2};}
@@ -158,7 +158,8 @@ static void runstats(const Cfg&c){int T=c.threads,K=c.batches;vector<Acc>A(K);ve
     do{if(c.csm)tb.sh.shuffle();int p0=tb.sh.pos;tb.round(q);a.cards+=tb.sh.pos-p0;a.n++;double p=0;
       for(int b=0;b<c.boxes;b++){double u=q.net[b];a.s[b]+=u;a.ss[b]+=u*u;p+=u;}
       if(c.boxes==2)a.xy+=q.net[0]*q.net[1];
-      double u=q.net[0];int h=(int)lround(u*(c.bj==1.5?2:10));if(c.bj==1.5){a.hist[h+40]++;a.cathist[q.cat[0]][h+40]++;a.pairh[(int)lround(p*2)+80]++;}
+      double u=q.net[0];double _hs=(c.bj==1.5?2.0:10.0);int _hi=(int)lround(u*_hs)+120;int _pi=(int)lround(p*_hs)+240;
+      if(_hi>=0&&_hi<240&&_pi>=0&&_pi<480){a.hist[_hi]++;a.cathist[q.cat[0]][_hi]++;a.pairh[_pi]++;} // AUDIT: гистограммы и для bj!=1.5 (dist для 6:5 больше не пуст)
       a.cat[q.cat[0]]++;a.catsum[q.cat[0]]+=u;a.dbj+=q.dbj;a.dbl+=q.doubles;a.spl+=q.splits;a.sur+=q.sur[0];
      }while(c.csm?(a.n<(double)(i+1)*30):(tb.sh.left()>c.cut));}
    if(tb.sh.dry){fprintf(stderr,"shoe ran dry\n");exit(3);}
@@ -170,9 +171,9 @@ static void runstats(const Cfg&c){int T=c.threads,K=c.batches;vector<Acc>A(K);ve
  double f=(K-1.0)/K;
  {Strat _st;_st.init(c);printf("{\"decks\":%d,\"h17\":%d,\"das\":%d,\"ls\":%d,\"rsa\":%d,\"hsa\":%d,\"max_hands\":%d,\"boxes\":%d,\"cut_cards\":%d,\"csm\":%d,\"enhc\":%d,\"bj_pays\":%g,\"overrides\":\"%s\",\"strategy_table\":\"%s\",\"strategy_optimal\":%d,\"seed\":%llu,\"batches\":%d,",c.decks,c.h17,c.das,c.ls,c.rsa,c.hsa,c.maxh,c.boxes,c.cut,c.csm,c.enhc,c.bj,c.ov.c_str(),_st.table.c_str(),_st.optimal,(unsigned long long)c.seed,K);} // AUDIT: стратегия и её оптимальность в каждой строке
  printf("\"shoes\":%.0f,\"rounds\":%.0f,\"ev_per_box\":%.8f,\"se_ev\":%.8f,\"var_box\":%.8f,\"se_var\":%.8f,\"cov_boxes\":%.8f,\"se_cov\":%.8f,\"cards_per_round\":%.6f,\"doubles_per_round\":%.8f,\"splits_per_round\":%.8f,\"dealer_bj\":%.8f,\"surrender_box1\":%.8f,",G.shoes,G.n,g.ev,sqrt(f*e2),g.var,sqrt(f*v2),g.cov,sqrt(f*c2),G.cards/G.n,G.dbl/G.n,G.spl/G.n,G.dbj/G.n,G.sur/G.n);
- const char*nm[3]={"hit_stand_surrender","double","split"};printf("\"first_action\":{");for(int k=0;k<3;k++){printf("%s\"%s\":{\"share\":%.8f,\"mean\":%.8f,\"dist\":{",k?",":"",nm[k],G.cat[k]/G.n,G.cat[k]?G.catsum[k]/G.cat[k]:0);bool s=0;for(int i=0;i<80;i++)if(G.cathist[k][i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-40)/2.0,G.cathist[k][i]);s=1;}printf("}}");}
- printf("},\"dist_box1\":{");bool s=0;for(int i=0;i<80;i++)if(G.hist[i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-40)/2.0,G.hist[i]);s=1;}
- printf("},\"dist_round\":{");s=0;for(int i=0;i<160;i++)if(G.pairh[i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-80)/2.0,G.pairh[i]);s=1;}printf("}}\n");}
+ const char*nm[3]={"hit_stand_surrender","double","split"};printf("\"first_action\":{");for(int k=0;k<3;k++){printf("%s\"%s\":{\"share\":%.8f,\"mean\":%.8f,\"dist\":{",k?",":"",nm[k],G.cat[k]/G.n,G.cat[k]?G.catsum[k]/G.cat[k]:0);bool s=0;for(int i=0;i<240;i++)if(G.cathist[k][i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-120)/(c.bj==1.5?2.0:10.0),G.cathist[k][i]);s=1;}printf("}}");}
+ printf("},\"dist_box1\":{");bool s=0;for(int i=0;i<240;i++)if(G.hist[i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-120)/(c.bj==1.5?2.0:10.0),G.hist[i]);s=1;}
+ printf("},\"dist_round\":{");s=0;for(int i=0;i<480;i++)if(G.pairh[i]>0){printf("%s\"%g\":%.0f",s?",":"",(i-240)/(c.bj==1.5?2.0:10.0),G.pairh[i]);s=1;}printf("}}\n");}
 
 // Counting mode: every system observes the same shoes, basic strategy is always played, box 1 only.
 static const char*SYS[6]={"Hi-Lo","KO/REKO tags","Zen","Wong Halves","Hi-Opt II (no side count)","Hi-Opt I (no side count)"};

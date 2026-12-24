@@ -48,7 +48,9 @@ def pairs(board):
 
 def poker_efg(board, bet_fraction=0.5):
     """Один размер ставки (доля банка), без рейзов, рейк 0, банк 2 (по 1 от игрока).
-    Ход: P1 check/bet; ответ call/fold; после check то же у P2. Выплаты чистые от начала раздачи."""
+    Ход: P1 check/bet; ответ call/fold; после check то же у P2. Выплаты чистые от начала раздачи.
+    AUDIT P1: это маленькая фиксированная игра (6x6 рук, фикс-доска), а не полный NLHE;
+    ранжирования методов на ней не переносятся на многосторонний NLHE с рейзами/рейком."""
     out, ids, nout = [], {}, [0]
     prs = pairs(board)
     out.append('EFG 2 R "NLHE" { "P1" "P2" } ""')
@@ -328,9 +330,32 @@ def pokerkit_check():
 DEEP = dict(kuhn=dict(layers=(32, 32), iterations=100, traversals=100, lr=1e-3, batch=256, memory=100000, policy_steps=2000, adv_steps=200),
             leduc=dict(layers=(64, 64), iterations=40, traversals=300, lr=1e-3, batch=512, memory=300000, policy_steps=3000, adv_steps=300))
 
+def csv_rows(res):
+    """Строки solver_benchmark.csv из runs JSON. AUDIT: LP раньше терялся (points=[]),
+    wall_seconds для старых прогонов восстанавливается честно: point.wall_s, иначе
+    run.wall_s у TexasSolver (одна точка), иначе setup_s + train_s (как в новом worker)."""
+    rows = []
+    for r in res["runs"]:
+        pts = r.get("points") or []
+        if not pts:
+            if r.get("method") == "lp" and "value" in r:
+                rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=0, train_seconds=round(r.get("train_s", 0), 6), wall_seconds=round(r.get("wall_s", r.get("train_s", 0)), 6), value_p1=r["value"], nash_conv="", exploitability="", peak_rss_mib=round(r.get("rss_peak", 0), 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
+            continue
+        for q in pts:
+            if "wall_s" in q: wall = q["wall_s"]
+            elif r["method"].startswith("texas"): wall = r.get("wall_s", q["train_s"])
+            else: wall = r.get("setup_s", 0) + q["train_s"]
+            rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=q["iterations"], train_seconds=round(q["train_s"], 6), wall_seconds=round(wall, 6), value_p1=q["value"], nash_conv=q["nash_conv"], exploitability=q["exploitability"], peak_rss_mib=round(r.get("rss_peak", 0), 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
+    return rows
+
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--out", default="../04_results"); p.add_argument("--texas-solver"); p.add_argument("--texas-solver-patched", help="сборка с делителем 44 вместо 46"); p.add_argument("--quick", action="store_true"); p.add_argument("--worker"); p.add_argument("--games", default="kuhn,leduc,river,turn"); p.add_argument("--repeats", type=int, default=3); p.add_argument("--no-deep", action="store_true")
+    p = argparse.ArgumentParser(); p.add_argument("--out", default="../04_results"); p.add_argument("--texas-solver"); p.add_argument("--texas-solver-patched", help="сборка с делителем 44 вместо 46"); p.add_argument("--quick", action="store_true"); p.add_argument("--worker"); p.add_argument("--games", default="kuhn,leduc,river,turn"); p.add_argument("--repeats", type=int, default=3); p.add_argument("--no-deep", action="store_true"); p.add_argument("--rebuild-csv", action="store_true", help="пересобрать CSV из сохранённого solver_benchmark.json без перепрогона")
     a = p.parse_args()
+    if a.rebuild_csv:
+        res = json.load(open(os.path.join(a.out, "solver_benchmark.json"))); rows = csv_rows(res)
+        with open(os.path.join(a.out, "solver_benchmark.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+        print("rebuilt", len(rows), "rows; methods:", sorted({r["method"] for r in rows})); return
     if a.worker: return worker(json.loads(a.worker))
     sys.setrecursionlimit(10000); res = dict(environment=env(), pokerkit=pokerkit_check(), runs=[]); print(res["environment"], res["pokerkit"], flush=True)
     budget = dict(kuhn=2, leduc=12, river=2, turn=20)
@@ -359,10 +384,7 @@ def main():
                         k = dict(game=g, method=tname, seed=0, repeat=s, threads=th); k.update(texas(T, g, troot, it, th, "/tmp", T46)); k["ok"] = k["exit"] == 0
                         res["runs"].append(k); print(g, tname, th, k["points"][-1], k["reported_percent_of_pot"], k["mapped_infosets"], flush=True)
     json.dump(res, open(os.path.join(a.out, "solver_benchmark.json"), "w"), ensure_ascii=False, indent=1)
-    rows = []
-    for r in res["runs"]:
-        for q in r.get("points", []):
-            rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=q["iterations"], train_seconds=round(q["train_s"], 6), wall_seconds=round(q.get("wall_s", q["train_s"]), 6), value_p1=q["value"], nash_conv=q["nash_conv"], exploitability=q["exploitability"], peak_rss_mib=round(r["rss_peak"], 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
+    rows = csv_rows(res)  # AUDIT: LP больше не выпадает из CSV (points=[] -> отдельная строка)
     with open(os.path.join(a.out, "solver_benchmark.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)  # AUDIT P0-1
 

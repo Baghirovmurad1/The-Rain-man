@@ -1,0 +1,13 @@
+numpy==2.4.6
+scipy==1.17.1
+cvxpy==1.10.0
+open_spiel==2.0.2
+pokerkit==0.7.9
+dm-tree==0.1.10
+torch==2.16.0
+absl-py==2.5.1
+ml-collections==1.1.0
+psutil==7.2.2
+
+[dev]
+pytest>=8

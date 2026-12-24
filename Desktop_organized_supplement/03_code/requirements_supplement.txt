@@ -1,10 +1,16 @@
-# Python 3.13, Debian 13. Дополняет uploads/03_poker_solvers_requirements.txt, исходный файл не менялся.
+# Canonical pins live in /requirements.txt (repo root) and pyproject.toml.
+# This file is kept for the historical command in COMPLETION_REPORT.md and
+# mirrors the root set exactly. (Old pins numpy==2.5.5 / scipy==1.18.1 do not
+# exist in the PyPI index; verified 2026-12-24.)
 open_spiel==2.0.2
 pokerkit==0.7.9
-numpy==2.5.5
-scipy==1.18.1
+numpy==2.4.6
+scipy==1.17.1
 cvxpy==1.10.0
 torch==2.16.0
 dm-tree==0.1.10
-# Вне pip: g++ 14.2 (b22_engine.cpp); Rust новее 1.85.1 (freebj, commit 91e9294);
+absl-py==2.5.1
+ml-collections==1.1.0
+psutil==7.2.2
+# Вне pip: g++ (b22_engine.cpp); Rust новее 1.85.1 (freebj, commit 91e9294);
 # TexasSolver, ветка console, commit 02c8021 (AGPL-3.0), и та же с 04_results/texassolver_console_46_to_44.patch

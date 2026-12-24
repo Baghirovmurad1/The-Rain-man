@@ -46,6 +46,7 @@ def rake():
         T = rb.Tree(river_efg([1.0])); pol = T.from_policy(a); f = {}
         for p in (0, 1):
             for k, i in T.keys[p].items(): f[k.split("-")[-1]] = round(float(pol[p][i][1]), 4)
+        assert all(h + "|/" in f for h in rb.P1) and all(h + "|/b1" in f for h in rb.P2), "перевод политики rake(): нет ожидаемых infoset"
         z0 = [f[h + "|/"] for h in rb.P1]; call = [f[h + "|/b1"] for h in rb.P2]
         rows.append(dict(rake=r, method="CFR+ 5000 итераций", ev_p1=float(v[0]), ev_p2=float(v[1]), house=float(-v[0] - v[1]), nash_conv=pyspiel.nash_conv(g, a), p1_bet_freq=dict(zip(rb.P1, z0)), p2_call_freq=dict(zip(rb.P2, call))))
     return rows
@@ -77,8 +78,16 @@ def abstraction():
         for p in (0, 1):
             src, dst = name(S, p), name(F, p)
             for k, i in dst.items():
-                q = k.replace("b%g" % off, bk); w = a[p][src[q]]
-                if len(F.acts[p][i]) == 3: w = np.array([w[0], w[1], 0.0] if small < off else [w[0], 0.0, w[1]])
+                q = k.replace("b%g" % off, bk)
+                assert q in src, f"нет абстрактного infoset {q} для полного {k}"  # AUDIT P1: легальность перевода не молчим
+                w = a[p][src[q]]
+                assert len(w) == len(S.acts[p][src[q]])
+                if len(F.acts[p][i]) == 3:
+                    assert len(w) == 2, (k, len(w)); w = np.array([w[0], w[1], 0.0] if small < off else [w[0], 0.0, w[1]])
+                elif len(F.acts[p][i]) == 2:
+                    assert len(w) == 2, (k, len(w))
+                else:
+                    raise AssertionError(f"неожиданное число действий {len(F.acts[p][i])} в {k}")
                 pol[p][i] = w
         r = F.evaluate(pol); rows.append(dict(abstract_bet=small, off_tree_bet=off, translation="ответ на чужой размер как на единственный известный", own_exploitability=own["exploitability"], full_game_exploitability=r["exploitability"], full_nash_conv=r["nash_conv"], loss_p1_side=vf + r["br1"], loss_p2_side=r["br0"] - vf))
     return dict(full_game="два размера: 1 и 2 при банке 2", full_value=vf, rows=rows)
@@ -97,5 +106,7 @@ def icm_test():
     return dict(stacks=[50, 30, 20], payouts=[70, 30], icm=b.tolist(), bet="P1 и P2 ставят по 20 фишек, шанс 50/50", after=m.tolist(), change=(m - b).tolist(), required_win_prob_p1=float(need), note="при chipEV нужно 0,5")
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(__doc__); raise SystemExit(2)
     r = dict(versions=rb.env()["packages"], three_player_kuhn=multi(), river_rake=rake(), safe_exploitation=safe(), action_abstraction=abstraction(), icm=icm_test())
     json.dump(r, open(os.path.join(sys.argv[1], "poker_experiments_supplement.json"), "w"), ensure_ascii=False, indent=1); print(json.dumps(r, ensure_ascii=False, indent=0))

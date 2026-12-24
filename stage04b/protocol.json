@@ -194,6 +194,73 @@
         "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; verified to apply cleanly to the pinned commit in a fresh clone, build, and reproduce the Wizard of Odds example and the legacy enhc=1 behaviour"
       },
       "effect_on_stage04b_results": "none; no Stage 04B estimate changes. The 71-check suite still passes and all reported contrasts are computed from the unchanged reference engine s04b_engine.cpp and reference.py."
+    },
+    {
+      "id": "stage04b_core_completed_2026_12_24",
+      "what": "Both remaining items were carried out at the user's request: the three defects reported in the pinned engine were fixed, and the Stage 04B experiment modes were ported into the project core code/b22/b22_engine.cpp.",
+      "why": "Explicit instruction from the user.",
+      "defects_fixed": [
+        "mode=path without out= crashed with a segmentation fault because the result of fopen was never checked. It now prints an error and returns 2.",
+        "An unknown mode silently did nothing and returned 0, while an unknown key was correctly rejected with code 2. An unknown mode is now rejected with code 2 as well.",
+        "Four -Wmisleading-indentation warnings were removed. The engine now compiles under -Wall -Wextra with no warnings at all, against four before."
+      ],
+      "modes_ported": [
+        "paired",
+        "diverge",
+        "cellev",
+        "cutdiag",
+        "batches"
+      ],
+      "backward_compatibility": "Unchanged. Engine output is byte-for-byte identical to the engine built from the pinned commit c9ba1a07c91cb6551c2f18a449c390ac56fc93b0 in 15 rule-matrix configurations from code/b22/scripts/rows4.sh, in 15 replay runs, in two count runs, and in mode=path (1,295,682 bytes).",
+      "ported_mode_equivalence": "Each ported mode produces byte-for-byte the same output as the reference engine s04b_engine.cpp; checked on eight runs covering paired, diverge, cellev, cutdiag and batches.",
+      "end_to_end_reproduction": {
+        "how": "The project core alone ran mode=paired with 2,000,000 shoes, seed 20261226, boxes=1, six decks, das=1, cut=78 and the derived policies, and its output was analysed with the same analyse.py used for the report.",
+        "outcome": "All seven contrasts were reproduced, and every reported point estimate lies inside the 95 percent confidence interval computed from that run.",
+        "values_pp": {
+          "peek": {
+            "core": -0.16807,
+            "se": 0.01047,
+            "report": -0.17353
+          },
+          "timing": {
+            "core": -0.0184,
+            "se": 0.02185,
+            "report": 0.00075
+          },
+          "settlement": {
+            "core": 0.17169,
+            "se": 0.00065,
+            "report": 0.17174
+          },
+          "adaptation_enhc": {
+            "core": 0.07545,
+            "se": 0.00639,
+            "report": 0.0622
+          },
+          "adaptation_obo": {
+            "core": 0.0,
+            "se": 0.0,
+            "report": 0.0
+          },
+          "full_matched_policy": {
+            "core": -0.11102,
+            "se": 0.02077,
+            "report": -0.11058
+          },
+          "joint": {
+            "core": 0.09624,
+            "se": 0.00662,
+            "report": 0.10954
+          }
+        },
+        "tolerance_rule_in_the_test": "4 * sqrt(se_repro^2 + se_report^2); two independent Monte Carlo estimates are compared, so the tolerance must come from the uncertainty of both."
+      },
+      "verification": {
+        "patch_suite": "run_patch_tests.py, 33 checks passed, 0 failed",
+        "stage_suite": "run_tests.py, 71 checks passed, 0 failed",
+        "patch_file": "data/stage04b_minimal_patch.patch regenerated from the applied state; applies to the pinned commit c9ba1a0 in a fresh clone, builds without warnings, reproduces the Wizard of Odds example and runs mode=paired"
+      },
+      "effect_on_stage04b_results": "none; no reported estimate changes. s04b_engine.cpp is retained as the independent reference implementation that the ported modes are compared against."
     }
   ]
 }

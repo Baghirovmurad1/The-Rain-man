@@ -49,6 +49,25 @@ P9 two boxes
 P10 ledger invariants over random streams
   PASS  ledger bounds and net reconciliation hold   ledger entries checked=3600, violations=0
 
+P11 the three defects reported in the pinned engine are fixed
+  PASS  mode=path without out= reports an error instead of crashing   rc=2 message=mode=path needs out=<filename>
+  PASS  an unknown mode is rejected instead of silently doing nothing   rc=2 message=unknown mode nosuchmode
+  PASS  an unknown key is still rejected   rc=2
+  PASS  the engine compiles with no warnings under -Wall -Wextra   warnings=0 (the pinned engine emits 4)
+
+P12 the Stage 04B modes in the core match the reference engine exactly
+  PASS  every ported mode is byte-identical to s04b_engine   identical=8/8
+
+P13 the core reproduces the contrasts reported in REPORT_RU.md
+        peek                   core -0.16807 +/- 0.01047   report -0.17353 +/- 0.00195   ok
+        timing                 core -0.01840 +/- 0.02185   report +0.00075 +/- 0.00385   ok
+        settlement             core +0.17169 +/- 0.00065   report +0.17174 +/- 0.00012   ok
+        adaptation_enhc        core +0.07545 +/- 0.00639   report +0.06220 +/- 0.00100   ok
+        adaptation_obo         core +0.00000 +/- 0.00000   report +0.00000 +/- 0.00000   ok
+        full_matched_policy    core -0.11102 +/- 0.02077   report -0.11058 +/- 0.00403   ok
+        joint                  core +0.09624 +/- 0.00662   report +0.10954 +/- 0.00099   ok
+  PASS  all seven contrasts agree with the reported values   agreeing=7/7
+
 ==============================================================================
-==== 27 checks passed, 0 failed ====
+==== 33 checks passed, 0 failed ====
 ==============================================================================

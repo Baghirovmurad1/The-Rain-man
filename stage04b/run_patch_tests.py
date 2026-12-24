@@ -251,6 +251,130 @@ def main():
     ok("ledger bounds and net reconciliation hold", bad == 0,
        f"ledger entries checked={checked}, violations={bad}")
 
+    # ---------------------------------------------------------------- 3. defects fixed in the core
+    print("\nP11 the three defects reported in the pinned engine are fixed")
+    rc, out, err = run(EXE_NEW, ["mode=path", "boxes=1", "shoes=100", "seed=1"])
+    ok("mode=path without out= reports an error instead of crashing",
+       rc == 2 and "out=" in err, f"rc={rc} message={err.strip()[:60]}")
+    rc, out, err = run(EXE_NEW, ["mode=nosuchmode"])
+    ok("an unknown mode is rejected instead of silently doing nothing",
+       rc == 2 and "unknown mode" in err, f"rc={rc} message={err.strip()[:60]}")
+    rc, out, err = run(EXE_NEW, ["bogus=1"])
+    ok("an unknown key is still rejected", rc == 2 and "unknown" in err, f"rc={rc}")
+    r = subprocess.run(["g++", "-O2", "-std=c++17", "-pthread", "-Wall", "-Wextra",
+                        PATCHED, "-o", os.path.join(tempfile.gettempdir(), "s04b_warncheck")],
+                       capture_output=True, text=True)
+    nw = r.stderr.count("warning:")
+    ok("the engine compiles with no warnings under -Wall -Wextra", nw == 0,
+       f"warnings={nw} (the pinned engine emits 4)")
+
+    # ---------------------------------------------------------------- 4. ported modes
+    REF = os.path.join(HERE, "s04b_engine")
+    if not os.path.exists(REF):
+        print("\nP12/P13 skipped: reference engine s04b_engine not built")
+    else:
+        print("\nP12 the Stage 04B modes in the core match the reference engine exactly")
+        POLC = os.path.join(HERE, "policy_enhc_derived.json")
+        POLD = os.path.join(HERE, "policy_obo_derived.json")
+        cases = [
+            (["mode=paired", "arms=A,H,B,E", "boxes=1", "decks=6", "das=1", "cut=78",
+              "shoes=2000", "batches=20", "threads=2", "seed=84001"], "paired"),
+            (["mode=diverge", "divA=B", "divB=E", "boxes=1", "decks=6", "das=1", "cut=78",
+              "shoes=200", "seed=4242"], "diverge B vs E"),
+            (["mode=diverge", "divA=A", "divB=H", "boxes=1", "decks=6", "das=1", "cut=78",
+              "shoes=200", "seed=4242"], "diverge A vs H"),
+            (["mode=cutdiag", "arm=A", "boxes=1", "decks=6", "das=1", "cut=78",
+              "shoes=5000", "seed=555"], "cutdiag"),
+            (["mode=batches", "arm=B", "boxes=1", "decks=6", "das=1", "cut=78",
+              "shoes=2000", "batches=20", "threads=2", "seed=99"], "batches"),
+            (["mode=cellev", "arm=B", "boxes=1", "decks=6", "das=1", "cut=78",
+              "shoes=5000", "seed=65001", "cellk=1", "cellv=11", "cellu=10",
+              "cella1=D", "cella2=H"], "cellev"),
+        ]
+        if os.path.exists(POLC) and os.path.exists(POLD):
+            cases.append((["mode=paired", "arms=A,B,E,C,D", "boxes=1", "decks=6", "das=1",
+                           "cut=78", "shoes=2000", "batches=20", "threads=2", "seed=84001",
+                           f"polC={POLC}", f"polD={POLD}"], "paired with derived policies"))
+            cases.append((["mode=diverge", "divA=E", "divB=D", "boxes=1", "decks=6", "das=1",
+                           "cut=78", "shoes=200", "seed=4242", f"polD={POLD}"],
+                          "diverge E vs D"))
+        same = 0
+        for args, label in cases:
+            ra = subprocess.run([REF] + args, capture_output=True, text=True)
+            rb = subprocess.run([EXE_NEW] + args, capture_output=True, text=True)
+            good = ra.returncode == 0 and rb.returncode == 0 and ra.stdout == rb.stdout
+            same += 1 if good else 0
+            if not good:
+                print(f"        differs: {label}")
+        ok("every ported mode is byte-identical to s04b_engine", same == len(cases),
+           f"identical={same}/{len(cases)}")
+
+        print("\nP13 the core reproduces the contrasts reported in REPORT_RU.md")
+        if os.path.exists(POLC) and os.path.exists(POLD) and os.path.exists(
+                os.path.join(HERE, "data", "analysis_ext.json")):
+            rc, out, err = run(EXE_NEW, ["mode=paired", "arms=A,H,B,E,C,D", "boxes=1",
+                                         "decks=6", "das=1", "cut=78", "shoes=1000000",
+                                         "batches=100", "threads=4", "seed=20261226",
+                                         f"polC={POLC}", f"polD={POLD}"])
+            if rc != 0:
+                ok("core paired run completes", False, err[:100])
+            else:
+                arms, batches = [], []
+                for line in out.strip().split(chr(10)):
+                    d = json.loads(line)
+                    if d.get("kind") == "arm":
+                        arms.append(d)
+                    elif d.get("kind") == "batch":
+                        b = {"batch": d["batch"]}
+                        for a in ("A", "H", "B", "E", "C", "D"):
+                            b[a + "_stakes"] = d[a + "_stakes"]
+                            b[a + "_net"] = d[a + "_net"]
+                        batches.append(b)
+
+                def ratio(arm, idx=None):
+                    # A list, not a generator: both sums below iterate it.
+                    sel = batches if idx is None else [batches[i] for i in idx]
+                    n = sum(b[arm + "_net"] for b in sel)
+                    d = sum(b[arm + "_stakes"] for b in sel)
+                    return 100.0 * n / d
+
+                PAIRS = {
+                    "peek": ("H", "A"), "timing": ("B", "H"),
+                    "settlement": ("E", "B"), "adaptation_enhc": ("C", "B"),
+                    "adaptation_obo": ("D", "E"), "full_matched_policy": ("C", "A"),
+                    "joint": ("D", "C"),
+                }
+                rep = json.load(open(os.path.join(HERE, "data", "analysis_ext.json")))
+                rep = rep["main_b1_ext"]["contrasts"]
+                # Two independent Monte Carlo estimates are being compared, so the tolerance
+                # has to come from the uncertainty of BOTH, not from the reported one alone.
+                # The reproduction is far smaller than the reported run, so its own standard
+                # error dominates; whole paired batches are resampled to estimate it.
+                import random as _rnd
+                rng = _rnd.Random(4242)
+                nb = len(batches)
+                B = 400
+                inside = 0
+                for k, (a1, a2) in PAIRS.items():
+                    point = ratio(a1) - ratio(a2)
+                    stats = []
+                    for _ in range(B):
+                        idx = [rng.randrange(nb) for _ in range(nb)]
+                        stats.append(ratio(a1, idx) - ratio(a2, idx))
+                    m = sum(stats) / B
+                    se_repro = (sum((x - m) ** 2 for x in stats) / (B - 1)) ** 0.5
+                    se_rep = rep[k]["boot_se"]
+                    tol = 4.0 * (se_repro ** 2 + se_rep ** 2) ** 0.5
+                    good = abs(point - rep[k]["point"]) <= tol
+                    inside += 1 if good else 0
+                    print(f"        {k:22s} core {point:+.5f} +/- {se_repro:.5f}   "
+                          f"report {rep[k]['point']:+.5f} +/- {se_rep:.5f}   "
+                          f"{'ok' if good else 'OUTSIDE'}")
+                ok("all seven contrasts agree with the reported values", inside == 7,
+                   f"agreeing={inside}/7")
+        else:
+            print("        (derived policies or reported analysis missing, skipped)")
+
     print("\n" + "=" * 78)
     print(f"==== {len(PASS)} checks passed, {len(FAIL)} failed ====")
     if FAIL:

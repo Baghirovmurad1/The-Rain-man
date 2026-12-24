@@ -68,7 +68,14 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--cut", type=int, default=78)
+    ap.add_argument("--exe", default=None,
+                    help="engine binary; defaults to s04b_engine. The project core "
+                         "code/b22/b22_engine supports the same modes and produces "
+                         "byte-identical output.")
     a = ap.parse_args()
+    if a.exe:
+        global EXE
+        EXE = a.exe
     arms = [x.strip() for x in a.arms.split(",") if x.strip()]
     run_paired(a.name, a.boxes, arms, a.shoes, a.batches, a.seed, a.threads, a.cut)
 

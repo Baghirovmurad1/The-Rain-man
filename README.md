@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Покер, блэкджек и критерий Келли" width="100%">
+  <img src="assets/banner.svg" alt="The Rain Man Project" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Baghirovmurad1/workspace-supplement/actions"><img src="https://img.shields.io/github/actions/workflow/status/Baghirovmurad1/workspace-supplement/ci.yml?branch=master&label=CI&style=flat-square" alt="CI"></a>
+  <a href="https://github.com/Baghirovmurad1/The-Rain-man/actions"><img src="https://img.shields.io/github/actions/workflow/status/Baghirovmurad1/The-Rain-man/ci.yml?branch=master&label=CI&style=flat-square" alt="CI"></a>
   <img src="https://img.shields.io/badge/python-3.12%20%7C%203.13-blue?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT">
   <img src="https://img.shields.io/badge/status-research%20archive-4c6ef5?style=flat-square" alt="Status">

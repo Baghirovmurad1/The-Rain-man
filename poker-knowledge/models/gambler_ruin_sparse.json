@@ -1,0 +1,289 @@
+{
+ "checks": {},
+ "decay": [
+  {
+   "N": 30,
+   "p_gr_first_out_player3": 0.00033776410643427215,
+   "gr_times_N3": 9.119630873725349,
+   "p_icm_first_out_player3": 0.0022988505747126436
+  },
+  {
+   "N": 60,
+   "p_gr_first_out_player3": 4.2220331687155923e-05,
+   "gr_times_N3": 9.119591644425679,
+   "p_icm_first_out_player3": 0.0005649717514124294
+  },
+  {
+   "N": 120,
+   "p_gr_first_out_player3": 5.277540026406653e-06,
+   "gr_times_N3": 9.119589165630696,
+   "p_icm_first_out_player3": 0.00014005602240896358
+  },
+  {
+   "N": 200,
+   "p_gr_first_out_player3": 1.1399486276756496e-06,
+   "gr_times_N3": 9.119589021405197,
+   "p_icm_first_out_player3": 5.0251256281407036e-05
+  }
+ ],
+ "scaling": [
+  {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "scale": 2,
+   "capitals": [
+    2,
+    2,
+    2
+   ],
+   "max_abs_diff_vs_base": 2.7755575615628914e-17
+  },
+  {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "scale": 3,
+   "capitals": [
+    3,
+    3,
+    3
+   ],
+   "max_abs_diff_vs_base": 1.1102230246251565e-16
+  },
+  {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "scale": 5,
+   "capitals": [
+    5,
+    5,
+    5
+   ],
+   "max_abs_diff_vs_base": 2.220446049250313e-16
+  },
+  {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "scale": 8,
+   "capitals": [
+    8,
+    8,
+    8
+   ],
+   "max_abs_diff_vs_base": 6.938893903907228e-16
+  },
+  {
+   "base": [
+    1,
+    2,
+    3
+   ],
+   "scale": 2,
+   "capitals": [
+    2,
+    4,
+    6
+   ],
+   "max_abs_diff_vs_base": 0.00034886681822596244
+  },
+  {
+   "base": [
+    1,
+    2,
+    3
+   ],
+   "scale": 3,
+   "capitals": [
+    3,
+    6,
+    9
+   ],
+   "max_abs_diff_vs_base": 0.0003753009476435698
+  },
+  {
+   "base": [
+    1,
+    2,
+    3
+   ],
+   "scale": 5,
+   "capitals": [
+    5,
+    10,
+    15
+   ],
+   "max_abs_diff_vs_base": 0.0003813611025745567
+  },
+  {
+   "base": [
+    1,
+    2,
+    3
+   ],
+   "scale": 8,
+   "capitals": [
+    8,
+    16,
+    24
+   ],
+   "max_abs_diff_vs_base": 0.0003821483064707365
+  },
+  {
+   "base": [
+    2,
+    3,
+    5
+   ],
+   "scale": 2,
+   "capitals": [
+    4,
+    6,
+    10
+   ],
+   "max_abs_diff_vs_base": 4.4344981404598194e-05
+  },
+  {
+   "base": [
+    2,
+    3,
+    5
+   ],
+   "scale": 3,
+   "capitals": [
+    6,
+    9,
+    15
+   ],
+   "max_abs_diff_vs_base": 4.7047340043349095e-05
+  },
+  {
+   "base": [
+    2,
+    3,
+    5
+   ],
+   "scale": 5,
+   "capitals": [
+    10,
+    15,
+    25
+   ],
+   "max_abs_diff_vs_base": 4.764002815088597e-05
+  },
+  {
+   "base": [
+    2,
+    3,
+    5
+   ],
+   "scale": 8,
+   "capitals": [
+    16,
+    24,
+    40
+   ],
+   "max_abs_diff_vs_base": 4.7715587914110014e-05
+  }
+ ],
+ "timings": {
+  "30": {
+   "states": 406,
+   "seconds": 0.085
+  },
+  "60": {
+   "states": 1711,
+   "seconds": 0.09
+  },
+  "120": {
+   "states": 7021,
+   "seconds": 0.194
+  },
+  "200": {
+   "states": 19701,
+   "seconds": 0.396
+  },
+  "90": {
+   "states": 3916,
+   "seconds": 0.033
+  },
+  "3": {
+   "states": 1,
+   "seconds": 0.0
+  },
+  "6": {
+   "states": 10,
+   "seconds": 0.0
+  },
+  "9": {
+   "states": 28,
+   "seconds": 0.0
+  },
+  "15": {
+   "states": 91,
+   "seconds": 0.001
+  },
+  "24": {
+   "states": 253,
+   "seconds": 0.002
+  },
+  "12": {
+   "states": 55,
+   "seconds": 0.001
+  },
+  "18": {
+   "states": 136,
+   "seconds": 0.001
+  },
+  "48": {
+   "states": 1081,
+   "seconds": 0.008
+  },
+  "10": {
+   "states": 36,
+   "seconds": 0.001
+  },
+  "20": {
+   "states": 171,
+   "seconds": 0.001
+  },
+  "50": {
+   "states": 1176,
+   "seconds": 0.009
+  },
+  "80": {
+   "states": 3081,
+   "seconds": 0.031
+  }
+ },
+ "regression": {
+  "train_N": 60,
+  "eval_N": 90,
+  "degree": 6,
+  "holdout": {
+   "max_abs_diff_icm": 0.018609636604949464,
+   "rmse_icm": 0.010931748510377363,
+   "points": 343,
+   "max_abs_diff_adjusted": 0.0066397551353256645,
+   "rmse_adjusted": 0.0005919679284062066
+  },
+  "external": {
+   "max_abs_diff_icm": 0.018614788509117713,
+   "rmse_icm": 0.010868250224533403,
+   "points": 3916,
+   "max_abs_diff_adjusted": 0.008992359582200488,
+   "rmse_adjusted": 0.0006255528437027283
+  }
+ },
+ "conclusion": "Sparse exact GR order probabilities; ICM regression adjustment (poly6 in shares) and scaling-conjecture errors are reported per set in regression/scaling. Decay p(1,1,N-2 first out)*N^3 should stabilise (paper sec.2.5, const/N^3) while ICM 2/(N(N-1)) gives ~2N."
+}

@@ -193,10 +193,10 @@
       "K17"
     ]
   },
-  "stage042": {
-    "progress": "STAGE04_2_PROGRESS.md",
-    "audit": "STAGE04_2_MATHEMATICAL_AUDIT.md",
-    "benchmarks": "STAGE04_2_BENCHMARKS.csv",
+  "stage04_2": {
+    "progress": "stage04-2-progress.md",
+    "audit": "stage04-2-mathematical-audit.md",
+    "benchmarks": "stage04-2-benchmarks.csv",
     "blackjack": {
       "naive_max_absdiff": 1.7e-16,
       "single_process": {

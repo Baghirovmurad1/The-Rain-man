@@ -16,7 +16,7 @@ python -m open_spiel.python.algorithms.cfr_test             # 31 OK (~8 s)
 python -m unittest pokerkit.tests.test_lookups              # 11 OK (~42 s)
 python stage2/validate_stage2.py                            # OK Stage 02
 cd Desktop_organized_supplement && sha256sum -c 00_admin/SHA256SUMS.txt
-python 03_code/stage042_baseline.py ../04_results/stage042_baseline.json
+python 03_code/stage04_2_baseline.py ../04_results/stage04_2_baseline.json
 ```
 
 ## Block 2 — Leduc-3p (C++)
@@ -27,15 +27,15 @@ python Desktop_organized_supplement/03_code/export_leduc3p.py /tmp/leduc3p_tree
 /tmp/leduc3p_cfr /tmp/leduc3p_tree cfr 100 20261224 100
 # -> 100,0.9214463741,...  (matches the Python implementation)
 /tmp/leduc3p_cfr /tmp/leduc3p_tree dcfr 1000000 20261224 1.5 0.0 2.0 100 1000 10000 100000 1000000
-python Desktop_organized_supplement/03_code/run_stage042_leduc.py \
-    --out Desktop_organized_supplement/04_results/stage042_leduc3p.json   # full plan (~1 h)
+python Desktop_organized_supplement/03_code/run_stage04_2_leduc.py \
+    --out Desktop_organized_supplement/04_results/stage04_2_leduc3p.json   # full plan (~1 h)
 ```
 
 ## Block 3 — blackjack DP
 
 ```bash
 python Desktop_organized_supplement/03_code/blackjack_naive_check.py     # max diff 1.7e-16
-python Desktop_organized_supplement/03_code/stage042_bj_memory.py        # EV -0.0049253127, ~235 s, 823 MiB
+python Desktop_organized_supplement/03_code/stage04_2_blackjack_memory.py        # EV -0.0049253127, ~235 s, 823 MiB
 python Desktop_organized_supplement/03_code/run_blackjack2deck.py \
     --out Desktop_organized_supplement/04_results/blackjack2deck_dp.json # per-upcard subprocesses
 ```
@@ -44,28 +44,28 @@ python Desktop_organized_supplement/03_code/run_blackjack2deck.py \
 
 ```bash
 python Desktop_organized_supplement/03_code/gr_icm_scaling.py \
-    Desktop_organized_supplement/04_results/stage042_gr_icm.json
+    Desktop_organized_supplement/04_results/stage04_2_gr_icm.json
 ```
 
 ## Block 5 — AIVAT
 
 ```bash
 python Desktop_organized_supplement/03_code/aivat_experiment.py \
-    --out Desktop_organized_supplement/04_results/stage042_aivat.json --n 50000 --reps 20
+    --out Desktop_organized_supplement/04_results/stage04_2_aivat.json --n 50000 --reps 20
 ```
 
 ## Block 6 — robust Kelly extensions
 
 ```bash
 python Desktop_organized_supplement/03_code/kelly_robust2.py \
-    Desktop_organized_supplement/04_results/stage042_kelly.json
+    Desktop_organized_supplement/04_results/stage04_2_kelly.json
 ```
 
 ## Block 7 — Gilbert / ICM
 
 ```bash
 python Desktop_organized_supplement/03_code/gilbert_search.py \
-    Desktop_organized_supplement/04_results/stage042_gilbert.json
+    Desktop_organized_supplement/04_results/stage04_2_gilbert.json
 ```
 
 ## Clean-copy verification

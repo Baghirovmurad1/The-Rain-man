@@ -14,7 +14,7 @@ to exploitability 0.002 (0.155 s), own CFR+ fastest on turn (0.113 s),
 OpenSpiel C++ CFR+ fastest on Kuhn. Found and patched a TexasSolver
 normalization bug on turn (divides by 46 instead of 44; reports 0.0254%
 of pot, true 0.365%). Python/C++ parity on Leduc-3p from Stage 04.2
-(`stage042_leduc3p.json`, ≤1e-7, ~90×). Remainder: no full-NLHE comparison.
+(`stage04_2_leduc3p.json`, ≤1e-7, ~90×). Remainder: no full-NLHE comparison.
 
 ## A34 → сверено с первоисточником
 

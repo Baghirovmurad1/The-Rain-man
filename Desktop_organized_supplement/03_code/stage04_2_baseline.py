@@ -3,7 +3,7 @@
 
 Reruns the deterministic key computations and records wall time and peak
 resident memory of this process.  The full 69-test suite and the external
-OpenSpiel/PokerKit suites are run separately (see STAGE04_2_REPLICATION.md):
+OpenSpiel/PokerKit suites are run separately (see stage04-2-replication.md):
     python -m pytest tests -q
     python -m open_spiel.python.algorithms.cfr_test
     python -m unittest pokerkit.tests.test_lookups

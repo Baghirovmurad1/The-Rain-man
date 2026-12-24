@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage 04.2 Block 2: long-budget Leduc-3p comparison with the C++ solver.
 
-Usage: python run_stage042_leduc.py --out ../04_results/stage042_leduc3p.json
+Usage: python run_stage04_2_leduc.py --out ../04_results/stage04_2_leduc3p.json
 Compiles leduc3p_cfr.cpp to a temp dir, exports the tree there, runs each
 variant and writes raw checkpoint lines (iter,nashconv,v0,v1,v2,elapsed)
 plus a decay fit NashConv ~ C * t^-p for the full-tree methods.

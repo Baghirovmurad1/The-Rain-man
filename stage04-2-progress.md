@@ -18,7 +18,7 @@ g++ 12.2, 2 CPU, 3.9 GiB RAM, no GPU.
   PokerKit `test_lookups` — **11/11 OK** (41.8 s). freebj (66) not rerun: no Rust
   toolchain in sandbox.
 - In-repo suite: **69/69 passed** (22.2 s, peak RSS of test process tree
-  589 MiB). See `04_results/stage042_baseline.json`.
+  589 MiB). See `04_results/stage04_2_baseline.json`.
 - Validators: `stage2/validate_stage2.py` OK (38 PS records, 82 scope cards).
 - **SHA-256 finding F1:** 4 CSV entries in `00_admin/SHA256SUMS.txt` failed.
   Root cause: recorded hashes were computed on CRLF content; files in git are
@@ -34,11 +34,11 @@ g++ 12.2, 2 CPU, 3.9 GiB RAM, no GPU.
   absent from this branch, so those controls are not independently
   recomputable here (finding F2, carried to the audit).
 
-Baseline timings/RSS are in `STAGE04_2_BENCHMARKS.csv` (rows prefixed
+Baseline timings/RSS are in `stage04-2-benchmarks.csv` (rows prefixed
 `baseline_`).
 
 ## Block 2 — Leduc-3p optimization: DONE (C++ long runs; best NashConv 0.0050 @1M DCFR; 1e-6 unattainable, see experimental report)
-## Block 3 — Blackjack DP: DONE (commit d2d25e1; see STAGE04_2_EXPERIMENTAL_REPORT.md)
+## Block 3 — Blackjack DP: DONE (commit d2d25e1; see stage04-2-experimental-report.md)
 ## Block 4 — GR-ICM numerics: DONE
 ## Block 5 — AIVAT: DONE (variance ratios 1.6–4.8x; formulation mismatch open, audit F9)
 ## Block 6 — Robust Kelly extensions: DONE (CVaR non-binding at cap .15; KL-DRO threshold eps*~0.007; bootstrap blocks matter)

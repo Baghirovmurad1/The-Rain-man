@@ -2,7 +2,7 @@
 
 Environment: Python 3.11.2, numpy 2.4.6, scipy 1.17.1, g++ 12.2, 2 CPU,
 3.9 GiB RAM, no GPU. Fixed seeds throughout (stated per experiment).
-Numbers below are in `STAGE04_2_BENCHMARKS.csv`.
+Numbers below are in `stage04-2-benchmarks.csv`.
 
 ## Block 1 — Baseline (DONE)
 
@@ -21,7 +21,7 @@ A C++ port of the Python CFR suite (`leduc3p_cfr.cpp`, tree exported by
 `export_leduc3p.py`) reproduces the Python checkpoints to ≥7 digits
 (CFR@100 0.9214463741; CFR+@100 0.4173445527; DCFR@100 0.2177092226) at
 ~90× speed. Long runs (up to 10^6 full-tree iterations, 3·10^6 MCCFR) are in
-`04_results/stage042_leduc3p.json` (runner: `run_stage042_leduc.py`).
+`04_results/stage04_2_leduc3p.json` (runner: `run_stage04_2_leduc.py`).
 
 Final long-run results (NashConv; wall time is for the C++ binary):
 
@@ -50,8 +50,8 @@ Final long-run results (NashConv; wall time is for the C++ binary):
   cuts time ~2× but degrades NashConv 0.166 → 0.433 @10^3; threshold 100 is
   nearly free of effect and saves nothing. Not recommended.
 
-(Final table values are taken from `stage042_leduc3p.json`; see
-STAGE04_2_FINAL_REPORT.md §2.)
+(Final table values are taken from `stage04_2_leduc3p.json`; see
+stage04-2-final-report.md §2.)
 
 ## Block 3 — Blackjack DP (DONE)
 

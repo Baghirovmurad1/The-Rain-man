@@ -13,13 +13,13 @@ Dependencies restored (OpenSpiel 2.0.2, PokerKit 0.7.9 on Python 3.11);
 69/69 in-repo tests pass (22 s, 589 MiB peak); external suites 31/31 and
 11/11 pass locally; stage2 validator OK; SHA-256 manifest repaired
 (4 CRLF entries, audit F1) and now verifies completely. Baseline accuracy,
-timing and memory are recorded in `STAGE04_2_BENCHMARKS.csv` and
-`04_results/stage042_baseline.json`. freebj (66 tests) could not be rerun
+timing and memory are recorded in `stage04-2-benchmarks.csv` and
+`04_results/stage04_2_baseline.json`. freebj (66 tests) could not be rerun
 (no Rust toolchain).
 
 ## 2. Leduc-3p
 
-(Numbers from `04_results/stage042_leduc3p.json`, C++ solver validated
+(Numbers from `04_results/stage04_2_leduc3p.json`, C++ solver validated
 against the Python implementation to ≥7 digits at checkpoints.)
 
 C++ solver validated against the Python implementation (checkpoints agree
@@ -119,8 +119,8 @@ tournament data remain external.
 
 ## Deliverables
 
-`STAGE04_2_PROGRESS.md`, `STAGE04_2_MATHEMATICAL_AUDIT.md`,
-`STAGE04_2_EXPERIMENTAL_REPORT.md`, `STAGE04_2_BENCHMARKS.csv`,
-`STAGE04_2_REPLICATION.md`, this file, root `SHA256SUMS` (stage files +
+`stage04-2-progress.md`, `stage04-2-mathematical-audit.md`,
+`stage04-2-experimental-report.md`, `stage04-2-benchmarks.csv`,
+`stage04-2-replication.md`, this file, root `SHA256SUMS` (stage files +
 code/results), KB cards E05–E09 (+ Block 2 card), per-block commits on
 `arena/287edcba-workspace-supplement`.

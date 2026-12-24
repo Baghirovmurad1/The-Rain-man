@@ -37,7 +37,7 @@ g++ 12.2, 2 CPU, 3.9 GiB RAM, no GPU.
 Baseline timings/RSS are in `STAGE04_2_BENCHMARKS.csv` (rows prefixed
 `baseline_`).
 
-## Block 2 — Leduc-3p optimization: RUNNING (C++ long runs; CFR@300k NashConv 0.107103 interim)
+## Block 2 — Leduc-3p optimization: DONE (C++ long runs; best NashConv 0.0050 @1M DCFR; 1e-6 unattainable, see experimental report)
 ## Block 3 — Blackjack DP: DONE (commit d2d25e1; see STAGE04_2_EXPERIMENTAL_REPORT.md)
 ## Block 4 — GR-ICM numerics: DONE
 ## Block 5 — AIVAT: DONE (variance ratios 1.6–4.8x; formulation mismatch open, audit F9)

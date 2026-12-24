@@ -22,3 +22,10 @@ block,metric,method,config,value,unit,time_s,peak_rss_mib,note
 7,accuracy,gilbert_counterexample_exact,140/10/10/50 satellite,delta=[-0.003798,0.005965,0.005965,-0.008131],-,,,matches published 4dp table
 7,accuracy,grid_2player_bets,7560 bets,violations=0,-,2.0,,
 7,accuracy,grid_3player_bets,2538 bets,participant_gain=665-803/846 per structure,-,4.0,,
+2,performance,cfr_long,300000 iter,NashConv=0.107103,-,283.6,,CPP validated vs python <=1e-7; slope30k=-0.04 plateau
+2,performance,cfrplus_long,300000 iter,NashConv=0.0094793,-,880.4,,exponent 0.454
+2,performance,dcfr1502_long,1000000 iter,NashConv=0.00502875,-,1349.2,,exponent 0.417
+2,accuracy,dcfr202_long,300000 iter,NashConv=0.00697086,-,407.0,,best per-iteration; exponent 0.444
+2,accuracy,dcfr1503_long,300000 iter,NashConv=0.00765066,-,404.7,,exponent 0.425
+2,accuracy,lcfr_long,300000 iter,NashConv=0.0484297,-,272.0,,NC rose after 30k (slope +0.20)
+2,performance,mccfr_ext_cpp,3000000 iter,NashConv=0.859837,-,6.3,,Stage04 python 1.8174@300k

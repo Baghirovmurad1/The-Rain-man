@@ -238,5 +238,43 @@
       "grid2p_violations": 0,
       "grid3p_participant_gain": "665-803/846"
     }
+  },
+  "leduc3p_long_runs": {
+    "cfr": {
+      "iters": 300000,
+      "nashconv": 0.107103,
+      "wall_s": 283.6
+    },
+    "cfrplus": {
+      "iters": 300000,
+      "nashconv": 0.0094793,
+      "wall_s": 880.4
+    },
+    "dcfr1502": {
+      "iters": 1000000,
+      "nashconv": 0.00502875,
+      "wall_s": 1349.2
+    },
+    "dcfr202": {
+      "iters": 300000,
+      "nashconv": 0.00697086,
+      "wall_s": 407.0
+    },
+    "dcfr1503": {
+      "iters": 300000,
+      "nashconv": 0.00765066,
+      "wall_s": 404.7
+    },
+    "lcfr": {
+      "iters": 300000,
+      "nashconv": 0.0484297,
+      "wall_s": 272.0
+    },
+    "mccfr": {
+      "iters": 3000000,
+      "nashconv": 0.859837,
+      "wall_s": 6.3
+    },
+    "target_1e6": "unattainable by iteration count (fits 1e14-1e24)"
   }
 }

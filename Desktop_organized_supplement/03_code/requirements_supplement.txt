@@ -1,7 +1,9 @@
 # Canonical pins live in /requirements.txt (repo root) and pyproject.toml.
 # This file is kept for the historical command in COMPLETION_REPORT.md and
-# mirrors the root set exactly. (Old pins numpy==2.5.5 / scipy==1.18.1 do not
-# exist in the PyPI index; verified 2026-12-24.)
+# mirrors the root set exactly.
+# ИСПРАВЛЕНО 2026-12-25. Прежний комментарий утверждал, что старые пины numpy==2.5.5 /
+# scipy==1.18.1 «не существуют в индексе PyPI; проверено 2026-12-24». Это неверно.
+# numpy 2.5.5 и scipy 1.18.1 в индексе PyPI СУЩЕСТВУЮТ и являются последними выпусками обоих пакетов; проверено по JSON API PyPI 25 декабря 2026 года. Они однако не устанавливаются на Python 3.11, поскольку в метаданных колёс у них requires_python >= 3.12. Нижеследующие пины — это осознанное понижение ради совместимости с Python 3.11, а не замена версий, якобы отсутствующих в индексе.
 open_spiel==2.0.2
 pokerkit==0.7.9
 numpy==2.4.6

@@ -6,7 +6,7 @@
 Каждый прогон идёт в отдельном процессе с одним потоком, поэтому пик памяти относится только к нему.
 Время обучения не включает оценку NashConv. Оценщик NashConv общий для всех методов.
 """
-import argparse, csv, json, os, platform, random, re, resource, statistics, subprocess, sys, time
+import argparse, csv, json, os, platform, re, resource, statistics, subprocess, sys, time
 from importlib import metadata
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -48,9 +48,7 @@ def pairs(board):
 
 def poker_efg(board, bet_fraction=0.5):
     """Один размер ставки (доля банка), без рейзов, рейк 0, банк 2 (по 1 от игрока).
-    Ход: P1 check/bet; ответ call/fold; после check то же у P2. Выплаты чистые от начала раздачи.
-    AUDIT P1: это маленькая фиксированная игра (6x6 рук, фикс-доска), а не полный NLHE;
-    ранжирования методов на ней не переносятся на многосторонний NLHE с рейзами/рейком."""
+    Ход: P1 check/bet; ответ call/fold; после check то же у P2. Выплаты чистые от начала раздачи."""
     out, ids, nout = [], {}, [0]
     prs = pairs(board)
     out.append('EFG 2 R "NLHE" { "P1" "P2" } ""')
@@ -219,20 +217,17 @@ def rss():
 
 def worker(a):
     import pyspiel
-    g = load(a["game"]); T = Tree(g); m = a["method"]; pts = []; train = 0.0
-    # AUDIT P0-5: сеять все генераторы. Раньше был только np.random.seed —
-    # инициализация сетей Deep CFR зависела от глобального RNG процесса.
-    np.random.seed(a["seed"]); random.seed(a["seed"])
-    if m.startswith("tensor"): import torch; torch.manual_seed(a["seed"])
-    if m.startswith("deep"): import torch; from open_spiel.python.pytorch import deep_cfr; torch.set_num_threads(1); torch.manual_seed(a["seed"])
+    g = load(a["game"]); T = Tree(g); np.random.seed(a["seed"]); m = a["method"]; pts = []; train = 0.0
+    if m.startswith("tensor"): import torch
+    if m.startswith("deep"): import torch; from open_spiel.python.pytorch import deep_cfr; torch.set_num_threads(1)
     base = rss(); t0 = time.perf_counter()
     if m == "lp":
-        v = T.lp(); _tw = time.perf_counter() - t0; print(json.dumps(dict(points=[], value=v, setup_s=0, train_s=_tw, wall_s=_tw, rss_before=base, rss_peak=hwm(), nodes=T.nodes, leaves=T.leaves, infosets=[len(x) for x in T.par], sequences=T.nseq))); return
+        v = T.lp(); print(json.dumps(dict(points=[], value=v, setup_s=0, train_s=time.perf_counter() - t0, rss_before=base, rss_peak=hwm(), nodes=T.nodes, leaves=T.leaves, infosets=[len(x) for x in T.par], sequences=T.nseq))); return
     if m.startswith("deep"):
         c = a["cfg"]; s = deep_cfr.DeepCFRSolver(g, policy_network_layers=c["layers"], advantage_network_layers=c["layers"], num_iterations=c["iterations"], num_traversals=c["traversals"],
             learning_rate=c["lr"], batch_size_advantage=c["batch"], batch_size_strategy=c["batch"], memory_capacity=c["memory"], policy_network_train_steps=c["policy_steps"], advantage_network_train_steps=c["adv_steps"], reinitialize_advantage_networks=True, device="cpu", seed=a["seed"])
         t0 = time.perf_counter(); s.solve(); train = time.perf_counter() - t0
-        pts.append(dict(iterations=c["iterations"], train_s=train, wall_s=train, **T.evaluate(T.from_states(s.action_probabilities))))  # AUDIT P0-3: wall=train для CPU-методов (setup вынесен отдельно)
+        pts.append(dict(iterations=c["iterations"], train_s=train, **T.evaluate(T.from_states(s.action_probabilities))))
     else:
         if m == "os-cpp-cfr": s = pyspiel.CFRSolver(g); step = s.evaluate_and_update_policy
         elif m == "os-cpp-cfr+": s = pyspiel.CFRPlusSolver(g); step = s.evaluate_and_update_policy
@@ -257,7 +252,7 @@ def worker(a):
                 step(); n += 1
                 if n % 16 == 0 and train + time.perf_counter() - t0 > a["budget"]: break
             train += time.perf_counter() - t0
-            pts.append(dict(iterations=n, train_s=train, wall_s=train + setup, **T.evaluate(avg())))  # AUDIT P0-3: wall = setup + train (без NashConv-оценки, как раньше)
+            pts.append(dict(iterations=n, train_s=train, **T.evaluate(avg())))
             if n < N: break
         if m in ("os-cpp-cfr", "os-cpp-cfr+", "os-cpp-es-mccfr") and a["game"] in ("kuhn", "leduc"):
             pts[-1]["openspiel_nash_conv"] = pyspiel.nash_conv(g, s.average_policy())
@@ -305,9 +300,7 @@ def texas(T, game, root, iters, threads, tmp, T46=None):
     rec(j, "")
     for p_ in (0, 1): pol[p_] = [w / w.sum() if w.sum() > 0 else np.full(len(w), 1 / len(w)) for w in pol[p_]]
     own = T46.evaluate(pol) if T46 else None   # та же стратегия в игре с нормировкой самого решателя
-    # AUDIT P0-3: train_s — самоотчёт солвера (1 мс), wall_s — честный wall-clock
-    # (дерево+запуск+дамп). Раньше в таблицу скоростей попадал только train_s.
-    return dict(own_normalisation=own, points=[dict(iterations=iters + 1, train_s=used, wall_s=wall, **T.evaluate(pol))], reported_percent_of_pot=rep, wall_s=wall, rss_peak=ru.ru_maxrss / 1024, mapped_infosets=got, infosets=[len(x) for x in T.par], nodes=T.nodes, leaves=T.leaves, exit=st)
+    return dict(own_normalisation=own, points=[dict(iterations=iters + 1, train_s=used, **T.evaluate(pol))], reported_percent_of_pot=rep, wall_s=wall, rss_peak=ru.ru_maxrss / 1024, mapped_infosets=got, infosets=[len(x) for x in T.par], nodes=T.nodes, leaves=T.leaves, exit=st)
 
 def env():
     cpu = re.search(r"model name\s+: (.*)", open("/proc/cpuinfo").read())[1]
@@ -330,32 +323,9 @@ def pokerkit_check():
 DEEP = dict(kuhn=dict(layers=(32, 32), iterations=100, traversals=100, lr=1e-3, batch=256, memory=100000, policy_steps=2000, adv_steps=200),
             leduc=dict(layers=(64, 64), iterations=40, traversals=300, lr=1e-3, batch=512, memory=300000, policy_steps=3000, adv_steps=300))
 
-def csv_rows(res):
-    """Строки solver_benchmark.csv из runs JSON. AUDIT: LP раньше терялся (points=[]),
-    wall_seconds для старых прогонов восстанавливается честно: point.wall_s, иначе
-    run.wall_s у TexasSolver (одна точка), иначе setup_s + train_s (как в новом worker)."""
-    rows = []
-    for r in res["runs"]:
-        pts = r.get("points") or []
-        if not pts:
-            if r.get("method") == "lp" and "value" in r:
-                rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=0, train_seconds=round(r.get("train_s", 0), 6), wall_seconds=round(r.get("wall_s", r.get("train_s", 0)), 6), value_p1=r["value"], nash_conv="", exploitability="", peak_rss_mib=round(r.get("rss_peak", 0), 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
-            continue
-        for q in pts:
-            if "wall_s" in q: wall = q["wall_s"]
-            elif r["method"].startswith("texas"): wall = r.get("wall_s", q["train_s"])
-            else: wall = r.get("setup_s", 0) + q["train_s"]
-            rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=q["iterations"], train_seconds=round(q["train_s"], 6), wall_seconds=round(wall, 6), value_p1=q["value"], nash_conv=q["nash_conv"], exploitability=q["exploitability"], peak_rss_mib=round(r.get("rss_peak", 0), 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
-    return rows
-
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--out", default="../04_results"); p.add_argument("--texas-solver"); p.add_argument("--texas-solver-patched", help="сборка с делителем 44 вместо 46"); p.add_argument("--quick", action="store_true"); p.add_argument("--worker"); p.add_argument("--games", default="kuhn,leduc,river,turn"); p.add_argument("--repeats", type=int, default=3); p.add_argument("--no-deep", action="store_true"); p.add_argument("--rebuild-csv", action="store_true", help="пересобрать CSV из сохранённого solver_benchmark.json без перепрогона")
+    p = argparse.ArgumentParser(); p.add_argument("--out", default="../04_results"); p.add_argument("--texas-solver"); p.add_argument("--texas-solver-patched", help="сборка с делителем 44 вместо 46"); p.add_argument("--quick", action="store_true"); p.add_argument("--worker"); p.add_argument("--games", default="kuhn,leduc,river,turn"); p.add_argument("--repeats", type=int, default=3); p.add_argument("--no-deep", action="store_true")
     a = p.parse_args()
-    if a.rebuild_csv:
-        res = json.load(open(os.path.join(a.out, "solver_benchmark.json"))); rows = csv_rows(res)
-        with open(os.path.join(a.out, "solver_benchmark.csv"), "w", newline="") as f:
-            w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)
-        print("rebuilt", len(rows), "rows; methods:", sorted({r["method"] for r in rows})); return
     if a.worker: return worker(json.loads(a.worker))
     sys.setrecursionlimit(10000); res = dict(environment=env(), pokerkit=pokerkit_check(), runs=[]); print(res["environment"], res["pokerkit"], flush=True)
     budget = dict(kuhn=2, leduc=12, river=2, turn=20)
@@ -384,8 +354,11 @@ def main():
                         k = dict(game=g, method=tname, seed=0, repeat=s, threads=th); k.update(texas(T, g, troot, it, th, "/tmp", T46)); k["ok"] = k["exit"] == 0
                         res["runs"].append(k); print(g, tname, th, k["points"][-1], k["reported_percent_of_pot"], k["mapped_infosets"], flush=True)
     json.dump(res, open(os.path.join(a.out, "solver_benchmark.json"), "w"), ensure_ascii=False, indent=1)
-    rows = csv_rows(res)  # AUDIT: LP больше не выпадает из CSV (points=[] -> отдельная строка)
+    rows = []
+    for r in res["runs"]:
+        for q in r.get("points", []):
+            rows.append(dict(game=r["game"], method=r["method"], seed=r["seed"], threads=r.get("threads", 1), nodes=r["nodes"], leaves=r["leaves"], infosets=sum(r["infosets"]), iterations=q["iterations"], train_seconds=round(q["train_s"], 6), value_p1=q["value"], nash_conv=q["nash_conv"], exploitability=q["exploitability"], peak_rss_mib=round(r["rss_peak"], 1), rss_before_solver_mib=round(r.get("rss_before", 0), 1)))
     with open(os.path.join(a.out, "solver_benchmark.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)  # AUDIT P0-1
+        w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
 
 if __name__ == "__main__": main()

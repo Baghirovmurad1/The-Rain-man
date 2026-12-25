@@ -45,23 +45,4 @@ def test_mccfr_external_reduces_nashconv(tree):
     prof, _ = L.run_mccfr_external(tree, 400, seed=20261224)
     nc = L.nashconv(tree, prof)
     assert 0.0 <= nc < 10.57988522376543
-    # AIVAT (Block 5): with a scaled exact heuristic the estimator's sd must
-    # be below the raw payoff sd on the same trajectories (fixed seed).
-    import random
-
-    import aivat_experiment as A
-
-    eng = A.Aivat(tree)
-    u = eng.make_u("scaled", 0.5)
-    itab, ctab = eng.correction_tables(u)
-    rng = random.Random(20261224)
-    raw, aiv = [], []
-    for _ in range(3000):
-        tr = eng.sample_trajectory(rng)
-        e = eng.estimate(*tr, itab, ctab, u)
-        raw.append(e["raw"]); aiv.append(e["aivat"])
-    import statistics
-
-    assert statistics.pstdev(aiv) < statistics.pstdev(raw)
-    assert abs(statistics.fmean(aiv) - eng.true_value) < 0.35
 

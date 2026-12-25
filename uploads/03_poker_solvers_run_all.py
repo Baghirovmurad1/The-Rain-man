@@ -4,12 +4,6 @@ from pathlib import Path
 p=Path(__file__).resolve().parents[1]
 out=Path(tempfile.mkdtemp(prefix='replay_',dir=p.parent))
 print('Output',out,flush=True)
-_missing=[n for n in ['knowledge.jsonl','fragments.jsonl','progress.jsonl','origin.jsonl','sources.md'] if not (p/n).exists()]
-if not (p/'results/kit.json').exists(): _missing.append('results/kit.json')
-if _missing:
- print('ОТСУТСТВУЮТ ВХОДЫ:',_missing,file=sys.stderr)
- print('run_all.py требует корпус исходной базы (knowledge/fragments/progress/origin/sources + results/kit.json) в корне рабочей копии. В текущей загрузке этих файлов нет — см. README, раздел «Отсутствующие входы».',file=sys.stderr)
- raise SystemExit(2)
 for name in ['knowledge.jsonl','fragments.jsonl','progress.jsonl','origin.jsonl','sources.md']:
  shutil.copy(p/name,out/name)
 (out/'results').mkdir()

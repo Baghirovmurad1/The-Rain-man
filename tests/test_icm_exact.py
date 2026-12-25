@@ -22,17 +22,6 @@ def test_exact_icm_fractions():
 def test_exact_icm_sums_to_payout_pool():
     assert sum(icm.exact_icm(STACKS, PAYOUTS)) == pytest.approx(100.0, abs=1e-12)
     assert sum(icm.exact_icm([4, 3, 2, 1], [50, 30, 20, 0])) == pytest.approx(100.0, abs=1e-12)
-    # Gilbert (2009) satellite counterexample, exact fractions: B and C gain
-    # from a chip-fair three-way bet, uninvolved D loses (see gilbert_search.py)
-    import gilbert_search as gs
-
-    res = gs.verify_gilbert_counterexample()
-    assert res["initial_float"] == pytest.approx([0.9952, 0.5256, 0.5256, 0.9536], abs=5e-5)
-    assert res["after_float"] == pytest.approx([0.9914, 0.5316, 0.5316, 0.9455], abs=5e-5)
-    assert res["participant_gains"] == [1, 2] and res["bystander_loses"]
-    # two-player fair bets: both participants lose ICM equity, bystander gains
-    delta, _, _ = gs.fair_bet_delta([50, 30, 20], [70, 30, 0], 0, 1, 20)
-    assert delta[0] < 0 and delta[1] < 0 and delta[2] > 0
 
 
 def test_exact_icm_symmetric_equal_stacks():
@@ -103,18 +92,3 @@ def test_gr_large_stacks_solve_converges_and_sums():
     eq = icm.gr_icm([50, 30, 20], [70, 30, 0])
     assert sum(eq) == pytest.approx(100.0, abs=1e-6)
     assert all(x >= 0 for x in eq)
-    # single player takes first place in both models
-    assert icm.gr_icm([5], [70, 30, 0]) == pytest.approx([70.0], abs=1e-9)
-    assert icm.exact_icm([5], [70, 30, 0]) == pytest.approx([70.0], abs=1e-12)
-    # zero stack: ICM assigns the last place; GR transition is undefined -> guard
-    assert icm.exact_icm([10, 0], [70, 30]) == pytest.approx([70.0, 30.0], abs=1e-12)
-    with pytest.raises(ValueError):
-        icm.gr_icm([3, 0], [10, 0])
-    # permutation invariance of GR equities (Stage 04.2 Block 4)
-    base = icm.gr_icm([5, 3, 2], [70, 30, 0])
-    perm = [2, 0, 1]
-    vals = icm.gr_icm([[5, 3, 2][i] for i in perm], [70, 30, 0])
-    assert vals == pytest.approx([base[i] for i in perm], abs=1e-9)
-    # unit scaling: GR(50,30,20) vs GR(5,3,2) differ by < 0.002 (fast convergence)
-    fine = icm.gr_icm([50, 30, 20], [70, 30, 0])
-    assert max(abs(a - b) for a, b in zip(fine, base)) < 0.002

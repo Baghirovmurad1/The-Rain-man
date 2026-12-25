@@ -1,4 +1,4 @@
-E="${B22_ENGINE:-/tmp/b22_engine}"; D="${OUT_DIR:-/tmp/b22_out}"; mkdir -p "$D"  # AUDIT P0-6: без хардкода /home/user
+E=/home/user/.cache/b22_engine; D=/home/user/.cache
 $E mode=count decks=6 das=1 cut=78 shoes=10000000 seed=31 batches=40 > $D/cnt_6d_s17_das_78.json
 $E mode=count decks=6 h17=1 das=1 cut=78 shoes=10000000 seed=32 batches=40 > $D/cnt_6d_h17_das_78.json
 $E mode=count decks=6 das=1 cut=52 shoes=8000000 seed=33 batches=40 > $D/cnt_6d_s17_das_52.json

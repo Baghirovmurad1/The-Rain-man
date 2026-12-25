@@ -1,6 +1,5 @@
-# Canonical pins: see /requirements.txt and pyproject.toml (AUDIT P0: one agreed set).
-numpy==2.4.6
-scipy==1.17.1
+numpy==2.3.5
+scipy==1.17.0
 open_spiel==2.0.2
 pokerkit==0.7.9
 absl-py==2.5.1

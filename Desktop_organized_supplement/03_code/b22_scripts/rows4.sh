@@ -1,4 +1,4 @@
-E=${B22_ENGINE:-/tmp/b22_engine}; O=${1:-${OUT_DIR:-/tmp/b22_out}/rows4.jsonl}; mkdir -p "$(dirname "$O")"; : > $O  # AUDIT P0-6
+E=${B22_ENGINE:-/home/user/.cache/b22_engine}; O=${1:-/home/user/.cache/rows4.jsonl}; : > $O
 r(){ $E boxes=2 seed=24 "$@" >> $O; }
 # 2 decks: candidate explanations of the WoO 2D H17 DAS row
 r shoes=6000000 decks=2 h17=1 das=1 cut=26 ov=S14v4:D

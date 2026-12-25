@@ -11,6 +11,7 @@ Run as a script:  python3 reference.py   -> self-test against the C++ binary.
 """
 import json
 import subprocess
+import tempfile
 import sys
 import os
 
@@ -314,10 +315,11 @@ def cpp_replay(exe, stream, cfg, rounds, here, polfile=""):
     with open(tmp, "w") as f:
         f.write(stream + "23456789T" * 8)
     flags = (f"mode=replay boxes={cfg['boxes']} decks={cfg['decks']} h17={cfg['h17']} das={cfg['das']} ls={cfg['ls']} rsa={cfg['rsa']} hsa={cfg['hsa']} maxh={cfg['maxh']} rounds={rounds} "
-             f"timing={cfg['timing']} peek={cfg['peek']} settle={cfg['settle']} policy={cfg['policy']} split={'both' if cfg['splitboth'] else 'seq'} dealerall={cfg['dealerall']} stream={tmp}")
+             f"timing={cfg['timing']} peek={cfg['peek']} settle={cfg['settle']} policy={cfg['policy']} split={'both' if cfg['splitboth'] else 'seq'} dealerall={cfg['dealerall']}")
+    args = [exe, *flags.split(), f"stream={tmp}"]
     if polfile and cfg["policy"] in (1, 2):
-        flags += f" polfile={polfile}"
-    return json.loads(subprocess.check_output([exe] + flags.split()))
+        args.append(f"polfile={polfile}")
+    return json.loads(subprocess.check_output(args))
 
 def cmp_round(cpp, py):
     """Compare one round's C++ replay log with the Python reference. Returns list of mismatches."""
@@ -375,47 +377,23 @@ def run_fixture(exe, fx, here):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    exe = os.path.join(here, "s04b_engine")
-    if not os.path.exists(exe):
-        subprocess.run(["g++", "-O3", "-march=native", "-std=c++17", "-pthread",
-                        os.path.join(here, "s04b_engine.cpp"), "-o", exe], check=True)
     fixtures_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "tests", "ledger_fixtures.json")
-    if os.path.exists(fixtures_path):
-        fixtures = json.load(open(fixtures_path))
-        ok = True
-        results = []
+    with open(fixtures_path) as f:
+        fixtures = json.load(f)
+    if not fixtures or (len(sys.argv) == 1 and len(fixtures) != 46):
+        raise ValueError(f"Missing fixtures: {fixtures_path}")
+    with tempfile.TemporaryDirectory(prefix="reference-") as work:
+        exe = os.path.join(work, "s04b_engine")
+        subprocess.run(["g++", "-O3", "-std=c++17", "-pthread",
+                        os.path.join(here, "s04b_engine.cpp"), "-o", exe], check=True)
         for fx in fixtures:
-            bad, py, cpp = run_fixture(exe, fx, here)
+            bad, py, cpp = run_fixture(exe, fx, work)
+            if "expect_ledger" in fx and py[0]["ledger"] != fx["expect_ledger"]:
+                bad.append(("ledger", py[0]["ledger"], fx["expect_ledger"]))
             if bad:
-                ok = False
-                print(f"FAIL {fx['label']}: {bad}")
-            else:
-                print(f"OK   {fx['label']}: net={py[0]['net']} ledger={py[0]['ledger']} dbj={py[0]['dbj']}")
-            results.append(dict(label=fx["label"], ok=not bad, mismatches=[repr(b) for b in bad],
-                                python=[dict(net=p["net"], ledger=p["ledger"], dbj=p["dbj"], events=[(e["total"], e["action"]) for e in p["events"]]) for p in py]))
-        print("ALL OK" if ok else "SOME FAILED")
-        sys.exit(0 if ok else 1)
-    pol = american_policy(h17=0, das=1)
-    cases = [
-        ("peek",        dict(arm="A"), "5T6A",       [-1.0]),
-        ("double",      dict(arm="B"), "5T65A",      [-2.0]),
-        ("split",       dict(arm="B"), "8T8TTA",     [-2.0]),
-        ("natural_tie", dict(arm="B"), "ATTA",        [0.0]),
-        ("split_bust",  dict(arm="B"), "8T85TTA",    [-2.0]),
-        ("obo_double",  dict(arm="E"), "5T65A",      [-1.0]),
-    ]
-    ok = True
-    for label, base, stream, expect in cases:
-        cfg = dict(CFG_DEFAULTS); cfg.update(base); apply_arm(cfg)
-        out = run_stream(stream, cfg, pol)
-        cpp = cpp_replay(exe, stream, dict(cfg), 1, here)
-        bad = cmp_round(cpp[0], out) if len(cpp) == 1 else [("n_rounds", len(cpp), 1)]
-        if [round(x) for x in out["net"]] != [round(x) for x in expect] or bad:
-            print(f"FAIL {label}: got {out['net']} expect {expect} bad={bad}"); ok = False
-        else:
-            print(f"OK   {label}: net={out['net']} ledger={out['ledger']}")
-    print("ALL OK" if ok else "SOME FAILED")
-    sys.exit(0 if ok else 1)
+                raise SystemExit(f"FAIL {fx['label']}: {bad}")
+    print(f"ALL OK: {len(fixtures)} fixtures")
+
 
 if __name__ == "__main__":
     main()

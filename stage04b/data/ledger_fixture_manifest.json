@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-24T19:36:43.712891Z",
  "unit": "one unit is one original bet on one box",
  "engines_compared": [
+  "code/b22/b22_engine.cpp",
   "s04b_engine (C++)",
   "reference.py (pure Python, independent)"
  ],
  "stream_convention": "card codes 1..9, T=ten, A=ace. For arms A and H (dealer second card dealt at the start) the order is box card 1, dealer upcard, box card 2, dealer hole card; for arms B, C, E, D the dealer's second card follows the player's actions.",
  "fixtures_file": "tests/ledger_fixtures.json",
- "fixtures_sha256": "9d5fa95e689d0dd6ebc59539c5ee44f4a5f6c08fddb04955545ffbc4bddb2331",
- "count": 34,
+ "fixtures_sha256": "5b763edf7529975135cf541a775b70623905e4eebbb558b99ba311476a93d9e3",
+ "count": 46,
  "official_supplied_fixtures": {
-  "file": "/tmp/arena-coding-uploads/settlement_tests.json",
+  "file": "code/b22/stage04b/settlement_tests.json",
   "sha256": "d9e659add111aa13cc8ad1622b4bfb5c0962dda4eb8c8ea8c310a3343f2c11ea",
   "cases": [
    "peek",
@@ -406,6 +406,138 @@
    "label": "34_E_obssuff_split_bust_double",
    "arm": "E",
    "stream": "8T8593TA8T",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -1.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "35_B_all_wagers_busted_split_hand_8A84T4TT",
+   "arm": "B",
+   "stream": "8A84T4TT",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -2.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "36_E_strict_obo_busted_split_hand_8A84T4TT",
+   "arm": "E",
+   "stream": "8A84T4TT",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -1.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "37_B_all_wagers_busted_split_hand_8T85T68A",
+   "arm": "B",
+   "stream": "8T85T68A",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -2.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "38_E_strict_obo_busted_split_hand_8T85T68A",
+   "arm": "E",
+   "stream": "8T85T68A",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -1.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "39_B_all_wagers_busted_split_hand_8A82494228T",
+   "arm": "B",
+   "stream": "8A82494228T",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -2.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "40_E_strict_obo_busted_split_hand_8A82494228T",
+   "arm": "E",
+   "stream": "8A82494228T",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -1.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "41_B_all_wagers_busted_split_hand_8T85T898772AA",
+   "arm": "B",
+   "stream": "8T85T898772AA",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -4.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "42_E_strict_obo_busted_split_hand_8T85T898772AA",
+   "arm": "E",
+   "stream": "8T85T898772AA",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -1.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "43_B_all_wagers_busted_split_hand_8T85TTA",
+   "arm": "B",
+   "stream": "8T85TTA",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -2.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "44_E_strict_obo_busted_split_hand_8T85TTA",
+   "arm": "E",
+   "stream": "8T85TTA",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -1.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "45_B_all_wagers_busted_split_hand_8T83TTA",
+   "arm": "B",
+   "stream": "8T83TTA",
+   "boxes": 1,
+   "settle": null,
+   "expect_net": [
+    -3.0
+   ],
+   "expect_dbj": true
+  },
+  {
+   "label": "46_E_strict_obo_busted_split_hand_8T83TTA",
+   "arm": "E",
+   "stream": "8T83TTA",
    "boxes": 1,
    "settle": null,
    "expect_net": [

@@ -24,7 +24,7 @@ Usage: python3 run_crossed.py --boxes 1 --shoes 6000000 --batches 200 --seed 202
 """
 import argparse, csv, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXE = os.path.join(HERE, "s04b_engine")
+EXE = os.path.join(os.path.dirname(HERE), "code", "b22", "b22_engine")
 DATA = os.path.join(HERE, "data")
 
 CELLS = [

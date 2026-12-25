@@ -4,7 +4,7 @@
 Everything here is derived from the engines and the recorded artefacts, so the manifests
 cannot drift from the code.  Written to data/.
 """
-import json, os, hashlib, subprocess, sys, datetime
+import json, os, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(HERE, "data")
@@ -13,21 +13,17 @@ os.makedirs(DATA, exist_ok=True)
 PINNED_COMMIT = "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0"
 
 def sha(path):
-    if not os.path.exists(path):
-        return None
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 def rules_manifest():
     m = {
         "stage": "04B",
         "title": "Isolate blackjack rule effects",
-        "generated_utc": datetime.datetime.utcnow().isoformat() + "Z",
         "baseline_repository": {
             "url": "https://github.com/Baghirovmurad1/The-Rain-man",
             "pinned_commit": PINNED_COMMIT,
             "default_branch_checked": "master",
-            "default_branch_head_equals_pinned": True,
-            "work_isolation": "the pinned checkout was never modified; all Stage 04B code lives in stage04b/",
+            "snapshot": "code/b22/stage04b/pinned",
         },
         "rules_common_to_every_arm": {
             "decks": 6,
@@ -71,7 +67,7 @@ def rules_manifest():
             "settle=0": {"name": "all exposed (ENHC)", "finalized_loss": "B + V", "returned": "0",
                          "primary_source": "Wizard of Odds, Blackjack Rule Variations, note 7: 'European no hole card: the dealer takes no hole card; on a dealer blackjack the player loses all bets including doubling and splitting, except a blackjack tie pushes.' https://wizardofodds.com/games/blackjack/rule-variations/",
                          "second_source": "Wizard of Odds, Australian Blackjack: 'ENHC (European No Hole Card): Under this rule, the dealer will take the total amount the player bet, including doubles and splits, if the dealer gets a blackjack.' https://wizardofodds.com/games/australian-blackjack/"},
-            "settle=1": {"name": "strict original bet only (OBO)", "finalized_loss": "max(B, 1)", "returned": "tbl - finalized_loss",
+            "settle=1": {"name": "strict original bet only (OBO)", "finalized_loss": "1", "returned": "tbl - finalized_loss",
                          "primary_source": "Wizard of Odds, Australian Blackjack, OBO worked example: bet 10, split eights against a ten making a live 18, a busted hand and a doubled 20, dealer blackjack: 'The remaining $30 on the table would push, because the player already lost $10 on the hand that busted.' https://wizardofodds.com/games/australian-blackjack/",
                          "second_source": "Wizard of Odds, Australian Blackjack: 'OBO (Dealer takes original bets only): Under this rule, the dealer will take the player's original bet only, regardless of what the player did. The player may split and/or double under this rule, without fear of losing more than the initial bet. Mathematically speaking, this is equivalent to the American rule where the dealer peeks for blackjack.'"},
             "settle=2": {"name": "OBBO (original bets per hand)", "finalized_loss": "B + L", "returned": "tbl - finalized_loss",
@@ -83,13 +79,13 @@ def rules_manifest():
             "clamping": "finalized_loss is clamped into [0.5*nsur, tbl]; returned = tbl - finalized_loss and is therefore never negative",
         },
         "declaration_busted_split_hand": {
-            "statement": "In every settlement mode modelled here, a split hand that busted before a dealer blackjack KEEPS its loss. The bust is settled when it occurs and is never reversed by a later dealer blackjack.",
-            "basis": "Wizard of Odds Australian Blackjack, OBO worked example: the busted hand's 10 units are lost and the remaining 30 units push; the same convention appears in the BB+1 and OBBO definitions, which both take 'any/all busted bets' first.",
-            "unreachable_case": "Under S17 with doubling on any first two cards and double after split, a doubled hand can never bust, so the phrase 'busted double' has no reachable instance in this ruleset. This was verified by exhaustive search over all two-card starts and all possible drawn cards.",
+            "statement": json.load(open(os.path.join(HERE, "protocol.json")))["busted_split_hand_declaration"],
+            "regression_cases": [24, 28, 34, 36, 38, 40, 42],
         },
         "estimand": "return per original stake, pooled as total net over total original stakes, in percentage points",
         "units": "one unit is one original bet on one box",
         "built_from": {
+            "production_sha256": sha(os.path.join(ROOT, "code/b22/b22_engine.cpp")),
             "s04b_engine.cpp_sha256": sha(os.path.join(HERE, "s04b_engine.cpp")),
             "reference_py_sha256": sha(os.path.join(HERE, "reference.py")),
         },
@@ -122,12 +118,12 @@ def policy_manifest():
             "surrender codes are never used because late surrender is off in this ruleset",
             "with hsa=0 a split ace receives exactly one card and the hand is finished",
         ],
-        "shared_code_path": "every arm consults the same Strat table and the same Table::play routine in s04b_engine.cpp and the same decide/play_hand pair in reference.py; only the table contents may differ",
+        "shared_code_path": "every arm consults the same Strat table and the same Table::play routine in code/b22/b22_engine.cpp and the same decide/play_hand pair in reference.py; only the table contents may differ",
         "reference_chart_source": "Wizard of Odds 4-8 deck S17 double-after-split basic strategy chart with the surrender cells removed; it is also the chart hard-coded in the pinned repository engine code/b22/b22_engine.cpp, and it was read back from the engine cell by cell in chart_effective.json and chart_pairs.json rather than copied by hand",
         "charts": charts,
         "derived_policies": {},
         "derivation_procedure": {
-            "instrument": "s04b_engine mode=cellev. For each candidate decision cell every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions, giving a paired hand-level estimate of the value of the deviation.",
+            "instrument": "b22_engine mode=cellev. For each candidate decision cell every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions, giving a paired hand-level estimate of the value of the deviation.",
             "candidate_set": "fixed in advance: every double, split and close standing decision against a dealer ten or an ace (46 cells), including negative controls that must not change",
             "adoption_rule": "adopt a deviation when the paired t statistic reaches 3.0 and the gain exceeds 0.002 units per decision",
             "validation": "run on arm A first as a control: the procedure must adopt nothing, because the American reference chart is optimal under American rules",
@@ -160,19 +156,18 @@ def policy_manifest():
 def fixture_manifest():
     fx = json.load(open(os.path.join(HERE, "tests", "ledger_fixtures.json")))
     fixtures = fx["fixtures"] if isinstance(fx, dict) and "fixtures" in fx else fx
-    official = "/tmp/arena-coding-uploads/settlement_tests.json"
+    official = os.path.join(ROOT, "code/b22/stage04b/settlement_tests.json")
     m = {
-        "generated_utc": datetime.datetime.utcnow().isoformat() + "Z",
         "unit": "one unit is one original bet on one box",
-        "engines_compared": ["s04b_engine (C++)", "reference.py (pure Python, independent)"],
+        "engines_compared": ["code/b22/b22_engine.cpp", "s04b_engine (C++)", "reference.py (pure Python, independent)"],
         "stream_convention": "card codes 1..9, T=ten, A=ace. For arms A and H (dealer second card dealt at the start) the order is box card 1, dealer upcard, box card 2, dealer hole card; for arms B, C, E, D the dealer's second card follows the player's actions.",
         "fixtures_file": "tests/ledger_fixtures.json",
         "fixtures_sha256": sha(os.path.join(HERE, "tests", "ledger_fixtures.json")),
         "count": len(fixtures),
         "official_supplied_fixtures": {
-            "file": official,
+            "file": "code/b22/stage04b/settlement_tests.json",
             "sha256": sha(official),
-            "cases": [c["case"] for c in json.load(open(official))] if os.path.exists(official) else None,
+            "cases": [c["case"] for c in json.load(open(official))],
         },
         "wizard_of_odds_worked_example": {
             "stream": "8T885TT35A9T3",
@@ -191,16 +186,14 @@ def fixture_manifest():
 
 def engine_manifest():
     m = {
-        "cpp_engine": {"source": "stage04b/s04b_engine.cpp", "sha256": sha(os.path.join(HERE, "s04b_engine.cpp")),
-                       "build": "g++ -O3 -march=native -std=c++17 -pthread s04b_engine.cpp -o s04b_engine"},
-        "python_reference": {"source": "stage04b/reference.py", "sha256": sha(os.path.join(HERE, "reference.py")),
-                             "dependencies": "Python 3 standard library only"},
-        "pinned_repository_engine": {"source": "code/b22/b22_engine.cpp", "sha256": sha(os.path.join(ROOT, "code/b22/b22_engine.cpp")),
-                                     "build": "g++ -O3 -march=native -std=c++17 b22_engine.cpp -o b22_engine",
-                                     "use": "replay-equivalence anchor; the pinned checkout is used read-only"},
-        "analysis": {"files": ["run_experiment.py", "analyse.py", "run_tests.py", "derive_policy_cells.py", "dump_chart.py", "find_streams.py"],
-                     "dependencies": "Python 3 standard library only; numpy and scipy are NOT installed in this environment, so all resampling, intervals and multiplicity adjustments are implemented in pure Python"},
+        "production": "code/b22/b22_engine.cpp",
+        "cpp_reference": "stage04b/s04b_engine.cpp",
+        "python_reference": "stage04b/reference.py",
+        "historical": "code/b22/stage04b/pinned/code/b22/b22_engine.cpp",
     }
+    m = {role: {"source": path, "sha256": sha(os.path.join(ROOT, path))}
+         for role, path in m.items()}
+    m["historical"]["commit"] = PINNED_COMMIT
     json.dump(m, open(os.path.join(DATA, "engine_manifest.json"), "w"), indent=1)
     return m
 

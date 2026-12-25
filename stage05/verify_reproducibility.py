@@ -1,31 +1,45 @@
 #!/usr/bin/env python3
-"""Stage 05: проверка воспроизводимости и контроль целостности результатов.
-
-План этапа требует полной воспроизводимости: фиксированные seed, версии зависимостей,
-SHA-256. Здесь это проверяется, а не декларируется.
-
-Запуск:  python3 stage05/verify_reproducibility.py
-"""
-import hashlib
+"""Read-only check. Print the current run as JSON on stdout."""
+import argparse
 import json
-import os
+import math
+import platform
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
 import numpy as np
+import scipy
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "stage05", "data")
-sys.path.insert(0, os.path.join(ROOT, "stage05"))
-import qmc  # noqa: E402
+if __package__:
+    from . import qmc
+    from .generate_checksums import GROUPS, MANIFEST, ROOT, fingerprint
+else:
+    import qmc
+    from generate_checksums import GROUPS, MANIFEST, ROOT, fingerprint
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for blk in iter(lambda: f.read(1 << 16), b""):
-            h.update(blk)
-    return h.hexdigest()
+def verify_checksums(root=ROOT):
+    snapshot = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    errors = []
+    if snapshot.get("version") != 2 or set(snapshot) != set(GROUPS) | {"version"}:
+        errors.append(f"{MANIFEST}: unexpected manifest schema")
+    for group, (folder, names) in GROUPS.items():
+        records = snapshot.get(group, {})
+        for name in sorted(set(records) - set(names)):
+            errors.append(f"{Path(folder) / name}: unexpected entry")
+        for name in names:
+            path = root / folder / name
+            if name not in records:
+                errors.append(f"{path}: missing manifest entry")
+            elif not path.is_file():
+                errors.append(f"{path}: missing file")
+            elif fingerprint(path, group) != records[name]:
+                errors.append(f"{path}: SHA-256 or size mismatch")
+    if errors:
+        raise ValueError("\n".join(errors))
+    return sum(len(names) for _, names in GROUPS.values())
 
 
 def check_qmc_determinism():
@@ -47,10 +61,12 @@ def check_integrand_exactness():
         exact = exactf(d)
         # независимая проверка: интеграл произведения равен произведению интегралов
         c = 1.0 / np.sqrt(d)
-        manual = float(np.prod([(np.exp(c * 1) - 1) / c] * d))
+        manual = (math.expm1(c) / c) ** d
         rng = np.random.default_rng(4242 + d)
         mc = float(np.mean([f(rng.random((200000, d))).mean() for _ in range(20)]))
+        variance = (math.expm1(2 * c) / (2 * c)) ** d - manual ** 2
         out.append(dict(d=d, exact=exact, independent_formula=manual,
+                        mc_se=math.sqrt(variance / 4000000),
                         formula_abs_error=abs(exact - manual),
                         large_mc_estimate=mc, abs_difference_mc=abs(mc - exact)))
         # индикатор: точное значение 1/2 проверяется симметрией суммы равномерных
@@ -64,12 +80,12 @@ def check_integrand_exactness():
 
 def check_sos_dp_repeatable():
     """C++-программа детерминирована: повторный запуск даёт тот же вывод."""
-    exe = os.path.join(ROOT, "stage05", "sos_dp")
-    if not os.path.exists(exe):
-        subprocess.run(["g++", "-O3", "-march=native", "-std=c++17", "sos_dp.cpp", "-o", "sos_dp"],
-                       cwd=os.path.join(ROOT, "stage05"), check=True)
-    a = subprocess.run([exe], capture_output=True, text=True).stdout
-    b = subprocess.run([exe], capture_output=True, text=True).stdout
+    with tempfile.TemporaryDirectory(prefix="sos-check-") as work:
+        exe = Path(work) / "sos_dp"
+        subprocess.run(["g++", "-O3", "-std=c++17", ROOT / "stage05/sos_dp.cpp", "-o", exe],
+                       check=True)
+        a = subprocess.check_output([exe], text=True)
+        b = subprocess.check_output([exe], text=True)
     # Вывод содержит измеренное время, поэтому побитовое совпадение всего вывода
     # невозможно и не требуется. Сравниваются только детерминированные величины.
     da, db = json.loads(a), json.loads(b)
@@ -87,37 +103,41 @@ def check_sos_dp_repeatable():
 
 
 def main():
-    res = dict(step="проверка воспроизводимости Stage 05")
-    res["sampler_determinism"] = check_qmc_determinism()
-    res["integrand_exactness"] = check_integrand_exactness()
-    res["sos_dp_repeatable"] = check_sos_dp_repeatable()
-    files = {}
-    for fn in sorted(os.listdir(DATA)):
-        p = os.path.join(DATA, fn)
-        if os.path.isfile(p):
-            files[fn] = dict(sha256=sha256(p), bytes=os.path.getsize(p))
-    res["result_files"] = files
-    src = {}
-    for fn in sorted(os.listdir(os.path.join(ROOT, "stage05"))):
-        p = os.path.join(ROOT, "stage05", fn)
-        if os.path.isfile(p) and fn.endswith((".py", ".cpp", ".json")):
-            src[fn] = sha256(p)
-    res["source_files_sha256"] = src
-    res["all_samplers_deterministic"] = all(x["identical"] for x in res["sampler_determinism"])
-    res["integrand_formulas_agree"] = all(x["formula_abs_error"] < 1e-12 for x in res["integrand_exactness"])
-
-    out = os.path.join(DATA, "reproducibility_check.json")
-    with open(out, "w") as f:
-        json.dump(res, f, ensure_ascii=False, indent=1)
-    print("все генераторы детерминированы:", res["all_samplers_deterministic"])
-    print("аналитические формулы интегралов совпадают:", res["integrand_formulas_agree"])
-    print("SOS DP: детерминированные поля совпадают:", res["sos_dp_repeatable"]["deterministic_fields_identical"])
-    for x in res["integrand_exactness"]:
-        print("  d=%2d  точное %.12f  крупная MC %.6f  |разн.| %.2e | индикатор: крупная MC %.5f |разн.| %.2e"
-              % (x["d"], x["exact"], x["large_mc_estimate"], x["abs_difference_mc"],
-                 x["indicator_large_mc"], x["indicator_abs_difference"]))
-    print("wrote", out)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checksums-only", action="store_true")
+    args = parser.parse_args()
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    report = dict(commit=commit.stdout.strip() or "source archive", python=platform.python_version(),
+                  numpy=np.__version__, scipy=scipy.__version__, files_verified=verify_checksums())
+    if args.checksums_only:
+        print(json.dumps(report))
+        return
+    samplers = check_qmc_determinism()
+    integrals = check_integrand_exactness()
+    sos = check_sos_dp_repeatable()
+    data = sos["deterministic_fields"]
+    poker = data["poker_application"]
+    checks = {
+        "samplers": all(x["identical"] for x in samplers),
+        "integrals": all(x["formula_abs_error"] < 1e-12 and x["indicator_exact"] == 0.5
+                         for x in integrals),
+        "mc_six_se": all(x["abs_difference_mc"] < 6 * x["mc_se"]
+                         and x["indicator_abs_difference"] < 3 / math.sqrt(400000)
+                         for x in integrals),
+        "sos_repeat": sos["deterministic_fields_identical"],
+        "sos_sizes": all(data[f"N{n}"]["states"] == 2 ** n for n in (4, 13, 20)),
+        "sos_brute": all(0 <= data[key]["max_abs_error_vs_bruteforce"] < 1e-9
+                         and 0 <= data[key]["or_convolution_error"] < 1e-6 for key in ("N4", "N13")),
+        "poker": poker["combos_by_sos"] == poker["combos_by_bruteforce"] == math.comb(45, 2),
+    }
+    report.update(checks=checks, samplers=samplers, integrals=integrals, sos=sos)
+    print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+    if not all(checks.values()):
+        raise SystemExit(f"Failed checks: {[k for k, v in checks.items() if not v]}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        sys.exit(str(exc))

@@ -19,7 +19,7 @@
   "surrender codes are never used because late surrender is off in this ruleset",
   "with hsa=0 a split ace receives exactly one card and the hand is finished"
  ],
- "shared_code_path": "every arm consults the same Strat table and the same Table::play routine in s04b_engine.cpp and the same decide/play_hand pair in reference.py; only the table contents may differ",
+ "shared_code_path": "every arm consults the same Strat table and the same Table::play routine in code/b22/b22_engine.cpp and the same decide/play_hand pair in reference.py; only the table contents may differ",
  "reference_chart_source": "Wizard of Odds 4-8 deck S17 double-after-split basic strategy chart with the surrender cells removed; it is also the chart hard-coded in the pinned repository engine code/b22/b22_engine.cpp, and it was read back from the engine cell by cell in chart_effective.json and chart_pairs.json rather than copied by hand",
  "charts": {
   "american_reference_S17_DAS_no_surrender": {
@@ -561,7 +561,7 @@
   }
  },
  "derivation_procedure": {
-  "instrument": "s04b_engine mode=cellev. For each candidate decision cell every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions, giving a paired hand-level estimate of the value of the deviation.",
+  "instrument": "b22_engine mode=cellev. For each candidate decision cell every round whose first player decision matches the cell is played twice from the identical shoe position, once forcing each of the two actions, giving a paired hand-level estimate of the value of the deviation.",
   "candidate_set": "fixed in advance: every double, split and close standing decision against a dealer ten or an ace (46 cells), including negative controls that must not change",
   "adoption_rule": "adopt a deviation when the paired t statistic reaches 3.0 and the gain exceeds 0.002 units per decision",
   "validation": "run on arm A first as a control: the procedure must adopt nothing, because the American reference chart is optimal under American rules",

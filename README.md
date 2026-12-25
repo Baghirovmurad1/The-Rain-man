@@ -18,6 +18,10 @@
 - **A · Покер.** Выбор и проверка решателей: CFR, CFR+, DCFR, MCCFR, поиск в подыграх, оценка стратегий (AIVAT, Nash averaging, α-Rank), ICM и переход от малых игр к безлимитному холдему.
 - **B · Блэкджек и Келли.** Влияние правил на распределение чистых выплат, среднее и дисперсию, системы подсчёта карт, доля Келли при неопределённости вероятностей, ограничение риска и конечный горизонт.
 
+## Stage 05.1R · Контрольная версия
+
+[Протокол и команды проверки](stage05/VALIDATION_05_1R.md) охватывают полный перебор Leduc на троих, правила OBO и ENHC, контрольные суммы и повторный расчёт статистики. Оценщик AIVAT использует полные истории симулятора. Для проверки среднего служат две фиксированные эвристики и три позиции неизвестного игрока. Архивные результаты разброса 04.2 относятся к прежней версии оценщика.
+
 ## Основные результаты
 
 | Направление | Установленное | Проверка |
@@ -25,7 +29,8 @@
 | CFR+ против CFR | На Leduc при exploitability 0,02 CFR+ проходит порог на 80-й итерации, CFR — на 510-й; медианное время обновлений 0,847 с и 4,363 с | `results/baseline/bench.json`, [A27–A29](docs/poker.md) |
 | Ценность и устойчивость | В Куне найден профиль с равновесным EV и большой выгодой от одностороннего отклонения; на ривере увеличение ставки с ½ до 1 банка вдвое снизило EV первого игрока | `results/baseline/poker.json`, `results/baseline/river.json`, [A06–A08, A29](docs/validation.md) |
 | Дисперсия блэкджека (B22) | Для 6D S17 DAS среднее, дисперсия и ковариация совпали с Wizard of Odds до 0,001; расхождение для NDAS локализовано в стратегии разделения пар | [B21–B22](docs/reports/b22_variance.md), `results/b22_protocol.json` |
-| ENHC в блэкджеке (Stage 04B) | На двух боксах переход от ранней проверки к ENHC с потерей всех ставок снижает EV на 0,1060 п.п. Адаптация четырёх решений возвращает 0,0615 п.п. | [Отчёт](code/b22/stage04b/Stage_04B_ENHC_RU.md) · [14 сравнений](code/b22/stage04b/results/primary.csv) · [ZIP](results/stage04b/Stage_04B_ENHC.zip) |
+| ENHC в блэкджеке (серия code/b22/stage04b) | На двух боксах переход от ранней проверки к ENHC с потерей всех ставок снижает EV на 0,1060 п.п. Адаптация четырёх решений возвращает 0,0615 п.п. | [Отчёт](code/b22/stage04b/Stage_04B_ENHC_RU.md) · [14 сравнений](code/b22/stage04b/results/primary.csv) · [ZIP](results/stage04b/Stage_04B_ENHC.zip) |
+| ENHC в блэкджеке (серия fix_b2) | При двух боксах и 48 млн шузов полное изменение с адаптацией составляет −0,11047 п.п. Вклад адаптации составляет +0,06624 п.п. | [Серия fix](stage04b/data/analysis_fix.json) · [200 пакетов](stage04b/data/paired_fix_b2_batches.csv) |
 | Подсчёт карт (B15) | Halves превосходит Hi-Lo во всех 20 сочетаниях правил по выгоде от изменения ставки; CAC2 остаётся вне рейтинга из-за закрытой спецификации | [отчёт](docs/reports/card_counting.md), [статус CAC2](docs/reports/cac2_status.md) |
 | Келли при ошибке оценки (K17) | Переоценка вероятности с 51% до 55% делает даже половину расчётной доли избыточной; при доле 5% на горизонте 500 раундов вероятность уйти ниже половины старта — 55,99% | [эксперименты](docs/reports/kelly_experiments.md), `results/kelly_sensitivity.json` |
 | Воспроизводимость | 10 базовых расчётных скриптов повторены с максимальной разницей 0; 6 из 6 контрольных задач и 8 из 8 регрессионных групп пройдены | `results/replay_base.json`, [проверка](docs/validation.md) |
@@ -103,14 +108,14 @@ python3 -m venv .venv
 
 ```bash
 # Сборка C++-движка и проверка протокола B22 (~12 минут с --full)
-g++ -O3 -march=native -std=c++17 -pthread code/b22/b22_engine.cpp -o /tmp/b22_engine
+g++ -O3 -march=native -std=c++17 -pthread code/b22/b22_engine.cpp -o code/b22/b22_engine
 python3 code/b22/b22_reproduction.py --out results
 
 # Бенчмарк решателей (до 40 минут на 2 CPU; --quick для короткого прогона)
 python3 code/experiments/run_solver_benchmark.py --out results --quick
 
 # Опыты по Келли и пересборка таблиц
-python3 code/experiments/kelly_experiments.py --engine /tmp/b22_engine --out results
+python3 code/experiments/kelly_experiments.py --engine code/b22/b22_engine --out results
 python3 code/experiments/kelly_table.py results
 python3 code/experiments/counting_score.py results/b22_raw results
 python3 code/experiments/blackjack_matrix.py results

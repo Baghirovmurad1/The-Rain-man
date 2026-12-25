@@ -1,48 +1,45 @@
 #!/usr/bin/env python3
 """Stage 04B deterministic test suite.  Run BEFORE any large simulation.
 
-Every check here is exact (deterministic card streams, small enumerated shoes or
-exhaustive brute force) and is verified against two independent implementations:
-the C++ engine `s04b_engine` and the pure-Python engine `reference.py`.
+Deterministic replay checks use the production engine, the C++ reference and
+the independent Python model. T11 and T12 also run seeded statistical checks.
 
 Coverage required by the Stage 04B specification
   T1  official settlement fixtures from settlement_tests.json
-  T2  ledger fixtures (34 + the Wizard of Odds worked example)
+  T2  ledger fixtures (46 + the Wizard of Odds worked example)
   T3  dealer ace upcard and dealer ten upcard cases
   T4  negative peek (dealer does NOT have blackjack although an ace/ten shows)
   T5  natural versus split 21 (two boxes)
   T6  double, re-split, one busted split hand, two-box settlement
   T7  four settlement modes on the same stream, with the ledger
   T8  observable-state sufficiency: the action map of arm A and arm H is identical
-  T9  settlement invariants: returned >= 0, loss <= table wagers, busted hand keeps loss
+  T9  settlement invariants: returned >= 0, loss <= table wagers, strict OBO cap
   T10 shoe conservation and cut-card accounting
   T11 card-placement exchangeability: moving a card placement does not change the
       single-round marginal EV when the shoe is exchangeable and the action is fixed
   T12 cut-card effect measured separately
-  T13 replay equivalence against the pinned repository engine b22_engine
+  T13 replay equivalence against the production engine code/b22/b22_engine.cpp
   T14 arms agree with each other wherever their rules agree
 
 Usage:  python3 run_tests.py [--quick]
 """
-import json, os, subprocess, sys, random, math
+import json, os, subprocess, sys, random, math, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXE = os.path.join(HERE, "s04b_engine")
+REPO = os.path.dirname(HERE)
+CORE = os.path.join(REPO, "code", "b22")
+OFFICIAL = os.path.join(CORE, "stage04b", "settlement_tests.json")
 
-def ensure_engine():
-    # The engine binary is a build artifact and is deliberately not committed, so it
-    # may be absent in a fresh checkout. Build it rather than fail.
-    if os.path.exists(EXE):
-        return
-    src = os.path.join(HERE, "s04b_engine.cpp")
-    print("building the reference engine s04b_engine ...")
-    r = subprocess.run(["g++", "-O3", "-std=c++17", "-pthread", src, "-o", EXE],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        print("cannot build s04b_engine:", r.stderr[:300])
-        sys.exit(2)
 
-ensure_engine()
-B22 = os.path.join(HERE, "b22_engine")
+def build(work):
+    global WORK, EXE, B22
+    WORK = work
+    EXE = os.path.join(work, "s04b_engine")
+    B22 = os.path.join(work, "b22_engine")
+    for src, dest in [(os.path.join(HERE, "s04b_engine.cpp"), EXE),
+                      (os.path.join(CORE, "b22_engine.cpp"), B22)]:
+        subprocess.run(["g++", "-O3", "-std=c++17", "-pthread", src, "-o", dest], check=True)
+
+
 FAIL = []
 PASS = 0
 
@@ -55,29 +52,15 @@ def ok(name, cond, detail=""):
         FAIL.append(name)
         print(f"  FAIL  {name}   {detail}")
 
-LEDGER_KEY_SUPPORTED = None
-
-def _supports_ledger_key():
-    # s04b_engine always emits the per-box ledger and does not accept a ledger= key;
-    # the patched pinned engine emits it only when explicitly asked.  Probe once so that
-    # this suite can validate either binary without changing what is asserted.
-    global LEDGER_KEY_SUPPORTED
-    if LEDGER_KEY_SUPPORTED is None:
-        p = os.path.join(HERE, "_t_probe.txt"); open(p, "w").write("23456789T" * 4)
-        r = subprocess.run([EXE, "mode=replay", "boxes=1", "decks=6", "das=1", "hsa=0",
-                            "rounds=1", "ledger=1", f"stream={p}"],
-                           capture_output=True, text=True)
-        LEDGER_KEY_SUPPORTED = (r.returncode == 0)
-    return LEDGER_KEY_SUPPORTED
-
-def cpp_replay(stream, arm, boxes=1, **kw):
+def cpp_replay(stream, arm, boxes=1, engine=None, **kw):
     # Both engines must see the SAME card stream.  The C++ replay mode wraps around the
     # stream when it runs out, while reference.run_stream appends a fixed tail, so the
     # tail is appended explicitly here and the stream is never allowed to run out.
-    p = os.path.join(HERE, "_t_stream.txt"); open(p, "w").write(stream + "23456789T" * 8)
+    p = os.path.join(WORK, "_t_stream.txt"); open(p, "w").write(stream + "23456789T" * 8)
     cmd = [EXE, "mode=replay", f"boxes={boxes}", "decks=6", "das=1", "hsa=0", "rounds=1",
            f"arm={arm}", f"stream={p}"]
-    if _supports_ledger_key():
+    if engine == B22:
+        cmd[0] = B22
         cmd.append("ledger=1")
     for k, v in kw.items():
         cmd.append(f"{k}={v}")
@@ -96,8 +79,8 @@ def py_replay(stream, arm, boxes=1, **kw):
 # ---------------------------------------------------------------- T1
 def t1_official():
     print("\nT1 official settlement fixtures (settlement_tests.json)")
-    path = "/tmp/arena-coding-uploads/settlement_tests.json"
-    cases = json.load(open(path))
+    cases = json.load(open(OFFICIAL))
+    ok("all five official fixtures present", len(cases) == 5)
     arm_of = {0: "A", 1: "B"}
     for c in cases:
         arm = arm_of[c["enhc"]]
@@ -111,6 +94,7 @@ def t2_ledger_fixtures():
     import reference
     fx = json.load(open(os.path.join(HERE, "tests", "ledger_fixtures.json")))
     fixtures = fx["fixtures"] if isinstance(fx, dict) and "fixtures" in fx else fx
+    ok("complete ledger fixture set", len(fixtures) == 46 and len({f["label"] for f in fixtures}) == 46)
     bad = 0
     for f in fixtures:
         cfg = dict(reference.CFG_DEFAULTS); cfg["boxes"] = f.get("boxes", 1)
@@ -123,7 +107,7 @@ def t2_ledger_fixtures():
         if "settle" in f: kw["settle"] = f["settle"]
         cp = cpp_replay(f["stream"], f.get("arm", "A"), f.get("boxes", 1), **kw)
         exp = f["expect_net"]
-        if [round(x, 6) for x in py["net"]] != [round(x, 6) for x in exp]:
+        if py["net"] != exp or py["ledger"] != f["expect_ledger"] or bool(py["dbj"]) != f["expect_dbj"]:
             bad += 1; print(f"    python mismatch {f.get('label')}: {py['net']} vs {exp}")
         if [round(float(x), 6) for x in cp["net"]] != [round(x, 6) for x in exp]:
             bad += 1; print(f"    cpp mismatch {f.get('label')}: {cp['net']} vs {exp}")
@@ -213,7 +197,7 @@ def t5_t6_hands():
     r = cpp_replay("8T85TTA", "B")
     ok("busted split hand + live hand, arm B loses 2", abs(r["net"][0] + 2) < 1e-9, f"{r['net']}")
     r = cpp_replay("8T85TTA", "E")
-    ok("busted split hand + live hand, arm E loses 1 (the busted hand's own unit)",
+    ok("busted split hand + live hand, arm E loses 1 (one original stake)",
        abs(r["net"][0] + 1) < 1e-9, f"{r['net']}")
     # busted hand plus doubled hand
     r = cpp_replay("8T8593TA8T", "B")
@@ -241,13 +225,13 @@ def t7_settlement_modes():
         got = r["net"][0]; gpy = pr["net"][0]
         ok(f"settle={m} {names[m]}: net={want}", abs(got - want) < 1e-9 and abs(gpy - want) < 1e-9,
            f"cpp={got} py={gpy} returned={r['ledger'][0]['returned']}")
-    # declaration: a busted split hand keeps its loss in EVERY mode
+    # A bust after splitting leaves only the initial stake at risk under strict OBO.
     st2 = "8T85TTA"
     for m in (0, 1, 2, 3):
         r = cpp_replay(st2, "B", settle=m)
         L = r["ledger"][0]
-        ok(f"settle={m}: busted split hand keeps its loss (loss>=1, returned>=0)",
-           L["finalized_losses"] >= 1 - 1e-9 and L["returned"] >= -1e-9 and r["dealer_bj"],
+        ok(f"settle={m}: settlement after split bust",
+           L["finalized_losses"] == (1 if m == 1 else 2) and L["returned"] == int(m == 1) and r["dealer_bj"],
            f"loss={L['finalized_losses']} returned={L['returned']} net={r['net'][0]}")
 
 # ---------------------------------------------------------------- T8
@@ -304,36 +288,38 @@ def t9_invariants():
         stream = "".join(rnd.choice("A23456789TTTT") for _ in range(14))
         for arm in ("A", "H", "B", "E"):
             for boxes in (1, 2):
-                try:
-                    r = cpp_replay(stream, arm, boxes=boxes)
-                except Exception:
-                    continue
-                for L in r["ledger"]:
+                r = cpp_replay(stream, arm, boxes=boxes)
+                for index, L in enumerate(r["ledger"]):
                     tbl = L["initial"] + L["split_stakes"] + L["double_stakes"]
                     if L["returned"] < -1e-9: bad.append((arm, "returned<0", L))
                     if L["returned"] > tbl + 1e-9: bad.append((arm, "returned>table", L))
                     if L["finalized_losses"] < -1e-9: bad.append((arm, "loss<0", L))
                     if L["finalized_losses"] > tbl + 1e-9: bad.append((arm, "loss>table", L))
-                    if abs(L["net"] - (r["net"][r["ledger"].index(L)])) > 1e-9: bad.append((arm, "net mismatch", L))
+                    if abs(L["net"] - (r["net"][index])) > 1e-9: bad.append((arm, "net mismatch", L))
     ok("4000 random streams x 4 arms x 2 box counts: no ledger invariant violated",
        not bad, f"violations={len(bad)} {bad[:1]}")
 
-def t9b_busted_keeps_loss():
-    print("\nT9b a busted split hand always keeps its loss (declaration check)")
+def t9b_split_settlement():
+    print("\nT9b dealer blackjack after a split, all four settlement modes")
     rnd = random.Random(777)
-    found = 0; bad = 0
-    for i in range(60000):
-        stream = "".join(rnd.choice("A23456789TTTT") for _ in range(12))
-        for m in (0, 1, 2, 3):
-            r = cpp_replay(stream, "B", settle=m)
-            L = r["ledger"][0]
-            if r["dealer_bj"] and L["hands"] >= 2:
-                found += 1
-                if L["finalized_losses"] < 1 - 1e-9 or L["returned"] < -1e-9:
-                    bad += 1
-        if found > 400: break
-    ok(f"dealer-blackjack split boxes found and checked", found > 100, f"cases={found}")
-    ok("in every settlement mode the busted hand's loss is kept and returned >= 0", bad == 0, f"bad={bad}")
+    stream = "".join(rnd.choice("A23456789TTTT") for _ in range(600000))
+    shoe = os.path.join(WORK, "_t9b.txt")
+    with open(shoe, "w") as f:
+        f.write(stream)
+    for mode in range(4):
+        rounds = json.loads(subprocess.check_output([
+            B22, "mode=replay", "boxes=1", "das=1", "arm=B", f"settle={mode}",
+            "ledger=1", "rounds=60000", f"stream={shoe}"], text=True))
+        split = [r["ledger"][0] for r in rounds if r["dealer_bj"] and r["ledger"][0]["hands"] >= 2]
+        def reconciles(ledger):
+            total = 1 + ledger["split_stakes"] + ledger["double_stakes"]
+            loss = ledger["finalized_losses"]
+            return (loss + ledger["returned"] == total and ledger["net"] == -loss
+                    and 1 <= loss <= total and (mode != 1 or loss == 1)
+                    and (mode != 0 or loss == total))
+        ok(f"settle={mode} split settlement", len(rounds) == 60000 and len(split) > 20
+           and all(map(reconciles, split)), f"cases={len(split)}")
+        del rounds
 
 # ---------------------------------------------------------------- T10
 def t10_shoe_conservation():
@@ -411,7 +397,7 @@ def t11_exchangeability():
     # tests, and it is tested here with proper standard errors rather than exact equality.
     rnd2 = random.Random(2024)
     st2 = "".join(rnd2.choice("A23456789TTTT") for _ in range(60000))
-    q = os.path.join(HERE, "_hb.txt"); open(q, "w").write(st2 + "23456789T" * 8)
+    q = os.path.join(WORK, "_hb.txt"); open(q, "w").write(st2 + "23456789T" * 8)
     def _rp(arm):
         return json.loads(subprocess.check_output([EXE, "mode=replay", "boxes=1", "decks=6",
                                                    "das=1", "hsa=0", "rounds=2000", f"arm={arm}",
@@ -466,38 +452,37 @@ def t12_cutcard():
 
 # ---------------------------------------------------------------- T13
 def t13_b22_equivalence():
-    print("\nT13 replay equivalence with the pinned repository engine b22_engine")
-    # b22_engine is a build artifact and is not committed, so build it from the pinned
-    # source when it is absent.
-    if not os.path.exists(B22):
-        src = os.path.join(HERE, "b22_engine_stage04b_patched.cpp")
-        if not os.path.exists(src):
-            src = os.path.join(REPO, "code", "b22", "b22_engine.cpp")
-        r = subprocess.run(["g++", "-O2", "-std=c++17", "-pthread", src, "-o", B22],
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            ok("b22_engine built from source", False, r.stderr[:200]); return
-    if not os.path.exists(B22):
-        ok("b22_engine present", False, "binary missing"); return
+    print("\nT13 replay equivalence with the production engine code/b22/b22_engine.cpp")
+    import reference
+    fixtures = json.load(open(os.path.join(HERE, "tests", "ledger_fixtures.json")))
+    errors = []
+    for f in fixtures:
+        options = {key: f[key] for key in ("settle", "bb") if key in f}
+        args = f["stream"], f["arm"], f["boxes"]
+        core = cpp_replay(*args, engine=B22, **options)
+        py = py_replay(*args, **options)
+        for ledger in f["expect_ledger"]:
+            if f["arm"] == "E" and f.get("settle", 1) == 1 and f["expect_dbj"] and ledger["hands"]:
+                assert ledger["finalized_losses"] == ledger["initial"], f["label"]
+                assert ledger["returned"] == ledger["split_stakes"] + ledger["double_stakes"], f["label"]
+        if (core["net"] != f["expect_net"] or bool(core["dealer_bj"]) != f["expect_dbj"]
+                or core["ledger"] != f["expect_ledger"] or reference.cmp_round(core, py)):
+            errors.append((f["label"], core["net"], core["ledger"], reference.cmp_round(core, py)))
+    ok("B22 versus fixture and Python ledger", len(fixtures) == 46 and not errors,
+       f"matches={len(fixtures)-len(errors)}/46 {errors[:3]}")
     rnd = random.Random(13579)
     stream = "".join(rnd.choice("A23456789TTTT") for _ in range(60000))
-    p = os.path.join(HERE, "_t_stream.txt"); open(p, "w").write(stream)
-    for boxes, timing, peek, enhc in ((1, 0, 1, 0), (2, 0, 1, 0), (1, 1, 0, 1), (2, 1, 0, 1)):
-        a = json.loads(subprocess.check_output([EXE, "mode=replay", f"boxes={boxes}", "decks=6",
-                                                "das=1", "hsa=0", "rounds=2000", f"timing={timing}",
-                                                f"peek={peek}", "settle=0", f"stream={p}"], text=True))
-        b = json.loads(subprocess.check_output([B22, "mode=replay", f"boxes={boxes}", "decks=6",
-                                                "das=1", "hsa=0", "rounds=2000", f"enhc={enhc}",
-                                                f"stream={p}"], text=True))
-        mism = 0
-        for x, y in zip(a, b):
-            if [round(float(v), 6) for v in x["net"]] != [round(float(v), 6) for v in y["net"]]:
-                mism += 1; continue
-            cx = [(e["total"], bool(e["soft"]), e["up"], bool(e["after_split"]), e["action"]) for e in x["events"]]
-            cy = [(e["total"], bool(e["soft"]), e["up"], bool(e["after_split"]), e["action"]) for e in y["events"]]
-            if cx != cy: mism += 1
-        ok(f"b22 equivalence boxes={boxes} timing={timing} peek={peek} (enhc={enhc})",
-           mism == 0, f"mismatches={mism}/2000")
+    p = os.path.join(WORK, "_t_stream.txt"); open(p, "w").write(stream)
+    for boxes in (1, 2):
+        for arm, mode in [("A", 0), ("H", 0), ("B", 0), ("E", 1), ("B", 2), ("B", 3)]:
+            args = ["mode=replay", f"boxes={boxes}", "decks=6", "das=1", "hsa=0",
+                    "rounds=2000", f"arm={arm}", f"settle={mode}", f"stream={p}"]
+            ref = json.loads(subprocess.check_output([EXE, *args], text=True))
+            core = json.loads(subprocess.check_output([B22, *args, "ledger=1"], text=True))
+            fields = ("cards", "net", "events", "ledger", "dealer_bj")
+            mism = sum(any(x[k] != y[k] for k in fields) for x, y in zip(core, ref))
+            ok(f"B22 boxes={boxes} arm={arm} settle={mode}",
+               len(core) == len(ref) == 2000 and mism == 0, f"mismatches={mism}/2000")
 
 # ---------------------------------------------------------------- T14
 def t14_arm_agreement():
@@ -506,7 +491,7 @@ def t14_arm_agreement():
     # same game; and settlement modes are irrelevant when the dealer has no blackjack.
     rnd = random.Random(8642)
     stream = "".join(rnd.choice("A23456789TTTT") for _ in range(60000))
-    p = os.path.join(HERE, "_t_stream.txt"); open(p, "w").write(stream)
+    p = os.path.join(WORK, "_t_stream.txt"); open(p, "w").write(stream)
     def rp(arm, **kw):
         cmd = [EXE, "mode=replay", "boxes=1", "decks=6", "das=1", "hsa=0", "rounds=2000",
                f"arm={arm}", f"stream={p}"] + [f"{k}={v}" for k, v in kw.items()]
@@ -536,7 +521,7 @@ def main():
     quick = "--quick" in sys.argv
     t1_official(); t2_ledger_fixtures(); t2b_woo_example(); t3_t4_upcards(); t5_t6_hands()
     t7_settlement_modes(); t8_observable_state(); t9_invariants()
-    if not quick: t9b_busted_keeps_loss()
+    if not quick: t9b_split_settlement()
     t10_shoe_conservation()
     if not quick: t11_exchangeability(); t12_cutcard()
     t13_b22_equivalence(); t14_arm_agreement()
@@ -546,4 +531,6 @@ def main():
         sys.exit(1)
 
 if __name__ == "__main__":
-    main()
+    with tempfile.TemporaryDirectory(prefix="b22-tests-") as work:
+        build(work)
+        main()

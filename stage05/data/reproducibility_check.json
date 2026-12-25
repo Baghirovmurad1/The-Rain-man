@@ -1,166 +1,81 @@
 {
- "step": "проверка воспроизводимости Stage 05",
- "sampler_determinism": [
-  {
-   "method": "mc_pcg64",
-   "identical": true,
-   "max_abs_difference": 0.0
+  "version": 2,
+  "source_files_sha256": {
+    "exp05_1_2_base.py": "1b9d4a9cbe4fdf13ae7e89394156b57d38d718501d997da0f6c36d0dbf58c767",
+    "exp05_3_equity.py": "65be35aa9596fefb8c1e2163a93d3bc7d800c8c6b9e128d545efe6544f8c93fb",
+    "exp05_4_ccs_mccfr.py": "d613d8ed3e6b373a576dc5df1cac48e154e52ea690def33491d296e29715336b",
+    "exp05_5_sparse_factorization.py": "77212259ae304bf6eb59e70ebfbd13c1bf2416cbc1919d965a1edbf428c2a64b",
+    "exp05_8_rmt_covariance.py": "c3eb6f62024c593047f26c075e5d08d01b7c0e0ee53d764d94d28c9b61a566f1",
+    "generate_checksums.py": "b3c611526c501101bfd21cbe549d844ddc24fdc5b3e210e30675c10c8236bebe",
+    "protocol.json": "b2f3c1d2d21b5da923156ba3ed6ebf85420d0f27337590c7e99aab3c677b62bc",
+    "qmc.py": "9b153ae9c432d210f59d19b52172531a9ef617efbe52c154e7e54872b977e4f7",
+    "sos_dp.cpp": "5fcce871f9324eac49f0c780ee0d7e40d27ac2efe0bfd56b55c0f7b350dd369a",
+    "verify_baseline.py": "81b0f22a47d2e79dd5d9add087fc42bf47c1fabb2e44f9db8bbf8ba33a1d2fac",
+    "verify_reproducibility.py": "e1484981b7b963d7e5f4d879d59ef21c12c0684e77faf9c83d0a62f058219eca"
   },
-  {
-   "method": "lhs",
-   "identical": true,
-   "max_abs_difference": 0.0
+  "result_files": {
+    "baseline_reproduction.json": {
+      "sha256": "00e1be6f01428261d7170c116c8f90c4136a69da7c730436a7c7760f772662fa",
+      "bytes": 2578
+    },
+    "exp05_1_2_qmc_base.json": {
+      "sha256": "95a82d4d75f0b9617d92a2f5a4bd08b57bd6d2bbb0082513d990949955d332e3",
+      "bytes": 71498
+    },
+    "exp05_3_equity_rqmc.json": {
+      "sha256": "7bbbee7631a580a35f9dbceebe33f8b495d90413cb99777f9ba1cfa0c8ab0dae",
+      "bytes": 13609
+    },
+    "exp05_4_ccs_mccfr.json": {
+      "sha256": "340b1a60995aac616032360ba502d63bfd63d13e468f2cb05b2ca194b12e1319",
+      "bytes": 49905
+    },
+    "exp05_5_sparse_factorization.json": {
+      "sha256": "846f197fd3a89999e10f1f9ed3da40ff18beb61276f64bef172e4f563a2e452f",
+      "bytes": 16570
+    },
+    "exp05_8_rmt_covariance.json": {
+      "sha256": "f676cd85ab86e0a9af7f332c50189b299f4845ea00ae39dcea7979c67492892e",
+      "bytes": 10821
+    },
+    "exp05_9_sos_dp.json": {
+      "sha256": "7490ba4201ef25b95559a4b186403f2430a3052629dcd1eb059a9e4289fc3c31",
+      "bytes": 3009
+    }
   },
-  {
-   "method": "lattice_r1",
-   "identical": true,
-   "max_abs_difference": 0.0
-  },
-  {
-   "method": "sobol_scrambled",
-   "identical": true,
-   "max_abs_difference": 0.0
-  },
-  {
-   "method": "halton_scrambled",
-   "identical": true,
-   "max_abs_difference": 0.0
+  "related_files_sha256": {
+    "Desktop_organized_supplement/03_code/aivat_experiment.py": "85b9859ba17e45648ab00993f84261daec563d9f1583e33437e8433a2b5932a3",
+    "Desktop_organized_supplement/03_code/leduc3p_cfr.py": "1765eff4a92df34643767ae0a113adb2cf1c1a8a868feea3c76439f5f3d8bbd7",
+    "code/b22/b22_engine.cpp": "e00ef528b5858bf5efbf51a8873556c0b7251cec3d0e557738ceb07ab7aed73e",
+    "code/b22/stage04b/origin.json": "68874774df86880b13ac7654e1d071c42e4816867fe4c6824bfec41d203ef718",
+    "code/b22/stage04b/pinned/code/b22/b22_engine.cpp": "1706c1f0ffab5ef3b8c22d4c6bd2acd64b77a244e9d54ad60df9b8914d832811",
+    "code/b22/stage04b/settlement_tests.json": "d9e659add111aa13cc8ad1622b4bfb5c0962dda4eb8c8ea8c310a3343f2c11ea",
+    "code/crosswalk/validate_crosswalk.py": "933927453b12bd92268d0f1b535789710cda6e494f33665054d9adbf891bc758",
+    "data/claims.jsonl": "2ed3639a4d345594c106015f800eaa9336eb44648befd6608fc2ea79f176428b",
+    "data/crosswalk/ps_claim_mapping.jsonl": "db820ca3907d7ca9deb8e8f7ed3f239e8fdb576f081fe586d63c90cabf6c69e4",
+    "data/crosswalk/ps_index.csv": "07daf9526508e062e4487c46899ce4e5bb3ef5492eeb70776ad86eae6401eb9c",
+    "requirements-ci.txt": "deeeb0d0c7c9e1c5f263ac059fd2902eae01ee60e600bbd4c7b87d9eb6e2763c",
+    "results/poker_experiments_supplement.json": "acec7569aa778ed86ef7927605fe59169802cec2d4b245e775cb0a3f2953eb83",
+    "stage04b/data/analysis_fix.json": "2487e9dc64e1b41f44b28946f2590127ed7468c1ba04e26b712af2e76d1acc9b",
+    "stage04b/data/engine_manifest.json": "d3ec3f15bf872790e3e70bb8cebf07edd51be95af4ee467972f8683303320c01",
+    "stage04b/data/ledger_fixture_manifest.json": "0797400e4f7e25e5c07775fcc8e7db1a878826cead36ec0e9374a439c67af0bc",
+    "stage04b/data/paired_fix_b1_batches.csv": "5b1c4f13f8a2ea9165e15ffeaaba33e1524684497c7741c662c7a03957edb127",
+    "stage04b/data/paired_fix_b2_batches.csv": "3d25169c323f833f9b33c73407f2775c8686482438bc4250357df03a131cb058",
+    "stage04b/data/policy_manifest.json": "d25ab129c1c4e8a04c8fb1dc5be7cf6ff977fdb0846a4d914fcbd68358c6f6ad",
+    "stage04b/data/rule_manifest.json": "fbf62317802b0a141d66b61ce2387eaaddea18516f83fa6f7494db97d835a01e",
+    "stage04b/policy_enhc_derived.json": "fc5ccdb4ea0fe400a055d48c212ca1ffca450253c7cf12a3ca838ad9c3274320",
+    "stage04b/policy_obo_derived.json": "5612da1d06dbb4fc853acd1d62184e77c2d9212fb6f2c985aac3226189b42ad5",
+    "stage04b/protocol.json": "eaba2869d1d1e77fbb655b0128285f0c939ce5a52eac7d1934ad8d986331045e",
+    "stage04b/reference.py": "f7df58f817fbb568296b0ba700ba3767cc3b67f6bbb8c841bccf0d6e36b41c72",
+    "stage04b/replication/crosscheck.py": "9407c18bfb8565da719c910ebca466b6518cccaf1564fdae635bda514b1efbbc",
+    "stage04b/replication/reproduce.py": "e6dc52361e03ba84fb2e84c11097250a082d1fc5cb96f858488bc27c839ad128",
+    "stage04b/replication/verify_stage04.py": "e25cc884d474adf0f103ebf7d4aa74e0270c8ac62a22ea8e721a14c1355a9745",
+    "stage04b/run_patch_tests.py": "35f4ce0b2471b19deb248d3a8aa846ef4b3d001d624e1e22492d9d969efcd1c5",
+    "stage04b/run_tests.py": "670f3c88c845c34e99c83094de881b94be255d5fd6b57e22d4f2140c073b5fe3",
+    "stage04b/s04b_engine.cpp": "feb761af74e01bb004a18a59ab45de6c740b17ba36c5def3d21ee3b5b10428f9",
+    "stage04b/tests/ledger_fixtures.json": "5b763edf7529975135cf541a775b70623905e4eebbb558b99ba311476a93d9e3",
+    "stage05/constraints-ci.txt": "e333f474ca47b4fa794d763105b6478a3344773c5803883227de3602fe7b221e",
+    "tests/test_aivat_exact.py": "3d78948414a3855fde62b11ef715b33fb511fb556fca9f8377b736f66c96e6a2",
+    "tests/test_stage05_validation.py": "a1f1ffc0d4a81d8c018d2e1a8037472d92fd8447d9045f6c9fc60dce01a25e70"
   }
- ],
- "integrand_exactness": [
-  {
-   "d": 1,
-   "exact": 1.718281828459045,
-   "independent_formula": 1.718281828459045,
-   "formula_abs_error": 0.0,
-   "large_mc_estimate": 1.718362004825321,
-   "abs_difference_mc": 8.017636627588587e-05,
-   "indicator_exact": 0.5,
-   "indicator_large_mc": 0.500405,
-   "indicator_abs_difference": 0.0004049999999999887
-  },
-  {
-   "d": 2,
-   "exact": 2.114040830975964,
-   "independent_formula": 2.114040830975964,
-   "formula_abs_error": 0.0,
-   "large_mc_estimate": 2.113870179073246,
-   "abs_difference_mc": 0.00017065190271825514,
-   "indicator_exact": 0.5,
-   "indicator_large_mc": 0.5009425,
-   "indicator_abs_difference": 0.0009424999999999573
-  },
-  {
-   "d": 4,
-   "exact": 2.833691288514397,
-   "independent_formula": 2.8336912885143968,
-   "formula_abs_error": 4.440892098500626e-16,
-   "large_mc_estimate": 2.834168790242952,
-   "abs_difference_mc": 0.00047750172855476336,
-   "indicator_exact": 0.5,
-   "indicator_large_mc": 0.498725,
-   "indicator_abs_difference": 0.0012750000000000261
-  },
-  {
-   "d": 8,
-   "exact": 4.288070702879733,
-   "independent_formula": 4.288070702879734,
-   "formula_abs_error": 8.881784197001252e-16,
-   "large_mc_estimate": 4.287360539236836,
-   "abs_difference_mc": 0.0007101636428972213,
-   "indicator_exact": 0.5,
-   "indicator_large_mc": 0.5008375,
-   "indicator_abs_difference": 0.0008375000000000465
-  },
-  {
-   "d": 16,
-   "exact": 7.7032705603856515,
-   "independent_formula": 7.703270560385653,
-   "formula_abs_error": 1.7763568394002505e-15,
-   "large_mc_estimate": 7.7044747948538825,
-   "abs_difference_mc": 0.0012042344682310357,
-   "indicator_exact": 0.5,
-   "indicator_large_mc": 0.4996975,
-   "indicator_abs_difference": 0.00030249999999998334
-  }
- ],
- "sos_dp_repeatable": {
-  "whole_output_identical": false,
-  "whole_output_identical_note": "не требуется: вывод содержит измеренное время",
-  "deterministic_fields_identical": true,
-  "deterministic_fields": {
-   "N4": {
-    "N": 4,
-    "states": 16,
-    "max_abs_error_vs_bruteforce": 8.882e-16,
-    "or_convolution_error": 8.882e-15
-   },
-   "N13": {
-    "N": 13,
-    "states": 8192,
-    "max_abs_error_vs_bruteforce": 8.185e-12,
-    "or_convolution_error": 1.211e-08
-   },
-   "N20": {
-    "N": 20,
-    "states": 1048576,
-    "max_abs_error_vs_bruteforce": -1.0,
-    "or_convolution_error": -1.0
-   },
-   "poker_application": {
-    "dead_cards": "2c 7d 9h Js Qc AhKh",
-    "N_ranks": 13,
-    "states": 8192,
-    "combos_by_sos": 990.0,
-    "combos_by_bruteforce": 990.0,
-    "abs_error": 0.0
-   }
-  }
- },
- "result_files": {
-  "baseline_reproduction.json": {
-   "sha256": "00e1be6f01428261d7170c116c8f90c4136a69da7c730436a7c7760f772662fa",
-   "bytes": 2578
-  },
-  "exp05_1_2_qmc_base.json": {
-   "sha256": "95a82d4d75f0b9617d92a2f5a4bd08b57bd6d2bbb0082513d990949955d332e3",
-   "bytes": 71498
-  },
-  "exp05_3_equity_rqmc.json": {
-   "sha256": "7bbbee7631a580a35f9dbceebe33f8b495d90413cb99777f9ba1cfa0c8ab0dae",
-   "bytes": 13609
-  },
-  "exp05_5_sparse_factorization.json": {
-   "sha256": "846f197fd3a89999e10f1f9ed3da40ff18beb61276f64bef172e4f563a2e452f",
-   "bytes": 16570
-  },
-  "exp05_8_rmt_covariance.json": {
-   "sha256": "f676cd85ab86e0a9af7f332c50189b299f4845ea00ae39dcea7979c67492892e",
-   "bytes": 10821
-  },
-  "exp05_9_sos_dp.json": {
-   "sha256": "7490ba4201ef25b95559a4b186403f2430a3052629dcd1eb059a9e4289fc3c31",
-   "bytes": 3009
-  },
-  "reproducibility_check.json": {
-   "sha256": "302146cd9eabd07175c3519a22e3e166cc65b6ac4d05a967a7754f3f9491c7c8",
-   "bytes": 4468
-  }
- },
- "source_files_sha256": {
-  "data_sos_raw.json": "1a175c65db91bd14dfe48bb3bdde64d474972cb7ae777abe35bff829a5f7f2c4",
-  "exp05_1_2_base.py": "1b9d4a9cbe4fdf13ae7e89394156b57d38d718501d997da0f6c36d0dbf58c767",
-  "exp05_3_equity.py": "65be35aa9596fefb8c1e2163a93d3bc7d800c8c6b9e128d545efe6544f8c93fb",
-  "exp05_4_ccs_mccfr.py": "d613d8ed3e6b373a576dc5df1cac48e154e52ea690def33491d296e29715336b",
-  "exp05_5_sparse_factorization.py": "77212259ae304bf6eb59e70ebfbd13c1bf2416cbc1919d965a1edbf428c2a64b",
-  "exp05_8_rmt_covariance.py": "c3eb6f62024c593047f26c075e5d08d01b7c0e0ee53d764d94d28c9b61a566f1",
-  "protocol.json": "c4e9eff32bba75cd34dc3c14eb4063247f6bbe4ae6bf52a9ad5b84a7d0493b4f",
-  "qmc.py": "9b153ae9c432d210f59d19b52172531a9ef617efbe52c154e7e54872b977e4f7",
-  "sos_dp.cpp": "5fcce871f9324eac49f0c780ee0d7e40d27ac2efe0bfd56b55c0f7b350dd369a",
-  "sos_raw.json": "3c440a71e0aa0f595f72b0af21189bcb730b11cda9978aeb4b3992ae802de57c",
-  "verify_baseline.py": "81b0f22a47d2e79dd5d9add087fc42bf47c1fabb2e44f9db8bbf8ba33a1d2fac",
-  "verify_reproducibility.py": "efbbef5c5429fc3d4ef65604bf5ca5975f41d8f61aa9275d21a2e0d7954b2464"
- },
- "all_samplers_deterministic": true,
- "integrand_formulas_agree": true
 }

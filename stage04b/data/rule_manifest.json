@@ -1,13 +1,11 @@
 {
  "stage": "04B",
  "title": "Isolate blackjack rule effects",
- "generated_utc": "2026-12-24T19:36:43.703242Z",
  "baseline_repository": {
   "url": "https://github.com/Baghirovmurad1/The-Rain-man",
   "pinned_commit": "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0",
   "default_branch_checked": "master",
-  "default_branch_head_equals_pinned": true,
-  "work_isolation": "the pinned checkout was never modified; all Stage 04B code lives in stage04b/"
+  "snapshot": "code/b22/stage04b/pinned"
  },
  "rules_common_to_every_arm": {
   "decks": 6,
@@ -84,7 +82,7 @@
   },
   "settle=1": {
    "name": "strict original bet only (OBO)",
-   "finalized_loss": "max(B, 1)",
+   "finalized_loss": "1",
    "returned": "tbl - finalized_loss",
    "primary_source": "Wizard of Odds, Australian Blackjack, OBO worked example: bet 10, split eights against a ten making a live 18, a busted hand and a doubled 20, dealer blackjack: 'The remaining $30 on the table would push, because the player already lost $10 on the hand that busted.' https://wizardofodds.com/games/australian-blackjack/",
    "second_source": "Wizard of Odds, Australian Blackjack: 'OBO (Dealer takes original bets only): Under this rule, the dealer will take the player's original bet only, regardless of what the player did. The player may split and/or double under this rule, without fear of losing more than the initial bet. Mathematically speaking, this is equivalent to the American rule where the dealer peeks for blackjack.'"
@@ -106,14 +104,22 @@
   "clamping": "finalized_loss is clamped into [0.5*nsur, tbl]; returned = tbl - finalized_loss and is therefore never negative"
  },
  "declaration_busted_split_hand": {
-  "statement": "In every settlement mode modelled here, a split hand that busted before a dealer blackjack KEEPS its loss. The bust is settled when it occurs and is never reversed by a later dealer blackjack.",
-  "basis": "Wizard of Odds Australian Blackjack, OBO worked example: the busted hand's 10 units are lost and the remaining 30 units push; the same convention appears in the BB+1 and OBBO definitions, which both take 'any/all busted bets' first.",
-  "unreachable_case": "Under S17 with doubling on any first two cards and double after split, a doubled hand can never bust, so the phrase 'busted double' has no reachable instance in this ruleset. This was verified by exhaustive search over all two-card starts and all possible drawn cards."
+  "statement": "On dealer blackjack strict OBO takes one original stake per non-natural box, including after multiple busts. ENHC takes all exposed stakes. OBBO and BB+1 keep busted wagers and settle live hands separately.",
+  "regression_cases": [
+   24,
+   28,
+   34,
+   36,
+   38,
+   40,
+   42
+  ]
  },
  "estimand": "return per original stake, pooled as total net over total original stakes, in percentage points",
  "units": "one unit is one original bet on one box",
  "built_from": {
-  "s04b_engine.cpp_sha256": "f44461b83d1d923361fb7dd3b3a56a26c74f8f807db0913a073110e7652ac5ac",
-  "reference_py_sha256": "d1569e1aa95f008ad8040ff7fabfa670c377417d4d65f117d9bc1cd3da0ed515"
+  "production_sha256": "e00ef528b5858bf5efbf51a8873556c0b7251cec3d0e557738ceb07ab7aed73e",
+  "s04b_engine.cpp_sha256": "feb761af74e01bb004a18a59ab45de6c740b17ba36c5def3d21ee3b5b10428f9",
+  "reference_py_sha256": "f7df58f817fbb568296b0ba700ba3767cc3b67f6bbb8c841bccf0d6e36b41c72"
  }
 }

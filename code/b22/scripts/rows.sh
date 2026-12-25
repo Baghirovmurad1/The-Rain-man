@@ -1,5 +1,9 @@
-E=${B22_ENGINE:-b22_engine}; O=/tmp/rows.jsonl; : > $O
-r(){ $E boxes=2 shoes=4000000 seed=21 "$@" >> $O; }
+#!/usr/bin/env bash
+set -eu
+E=${B22_ENGINE:-"$(dirname "$0")/../b22_engine"}
+O=${1:-rows.jsonl}
+: > "$O"
+r(){ "$E" boxes=2 shoes=4000000 seed=21 "$@" >> "$O"; }
 r decks=6 h17=0 das=1 ls=1 rsa=1
 r decks=6 h17=0
 r decks=6 h17=1 das=1 ls=1 rsa=1

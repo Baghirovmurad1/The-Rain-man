@@ -1,5 +1,9 @@
-E=${B22_ENGINE:-./b22_engine}; O=${1:-/tmp/rows4.jsonl}; : > $O
-r(){ $E boxes=2 seed=24 "$@" >> $O; }
+#!/usr/bin/env bash
+set -eu
+E=${B22_ENGINE:-"$(dirname "$0")/../b22_engine"}
+O=${1:-rows4.jsonl}
+: > "$O"
+r(){ "$E" boxes=2 seed=24 "$@" >> "$O"; }
 # 2 decks: candidate explanations of the WoO 2D H17 DAS row
 r shoes=6000000 decks=2 h17=1 das=1 cut=26 ov=S14v4:D
 r shoes=6000000 decks=2 h17=1 das=1 cut=26 ov=S14v4:D,P6v7:P,P7v8:P
@@ -24,4 +28,4 @@ r shoes=40000000 decks=1 das=1 cut=26
 r shoes=6000000 decks=6 das=1 csm=1
 r shoes=6000000 decks=6 csm=1
 r shoes=6000000 decks=6 h17=1 csm=1
-echo done >> $O.log
+echo done >> "$O.log"

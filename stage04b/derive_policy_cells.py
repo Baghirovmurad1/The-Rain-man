@@ -12,7 +12,7 @@ no published ENHC or OBO chart is used.
 """
 import argparse, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXE = os.path.join(HERE, "s04b_engine")
+EXE = os.path.join(os.path.dirname(HERE), "code", "b22", "b22_engine")
 T_MIN = 3.0
 MIN_GAIN = 0.002
 

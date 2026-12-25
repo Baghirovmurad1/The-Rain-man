@@ -38,7 +38,7 @@ struct Cfg{int decks=6,h17=0,das=0,ls=0,es=0,rsa=0,hsa=0,maxh=4,boxes=2,cut=78,e
  // peek=1:   a dealer blackjack found at once ends the round before any player action.
  // settle:   how a dealer blackjack settles the box.
  //             0 all wagers exposed (ENHC)   loss = B + V
- //             1 strict original bet only    loss = max(B, 1)          (OBO)
+ //             1 strict original bet only    loss = 1                  (OBO)
  //             2 OBBO, one unit per live hand  loss = B + L
  //             3 BB+1, busted bets plus one    loss = B + (L ? 1 : 0)
  //           W = all wagers on the box, B = wagers of busted hands, V = wagers of live

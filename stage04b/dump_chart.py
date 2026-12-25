@@ -2,7 +2,7 @@
 """Dump the engine's effective action for every (hand, upcard) cell by replaying
 one round per cell, so the candidate list uses the true chart actions."""
 import json, os, subprocess, sys, tempfile
-HERE=os.path.dirname(os.path.abspath(__file__)); EXE=os.path.join(HERE,"s04b_engine")
+HERE=os.path.dirname(os.path.abspath(__file__)); EXE=os.path.join(os.path.dirname(HERE), "code", "b22", "b22_engine")
 import random
 def first_action(kind, value, up, arm="A"):
     """kind 1 hard, 2 soft, 3 pair of `value`; returns the engine's first action code."""

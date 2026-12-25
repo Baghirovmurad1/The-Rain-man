@@ -30,7 +30,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 ENGINE = os.path.join(REPO, "code", "b22", "b22_engine")
-UPLOADS = "/tmp/arena-coding-uploads"
+REPLICATION = os.path.join(HERE, "replication")
 
 # The five scenarios of the archived B15 table: decks, h17, das, cut_cards, label.
 SCENARIOS = [
@@ -46,9 +46,9 @@ NAMES = ["Hi-Lo", "Wong Halves"]
 
 def load_supplied():
     """Import the supplied estimator so the arithmetic is identical to the archived run."""
-    path = os.path.join(UPLOADS, "verify_stage04.py")
+    path = os.path.join(REPLICATION, "verify_stage04.py")
     if not os.path.exists(path):
-        raise SystemExit("supplied verify_stage04.py not found in " + UPLOADS)
+        raise SystemExit("supplied verify_stage04.py not found in " + REPLICATION)
     spec = importlib.util.spec_from_file_location("verify_stage04", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -136,7 +136,7 @@ def main():
         min_ratio_refitted=min(x["ratio_refitted"] for x in rows),
         max_ratio_refitted=max(x["ratio_refitted"] for x in rows),
         rows=rows)
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(summary, open(a.out, "w"), indent=1)
     print()
     print(f"comparisons: {n}   positive differences: {pos}   above seven errors: {seven}")

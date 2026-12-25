@@ -4,17 +4,29 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Identify the tested revision and environment
+        run: |
+          git rev-parse HEAD
+          python3 --version
+          g++ --version
+          python3 -m pip install -r requirements-ci.txt -c stage05/constraints-ci.txt
+          python3 -m pip freeze
       - name: Compile Python sources
-        run: python3 -m compileall -q code
+        run: python3 -m compileall -q code stage04b stage05 tests Desktop_organized_supplement/03_code
       - name: Validate JSON, JSONL and CSV
         run: |
           python3 - <<'PY'
@@ -44,5 +56,27 @@ jobs:
         run: python3 code/crosswalk/validate_crosswalk.py
       - name: Verify checksums
         run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c Desktop_organized_supplement/00_admin/SHA256SUMS.txt
           sha256sum -c data/SHA256SUMS.txt
           sha256sum -c references/SHA256SUMS.txt
+          python3 code/b22/stage04b/reproduce.py verify
+          python3 stage05/verify_reproducibility.py --checksums-only
+      - name: Regression suite including exact Leduc-3p, paired statistics and integrity faults
+        run: |
+          bash Desktop_organized_supplement/03_code/build_blackjack_ext.sh
+          PYTHONPATH=Desktop_organized_supplement/03_code python3 -c 'import blackjack2deck_dp as bj; assert bj.EXT_LOADED'
+          python3 -m pytest -q -rs
+      - name: QMC, analytic integrals, Monte Carlo and SOS DP
+        run: python3 stage05/verify_reproducibility.py
+      - name: B22 settlement, reference and legacy compatibility
+        run: |
+          python3 stage04b/run_tests.py
+          python3 stage04b/run_patch_tests.py
+      - name: Independent archived implementation and paired analysis
+        run: |
+          python3 code/b22/stage04b/reproduce.py tests
+          python3 code/b22/stage04b/reproduce.py analysis
+      - name: Check tracked files after validation
+        if: always()
+        run: git diff --exit-code HEAD --

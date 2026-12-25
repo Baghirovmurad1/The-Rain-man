@@ -14,14 +14,20 @@ WOO = {  # wizardofodds.com/games/blackjack/variance/, прочитано 2026-1
  "6D H17 NDAS RSA": (6, 1, 0, 0, 1, -.00717, 1.311, .488), "8D H17 NDAS": (8, 1, 0, 0, 0, -.00812, 1.309, .489), "2D H17 DAS": (2, 1, 1, 0, 0, -.00398, 1.341, .495)}
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--out", default=os.path.join(H, "../../../results")); p.add_argument("--shoe-py"); p.add_argument("--freebj"); p.add_argument("--cards"); p.add_argument("--full", action="store_true"); p.add_argument("--rounds", type=int, default=120000)
-    a = p.parse_args(); tmp = tempfile.mkdtemp(); eng = os.path.join(tmp, "b22_engine")
+    p = argparse.ArgumentParser(); p.add_argument("--out", default=os.path.join(H, "../../results")); p.add_argument("--shoe-py"); p.add_argument("--freebj"); p.add_argument("--cards"); p.add_argument("--full", action="store_true"); p.add_argument("--rounds", type=int, default=120000)
+    with tempfile.TemporaryDirectory(prefix="b22-replay-") as tmp:
+        reproduce(p.parse_args(), tmp)
+
+
+def reproduce(a, tmp):
+    eng = os.path.join(tmp, "b22_engine")
     subprocess.run(["g++", "-O3", "-march=native", "-std=c++17", "-pthread", os.path.join(H, "b22_engine.cpp"), "-o", eng], check=True)
     raw = os.path.join(a.out, "b22_raw")
     if a.full:
         raw = os.path.join(tmp, "raw"); os.makedirs(raw)
         for f in ("rows", "rows2", "rows3", "rows4"):
-            s = open(os.path.join(H, "b22_scripts", f + ".sh")).read(); s = re.sub(r"^E=\S+; O=\S+;", f"E={eng}; O={raw}/{f}.jsonl;", s, flags=re.M); subprocess.run(["bash", "-c", s], check=True)
+            subprocess.run(["bash", os.path.join(H, "scripts", f + ".sh"), os.path.join(raw, f + ".jsonl")],
+                           env={**os.environ, "B22_ENGINE": eng}, check=True)
     rows = [json.loads(l) for f in sorted(glob.glob(raw + "/rows*.jsonl")) for l in open(f)]
     cards = a.cards
     if not cards:

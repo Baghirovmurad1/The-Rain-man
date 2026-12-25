@@ -8,10 +8,12 @@ Estimator for player 0's expected payoff under a known profile sigma
 
     AIVAT(z) = Base_W(z) + sum_H k_H(z)
 
-- Base_W(z): imaginary-observation value.  W(z) is the set of terminal
-  histories with the same observed action signature (actions of players in
-  Pa, the known-strategy set); Base = sum_{z' in W} pi^Pa(z') v(z') /
-  sum_{z' in W} pi^Pa(z'), pi^Pa = reach under Pa players and chance.
+- Base_W(z): average terminal payoff weighted by chance and known-player
+  reach. Group by the action sequence AND the unknown player's full
+  (information set, action) sequence. Their omitted reach is constant
+  within each group, so it cancels in the conditional mean. This is a
+  simulator estimator: a terminal node identifies private information.
+  Public actions alone cannot reconstruct these groups.
 - Player correction for an infoset partition H visited on the trajectory
   (acting player in Pa), with observed action a_O and heuristic successor
   values u_h(a):
@@ -93,15 +95,14 @@ class Aivat:
                 ii = T.infoset[node]
                 self.iset_nodes.setdefault(ii, []).append(node)
 
-    def _pa_reach(self, node):
+    def _pa_reach(self, requested):
         """Reach under Pa players (all except unknown) and chance only."""
         # computed via parent walk is too slow per call; precompute arrays
         if not hasattr(self, "_pa_reach_arr"):
             T = self.T
             arr = [0.0] * len(T.kind)
             arr[T.root] = 1.0
-            order = list(range(len(T.kind)))  # parents created before children
-            for node in order:
+            for node in range(len(T.kind)):  # parents precede children
                 r = arr[node]
                 if r == 0.0:
                     continue
@@ -118,43 +119,30 @@ class Aivat:
                         w = r if pnode == self.unknown else r * self.sigma[ii][ACT[a]]
                         arr[c] += w
             self._pa_reach_arr = arr
-        return self._pa_reach_arr[node]
-
-    def _signature(self, path_actions):
-        # actions of Pa players only (unknown player's actions are observed, fixed)
-        sig = []
-        for player, astr in path_actions:
-            if player == self.unknown:
-                sig.append((player, astr))
-            else:
-                sig.append(astr)
-        return tuple(sig)
+        return self._pa_reach_arr[requested]
 
     def _precompute_base(self):
-        """Terminal signature -> (weighted payoff sum, weight sum) under pi^Pa."""
+        """Index simulator terminals without needing the opponent's probabilities."""
         T = self.T
         self.base_by_sig = {}
+        self.terminal_signature = {}
 
-        def rec(node, sig_actions):
-            k = T.kind[node]
-            if k == 2:
-                sig = self._signature(sig_actions)
+        def rec(node, signature):
+            if T.kind[node] == 2:
+                self.terminal_signature[node] = signature
                 w = self._pa_reach(node)
-                s, tot = self.base_by_sig.get(sig, (0.0, 0.0))
-                self.base_by_sig[sig] = (s + w * T.payoff[node][0], tot + w)
-                return
-            if k == 0:
-                for c in T.children[node]:
-                    rec(c, sig_actions)
-                return
-            p = T.player[node]
-            for c, a in zip(T.children[node], T.actions[node]):
-                rec(c, sig_actions + [(p, a)])
+                s, total = self.base_by_sig.get(signature, (0.0, 0.0))
+                self.base_by_sig[signature] = (s + w * T.payoff[node][0], total + w)
+            elif T.kind[node] == 0:
+                for child in T.children[node]:
+                    rec(child, signature)
+            else:
+                actor = T.player[node]
+                info = T.infoset[node] if actor == self.unknown else None
+                for child, action in zip(T.children[node], T.actions[node]):
+                    rec(child, signature + ((actor, info, action),))
 
-        rec(T.root, [])
-        # pa reaches for all nodes (needed by corrections)
-        self._pa_reach_arr = self._pa_reach_arr  # ensure computed
-        _ = self._pa_reach(T.root)
+        rec(T.root, ())
 
     # -- heuristic values --------------------------------------------------- #
     def make_u(self, kind, param=0.0, seed=20261224):
@@ -234,9 +222,10 @@ class Aivat:
 
     def estimate(self, terminal, path, sig_actions, iset_tables, chance_tables, u):
         T = self.T
-        sig = self._signature(sig_actions)
+        # Keep the trajectory API. Public sig_actions alone would mix private ranks.
+        sig = self.terminal_signature[terminal]
         s, tot = self.base_by_sig[sig]
-        base = s / tot
+        base = s / tot if tot else T.payoff[terminal][0]  # off-support terminal
         k_chance = 0.0
         k_player = 0.0
         for item in path:

@@ -28,9 +28,7 @@
 //      stake (1) is lost, double and split stakes are returned              American chart
 //   D  as E, but the independently derived OBO policy                       derived OBO chart
 // Settlement modes (settle=), used when the dealer's first two cards make blackjack.
-// A hand that busted BEFORE the dealer blackjack keeps its loss under EVERY arm and
-// every settlement mode (declared explicitly; see report). A doubled hand can never
-// bust under this rule set, so a "busted double" does not exist here.
+// Strict OBO caps losses per box even when several split hands have busted.
 //   settle=0 "all"  (ENHC, arms H/B/C): every exposed wager is lost, including double
 //                   and split stakes.                                WoO rule-variations note 7
 //   settle=1 "obo"  (strict OBO, arms E/D): exactly one original stake per BOX is
@@ -196,12 +194,10 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
    else{x.add(draw());hs[i]=x;hs.push_back(y);size_t j=hs.size()-1;play(hs,i,box,false);hs[j].add(draw());play(hs,j,box,false);}
    return;}}
  // Settlement of one box. Fills net and the ledger fields. See header for modes.
- // A hand that busts keeps its loss; that is settled when it busts and is never undone
- // by a later dealer blackjack.
  // On a dealer blackjack the box-level settlement is (W = all wagers on the box,
  // B = wagers of busted hands, L = number of live hands, V = wagers of live hands):
  //   settle=0 all-exposed (ENHC)  loss = W                  returned = 0
- //   settle=1 strict OBO          loss = max(B, 1)         returned = W - loss
+ //   settle=1 strict OBO          loss = 1                 returned = W - loss
  //   settle=2 OBBO                loss = B + L             returned = W - loss
  //   settle=3 BB+1                loss = B + (L>0 ? 1 : 0) returned = W - loss
  // The strict-OBO line follows the worked example on the Wizard of Odds Australian

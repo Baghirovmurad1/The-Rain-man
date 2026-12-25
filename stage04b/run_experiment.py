@@ -14,7 +14,7 @@ Usage:
 """
 import argparse, json, os, subprocess, sys, time, csv
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXE = os.path.join(HERE, "s04b_engine")
+EXE = os.path.join(os.path.dirname(HERE), "code", "b22", "b22_engine")
 DATA = os.path.join(HERE, "data")
 POL = {"C": os.path.join(HERE, "policy_enhc_derived.json"),
        "D": os.path.join(HERE, "policy_obo_derived.json")}
@@ -69,9 +69,7 @@ def main():
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--cut", type=int, default=78)
     ap.add_argument("--exe", default=None,
-                    help="engine binary; defaults to s04b_engine. The project core "
-                         "code/b22/b22_engine supports the same modes and produces "
-                         "byte-identical output.")
+                    help="engine binary, default code/b22/b22_engine")
     a = ap.parse_args()
     if a.exe:
         global EXE

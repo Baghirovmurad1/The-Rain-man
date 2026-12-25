@@ -557,13 +557,13 @@
     "initial": 1,
     "split_stakes": 1,
     "double_stakes": 0,
-    "returned": 0.0,
+    "returned": 1.0,
     "finalized_losses": 1.0,
     "net": -1.0,
     "hands": 2
    }
   ],
-  "note": "Arm E, strict original-bet-only with one busted split hand: the busted hand keeps its loss and the box still loses its original stake, so nothing is returned and the total loss is also two units. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+  "note": "Strict OBO charges one original stake per box on dealer blackjack. All additional split and double stakes are returned, including after a bust."
  },
  {
   "label": "25_E_busted_split_hand_obbo",
@@ -649,13 +649,13 @@
     "initial": 1,
     "split_stakes": 1,
     "double_stakes": 1,
-    "returned": 1.0,
+    "returned": 2.0,
     "finalized_losses": 1.0,
     "net": -1.0,
     "hands": 2
    }
   ],
-  "note": "Arm E, the same deal under strict original-bet-only: the actions are identical to arm B, the busted hand keeps its loss, and the doubled stake on the live hand is returned. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+  "note": "Strict OBO charges one original stake per box on dealer blackjack. All additional split and double stakes are returned, including after a bust."
  },
  {
   "label": "29_B_two_box_both_double_exposed",
@@ -801,13 +801,13 @@
     "initial": 1,
     "split_stakes": 1,
     "double_stakes": 1,
-    "returned": 1.0,
+    "returned": 2.0,
     "finalized_losses": 1.0,
     "net": -1.0,
     "hands": 2
    }
   ],
-  "note": "Observable-state sufficiency control with a split, a bust and a double: arm E reproduces arm B's action sequence exactly, and only the settlement differs. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+  "note": "Strict OBO charges one original stake per box on dealer blackjack. All additional split and double stakes are returned, including after a bust."
  },
  {
   "label": "35_B_all_wagers_busted_split_hand_8A84T4TT",

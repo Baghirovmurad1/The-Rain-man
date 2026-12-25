@@ -10,6 +10,7 @@ answers the two questions that matter after applying it:
      replay mode, over the rule matrix that produced the published numbers.
   2. Do the Stage 04B additions behave as specified?  Arms, settlement modes and the per-box
      ledger are checked against the five supplied fixtures and the published worked example.
+     The historical source is stored in the repository. P13 uses the corrected fix_b1 series.
 
 Run:  python3 run_patch_tests.py
 """
@@ -18,13 +19,15 @@ import os
 import subprocess
 import sys
 import tempfile
+import shutil
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 PATCHED = os.path.join(REPO, "code", "b22", "b22_engine.cpp")
-EXE_NEW = os.path.join(REPO, "code", "b22", "b22_engine")
+ARCHIVE = Path(REPO) / "code/b22/stage04b"
 PINNED_COMMIT = "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0"
-EXE_OLD = os.path.join(tempfile.gettempdir(), "s04b_pinned_engine")
+
 
 PASS, FAIL = [], []
 
@@ -45,14 +48,15 @@ def run(exe, args):
     return r.returncode, r.stdout, r.stderr
 
 
-def build_pinned_source():
-    r = subprocess.run(["git", "-C", REPO, "show", f"{PINNED_COMMIT}:code/b22/b22_engine.cpp"],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        return None
-    p = os.path.join(tempfile.gettempdir(), "s04b_pinned.cpp")
-    open(p, "w").write(r.stdout)
-    return p
+def pinned_source():
+    """The repository carries the actual pinned blob, including in shallow clones."""
+    origin = json.loads((ARCHIVE / "origin.json").read_text())
+    path = "code/b22/b22_engine.cpp"
+    source = ARCHIVE / "pinned" / path
+    blob = subprocess.check_output(["git", "hash-object", str(source)], text=True).strip()
+    if origin["commit"] != PINNED_COMMIT or blob != origin["github_blob_ids"][path]:
+        raise ValueError(f"unexpected pinned source: {source}")
+    return str(source)
 
 
 # Configurations taken from code/b22/scripts/rows4.sh, which produced the published
@@ -78,16 +82,14 @@ RULE_MATRIX = [
 STREAMS = ["8T885TT35A9T3", "5T65A", "A8AT8T74T6", "9TTA", "9A9255"]
 
 
-def main():
+def main(work):
     print("=" * 78)
     print("Stage 04B applied-patch validation")
     print("=" * 78)
 
-    src_old = build_pinned_source()
-    if src_old is None:
-        print("cannot read the pinned engine from git history")
-        return 2
-
+    src_old = pinned_source()
+    EXE_NEW = os.path.join(work, "b22_engine")
+    EXE_OLD = os.path.join(work, "pinned")
     good, err = build(src_old, EXE_OLD)
     ok("pinned engine builds from the pinned commit", good, err)
     good, err = build(PATCHED, EXE_NEW)
@@ -113,7 +115,7 @@ def main():
     same = 0
     total = 0
     for st in STREAMS:
-        p = os.path.join(tempfile.gettempdir(), "s04b_stream.txt")
+        p = os.path.join(work, "s04b_stream.txt")
         open(p, "w").write(st + "23456789T" * 8)
         for extra in (["boxes=1", "das=1"], ["boxes=2", "das=1"], ["boxes=2", "das=1", "enhc=1"]):
             args = ["mode=replay", f"stream={p}", "hsa=0", "rounds=2"] + extra
@@ -140,7 +142,7 @@ def main():
        f"enhc=1 ev {d_e['ev_per_box']:.8f} vs American ev {d_a['ev_per_box']:.8f}")
 
     print("\nP4 a dealer blackjack is charged as before under the legacy flag")
-    p = os.path.join(tempfile.gettempdir(), "s04b_stream.txt")
+    p = os.path.join(work, "s04b_stream.txt")
     open(p, "w").write("5T65A" + "23456789T" * 8)
     _, o_old, _ = run(EXE_OLD, ["mode=replay", "boxes=1", "das=1", "hsa=0", "rounds=1",
                                 "enhc=1", f"stream={p}"])
@@ -181,17 +183,14 @@ def main():
            f"net={r['net']} returned={L['returned']}")
 
     print("\nP7 the five supplied settlement fixtures")
-    fxp = "/tmp/arena-coding-uploads/settlement_tests.json"
-    if os.path.exists(fxp):
-        for t in json.load(open(fxp)):
-            arm = "B" if t["enhc"] else "A"
-            open(p, "w").write(t["stream"] + "23456789T" * 8)
-            r = rep(arm)
-            ok(f"fixture {t['case']} enhc={t['enhc']} stream={t['stream']}",
-               r["net"] == [t["expected_net"]],
-               f"expected={t['expected_net']} got={r['net']}")
-    else:
-        print("        (supplied fixture file not present, skipped)")
+    fixtures = json.loads((ARCHIVE / "settlement_tests.json").read_text())
+    ok("all five fixtures present", len(fixtures) == 5)
+    for t in fixtures:
+        arm = "B" if t["enhc"] else "A"
+        Path(p).write_text(t["stream"] + "23456789T" * 8)
+        r = rep(arm)
+        ok(f"fixture {t['case']} enhc={t['enhc']} stream={t['stream']}",
+           r["net"] == [t["expected_net"]], f"expected={t['expected_net']} got={r['net']}")
 
     print("\nP8 arm definitions")
     combos = {"A": (0, 1, 0), "H": (0, 0, 0), "B": (1, 0, 0), "C": (1, 0, 0),
@@ -227,7 +226,7 @@ def main():
                                            "das=1", "hsa=0", "rounds=1", f"arm={arm}",
                                            "ledger=1", f"stream={p}"])
                 if rc != 0:
-                    continue
+                    raise RuntimeError(f"replay failed: arm={arm}, boxes={boxes}, stream={st}")
                 r = json.loads(out)[0]
                 for b, L in enumerate(r["ledger"]):
                     checked += 1
@@ -248,7 +247,7 @@ def main():
                     if r["dealer_bj"] and L["finalized_losses"] > 1e-9:
                         if abs((L["returned"] + L["finalized_losses"]) - tbl) > 1e-9:
                             bad += 1
-    ok("ledger bounds and net reconciliation hold", bad == 0,
+    ok("ledger bounds and net reconciliation hold", checked == 3600 and bad == 0,
        f"ledger entries checked={checked}, violations={bad}")
 
     # ---------------------------------------------------------------- 3. defects fixed in the core
@@ -262,175 +261,135 @@ def main():
     rc, out, err = run(EXE_NEW, ["bogus=1"])
     ok("an unknown key is still rejected", rc == 2 and "unknown" in err, f"rc={rc}")
     r = subprocess.run(["g++", "-O2", "-std=c++17", "-pthread", "-Wall", "-Wextra",
-                        PATCHED, "-o", os.path.join(tempfile.gettempdir(), "s04b_warncheck")],
+                        PATCHED, "-o", os.path.join(work, "s04b_warncheck")],
                        capture_output=True, text=True)
     nw = r.stderr.count("warning:")
-    ok("the engine compiles with no warnings under -Wall -Wextra", nw == 0,
+    ok("the engine compiles with no warnings under -Wall -Wextra", r.returncode == 0 and nw == 0,
        f"warnings={nw} (the pinned engine emits 4)")
 
     # ---------------------------------------------------------------- 4. ported modes
-    REF = os.path.join(HERE, "s04b_engine")
-    if not os.path.exists(REF):
-        r = subprocess.run(["g++", "-O3", "-std=c++17", "-pthread",
-                            os.path.join(HERE, "s04b_engine.cpp"), "-o", REF],
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            print("\nP12/P13 skipped: cannot build the reference engine:", r.stderr[:200])
-    if not os.path.exists(REF):
-        print("\nP12/P13 skipped: reference engine s04b_engine not built")
+    REF = os.path.join(work, "s04b_engine")
+    subprocess.run(["g++", "-O3", "-std=c++17", "-pthread",
+                    os.path.join(HERE, "s04b_engine.cpp"), "-o", REF], check=True)
+    print("\nP12 the Stage 04B modes in the core match the reference engine exactly")
+    POLC = os.path.join(HERE, "policy_enhc_derived.json")
+    POLD = os.path.join(HERE, "policy_obo_derived.json")
+    cases = [
+        (["mode=paired", "arms=A,H,B,E", "boxes=1", "decks=6", "das=1", "cut=78",
+          "shoes=2000", "batches=20", "threads=2", "seed=84001"], "paired"),
+        (["mode=diverge", "divA=B", "divB=E", "boxes=1", "decks=6", "das=1", "cut=78",
+          "shoes=200", "seed=4242"], "diverge B vs E"),
+        (["mode=diverge", "divA=A", "divB=H", "boxes=1", "decks=6", "das=1", "cut=78",
+          "shoes=200", "seed=4242"], "diverge A vs H"),
+        (["mode=cutdiag", "arm=A", "boxes=1", "decks=6", "das=1", "cut=78",
+          "shoes=5000", "seed=555"], "cutdiag"),
+        (["mode=batches", "arm=B", "boxes=1", "decks=6", "das=1", "cut=78",
+          "shoes=2000", "batches=20", "threads=2", "seed=99"], "batches"),
+        (["mode=cellev", "arm=B", "boxes=1", "decks=6", "das=1", "cut=78",
+          "shoes=5000", "seed=65001", "cellk=1", "cellv=11", "cellu=10",
+          "cella1=D", "cella2=H"], "cellev"),
+    ]
+    for required in (POLC, POLD):
+        if not os.path.isfile(required):
+            raise FileNotFoundError(required)
+    cases.append((["mode=paired", "arms=A,B,E,C,D", "boxes=1", "decks=6", "das=1",
+                   "cut=78", "shoes=2000", "batches=20", "threads=2", "seed=84001",
+                   f"polC={POLC}", f"polD={POLD}"], "paired with derived policies"))
+    cases.append((["mode=diverge", "divA=E", "divB=D", "boxes=1", "decks=6", "das=1",
+                   "cut=78", "shoes=200", "seed=4242", f"polD={POLD}"],
+                  "diverge E vs D"))
+    same = 0
+    for args, label in cases:
+        ra = subprocess.run([REF] + args, capture_output=True, text=True)
+        rb = subprocess.run([EXE_NEW] + args, capture_output=True, text=True)
+        good = ra.returncode == 0 and rb.returncode == 0 and ra.stdout == rb.stdout
+        same += 1 if good else 0
+        if not good:
+            print(f"        differs: {label}")
+    ok("every ported mode is byte-identical to s04b_engine", same == len(cases),
+       f"identical={same}/{len(cases)}")
+
+    print("\nP13 the core reproduces the corrected fix_b1 contrasts")
+    rc, out, err = run(EXE_NEW, ["mode=paired", "arms=A,H,B,E,C,D", "boxes=1",
+                                 "decks=6", "das=1", "cut=78", "shoes=1000000",
+                                 "batches=100", "threads=4", "seed=20261226",
+                                 f"polC={POLC}", f"polD={POLD}"])
+    if rc != 0:
+        ok("core paired run completes", False, err[:100])
     else:
-        print("\nP12 the Stage 04B modes in the core match the reference engine exactly")
-        POLC = os.path.join(HERE, "policy_enhc_derived.json")
-        POLD = os.path.join(HERE, "policy_obo_derived.json")
-        cases = [
-            (["mode=paired", "arms=A,H,B,E", "boxes=1", "decks=6", "das=1", "cut=78",
-              "shoes=2000", "batches=20", "threads=2", "seed=84001"], "paired"),
-            (["mode=diverge", "divA=B", "divB=E", "boxes=1", "decks=6", "das=1", "cut=78",
-              "shoes=200", "seed=4242"], "diverge B vs E"),
-            (["mode=diverge", "divA=A", "divB=H", "boxes=1", "decks=6", "das=1", "cut=78",
-              "shoes=200", "seed=4242"], "diverge A vs H"),
-            (["mode=cutdiag", "arm=A", "boxes=1", "decks=6", "das=1", "cut=78",
-              "shoes=5000", "seed=555"], "cutdiag"),
-            (["mode=batches", "arm=B", "boxes=1", "decks=6", "das=1", "cut=78",
-              "shoes=2000", "batches=20", "threads=2", "seed=99"], "batches"),
-            (["mode=cellev", "arm=B", "boxes=1", "decks=6", "das=1", "cut=78",
-              "shoes=5000", "seed=65001", "cellk=1", "cellv=11", "cellu=10",
-              "cella1=D", "cella2=H"], "cellev"),
-        ]
-        if os.path.exists(POLC) and os.path.exists(POLD):
-            cases.append((["mode=paired", "arms=A,B,E,C,D", "boxes=1", "decks=6", "das=1",
-                           "cut=78", "shoes=2000", "batches=20", "threads=2", "seed=84001",
-                           f"polC={POLC}", f"polD={POLD}"], "paired with derived policies"))
-            cases.append((["mode=diverge", "divA=E", "divB=D", "boxes=1", "decks=6", "das=1",
-                           "cut=78", "shoes=200", "seed=4242", f"polD={POLD}"],
-                          "diverge E vs D"))
-        same = 0
-        for args, label in cases:
-            ra = subprocess.run([REF] + args, capture_output=True, text=True)
-            rb = subprocess.run([EXE_NEW] + args, capture_output=True, text=True)
-            good = ra.returncode == 0 and rb.returncode == 0 and ra.stdout == rb.stdout
-            same += 1 if good else 0
-            if not good:
-                print(f"        differs: {label}")
-        ok("every ported mode is byte-identical to s04b_engine", same == len(cases),
-           f"identical={same}/{len(cases)}")
+        arms, batches = [], []
+        for line in out.strip().split(chr(10)):
+            d = json.loads(line)
+            if d.get("kind") == "arm":
+                arms.append(d)
+            elif d.get("kind") == "batch":
+                b = {"batch": d["batch"]}
+                for a in ("A", "H", "B", "E", "C", "D"):
+                    b[a + "_stakes"] = d[a + "_stakes"]
+                    b[a + "_net"] = d[a + "_net"]
+                batches.append(b)
 
-        print("\nP13 the core reproduces the contrasts reported in REPORT_RU.md")
-        if os.path.exists(POLC) and os.path.exists(POLD) and os.path.exists(
-                os.path.join(HERE, "data", "analysis_ext.json")):
-            rc, out, err = run(EXE_NEW, ["mode=paired", "arms=A,H,B,E,C,D", "boxes=1",
-                                         "decks=6", "das=1", "cut=78", "shoes=1000000",
-                                         "batches=100", "threads=4", "seed=20261226",
-                                         f"polC={POLC}", f"polD={POLD}"])
-            if rc != 0:
-                ok("core paired run completes", False, err[:100])
-            else:
-                arms, batches = [], []
-                for line in out.strip().split(chr(10)):
-                    d = json.loads(line)
-                    if d.get("kind") == "arm":
-                        arms.append(d)
-                    elif d.get("kind") == "batch":
-                        b = {"batch": d["batch"]}
-                        for a in ("A", "H", "B", "E", "C", "D"):
-                            b[a + "_stakes"] = d[a + "_stakes"]
-                            b[a + "_net"] = d[a + "_net"]
-                        batches.append(b)
+        def ratio(arm, idx=None):
+            # A list, not a generator: both sums below iterate it.
+            sel = batches if idx is None else [batches[i] for i in idx]
+            n = sum(b[arm + "_net"] for b in sel)
+            d = sum(b[arm + "_stakes"] for b in sel)
+            return 100.0 * n / d
 
-                def ratio(arm, idx=None):
-                    # A list, not a generator: both sums below iterate it.
-                    sel = batches if idx is None else [batches[i] for i in idx]
-                    n = sum(b[arm + "_net"] for b in sel)
-                    d = sum(b[arm + "_stakes"] for b in sel)
-                    return 100.0 * n / d
+        PAIRS = {
+            "peek": ("H", "A"), "timing": ("B", "H"),
+            "settlement": ("E", "B"), "adaptation_enhc": ("C", "B"),
+            "adaptation_obo": ("D", "E"), "full_matched_policy": ("C", "A"),
+            "joint": ("D", "C"),
+        }
+        rep = json.load(open(os.path.join(HERE, "data", "analysis_fix.json")))
+        rep = rep["fix_b1"]["contrasts"]
+        # Two independent Monte Carlo estimates are being compared, so the tolerance
+        # has to come from the uncertainty of BOTH, not from the reported one alone.
+        # The reproduction is far smaller than the reported run, so its own standard
+        # error dominates; whole paired batches are resampled to estimate it.
+        import random as _rnd
+        rng = _rnd.Random(4242)
+        nb = len(batches)
+        B = 400
+        inside = 0
+        for k, (a1, a2) in PAIRS.items():
+            point = ratio(a1) - ratio(a2)
+            stats = []
+            for _ in range(B):
+                idx = [rng.randrange(nb) for _ in range(nb)]
+                stats.append(ratio(a1, idx) - ratio(a2, idx))
+            m = sum(stats) / B
+            se_repro = (sum((x - m) ** 2 for x in stats) / (B - 1)) ** 0.5
+            se_rep = rep[k]["boot_se"]
+            tol = 4.0 * (se_repro ** 2 + se_rep ** 2) ** 0.5
+            good = abs(point - rep[k]["point"]) <= tol
+            inside += 1 if good else 0
+            print(f"        {k:22s} core {point:+.5f} +/- {se_repro:.5f}   "
+                  f"report {rep[k]['point']:+.5f} +/- {se_rep:.5f}   "
+                  f"{'ok' if good else 'OUTSIDE'}")
+        ok("all seven contrasts agree with the reported values", inside == 7,
+           f"agreeing={inside}/7")
 
-                PAIRS = {
-                    "peek": ("H", "A"), "timing": ("B", "H"),
-                    "settlement": ("E", "B"), "adaptation_enhc": ("C", "B"),
-                    "adaptation_obo": ("D", "E"), "full_matched_policy": ("C", "A"),
-                    "joint": ("D", "C"),
-                }
-                rep = json.load(open(os.path.join(HERE, "data", "analysis_ext.json")))
-                rep = rep["main_b1_ext"]["contrasts"]
-                # Two independent Monte Carlo estimates are being compared, so the tolerance
-                # has to come from the uncertainty of BOTH, not from the reported one alone.
-                # The reproduction is far smaller than the reported run, so its own standard
-                # error dominates; whole paired batches are resampled to estimate it.
-                import random as _rnd
-                rng = _rnd.Random(4242)
-                nb = len(batches)
-                B = 400
-                inside = 0
-                for k, (a1, a2) in PAIRS.items():
-                    point = ratio(a1) - ratio(a2)
-                    stats = []
-                    for _ in range(B):
-                        idx = [rng.randrange(nb) for _ in range(nb)]
-                        stats.append(ratio(a1, idx) - ratio(a2, idx))
-                    m = sum(stats) / B
-                    se_repro = (sum((x - m) ** 2 for x in stats) / (B - 1)) ** 0.5
-                    se_rep = rep[k]["boot_se"]
-                    tol = 4.0 * (se_repro ** 2 + se_rep ** 2) ** 0.5
-                    good = abs(point - rep[k]["point"]) <= tol
-                    inside += 1 if good else 0
-                    print(f"        {k:22s} core {point:+.5f} +/- {se_repro:.5f}   "
-                          f"report {rep[k]['point']:+.5f} +/- {se_rep:.5f}   "
-                          f"{'ok' if good else 'OUTSIDE'}")
-                ok("all seven contrasts agree with the reported values", inside == 7,
-                   f"agreeing={inside}/7")
-        else:
-            print("        (derived policies or reported analysis missing, skipped)")
-
-    # ------------------------------------------- 5. the supplied Stage 04 verification package
-    print("\nP14 the supplied Stage 04 verification package runs on the modified engine")
-    uploads = "/tmp/arena-coding-uploads"
-    if not (os.path.exists(os.path.join(uploads, "reproduce.py"))
-            and os.path.exists(os.path.join(uploads, "verify_stage04.py"))):
-        print("        (supplied package not present, skipped)")
-    else:
-        try:
-            import numpy  # noqa: F401
-            import scipy  # noqa: F401
-            have = True
-        except ImportError:
-            have = False
-        if not have:
-            print("        (numpy/scipy not installed, skipped)")
-        else:
-            import shutil
-            results = {}
-            for label, engine_src in (("pinned", None), ("project core", PATCHED)):
-                work = tempfile.mkdtemp(prefix="s04verify_")
-                for f in os.listdir(uploads):
-                    src = os.path.join(uploads, f)
-                    if os.path.isfile(src):
-                        shutil.copy(src, work)
-                if engine_src is not None:
-                    shutil.copy(engine_src, os.path.join(work, "b22_engine.cpp"))
-                r1 = subprocess.run([sys.executable, "reproduce.py"], cwd=work,
-                                    capture_output=True, text=True, timeout=3600)
-                r2 = subprocess.run([sys.executable, "crosscheck.py"], cwd=work,
-                                    capture_output=True, text=True, timeout=3600)
-                results[label] = (work, r1, r2)
-                ok(f"reproduce.py passes with the {label} engine", r1.returncode == 0,
-                   (r1.stdout.strip().split(chr(10))[-1] if r1.stdout.strip() else r1.stderr[:80]))
-                ok(f"crosscheck.py passes with the {label} engine", r2.returncode == 0,
-                   r2.stdout.strip().split(chr(10))[-1] if r2.stdout.strip() else r2.stderr[:80])
-            same = 0
-            compared = 0
-            for f in ("B15_check.csv", "K17_check.csv", "K17_pairs.csv",
-                      "settlement_tests.json", "path.bin"):
-                a = os.path.join(results["pinned"][0], f)
-                b = os.path.join(results["project core"][0], f)
-                if os.path.exists(a) and os.path.exists(b):
-                    compared += 1
-                    if open(a, "rb").read() == open(b, "rb").read():
-                        same += 1
-                    else:
-                        print(f"        differs: {f}")
-            ok("the Stage 04 verification output is byte-identical with both engines",
-               same == compared and compared == 5, f"identical={same}/{compared}")
-
+    print("\nP14 paired B15/K17 reproduction and independent crosscheck")
+    results = Path(REPO) / "results"
+    scripts = Path(HERE) / "replication"
+    inputs = [results / "card_counting_comparison.csv", results / "kelly_sensitivity.json",
+              *sorted((results / "b22_raw").glob("cnt_*.json"))]
+    outputs = ("B15_check.csv", "K17_check.csv", "K17_pairs.csv", "settlement_tests.json", "path.bin")
+    for name, source in (("pinned-run", src_old), ("core-run", PATCHED)):
+        target = Path(work) / name
+        target.mkdir()
+        for item in [*inputs, *scripts.glob("*.py")]:
+            shutil.copy(item, target)
+        shutil.copy(source, target / "b22_engine.cpp")
+        for script in ("reproduce.py", "crosscheck.py"):
+            subprocess.run([sys.executable, script], cwd=target, check=True, timeout=3600)
+            ok(f"{name} {script}", True)
+    import filecmp
+    for filename in outputs:
+        ok(f"same output: {filename}", filecmp.cmp(Path(work) / "pinned-run" / filename,
+                                                   Path(work) / "core-run" / filename, shallow=False))
     print("\n" + "=" * 78)
     print(f"==== {len(PASS)} checks passed, {len(FAIL)} failed ====")
     if FAIL:
@@ -441,4 +400,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    with tempfile.TemporaryDirectory(prefix="b22-check-") as work:
+        sys.exit(main(work))

@@ -64,7 +64,7 @@
   "obbo": "Each live hand loses its own original bet (split children each have one); double stakes returned; busted hands keep their loss. Source: Wizard of Odds, Australian Blackjack, 'OBBO (Original and Busted Bets Only)' and Blackjack Rule Variations note 4.",
   "bb1": "Busted bets plus one: busted hands keep their loss and exactly one unit is taken from the live wagers, the rest returned. Source: Wizard of Odds, Australian Blackjack, 'BB+1 (Busted Bets Plus One)' and Blackjack Rule Variations note 3."
  },
- "busted_split_hand_declaration": "A split hand that busts before the dealer blackjack is settled at the moment it busts and KEEPS its loss under every arm and every settlement mode. Declared explicitly in the engine header, exercised by fixtures 23-28, and never undone by a later dealer blackjack. Under this rule set a doubled hand can never bust (doubling is available only on two-card hard totals of 11 or less, or soft totals where the ace absorbs the draw), so a 'busted double' cannot arise; this was verified by exhaustive enumeration.",
+ "busted_split_hand_declaration": "On dealer blackjack strict OBO takes one original stake per non-natural box, including after multiple busts. ENHC takes all exposed stakes. OBBO and BB+1 keep busted wagers and settle live hands separately.",
  "pre_registered_analysis": {
   "primary_estimand": "EV per original stake, pooled: total net over all box-rounds divided by total number of original stakes, in percentage points",
   "contrasts": [
@@ -267,7 +267,7 @@
    "what": "numpy and scipy were installed (numpy 2.4.6, scipy 1.17.1) and the supplied verification package verify_stage04.py / crosscheck.py was executed. The previously declared smallest missing dependency is therefore resolved.",
    "why": "Explicit instruction from the user.",
    "scope": "The supplied package verifies the Stage 04 results of the project itself: B15 card-counting comparison, K17 drawdown along the bankroll path, and B22 settlement. It is separate from this Stage 04B study.",
-   "how": "Run in a copy of /tmp/arena-coding-uploads so the original checksums were preserved. Inputs cnt_*.json, card_counting_comparison.csv and kelly_sensitivity.json are as supplied; their SHA-256 digests were asserted by the script itself and additionally checked against data/SHA256SUMS.txt of the project, with all five matching.",
+   "how": "Run in an isolated copy of the original Stage 04 verification package so the original checksums were preserved. Inputs cnt_*.json, card_counting_comparison.csv and kelly_sensitivity.json are as supplied; their SHA-256 digests were asserted by the script itself and additionally checked against data/SHA256SUMS.txt of the project, with all five matching.",
    "results": {
     "reproduce_py": "passed",
     "crosscheck_py": "passed, max absolute error of the refitted standard error between two independent implementations 1.56e-14 against a tolerance of 1e-9",

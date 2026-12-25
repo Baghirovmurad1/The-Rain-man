@@ -1,0 +1,71 @@
+{
+ "artifact": "шаг 3 (продолжение 24.12.2026): оптимизация точного DP 2D блэкджека",
+ "status": "проверено расчётом",
+ "config": {
+  "game": "2D H17 DAS 3:2, no insurance/surrender, сплит-руки композиционно независимые",
+  "python": "3.11.2",
+  "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "cxxflags": "-O2 -std=c++17 -fPIC -shared -ffp-contract=off",
+  "cpu": "2 vCPU, однопоточные прогоны",
+  "seed": "детерминировано, seed не требуется (точный DP)"
+ },
+ "measurements": {
+  "dealer_share_of_worker_time": {
+   "method": "worker(9) с заглушкой dealer_dist (мгновенные ответы) против полного прогона; пространство состояний игрока не зависит от значений выплат",
+   "full_s": 4.254,
+   "player_only_s": 0.082,
+   "dealer_share": 0.98,
+   "units": "s"
+  },
+  "micro_opt_transitions_py": {
+   "what": "кэш transitions(code): ненулевые ранги + p=c/tot один раз на состав вместо count_of/remove1/деления в каждом вызове",
+   "ab_worker9_s": {"old": 4.153, "new": 4.216, "reps": "минимум из 3, чередование old/new в одном прогоне"},
+   "ab_bench_task_s": {"old": 0.006005, "new": 0.006357, "reps": "медиана из 7"},
+   "result": "в пределах шума (±5%); функций вызывается на 60% меньше, но стоимость построения кэша компенсирует выгоду. Оставлен в коде как фолбэк; ускорение даёт C++ расширение.",
+   "units": "s"
+  },
+  "cpp_ext": {
+   "what": "blackjack_ext.cpp: порт _dealer_play и тела dealer_dist на C++ (ctypes), побитово идентичная арифметика",
+   "worker9_s": {"python_before": [5.56, 4.15, 4.25], "cpp": 0.27, "units": "s", "note": "python_before — разброс повторных замеров на машине; cpp — стабильно ~0.27"},
+   "worker9_ev_bitwise_equal": true,
+   "worker9_strategy_equal": true,
+   "benchmark_task": {
+    "task": "распределения дилера для всех 10 апкартов свежего 2D шуза",
+    "python_recorded_fast_s": 0.005187895999938519,
+    "python_recorded_naive_s": 0.016636813999980404,
+    "python_recorded_speedup": 3.2068518721611934,
+    "cpp_fast_s": 0.00013791499986837152,
+    "cpp_speedup_vs_naive": 169.9309866398219,
+    "units": "s"
+   },
+   "full_run_wall_s": {
+    "no_peek_before": 252.4931830700001,
+    "no_peek_after": 10.161666777999926,
+    "peek_before": 257.27208447300006,
+    "peek_after": 10.453978252000525,
+    "speedup": 24.7,
+    "units": "s"
+   }
+  }
+ },
+ "verification": {
+  "method": "полный пересчёт обоих режимов свежим кодом и побитовое сравнение с 04_results/blackjack2deck_dp.json и blackjack2deck_dp_peek.json (кроме полей времени/окружения)",
+  "cpp_vs_python_states": {"n_states": 16, "all_equal": true, "note": "10 апкартов свежего шуза + 6 игровых состояний"},
+  "no_peek": {"game_ev_recorded": -0.004925312692286764, "game_ev_rerun": -0.004925312692286764, "bitwise_equal": true,
+              "diffs_excluding_benchmark": 0, "benchmark_diffs": ["fast_s", "naive_s", "speedup", "dealer_play_cache_info"]},
+  "peek": {"game_ev_recorded": -0.0037540243149675814, "game_ev_rerun": -0.0037540243149675814, "bitwise_equal": true,
+           "diffs_excluding_benchmark": 0, "benchmark_diffs": ["fast_s", "naive_s", "speedup", "dealer_play_cache_info"]},
+  "pytest": "70 passed (tests/test_blackjack_dp.py включает побитовую сверку C++/Python; без .so — skip, фолбэк)"
+ },
+ "reproduction": [
+  "./Desktop_organized_supplement/03_code/build_blackjack_ext.sh",
+  "python Desktop_organized_supplement/03_code/run_blackjack2deck.py --out .../blackjack2deck_dp.json",
+  "python Desktop_organized_supplement/03_code/run_blackjack2deck.py --peek --out .../blackjack2deck_dp_peek.json",
+  "python -m pytest tests -q"
+ ],
+ "limitations": [
+  "Записанные benchmark-поля в blackjack2deck_dp.json относятся к чисто-Python версии (speedup 3.2) и сохранены как историческая запись; новые замеры — в этом файле.",
+  "C++ расширение покрывает только дилера (98% времени); игрок остался на Python.",
+  "Сборка .so требуется g++; без него работает Python-фолбэк (результаты те же, медленнее)."
+ ]
+}

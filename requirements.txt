@@ -1,0 +1,21 @@
+# Canonical Python environment for workspace-supplement, for Python 3.11.
+# CORRECTED 2026-12-25. An earlier revision of this header said that numpy 2.5.5 and
+# scipy 1.18.1 "do not exist" in the PyPI index, checked 2026-12-24. That statement was false.
+# numpy 2.5.5 and scipy 1.18.1 DO exist in the PyPI index and are in fact the latest releases of both packages; checked against the PyPI JSON API on 2026-12-25. They are however not installable on Python 3.11, because their wheel metadata declares requires_python >= 3.12. The pins below are therefore a deliberate downgrade for Python 3.11 compatibility, not a replacement of versions that are missing from the index.
+# The project's own manifest code/requirements.txt, and the supplement's own
+# Desktop_organized_supplement/03_code/requirements_supplement.txt, both pin numpy==2.5.5 /
+# scipy==1.18.1 and are correct for Python 3.13. Mirrors pyproject.toml dependencies.
+# pip install -r requirements.txt
+numpy==2.4.6
+scipy==1.17.1
+cvxpy==1.10.0
+open_spiel==2.0.2
+pokerkit==0.7.9
+dm-tree==0.1.10
+torch==2.16.0
+absl-py==2.5.1
+ml-collections==1.1.0
+psutil==7.2.2
+# Outside pip: g++ (b22_engine.cpp); Rust >=1.85.1 + freebj (external, not vendored);
+# TexasSolver console branch (external, not vendored; AGPL patch in
+# Desktop_organized_supplement/04_results/texassolver_console_46_to_44.patch).

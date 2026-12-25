@@ -1,0 +1,305 @@
+[
+  {
+    "index": 1,
+    "url": "https://www.conjelco.com/mathofpoker/",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "01_mathofpoker.md",
+    "bytes": 2134
+  },
+  {
+    "index": 2,
+    "url": "https://www.conjelco.com/mathofpoker/mathofpoker-errata.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://www.conjelco.com/mathofpoker/mathofpoker-errata.pdf",
+    "bytes": 85869,
+    "markdown": "02_mathofpoker-errata.md"
+  },
+  {
+    "index": 3,
+    "url": "https://books.google.com/books/about/Gambling_Theory_and_Other_Topics.html?id=_zK-qJUBGLwC",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "03_Gambling_Theory_and_Other_Topics.md",
+    "bytes": 113301
+  },
+  {
+    "index": 4,
+    "url": "https://books.apple.com/us/book/gambling-theory/id1191017053",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "04_id1191017053.md",
+    "bytes": 328883
+  },
+  {
+    "index": 5,
+    "url": "https://huntingtonpress.com/kill-everyone-second-edition/",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "05_kill-everyone-second-edition.md",
+    "bytes": 12146
+  },
+  {
+    "index": 6,
+    "url": "https://books.google.com/books/about/Kill_Everyone.html?id=ZRVOAQAAQBAJ",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "06_Kill_Everyone.md",
+    "bytes": 119286
+  },
+  {
+    "index": 7,
+    "url": "https://books.google.com/books/about/The_Theory_of_Poker.html?id=7HJtinI6u6sC",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "07_The_Theory_of_Poker.md",
+    "bytes": 136066
+  },
+  {
+    "index": 8,
+    "url": "https://books.apple.com/us/book/the-theory-of-poker/id1095076011",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "08_id1095076011.md",
+    "bytes": 399500
+  },
+  {
+    "index": 9,
+    "url": "https://books.google.com/books/about/Applications_of_No_Limit_Hold_em.html?id=qbrtmwEACAAJ",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "09_Applications_of_No_Limit_Hold_em.md",
+    "bytes": 103376
+  },
+  {
+    "index": 10,
+    "url": "https://books.apple.com/us/book/applications-of-no-limit-holdem/id1018955714",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "10_id1018955714.md",
+    "bytes": 410250
+  },
+  {
+    "index": 11,
+    "url": "https://dandbpoker.com/products/modern-poker-theory",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "11_modern-poker-theory.md",
+    "bytes": 314436
+  },
+  {
+    "index": 12,
+    "url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/modernpokertheoryextract.pdf?v=1617804680",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/modernpokertheoryextract.pdf?v=1617804680",
+    "bytes": 5853962,
+    "markdown": "12_modernpokertheoryextract.md"
+  },
+  {
+    "index": 13,
+    "url": "https://www.thinkingpoker.net/poker-books/",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "13_poker-books.md",
+    "bytes": 140411
+  },
+  {
+    "index": 14,
+    "url": "https://dandbpoker.com/products/expert-heads-up-no-limit-holdem-volume-1",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "14_expert-heads-up-no-limit-holdem-volume-1.md",
+    "bytes": 321097
+  },
+  {
+    "index": 15,
+    "url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/Expert_Heads_Up_vol_1_extract.pdf?v=1677927545",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/Expert_Heads_Up_vol_1_extract.pdf?v=1677927545",
+    "bytes": 107497,
+    "markdown": "15_Expert_Heads_Up_vol_1_extract.md"
+  },
+  {
+    "index": 16,
+    "url": "https://dandbpoker.com/products/expert-heads-up-no-limit-holdem-volume-2",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "16_expert-heads-up-no-limit-holdem-volume-2.md",
+    "bytes": 319724
+  },
+  {
+    "index": 17,
+    "url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/Expert_Heads_Up_vol_2_extract.pdf?v=1677927696",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/Expert_Heads_Up_vol_2_extract.pdf?v=1677927696",
+    "bytes": 1579719,
+    "markdown": "17_Expert_Heads_Up_vol_2_extract.md"
+  },
+  {
+    "index": 18,
+    "url": "https://papers.nips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://papers.nips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf",
+    "bytes": 177180,
+    "markdown": "18_08d98638c6fcd194a4b1e6992063e944-Paper.md"
+  },
+  {
+    "index": 19,
+    "url": "https://arxiv.org/abs/1701.01724",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "19_1701.md",
+    "bytes": 43789
+  },
+  {
+    "index": 20,
+    "url": "https://arxiv.org/pdf/1701.01724",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://arxiv.org/pdf/1701.01724",
+    "bytes": 699891,
+    "markdown": "20_1701.md"
+  },
+  {
+    "index": 21,
+    "url": "https://noambrown.com/papers/17-Science-Superhuman.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://noambrown.com/papers/17-Science-Superhuman.pdf",
+    "bytes": 290978,
+    "markdown": "21_17-Science-Superhuman.md"
+  },
+  {
+    "index": 22,
+    "url": "https://noambrown.com/papers/19-Science-Superhuman.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://noambrown.com/papers/19-Science-Superhuman.pdf",
+    "bytes": 526902,
+    "markdown": "22_19-Science-Superhuman.md"
+  },
+  {
+    "index": 23,
+    "url": "https://noambrown.com/papers/19-Science-Superhuman_Supp.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://noambrown.com/papers/19-Science-Superhuman_Supp.pdf",
+    "bytes": 577404,
+    "markdown": "23_19-Science-Superhuman_Supp.md"
+  },
+  {
+    "index": 24,
+    "url": "https://arxiv.org/abs/1612.06915",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "24_1612.md",
+    "bytes": 41688
+  },
+  {
+    "index": 25,
+    "url": "https://cdn.aaai.org/ojs/11481/11481-13-15009-1-2-20201228.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://cdn.aaai.org/ojs/11481/11481-13-15009-1-2-20201228.pdf",
+    "bytes": 524957,
+    "markdown": "25_11481-13-15009-1-2-20201228.md"
+  },
+  {
+    "index": 26,
+    "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1973.10482425",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "index": 27,
+    "url": "https://arxiv.org/pdf/0911.3100",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://arxiv.org/pdf/0911.3100",
+    "bytes": 108818,
+    "markdown": "27_0911.md"
+  },
+  {
+    "index": 28,
+    "url": "https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+    "bytes": 1741211,
+    "markdown": "28_GR-ICM-11b.md"
+  },
+  {
+    "index": 29,
+    "url": "https://arxiv.org/pdf/2506.00180",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://arxiv.org/pdf/2506.00180",
+    "bytes": 277443,
+    "markdown": "29_2506.md"
+  },
+  {
+    "index": 30,
+    "url": "https://upswingpoker.com/charts/",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "30_charts.md",
+    "bytes": 346594
+  },
+  {
+    "index": 31,
+    "url": "https://upswingpoker.com/push-fold-tournament-strategy-charts/",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "31_push-fold-tournament-strategy-charts.md",
+    "bytes": 517390
+  },
+  {
+    "index": 32,
+    "url": "https://poker-coaching.s3.amazonaws.com/tools/preflop-charts/full-preflop-charts.pdf",
+    "status": "downloaded",
+    "format": "pdf",
+    "final_url": "https://poker-coaching.s3.amazonaws.com/tools/preflop-charts/full-preflop-charts.pdf",
+    "bytes": 9725437,
+    "markdown": "32_full-preflop-charts.md"
+  },
+  {
+    "index": 33,
+    "url": "https://pokercoaching.com/tools_old/downloadable-preflop-charts/",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "33_downloadable-preflop-charts.md",
+    "bytes": 161351
+  },
+  {
+    "index": 34,
+    "url": "https://www.holdemresources.net/hune",
+    "status": "downloaded",
+    "error": "[Errno 2] No such file or directory: 'pandoc'",
+    "format": "html-fallback",
+    "markdown": "34_hune.md",
+    "bytes": 35053
+  }
+]

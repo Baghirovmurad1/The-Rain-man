@@ -1,0 +1,29 @@
+{
+ "cpp_engine": {
+  "source": "stage04b/s04b_engine.cpp",
+  "sha256": "f44461b83d1d923361fb7dd3b3a56a26c74f8f807db0913a073110e7652ac5ac",
+  "build": "g++ -O3 -march=native -std=c++17 -pthread s04b_engine.cpp -o s04b_engine"
+ },
+ "python_reference": {
+  "source": "stage04b/reference.py",
+  "sha256": "d1569e1aa95f008ad8040ff7fabfa670c377417d4d65f117d9bc1cd3da0ed515",
+  "dependencies": "Python 3 standard library only"
+ },
+ "pinned_repository_engine": {
+  "source": "code/b22/b22_engine.cpp",
+  "sha256": "1706c1f0ffab5ef3b8c22d4c6bd2acd64b77a244e9d54ad60df9b8914d832811",
+  "build": "g++ -O3 -march=native -std=c++17 b22_engine.cpp -o b22_engine",
+  "use": "replay-equivalence anchor; the pinned checkout is used read-only"
+ },
+ "analysis": {
+  "files": [
+   "run_experiment.py",
+   "analyse.py",
+   "run_tests.py",
+   "derive_policy_cells.py",
+   "dump_chart.py",
+   "find_streams.py"
+  ],
+  "dependencies": "Python 3 standard library only; numpy and scipy are NOT installed in this environment, so all resampling, intervals and multiplicity adjustments are implemented in pure Python"
+ }
+}

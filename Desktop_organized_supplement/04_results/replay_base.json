@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-23",
+ "python": "3.13.18",
+ "results": [
+  {
+   "script": "blackjack.py",
+   "exit": 0,
+   "seconds": 7.5,
+   "error": null,
+   "files": [
+    {
+     "file": "blackjack.json",
+     "compared": 79,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/mc_stand/z",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "poker.py",
+   "exit": 0,
+   "seconds": 1.1,
+   "error": null,
+   "files": [
+    {
+     "file": "poker.json",
+     "compared": 41,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/P2/1/sum",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "river.py",
+   "exit": 0,
+   "seconds": 4.1,
+   "error": null,
+   "files": [
+    {
+     "file": "river.json",
+     "compared": 105,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/valid",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "counts.py",
+   "exit": 0,
+   "seconds": 1.2,
+   "error": null,
+   "files": [
+    {
+     "file": "count_bins.csv",
+     "compared": 5383,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/99/6",
+     "n_diff_over_1e_9": 0
+    },
+    {
+     "file": "counts.json",
+     "compared": 420,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/9/threshold",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "pair.py",
+   "exit": 0,
+   "seconds": 1.5,
+   "error": null,
+   "files": [
+    {
+     "file": "pair.json",
+     "compared": 70,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/4/var",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "shoe.py",
+   "exit": 0,
+   "seconds": 9.6,
+   "error": null,
+   "files": [
+    {
+     "file": "shoe.json",
+     "compared": 20,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/seed_bootstrap",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "sensitivity.py",
+   "exit": 0,
+   "seconds": 15.0,
+   "error": null,
+   "files": [
+    {
+     "file": "sensitivity.json",
+     "compared": 29,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/paired_delta/2",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "indices.py",
+   "exit": 0,
+   "seconds": 8.2,
+   "error": null,
+   "files": [
+    {
+     "file": "indices.csv",
+     "compared": 971184,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/9999/9",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "risk.py",
+   "exit": 0,
+   "seconds": 2.0,
+   "error": null,
+   "files": [
+    {
+     "file": "risk.json",
+     "compared": 213,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/robust/1/3",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "regress.py",
+   "exit": 0,
+   "seconds": 0.9,
+   "error": null,
+   "files": [
+    {
+     "file": "regress.json",
+     "compared": 50,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/7/test",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  },
+  {
+   "script": "validate.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: 'results/bench.json'",
+   "files": [
+    {
+     "file": "comparison.json",
+     "compared": 44,
+     "only_old": 0,
+     "only_new": 0,
+     "max_abs_diff": 0.0,
+     "where": "/P2/tol",
+     "n_diff_over_1e_9": 0
+    }
+   ]
+  }
+ ]
+}

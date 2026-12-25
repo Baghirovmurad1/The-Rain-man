@@ -1,0 +1,130 @@
+{
+  "shoe": 2,
+  "round": 6,
+  "base": {
+    "cards": [
+      4,
+      1,
+      1,
+      7,
+      4,
+      9,
+      7,
+      10,
+      2
+    ],
+    "events": [
+      {
+        "hand": [
+          4,
+          7
+        ],
+        "up": 1,
+        "split": false,
+        "action": "H"
+      },
+      {
+        "hand": [
+          4,
+          7,
+          7
+        ],
+        "up": 1,
+        "split": false,
+        "action": "S"
+      },
+      {
+        "hand": [
+          1,
+          4
+        ],
+        "up": 1,
+        "split": false,
+        "action": "H"
+      },
+      {
+        "hand": [
+          1,
+          4,
+          10
+        ],
+        "up": 1,
+        "split": false,
+        "action": "H"
+      },
+      {
+        "hand": [
+          1,
+          4,
+          10,
+          2
+        ],
+        "up": 1,
+        "split": false,
+        "action": "S"
+      }
+    ],
+    "net": [
+      -1,
+      -1
+    ]
+  },
+  "alt": {
+    "cards": [
+      4,
+      1,
+      1,
+      7,
+      4,
+      9,
+      7,
+      10,
+      2
+    ],
+    "events": [
+      {
+        "hand": [
+          4,
+          7
+        ],
+        "up": 1,
+        "split": false,
+        "action": "D"
+      },
+      {
+        "hand": [
+          1,
+          4
+        ],
+        "up": 1,
+        "split": false,
+        "action": "H"
+      },
+      {
+        "hand": [
+          1,
+          4,
+          10
+        ],
+        "up": 1,
+        "split": false,
+        "action": "H"
+      },
+      {
+        "hand": [
+          1,
+          4,
+          10,
+          2
+        ],
+        "up": 1,
+        "split": false,
+        "action": "S"
+      }
+    ],
+    "net": [
+      -2,
+      -1
+    ]
+  }
+}

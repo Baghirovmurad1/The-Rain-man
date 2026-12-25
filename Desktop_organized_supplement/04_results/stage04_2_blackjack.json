@@ -1,0 +1,129 @@
+{
+ "naive_check": {
+  "cases": [
+   {
+    "hand": [
+     9,
+     5
+    ],
+    "up": 9,
+    "dp": -0.5616955330799449,
+    "naive": -0.5616955330799449,
+    "absdiff": 0.0
+   },
+   {
+    "hand": [
+     9,
+     6
+    ],
+    "up": 9,
+    "dp": -0.46222484230329197,
+    "naive": -0.46222484230329214,
+    "absdiff": 1.6653345369377348e-16
+   },
+   {
+    "hand": [
+     9,
+     9
+    ],
+    "up": 9,
+    "dp": 0.44431091541723083,
+    "naive": 0.44431091541723083,
+    "absdiff": 0.0
+   },
+   {
+    "hand": [
+     0,
+     7
+    ],
+    "up": 5,
+    "dp": 0.46401430303737906,
+    "naive": 0.464014303037379,
+    "absdiff": 5.551115123125783e-17
+   },
+   {
+    "hand": [
+     0,
+     9
+    ],
+    "up": 5,
+    "dp": 1.5,
+    "naive": 1.5,
+    "absdiff": 0.0
+   },
+   {
+    "hand": [
+     4,
+     5
+    ],
+    "up": 9,
+    "dp": 0.028247550024807583,
+    "naive": 0.0282475500248075,
+    "absdiff": 8.326672684688674e-17
+   },
+   {
+    "hand": [
+     1,
+     8
+    ],
+    "up": 0,
+    "dp": -0.23755609792568022,
+    "naive": -0.23755609792568008,
+    "absdiff": 1.3877787807814457e-16
+   },
+   {
+    "hand": [
+     2,
+     3
+    ],
+    "up": 5,
+    "dp": 0.04695833764774669,
+    "naive": 0.04695833764774669,
+    "absdiff": 0.0
+   },
+   {
+    "hand": [
+     0,
+     5
+    ],
+    "up": 9,
+    "dp": -0.24886632746910065,
+    "naive": -0.24886632746910076,
+    "absdiff": 1.1102230246251565e-16
+   },
+   {
+    "hand": [
+     8,
+     2
+    ],
+    "up": 0,
+    "dp": -0.5861455023937372,
+    "naive": -0.5861455023937371,
+    "absdiff": 1.1102230246251565e-16
+   }
+  ],
+  "max_absdiff": 1.6653345369377348e-16,
+  "note": "13-rank tuple reimplementation, non-pair hands, no-peek"
+ },
+ "single_process_memory": {
+  "ev": -0.0049253127,
+  "time_s": 234.5,
+  "peak_rss_mib": 823,
+  "dealer_dist_entries": 150343,
+  "dealer_play_entries_capped": 1500000,
+  "dealer_play_misses": 55757670,
+  "player_opt_entries": 229391,
+  "split_cached_hits": 0,
+  "note": "dealer_play cache reaches its 1.5M cap -> evictions/recompute; total_cards cache removed (was the OOM cause)"
+ },
+ "optimizations": {
+  "split_hand_cache": "0 hits in full game (contexts unique); kept, negligible cost",
+  "hard21_shortcut": "exact; identical cache misses on A-upcard (49.2s vs 50.4s baseline within contention noise)",
+  "ev_unchanged": true
+ },
+ "per_upcard_baseline": {
+  "a_upcard_time_s": 50.4,
+  "a_upcard_rss_mib": 704,
+  "total_time_s": 252.5
+ }
+}

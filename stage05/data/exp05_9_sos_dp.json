@@ -1,0 +1,64 @@
+{
+ "step": "05.9 быстрое дзета-преобразование и обращение Мёбиуса (SOS DP)",
+ "implementation": {
+  "language": "C++17",
+  "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "flags": "-O3 -march=native -std=c++17 -Wall -Wextra",
+  "inplace": true,
+  "source": "stage05/sos_dp.cpp",
+  "source_sha256": "5fcce871f9324eac49f0c780ee0d7e40d27ac2efe0bfd56b55c0f7b350dd369a",
+  "warnings": 0
+ },
+ "scope_note": "План этапа требует ограничиться битовыми масками N <= 13-20: для колоды из 52 карт (2^52 состояний) алгоритм неприменим. Проверены N = 4 (масти), 13 (номиналы) и 20.",
+ "complexity": {
+  "sos_dp": "O(N * 2^N) времени, дополнительной памяти не требуется (in-place)",
+  "bruteforce": "O(3^N)",
+  "or_convolution": "через дзета-преобразование, поточечное произведение и обращение Мёбиуса"
+ },
+ "results": {
+  "N4": {
+   "N": 4,
+   "states": 16,
+   "max_abs_error_vs_bruteforce": 8.882e-16,
+   "or_convolution_error": 8.882e-15,
+   "seconds_sos": 6.8e-08,
+   "seconds_bruteforce": 4.85e-07,
+   "speedup": "7.132353"
+  },
+  "N13": {
+   "N": 13,
+   "states": 8192,
+   "max_abs_error_vs_bruteforce": 8.185e-12,
+   "or_convolution_error": 1.211e-08,
+   "seconds_sos": 7.8029e-05,
+   "seconds_bruteforce": 0.001198267,
+   "speedup": "15.356688"
+  },
+  "N20": {
+   "N": 20,
+   "states": 1048576,
+   "max_abs_error_vs_bruteforce": -1.0,
+   "or_convolution_error": -1.0,
+   "seconds_sos": 0.032323479,
+   "seconds_bruteforce": -1.0,
+   "speedup": null
+  },
+  "poker_application": {
+   "dead_cards": "2c 7d 9h Js Qc AhKh",
+   "N_ranks": 13,
+   "states": 8192,
+   "combos_by_sos": 990.0,
+   "combos_by_bruteforce": 990.0,
+   "abs_error": 0.0
+  }
+ },
+ "interpretation": {
+  "correctness": "SOS DP и обращение Мёбиуса совпадают с полным перебором до погрешности с плавающей точкой",
+  "n13_residual_note": "Остаточная погрешность 1.2e-8 при N=13 в свёртке по объединению — накопление ошибок округления double по 8192 состояниям; для N=4 она 8.9e-15",
+  "speedup_note": "Выигрыш измерен против наивного перебора по подмножествам на той же машине",
+  "poker_application": "Практическая ниша из плана: по 13 номиналам. При 7 известных картах (борд 2c 7d 9h Js Qc и рука AhKh) число парных комбинаций рук внутри полной маски равно 990 и совпадает с прямым перебором точно: это C(45,2) = 990, поскольку 45 карт осталось в колоде."
+ },
+ "environment": {
+  "cpu_count": 2
+ }
+}

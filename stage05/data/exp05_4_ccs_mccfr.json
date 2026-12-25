@@ -1,0 +1,1653 @@
+{
+ "step": "05.4 CCS-MCCFR против обычного External Sampling MCCFR",
+ "master_seed": 20261225,
+ "reps": {
+  "kuhn": 20,
+  "leduc": 12
+ },
+ "reps_note": "Объём выбран по измеренной скорости: Leduc даёт около 2000 итераций в секунду, поэтому 12 парных повторов до 100000 итераций — около 20 минут. Kuhn выполнен в полном объёме: 20 повторов до 100000 итераций.",
+ "alpha_weil": 0.6180339887498949,
+ "alpha_note": "сопряжённое золотое сечение; одномерная последовательность Вейля (Кронекера)",
+ "claimed_reference": {
+  "source": "arXiv:2607.27035v1, CCS-MCCFR",
+  "status": "извлечено из обзора — arxiv.org из рабочей среды недоступен, первичная публикация не проверена",
+  "kuhn_exploitability_reduction_percent": 27.64,
+  "leduc_exploitability_reduction_percent": 24.59
+ },
+ "games": {
+  "kuhn": {
+   "game": "kuhn_poker",
+   "checkpoints": [
+    1000,
+    3000,
+    10000,
+    30000,
+    100000
+   ],
+   "rows": [
+    {
+     "rep": 0,
+     "seed": 20261225,
+     "iterations": 1000,
+     "standard_exploitability": 0.030570363574796172,
+     "ccs_exploitability": 0.03188874421574692,
+     "difference": -0.0013183806409507448,
+     "reduction_percent": -4.3126102760442375,
+     "ratio": 1.0431261027604424
+    },
+    {
+     "rep": 0,
+     "seed": 20261225,
+     "iterations": 3000,
+     "standard_exploitability": 0.01944969588833767,
+     "ccs_exploitability": 0.01254346967313344,
+     "difference": 0.006906226215204231,
+     "reduction_percent": 35.50814498516303,
+     "ratio": 0.6449185501483697
+    },
+    {
+     "rep": 0,
+     "seed": 20261225,
+     "iterations": 10000,
+     "standard_exploitability": 0.003343462524941193,
+     "ccs_exploitability": 0.005221605625758824,
+     "difference": -0.0018781431008176308,
+     "reduction_percent": -56.173595092131755,
+     "ratio": 1.5617359509213176
+    },
+    {
+     "rep": 0,
+     "seed": 20261225,
+     "iterations": 30000,
+     "standard_exploitability": 0.00616035820444355,
+     "ccs_exploitability": 0.00190768370262262,
+     "difference": 0.00425267450182093,
+     "reduction_percent": 69.03290946220332,
+     "ratio": 0.3096709053779668
+    },
+    {
+     "rep": 0,
+     "seed": 20261225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0020406687518019773,
+     "ccs_exploitability": 0.0018266525831824587,
+     "difference": 0.00021401616861951855,
+     "reduction_percent": 10.487550634101462,
+     "ratio": 0.8951244936589854
+    },
+    {
+     "rep": 1,
+     "seed": 20262225,
+     "iterations": 1000,
+     "standard_exploitability": 0.032301935582755126,
+     "ccs_exploitability": 0.035040385992384765,
+     "difference": -0.002738450409629639,
+     "reduction_percent": -8.477666617264878,
+     "ratio": 1.0847766661726488
+    },
+    {
+     "rep": 1,
+     "seed": 20262225,
+     "iterations": 3000,
+     "standard_exploitability": 0.010908829510087953,
+     "ccs_exploitability": 0.01381100419101372,
+     "difference": -0.0029021746809257676,
+     "reduction_percent": -26.603905379967465,
+     "ratio": 1.2660390537996746
+    },
+    {
+     "rep": 1,
+     "seed": 20262225,
+     "iterations": 10000,
+     "standard_exploitability": 0.005575101536030136,
+     "ccs_exploitability": 0.002841580881018102,
+     "difference": 0.002733520655012034,
+     "reduction_percent": 49.03086764153345,
+     "ratio": 0.5096913235846655
+    },
+    {
+     "rep": 1,
+     "seed": 20262225,
+     "iterations": 30000,
+     "standard_exploitability": 0.010336044272646366,
+     "ccs_exploitability": 0.003216821648209134,
+     "difference": 0.0071192226244372325,
+     "reduction_percent": 68.87763284139336,
+     "ratio": 0.3112236715860663
+    },
+    {
+     "rep": 1,
+     "seed": 20262225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0013686697932233371,
+     "ccs_exploitability": 0.000757796064042332,
+     "difference": 0.0006108737291810051,
+     "reduction_percent": 44.63265955058042,
+     "ratio": 0.5536734044941958
+    },
+    {
+     "rep": 2,
+     "seed": 20263225,
+     "iterations": 1000,
+     "standard_exploitability": 0.02318612661315486,
+     "ccs_exploitability": 0.0347081570474671,
+     "difference": -0.011522030434312241,
+     "reduction_percent": -49.69364062635244,
+     "ratio": 1.4969364062635244
+    },
+    {
+     "rep": 2,
+     "seed": 20263225,
+     "iterations": 3000,
+     "standard_exploitability": 0.019385758241369955,
+     "ccs_exploitability": 0.01160458859184832,
+     "difference": 0.007781169649521635,
+     "reduction_percent": 40.13858809461639,
+     "ratio": 0.5986141190538361
+    },
+    {
+     "rep": 2,
+     "seed": 20263225,
+     "iterations": 10000,
+     "standard_exploitability": 0.009018000735837417,
+     "ccs_exploitability": 0.005607369640329207,
+     "difference": 0.0034106310955082098,
+     "reduction_percent": 37.8202574541207,
+     "ratio": 0.621797425458793
+    },
+    {
+     "rep": 2,
+     "seed": 20263225,
+     "iterations": 30000,
+     "standard_exploitability": 0.002569085373905794,
+     "ccs_exploitability": 0.004364615768247454,
+     "difference": -0.00179553039434166,
+     "reduction_percent": -69.88986868941245,
+     "ratio": 1.6988986868941245
+    },
+    {
+     "rep": 2,
+     "seed": 20263225,
+     "iterations": 100000,
+     "standard_exploitability": 0.004276824324333073,
+     "ccs_exploitability": 0.001464812175722363,
+     "difference": 0.0028120121486107097,
+     "reduction_percent": 65.75000363264193,
+     "ratio": 0.34249996367358054
+    },
+    {
+     "rep": 3,
+     "seed": 20264225,
+     "iterations": 1000,
+     "standard_exploitability": 0.03611326489621289,
+     "ccs_exploitability": 0.028639471409181216,
+     "difference": 0.007473793487031671,
+     "reduction_percent": 20.69542454416917,
+     "ratio": 0.7930457545583083
+    },
+    {
+     "rep": 3,
+     "seed": 20264225,
+     "iterations": 3000,
+     "standard_exploitability": 0.01100882898104208,
+     "ccs_exploitability": 0.01940875074728876,
+     "difference": -0.008399921766246682,
+     "reduction_percent": -76.30168277399798,
+     "ratio": 1.7630168277399798
+    },
+    {
+     "rep": 3,
+     "seed": 20264225,
+     "iterations": 10000,
+     "standard_exploitability": 0.01312333044506786,
+     "ccs_exploitability": 0.00743228054423678,
+     "difference": 0.00569104990083108,
+     "reduction_percent": 43.36589652034516,
+     "ratio": 0.5663410347965484
+    },
+    {
+     "rep": 3,
+     "seed": 20264225,
+     "iterations": 30000,
+     "standard_exploitability": 0.0021688125634583832,
+     "ccs_exploitability": 0.003325058436278533,
+     "difference": -0.0011562458728201497,
+     "reduction_percent": -53.31239279508797,
+     "ratio": 1.5331239279508797
+    },
+    {
+     "rep": 3,
+     "seed": 20264225,
+     "iterations": 100000,
+     "standard_exploitability": 0.002652035754256099,
+     "ccs_exploitability": 0.0011928213398913479,
+     "difference": 0.0014592144143647512,
+     "reduction_percent": 55.02242615028633,
+     "ratio": 0.4497757384971367
+    },
+    {
+     "rep": 4,
+     "seed": 20265225,
+     "iterations": 1000,
+     "standard_exploitability": 0.031057421682077285,
+     "ccs_exploitability": 0.020861438868980203,
+     "difference": 0.010195982813097082,
+     "reduction_percent": 32.82945673169325,
+     "ratio": 0.6717054326830675
+    },
+    {
+     "rep": 4,
+     "seed": 20265225,
+     "iterations": 3000,
+     "standard_exploitability": 0.018595968545415925,
+     "ccs_exploitability": 0.018828463933423467,
+     "difference": -0.000232495388007542,
+     "reduction_percent": -1.2502461887894167,
+     "ratio": 1.0125024618878942
+    },
+    {
+     "rep": 4,
+     "seed": 20265225,
+     "iterations": 10000,
+     "standard_exploitability": 0.007794916426575482,
+     "ccs_exploitability": 0.008525947635542819,
+     "difference": -0.0007310312089673365,
+     "reduction_percent": -9.378307206412195,
+     "ratio": 1.093783072064122
+    },
+    {
+     "rep": 4,
+     "seed": 20265225,
+     "iterations": 30000,
+     "standard_exploitability": 0.0024542178091425115,
+     "ccs_exploitability": 0.003848769237134897,
+     "difference": -0.0013945514279923854,
+     "reduction_percent": -56.82264315731753,
+     "ratio": 1.5682264315731753
+    },
+    {
+     "rep": 4,
+     "seed": 20265225,
+     "iterations": 100000,
+     "standard_exploitability": 0.002666265042317262,
+     "ccs_exploitability": 0.0021285968012231815,
+     "difference": 0.0005376682410940803,
+     "reduction_percent": 20.1655961639429,
+     "ratio": 0.798344038360571
+    },
+    {
+     "rep": 5,
+     "seed": 20266225,
+     "iterations": 1000,
+     "standard_exploitability": 0.02013506530968176,
+     "ccs_exploitability": 0.02797657378119764,
+     "difference": -0.007841508471515879,
+     "reduction_percent": -38.9445395428907,
+     "ratio": 1.389445395428907
+    },
+    {
+     "rep": 5,
+     "seed": 20266225,
+     "iterations": 3000,
+     "standard_exploitability": 0.01482276240642999,
+     "ccs_exploitability": 0.012625519311607825,
+     "difference": 0.0021972430948221655,
+     "reduction_percent": 14.823438672058998,
+     "ratio": 0.85176561327941
+    },
+    {
+     "rep": 5,
+     "seed": 20266225,
+     "iterations": 10000,
+     "standard_exploitability": 0.00791568968793327,
+     "ccs_exploitability": 0.010420075124390304,
+     "difference": -0.002504385436457035,
+     "reduction_percent": -31.638246762941424,
+     "ratio": 1.3163824676294142
+    },
+    {
+     "rep": 5,
+     "seed": 20266225,
+     "iterations": 30000,
+     "standard_exploitability": 0.0017396659555502514,
+     "ccs_exploitability": 0.0042455234297404665,
+     "difference": -0.002505857474190215,
+     "reduction_percent": -144.04245057480702,
+     "ratio": 2.4404245057480702
+    },
+    {
+     "rep": 5,
+     "seed": 20266225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0017136619013088106,
+     "ccs_exploitability": 0.0023579342562560224,
+     "difference": -0.0006442723549472118,
+     "reduction_percent": -37.59623496648599,
+     "ratio": 1.3759623496648599
+    },
+    {
+     "rep": 6,
+     "seed": 20267225,
+     "iterations": 1000,
+     "standard_exploitability": 0.02625095061790708,
+     "ccs_exploitability": 0.021841580615198003,
+     "difference": 0.004409370002709079,
+     "reduction_percent": 16.796991723801526,
+     "ratio": 0.8320300827619848
+    },
+    {
+     "rep": 6,
+     "seed": 20267225,
+     "iterations": 3000,
+     "standard_exploitability": 0.0071237153888961124,
+     "ccs_exploitability": 0.02002203487194898,
+     "difference": -0.012898319483052867,
+     "reduction_percent": -181.06169012812825,
+     "ratio": 2.8106169012812825
+    },
+    {
+     "rep": 6,
+     "seed": 20267225,
+     "iterations": 10000,
+     "standard_exploitability": 0.007993862382286832,
+     "ccs_exploitability": 0.004321860297906821,
+     "difference": 0.0036720020843800105,
+     "reduction_percent": 45.93526769383223,
+     "ratio": 0.5406473230616777
+    },
+    {
+     "rep": 6,
+     "seed": 20267225,
+     "iterations": 30000,
+     "standard_exploitability": 0.002560745236299039,
+     "ccs_exploitability": 0.005218550761712293,
+     "difference": -0.0026578055254132538,
+     "reduction_percent": -103.79031415301947,
+     "ratio": 2.0379031415301947
+    },
+    {
+     "rep": 6,
+     "seed": 20267225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0022615505043588335,
+     "ccs_exploitability": 0.0022470729202755946,
+     "difference": 1.4477584083238959e-05,
+     "reduction_percent": 0.6401618736939674,
+     "ratio": 0.9935983812630603
+    },
+    {
+     "rep": 7,
+     "seed": 20268225,
+     "iterations": 1000,
+     "standard_exploitability": 0.04555418181252824,
+     "ccs_exploitability": 0.02826541421803974,
+     "difference": 0.017288767594488497,
+     "reduction_percent": 37.952097714405156,
+     "ratio": 0.6204790228559485
+    },
+    {
+     "rep": 7,
+     "seed": 20268225,
+     "iterations": 3000,
+     "standard_exploitability": 0.017649992396251285,
+     "ccs_exploitability": 0.02116585420756048,
+     "difference": -0.0035158618113091955,
+     "reduction_percent": -19.919905529568016,
+     "ratio": 1.1991990552956802
+    },
+    {
+     "rep": 7,
+     "seed": 20268225,
+     "iterations": 10000,
+     "standard_exploitability": 0.013864597829027048,
+     "ccs_exploitability": 0.006505689938659048,
+     "difference": 0.007358907890367999,
+     "reduction_percent": 53.07696610543815,
+     "ratio": 0.4692303389456185
+    },
+    {
+     "rep": 7,
+     "seed": 20268225,
+     "iterations": 30000,
+     "standard_exploitability": 0.0036068378269240586,
+     "ccs_exploitability": 0.0026217148660767353,
+     "difference": 0.0009851229608473233,
+     "reduction_percent": 27.31264914362519,
+     "ratio": 0.7268735085637481
+    },
+    {
+     "rep": 7,
+     "seed": 20268225,
+     "iterations": 100000,
+     "standard_exploitability": 0.002750860831532226,
+     "ccs_exploitability": 0.0007275925290933238,
+     "difference": 0.002023268302438902,
+     "reduction_percent": 73.55036936971996,
+     "ratio": 0.2644963063028004
+    },
+    {
+     "rep": 8,
+     "seed": 20269225,
+     "iterations": 1000,
+     "standard_exploitability": 0.03469115320491081,
+     "ccs_exploitability": 0.02647473818445073,
+     "difference": 0.008216415020460083,
+     "reduction_percent": 23.684467829385913,
+     "ratio": 0.7631553217061409
+    },
+    {
+     "rep": 8,
+     "seed": 20269225,
+     "iterations": 3000,
+     "standard_exploitability": 0.01757747833141035,
+     "ccs_exploitability": 0.014655178404275465,
+     "difference": 0.002922299927134886,
+     "reduction_percent": 16.625251199501335,
+     "ratio": 0.8337474880049867
+    },
+    {
+     "rep": 8,
+     "seed": 20269225,
+     "iterations": 10000,
+     "standard_exploitability": 0.0032609219549623036,
+     "ccs_exploitability": 0.004980944078494809,
+     "difference": -0.0017200221235325053,
+     "reduction_percent": -52.746497686492134,
+     "ratio": 1.5274649768649213
+    },
+    {
+     "rep": 8,
+     "seed": 20269225,
+     "iterations": 30000,
+     "standard_exploitability": 0.004248817933479004,
+     "ccs_exploitability": 0.0016132884224982214,
+     "difference": 0.002635529510980783,
+     "reduction_percent": 62.02971161023054,
+     "ratio": 0.37970288389769463
+    },
+    {
+     "rep": 8,
+     "seed": 20269225,
+     "iterations": 100000,
+     "standard_exploitability": 0.003054990984113992,
+     "ccs_exploitability": 0.001896496935882147,
+     "difference": 0.001158494048231845,
+     "reduction_percent": 37.921357354441795,
+     "ratio": 0.620786426455582
+    },
+    {
+     "rep": 9,
+     "seed": 20270225,
+     "iterations": 1000,
+     "standard_exploitability": 0.03277159045611497,
+     "ccs_exploitability": 0.029383283022421464,
+     "difference": 0.003388307433693505,
+     "reduction_percent": 10.33916079914049,
+     "ratio": 0.8966083920085951
+    },
+    {
+     "rep": 9,
+     "seed": 20270225,
+     "iterations": 3000,
+     "standard_exploitability": 0.011953842960452793,
+     "ccs_exploitability": 0.017686686038619587,
+     "difference": -0.005732843078166794,
+     "reduction_percent": -47.958159540265896,
+     "ratio": 1.479581595402659
+    },
+    {
+     "rep": 9,
+     "seed": 20270225,
+     "iterations": 10000,
+     "standard_exploitability": 0.010792450553723215,
+     "ccs_exploitability": 0.00840848679163722,
+     "difference": 0.0023839637620859944,
+     "reduction_percent": 22.089179377926982,
+     "ratio": 0.7791082062207302
+    },
+    {
+     "rep": 9,
+     "seed": 20270225,
+     "iterations": 30000,
+     "standard_exploitability": 0.006564885385251323,
+     "ccs_exploitability": 0.0053581019941881525,
+     "difference": 0.001206783391063171,
+     "reduction_percent": 18.38239847681623,
+     "ratio": 0.8161760152318377
+    },
+    {
+     "rep": 9,
+     "seed": 20270225,
+     "iterations": 100000,
+     "standard_exploitability": 0.005468486600956113,
+     "ccs_exploitability": 0.0014741633004177468,
+     "difference": 0.003994323300538366,
+     "reduction_percent": 73.0425726898553,
+     "ratio": 0.269574273101447
+    },
+    {
+     "rep": 10,
+     "seed": 20271225,
+     "iterations": 1000,
+     "standard_exploitability": 0.012457353150118256,
+     "ccs_exploitability": 0.03407305823017509,
+     "difference": -0.021615705080056835,
+     "reduction_percent": -173.51763909696692,
+     "ratio": 2.735176390969669
+    },
+    {
+     "rep": 10,
+     "seed": 20271225,
+     "iterations": 3000,
+     "standard_exploitability": 0.023179391192464344,
+     "ccs_exploitability": 0.01610915440987068,
+     "difference": 0.007070236782593664,
+     "reduction_percent": 30.502254023359377,
+     "ratio": 0.6949774597664062
+    },
+    {
+     "rep": 10,
+     "seed": 20271225,
+     "iterations": 10000,
+     "standard_exploitability": 0.01318028838571017,
+     "ccs_exploitability": 0.0070945737207307735,
+     "difference": 0.006085714664979397,
+     "reduction_percent": 46.17284908255436,
+     "ratio": 0.5382715091744564
+    },
+    {
+     "rep": 10,
+     "seed": 20271225,
+     "iterations": 30000,
+     "standard_exploitability": 0.0060760193939085605,
+     "ccs_exploitability": 0.004196078310689633,
+     "difference": 0.0018799410832189278,
+     "reduction_percent": 30.940340399565546,
+     "ratio": 0.6905965960043445
+    },
+    {
+     "rep": 10,
+     "seed": 20271225,
+     "iterations": 100000,
+     "standard_exploitability": 0.003036069457046431,
+     "ccs_exploitability": 0.0014678217210191136,
+     "difference": 0.0015682477360273173,
+     "reduction_percent": 51.65388204105681,
+     "ratio": 0.4834611795894319
+    },
+    {
+     "rep": 11,
+     "seed": 20272225,
+     "iterations": 1000,
+     "standard_exploitability": 0.019996520687946995,
+     "ccs_exploitability": 0.015272239022650735,
+     "difference": 0.004724281665296259,
+     "reduction_percent": 23.625518354019682,
+     "ratio": 0.7637448164598032
+    },
+    {
+     "rep": 11,
+     "seed": 20272225,
+     "iterations": 3000,
+     "standard_exploitability": 0.00959720492161073,
+     "ccs_exploitability": 0.00948533318231401,
+     "difference": 0.00011187173929672056,
+     "reduction_percent": 1.1656700071581372,
+     "ratio": 0.9883432999284186
+    },
+    {
+     "rep": 11,
+     "seed": 20272225,
+     "iterations": 10000,
+     "standard_exploitability": 0.007507963902800563,
+     "ccs_exploitability": 0.007668302561529755,
+     "difference": -0.00016033865872919217,
+     "reduction_percent": -2.1355811083399567,
+     "ratio": 1.0213558110833996
+    },
+    {
+     "rep": 11,
+     "seed": 20272225,
+     "iterations": 30000,
+     "standard_exploitability": 0.004805678324188906,
+     "ccs_exploitability": 0.0031178182167135304,
+     "difference": 0.0016878601074753752,
+     "reduction_percent": 35.12220322737164,
+     "ratio": 0.6487779677262836
+    },
+    {
+     "rep": 11,
+     "seed": 20272225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0024605232599163585,
+     "ccs_exploitability": 0.0029048952510518367,
+     "difference": -0.0004443719911354782,
+     "reduction_percent": -18.060060572261527,
+     "ratio": 1.1806006057226153
+    },
+    {
+     "rep": 12,
+     "seed": 20273225,
+     "iterations": 1000,
+     "standard_exploitability": 0.032397352771889515,
+     "ccs_exploitability": 0.021353159455830578,
+     "difference": 0.011044193316058937,
+     "reduction_percent": 34.08980170022331,
+     "ratio": 0.6591019829977669
+    },
+    {
+     "rep": 12,
+     "seed": 20273225,
+     "iterations": 3000,
+     "standard_exploitability": 0.006510699388516866,
+     "ccs_exploitability": 0.013682388446657784,
+     "difference": -0.007171689058140918,
+     "reduction_percent": -110.1523604482471,
+     "ratio": 2.101523604482471
+    },
+    {
+     "rep": 12,
+     "seed": 20273225,
+     "iterations": 10000,
+     "standard_exploitability": 0.00771293106115975,
+     "ccs_exploitability": 0.008743841247714573,
+     "difference": -0.0010309101865548231,
+     "reduction_percent": -13.365997678187602,
+     "ratio": 1.133659976781876
+    },
+    {
+     "rep": 12,
+     "seed": 20273225,
+     "iterations": 30000,
+     "standard_exploitability": 0.005799983977166329,
+     "ccs_exploitability": 0.005603357106782614,
+     "difference": 0.00019662687038371485,
+     "reduction_percent": 3.39012782031477,
+     "ratio": 0.9660987217968523
+    },
+    {
+     "rep": 12,
+     "seed": 20273225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0024096483048298145,
+     "ccs_exploitability": 0.001501569182146334,
+     "difference": 0.0009080791226834806,
+     "reduction_percent": 37.68513109831666,
+     "ratio": 0.6231486890168334
+    },
+    {
+     "rep": 13,
+     "seed": 20274225,
+     "iterations": 1000,
+     "standard_exploitability": 0.020438325086764436,
+     "ccs_exploitability": 0.02553731816917132,
+     "difference": -0.005098993082406883,
+     "reduction_percent": -24.948194437463545,
+     "ratio": 1.2494819443746354
+    },
+    {
+     "rep": 13,
+     "seed": 20274225,
+     "iterations": 3000,
+     "standard_exploitability": 0.013317469302823598,
+     "ccs_exploitability": 0.018680485986661888,
+     "difference": -0.00536301668383829,
+     "reduction_percent": -40.27053910836658,
+     "ratio": 1.4027053910836658
+    },
+    {
+     "rep": 13,
+     "seed": 20274225,
+     "iterations": 10000,
+     "standard_exploitability": 0.0074309949956766486,
+     "ccs_exploitability": 0.010147864271767143,
+     "difference": -0.0027168692760904944,
+     "reduction_percent": -36.56131214825429,
+     "ratio": 1.3656131214825429
+    },
+    {
+     "rep": 13,
+     "seed": 20274225,
+     "iterations": 30000,
+     "standard_exploitability": 0.004242066926564675,
+     "ccs_exploitability": 0.0035066406655329674,
+     "difference": 0.0007354262610317075,
+     "reduction_percent": 17.336507739336227,
+     "ratio": 0.8266349226066377
+    },
+    {
+     "rep": 13,
+     "seed": 20274225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0016500574540805613,
+     "ccs_exploitability": 0.002393008380424666,
+     "difference": -0.0007429509263441048,
+     "reduction_percent": -45.02576104285345,
+     "ratio": 1.4502576104285345
+    },
+    {
+     "rep": 14,
+     "seed": 20275225,
+     "iterations": 1000,
+     "standard_exploitability": 0.023879318057514948,
+     "ccs_exploitability": 0.03473403740361053,
+     "difference": -0.010854719346095582,
+     "reduction_percent": -45.45657174945808,
+     "ratio": 1.4545657174945807
+    },
+    {
+     "rep": 14,
+     "seed": 20275225,
+     "iterations": 3000,
+     "standard_exploitability": 0.02360658355427922,
+     "ccs_exploitability": 0.01658608150917737,
+     "difference": 0.007020502045101851,
+     "reduction_percent": 29.73959374070132,
+     "ratio": 0.7026040625929868
+    },
+    {
+     "rep": 14,
+     "seed": 20275225,
+     "iterations": 10000,
+     "standard_exploitability": 0.01108870769322709,
+     "ccs_exploitability": 0.014206655040020444,
+     "difference": -0.003117947346793354,
+     "reduction_percent": -28.118221104320163,
+     "ratio": 1.2811822110432016
+    },
+    {
+     "rep": 14,
+     "seed": 20275225,
+     "iterations": 30000,
+     "standard_exploitability": 0.002613994815255677,
+     "ccs_exploitability": 0.005335567494627158,
+     "difference": -0.002721572679371481,
+     "reduction_percent": -104.11545820550074,
+     "ratio": 2.0411545820550074
+    },
+    {
+     "rep": 14,
+     "seed": 20275225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0020993032813127754,
+     "ccs_exploitability": 0.0008740489406119933,
+     "difference": 0.001225254340700782,
+     "reduction_percent": 58.364808534695534,
+     "ratio": 0.41635191465304466
+    },
+    {
+     "rep": 15,
+     "seed": 20276225,
+     "iterations": 1000,
+     "standard_exploitability": 0.028657163290941423,
+     "ccs_exploitability": 0.028320807379125595,
+     "difference": 0.0003363559118158277,
+     "reduction_percent": 1.1737236808855744,
+     "ratio": 0.9882627631911443
+    },
+    {
+     "rep": 15,
+     "seed": 20276225,
+     "iterations": 3000,
+     "standard_exploitability": 0.018821317773132673,
+     "ccs_exploitability": 0.00817093756815479,
+     "difference": 0.010650380204977883,
+     "reduction_percent": 56.58679340817061,
+     "ratio": 0.4341320659182939
+    },
+    {
+     "rep": 15,
+     "seed": 20276225,
+     "iterations": 10000,
+     "standard_exploitability": 0.016335407980629157,
+     "ccs_exploitability": 0.005370618443788444,
+     "difference": 0.010964789536840713,
+     "reduction_percent": 67.12283862051669,
+     "ratio": 0.3287716137948331
+    },
+    {
+     "rep": 15,
+     "seed": 20276225,
+     "iterations": 30000,
+     "standard_exploitability": 0.00867279206746846,
+     "ccs_exploitability": 0.0020166541853130215,
+     "difference": 0.0066561378821554384,
+     "reduction_percent": 76.74734768659486,
+     "ratio": 0.2325265231340513
+    },
+    {
+     "rep": 15,
+     "seed": 20276225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0015937483131784058,
+     "ccs_exploitability": 0.0015774577878945317,
+     "difference": 1.629052528387409e-05,
+     "reduction_percent": 1.0221516878901604,
+     "ratio": 0.9897784831210984
+    },
+    {
+     "rep": 16,
+     "seed": 20277225,
+     "iterations": 1000,
+     "standard_exploitability": 0.013327234863710874,
+     "ccs_exploitability": 0.03052253387449913,
+     "difference": -0.017195299010788256,
+     "reduction_percent": -129.02375614021668,
+     "ratio": 2.290237561402167
+    },
+    {
+     "rep": 16,
+     "seed": 20277225,
+     "iterations": 3000,
+     "standard_exploitability": 0.0029805962753223225,
+     "ccs_exploitability": 0.021984861879831397,
+     "difference": -0.019004265604509074,
+     "reduction_percent": -637.5994549095365,
+     "ratio": 7.375994549095364
+    },
+    {
+     "rep": 16,
+     "seed": 20277225,
+     "iterations": 10000,
+     "standard_exploitability": 0.005212794700293566,
+     "ccs_exploitability": 0.004653760731729267,
+     "difference": 0.0005590339685642987,
+     "reduction_percent": 10.724265978340098,
+     "ratio": 0.892757340216599
+    },
+    {
+     "rep": 16,
+     "seed": 20277225,
+     "iterations": 30000,
+     "standard_exploitability": 0.002661516714758977,
+     "ccs_exploitability": 0.003451635426051536,
+     "difference": -0.000790118711292559,
+     "reduction_percent": -29.686783739177503,
+     "ratio": 1.296867837391775
+    },
+    {
+     "rep": 16,
+     "seed": 20277225,
+     "iterations": 100000,
+     "standard_exploitability": 0.002458956097662668,
+     "ccs_exploitability": 0.001630648816279584,
+     "difference": 0.0008283072813830838,
+     "reduction_percent": 33.68532208323774,
+     "ratio": 0.6631467791676225
+    },
+    {
+     "rep": 17,
+     "seed": 20278225,
+     "iterations": 1000,
+     "standard_exploitability": 0.022830350018725243,
+     "ccs_exploitability": 0.027723409684420858,
+     "difference": -0.004893059665695615,
+     "reduction_percent": -21.43225864554146,
+     "ratio": 1.2143225864554146
+    },
+    {
+     "rep": 17,
+     "seed": 20278225,
+     "iterations": 3000,
+     "standard_exploitability": 0.012933210015321855,
+     "ccs_exploitability": 0.01025318151478044,
+     "difference": 0.002680028500541415,
+     "reduction_percent": 20.722067432342083,
+     "ratio": 0.7927793256765792
+    },
+    {
+     "rep": 17,
+     "seed": 20278225,
+     "iterations": 10000,
+     "standard_exploitability": 0.009769775801762692,
+     "ccs_exploitability": 0.007158763837766174,
+     "difference": 0.002611011963996518,
+     "reduction_percent": 26.725403089858325,
+     "ratio": 0.7327459691014168
+    },
+    {
+     "rep": 17,
+     "seed": 20278225,
+     "iterations": 30000,
+     "standard_exploitability": 0.004525838227357443,
+     "ccs_exploitability": 0.0020171380941786388,
+     "difference": 0.002508700133178804,
+     "reduction_percent": 55.430618752884364,
+     "ratio": 0.44569381247115636
+    },
+    {
+     "rep": 17,
+     "seed": 20278225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0015706639398028743,
+     "ccs_exploitability": 0.001515521898560468,
+     "difference": 5.51420412424064e-05,
+     "reduction_percent": 3.510747260762026,
+     "ratio": 0.9648925273923797
+    },
+    {
+     "rep": 18,
+     "seed": 20279225,
+     "iterations": 1000,
+     "standard_exploitability": 0.015971134614361032,
+     "ccs_exploitability": 0.02538240798846972,
+     "difference": -0.009411273374108686,
+     "reduction_percent": -58.926767580095365,
+     "ratio": 1.5892676758009536
+    },
+    {
+     "rep": 18,
+     "seed": 20279225,
+     "iterations": 3000,
+     "standard_exploitability": 0.017128609291161334,
+     "ccs_exploitability": 0.015567053040870277,
+     "difference": 0.0015615562502910574,
+     "reduction_percent": 9.116655203857372,
+     "ratio": 0.9088334479614263
+    },
+    {
+     "rep": 18,
+     "seed": 20279225,
+     "iterations": 10000,
+     "standard_exploitability": 0.004102744041535822,
+     "ccs_exploitability": 0.0081698701009576,
+     "difference": -0.004067126059421777,
+     "reduction_percent": -99.1318497631475,
+     "ratio": 1.991318497631475
+    },
+    {
+     "rep": 18,
+     "seed": 20279225,
+     "iterations": 30000,
+     "standard_exploitability": 0.005279784018881822,
+     "ccs_exploitability": 0.003078101256009852,
+     "difference": 0.0022016827628719704,
+     "reduction_percent": 41.70024294551074,
+     "ratio": 0.5829975705448927
+    },
+    {
+     "rep": 18,
+     "seed": 20279225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0037582737218184725,
+     "ccs_exploitability": 0.0009910575132288935,
+     "difference": 0.002767216208589579,
+     "reduction_percent": 73.62998050207578,
+     "ratio": 0.2637001949792422
+    },
+    {
+     "rep": 19,
+     "seed": 20280225,
+     "iterations": 1000,
+     "standard_exploitability": 0.03354712558756712,
+     "ccs_exploitability": 0.02151385152087998,
+     "difference": 0.012033274066687139,
+     "reduction_percent": 35.86976188251069,
+     "ratio": 0.6413023811748931
+    },
+    {
+     "rep": 19,
+     "seed": 20280225,
+     "iterations": 3000,
+     "standard_exploitability": 0.015171349034496462,
+     "ccs_exploitability": 0.020312414810517404,
+     "difference": -0.005141065776020942,
+     "reduction_percent": -33.886675234557174,
+     "ratio": 1.3388667523455717
+    },
+    {
+     "rep": 19,
+     "seed": 20280225,
+     "iterations": 10000,
+     "standard_exploitability": 0.005236038721612157,
+     "ccs_exploitability": 0.006082981493578388,
+     "difference": -0.0008469427719662304,
+     "reduction_percent": -16.175257995522617,
+     "ratio": 1.1617525799552262
+    },
+    {
+     "rep": 19,
+     "seed": 20280225,
+     "iterations": 30000,
+     "standard_exploitability": 0.0028406562382772282,
+     "ccs_exploitability": 0.003437093432153926,
+     "difference": -0.0005964371938766977,
+     "reduction_percent": -20.996457995861494,
+     "ratio": 1.209964579958615
+    },
+    {
+     "rep": 19,
+     "seed": 20280225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0015651752227497928,
+     "ccs_exploitability": 0.0017512576064731278,
+     "difference": -0.00018608238372333497,
+     "reduction_percent": -11.888917037442903,
+     "ratio": 1.118889170374429
+    }
+   ],
+   "summary": [
+    {
+     "iterations": 1000,
+     "reps": 20,
+     "standard_mean": 0.026806696593983954,
+     "ccs_mean": 0.02747563050419507,
+     "mean_paired_difference": -0.0006689339102111142,
+     "ci95_lo": -0.00516515819836451,
+     "ci95_hi": 0.0037284179500946335,
+     "ci_excludes_zero": false,
+     "ci_strictly_positive": false,
+     "mean_reduction_percent": -15.883861987602979,
+     "median_reduction_percent": -1.5694432975793315,
+     "ccs_better_count": 10
+    },
+    {
+     "iterations": 3000,
+     "reps": 20,
+     "standard_mean": 0.014586165169941176,
+     "ccs_mean": 0.015659172115977803,
+     "mean_paired_difference": -0.0010730069460366282,
+     "ci95_lo": -0.004412990253837637,
+     "ci95_hi": 0.0020788634226407737,
+     "ci_excludes_zero": false,
+     "ci_strictly_positive": false,
+     "mean_reduction_percent": -46.00380812372478,
+     "median_reduction_percent": -0.04228809081563978,
+     "ccs_better_count": 10
+    },
+    {
+     "iterations": 10000,
+     "reps": 20,
+     "standard_mean": 0.00851299906803962,
+     "ccs_mean": 0.007178153600377825,
+     "mean_paired_difference": 0.0013348454676617937,
+     "ci95_lo": -0.00029282419299915633,
+     "ci95_hi": 0.003100604002368573,
+     "ci_excludes_zero": false,
+     "ci_strictly_positive": false,
+     "mean_reduction_percent": 2.8319462509358253,
+     "median_reduction_percent": 4.29434243500007,
+     "ccs_better_count": 10
+    },
+    {
+     "iterations": 30000,
+     "reps": 20,
+     "standard_mean": 0.004496390063246418,
+     "ccs_mean": 0.0035740106227380693,
+     "mean_paired_difference": 0.0009223794405083488,
+     "ci95_lo": -0.00024056715656172093,
+     "ci95_hi": 0.0021774656556577602,
+     "ci_excludes_zero": false,
+     "ci_strictly_positive": false,
+     "mean_reduction_percent": -3.8176839602168684,
+     "median_reduction_percent": 17.85945310807623,
+     "ccs_better_count": 12
+    },
+    {
+     "iterations": 100000,
+     "reps": 20,
+     "standard_mean": 0.002542821677029994,
+     "ccs_mean": 0.0016340613001838533,
+     "mean_paired_difference": 0.0009087603768461405,
+     "ci95_lo": 0.0004027653391085683,
+     "ci95_hi": 0.001478303891225872,
+     "ci_excludes_zero": true,
+     "ci_strictly_positive": true,
+     "mean_reduction_percent": 26.409687350412746,
+     "median_reduction_percent": 35.685226590777205,
+     "ccs_better_count": 16
+    }
+   ]
+  },
+  "leduc": {
+   "game": "leduc_poker",
+   "checkpoints": [
+    2000,
+    10000,
+    30000,
+    100000
+   ],
+   "rows": [
+    {
+     "rep": 0,
+     "seed": 20761225,
+     "iterations": 2000,
+     "standard_exploitability": 0.8806833472937808,
+     "ccs_exploitability": 0.7933742944372185,
+     "difference": 0.08730905285656232,
+     "reduction_percent": 9.913784917683643,
+     "ratio": 0.9008621508231636
+    },
+    {
+     "rep": 0,
+     "seed": 20761225,
+     "iterations": 10000,
+     "standard_exploitability": 0.2845160486016178,
+     "ccs_exploitability": 0.23900204557608123,
+     "difference": 0.04551400302553654,
+     "reduction_percent": 15.996989712613964,
+     "ratio": 0.8400301028738604
+    },
+    {
+     "rep": 0,
+     "seed": 20761225,
+     "iterations": 30000,
+     "standard_exploitability": 0.13828172294970503,
+     "ccs_exploitability": 0.11023090431102174,
+     "difference": 0.028050818638683292,
+     "reduction_percent": 20.285268392906673,
+     "ratio": 0.7971473160709333
+    },
+    {
+     "rep": 0,
+     "seed": 20761225,
+     "iterations": 100000,
+     "standard_exploitability": 0.06633307252339433,
+     "ccs_exploitability": 0.056129490214995595,
+     "difference": 0.01020358230839874,
+     "reduction_percent": 15.38234536746378,
+     "ratio": 0.8461765463253622
+    },
+    {
+     "rep": 1,
+     "seed": 20762225,
+     "iterations": 2000,
+     "standard_exploitability": 0.7880700362643764,
+     "ccs_exploitability": 0.8572156603708525,
+     "difference": -0.06914562410647607,
+     "reduction_percent": -8.774045570142652,
+     "ratio": 1.0877404557014265
+    },
+    {
+     "rep": 1,
+     "seed": 20762225,
+     "iterations": 10000,
+     "standard_exploitability": 0.2819449788125704,
+     "ccs_exploitability": 0.23277150026872884,
+     "difference": 0.049173478543841576,
+     "reduction_percent": 17.440806625086523,
+     "ratio": 0.8255919337491348
+    },
+    {
+     "rep": 1,
+     "seed": 20762225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14688455878913617,
+     "ccs_exploitability": 0.12285765243538005,
+     "difference": 0.024026906353756122,
+     "reduction_percent": 16.357680175387635,
+     "ratio": 0.8364231982461237
+    },
+    {
+     "rep": 1,
+     "seed": 20762225,
+     "iterations": 100000,
+     "standard_exploitability": 0.06474730624887898,
+     "ccs_exploitability": 0.055012771726830015,
+     "difference": 0.009734534522048963,
+     "reduction_percent": 15.034655626646254,
+     "ratio": 0.8496534437335375
+    },
+    {
+     "rep": 2,
+     "seed": 20763225,
+     "iterations": 2000,
+     "standard_exploitability": 0.8825496132071297,
+     "ccs_exploitability": 0.7486840232789671,
+     "difference": 0.13386558992816255,
+     "reduction_percent": 15.168052642582152,
+     "ratio": 0.8483194735741785
+    },
+    {
+     "rep": 2,
+     "seed": 20763225,
+     "iterations": 10000,
+     "standard_exploitability": 0.27231404389393754,
+     "ccs_exploitability": 0.21336145139026635,
+     "difference": 0.058952592503671186,
+     "reduction_percent": 21.6487521762309,
+     "ratio": 0.783512478237691
+    },
+    {
+     "rep": 2,
+     "seed": 20763225,
+     "iterations": 30000,
+     "standard_exploitability": 0.13116322576650008,
+     "ccs_exploitability": 0.11243747053678795,
+     "difference": 0.018725755229712135,
+     "reduction_percent": 14.276680922020146,
+     "ratio": 0.8572331907797985
+    },
+    {
+     "rep": 2,
+     "seed": 20763225,
+     "iterations": 100000,
+     "standard_exploitability": 0.06355623538707492,
+     "ccs_exploitability": 0.05227070352140886,
+     "difference": 0.011285531865666054,
+     "reduction_percent": 17.75676579478641,
+     "ratio": 0.8224323420521359
+    },
+    {
+     "rep": 3,
+     "seed": 20764225,
+     "iterations": 2000,
+     "standard_exploitability": 0.7100378628902734,
+     "ccs_exploitability": 0.6775019464152796,
+     "difference": 0.032535916474993765,
+     "reduction_percent": 4.58227908333696,
+     "ratio": 0.9541772091666304
+    },
+    {
+     "rep": 3,
+     "seed": 20764225,
+     "iterations": 10000,
+     "standard_exploitability": 0.26039144207684295,
+     "ccs_exploitability": 0.21395889495888054,
+     "difference": 0.04643254711796241,
+     "reduction_percent": 17.831825327139562,
+     "ratio": 0.8216817467286044
+    },
+    {
+     "rep": 3,
+     "seed": 20764225,
+     "iterations": 30000,
+     "standard_exploitability": 0.12608901947315415,
+     "ccs_exploitability": 0.09788624481462138,
+     "difference": 0.02820277465853277,
+     "reduction_percent": 22.367351872807195,
+     "ratio": 0.776326481271928
+    },
+    {
+     "rep": 3,
+     "seed": 20764225,
+     "iterations": 100000,
+     "standard_exploitability": 0.06851192377559832,
+     "ccs_exploitability": 0.05110218587114497,
+     "difference": 0.017409737904453354,
+     "reduction_percent": 25.41125244340916,
+     "ratio": 0.7458874755659084
+    },
+    {
+     "rep": 4,
+     "seed": 20765225,
+     "iterations": 2000,
+     "standard_exploitability": 0.8836670418192717,
+     "ccs_exploitability": 0.7281596453500918,
+     "difference": 0.15550739646917988,
+     "reduction_percent": 17.59796270652181,
+     "ratio": 0.8240203729347819
+    },
+    {
+     "rep": 4,
+     "seed": 20765225,
+     "iterations": 10000,
+     "standard_exploitability": 0.2842157406315845,
+     "ccs_exploitability": 0.23266304237251936,
+     "difference": 0.05155269825906514,
+     "reduction_percent": 18.13857956793832,
+     "ratio": 0.8186142043206168
+    },
+    {
+     "rep": 4,
+     "seed": 20765225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14563586398613218,
+     "ccs_exploitability": 0.10244801822039167,
+     "difference": 0.043187845765740515,
+     "reduction_percent": 29.654677483736403,
+     "ratio": 0.703453225162636
+    },
+    {
+     "rep": 4,
+     "seed": 20765225,
+     "iterations": 100000,
+     "standard_exploitability": 0.07263930785581549,
+     "ccs_exploitability": 0.05584697078380975,
+     "difference": 0.01679233707200574,
+     "reduction_percent": 23.11742439140181,
+     "ratio": 0.7688257560859819
+    },
+    {
+     "rep": 5,
+     "seed": 20766225,
+     "iterations": 2000,
+     "standard_exploitability": 0.8728533877754768,
+     "ccs_exploitability": 0.8312397898630732,
+     "difference": 0.0416135979124036,
+     "reduction_percent": 4.767535819326829,
+     "ratio": 0.9523246418067317
+    },
+    {
+     "rep": 5,
+     "seed": 20766225,
+     "iterations": 10000,
+     "standard_exploitability": 0.3068335238190999,
+     "ccs_exploitability": 0.2419826622515678,
+     "difference": 0.06485086156753209,
+     "reduction_percent": 21.13552025226757,
+     "ratio": 0.7886447974773243
+    },
+    {
+     "rep": 5,
+     "seed": 20766225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14359558849802825,
+     "ccs_exploitability": 0.1193710876261682,
+     "difference": 0.024224500871860052,
+     "reduction_percent": 16.869947834221023,
+     "ratio": 0.8313005216577898
+    },
+    {
+     "rep": 5,
+     "seed": 20766225,
+     "iterations": 100000,
+     "standard_exploitability": 0.07636273857884707,
+     "ccs_exploitability": 0.053641996714907936,
+     "difference": 0.02272074186393913,
+     "reduction_percent": 29.753702246389725,
+     "ratio": 0.7024629775361028
+    },
+    {
+     "rep": 6,
+     "seed": 20767225,
+     "iterations": 2000,
+     "standard_exploitability": 0.9193292744207504,
+     "ccs_exploitability": 0.7374682457519856,
+     "difference": 0.18186102866876486,
+     "reduction_percent": 19.78192511963155,
+     "ratio": 0.8021807488036845
+    },
+    {
+     "rep": 6,
+     "seed": 20767225,
+     "iterations": 10000,
+     "standard_exploitability": 0.27596874784456504,
+     "ccs_exploitability": 0.2291948735761543,
+     "difference": 0.04677387426841073,
+     "reduction_percent": 16.948975068276706,
+     "ratio": 0.8305102493172329
+    },
+    {
+     "rep": 6,
+     "seed": 20767225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14643663932041717,
+     "ccs_exploitability": 0.1106633828588982,
+     "difference": 0.03577325646151898,
+     "reduction_percent": 24.429170614359506,
+     "ratio": 0.7557082938564049
+    },
+    {
+     "rep": 6,
+     "seed": 20767225,
+     "iterations": 100000,
+     "standard_exploitability": 0.07205594853149618,
+     "ccs_exploitability": 0.05600657454395942,
+     "difference": 0.016049373987536752,
+     "reduction_percent": 22.273489301888038,
+     "ratio": 0.7772651069811196
+    },
+    {
+     "rep": 7,
+     "seed": 20768225,
+     "iterations": 2000,
+     "standard_exploitability": 0.834467684698031,
+     "ccs_exploitability": 0.6828019098672233,
+     "difference": 0.15166577483080768,
+     "reduction_percent": 18.17515256875297,
+     "ratio": 0.8182484743124703
+    },
+    {
+     "rep": 7,
+     "seed": 20768225,
+     "iterations": 10000,
+     "standard_exploitability": 0.26436131886801506,
+     "ccs_exploitability": 0.1997021217273832,
+     "difference": 0.06465919714063187,
+     "reduction_percent": 24.458645242617205,
+     "ratio": 0.755413547573828
+    },
+    {
+     "rep": 7,
+     "seed": 20768225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14444020366262633,
+     "ccs_exploitability": 0.10879170894842019,
+     "difference": 0.03564849471420614,
+     "reduction_percent": 24.6804517096026,
+     "ratio": 0.753195482903974
+    },
+    {
+     "rep": 7,
+     "seed": 20768225,
+     "iterations": 100000,
+     "standard_exploitability": 0.07680645001866437,
+     "ccs_exploitability": 0.055508659100413915,
+     "difference": 0.02129779091825046,
+     "reduction_percent": 27.729169767740835,
+     "ratio": 0.7227083023225916
+    },
+    {
+     "rep": 8,
+     "seed": 20769225,
+     "iterations": 2000,
+     "standard_exploitability": 0.7894374544163534,
+     "ccs_exploitability": 0.8588983884180552,
+     "difference": -0.06946093400170184,
+     "reduction_percent": -8.79878875940281,
+     "ratio": 1.087987887594028
+    },
+    {
+     "rep": 8,
+     "seed": 20769225,
+     "iterations": 10000,
+     "standard_exploitability": 0.3428412267365417,
+     "ccs_exploitability": 0.23551477918567423,
+     "difference": 0.10732644755086748,
+     "reduction_percent": 31.305000443643582,
+     "ratio": 0.6869499955635642
+    },
+    {
+     "rep": 8,
+     "seed": 20769225,
+     "iterations": 30000,
+     "standard_exploitability": 0.15739964090760947,
+     "ccs_exploitability": 0.10477423869355056,
+     "difference": 0.05262540221405891,
+     "reduction_percent": 33.43425811558808,
+     "ratio": 0.6656574188441192
+    },
+    {
+     "rep": 8,
+     "seed": 20769225,
+     "iterations": 100000,
+     "standard_exploitability": 0.06488890285200424,
+     "ccs_exploitability": 0.049002307957956626,
+     "difference": 0.015886594894047618,
+     "reduction_percent": 24.48276083551769,
+     "ratio": 0.7551723916448231
+    },
+    {
+     "rep": 9,
+     "seed": 20770225,
+     "iterations": 2000,
+     "standard_exploitability": 0.7908315563680233,
+     "ccs_exploitability": 0.6791952547505602,
+     "difference": 0.11163630161746307,
+     "reduction_percent": 14.116318540722439,
+     "ratio": 0.8588368145927756
+    },
+    {
+     "rep": 9,
+     "seed": 20770225,
+     "iterations": 10000,
+     "standard_exploitability": 0.29324469335627584,
+     "ccs_exploitability": 0.21220940355029305,
+     "difference": 0.08103528980598279,
+     "reduction_percent": 27.63401747479517,
+     "ratio": 0.7236598252520483
+    },
+    {
+     "rep": 9,
+     "seed": 20770225,
+     "iterations": 30000,
+     "standard_exploitability": 0.13423879808347391,
+     "ccs_exploitability": 0.09864977834105482,
+     "difference": 0.0355890197424191,
+     "reduction_percent": 26.511724069734832,
+     "ratio": 0.7348827593026517
+    },
+    {
+     "rep": 9,
+     "seed": 20770225,
+     "iterations": 100000,
+     "standard_exploitability": 0.07912216487252911,
+     "ccs_exploitability": 0.0503866211167171,
+     "difference": 0.028735543755812012,
+     "reduction_percent": 36.317944285405765,
+     "ratio": 0.6368205571459423
+    },
+    {
+     "rep": 10,
+     "seed": 20771225,
+     "iterations": 2000,
+     "standard_exploitability": 0.8091849315791797,
+     "ccs_exploitability": 0.7414641044558121,
+     "difference": 0.06772082712336758,
+     "reduction_percent": 8.369017326015415,
+     "ratio": 0.9163098267398458
+    },
+    {
+     "rep": 10,
+     "seed": 20771225,
+     "iterations": 10000,
+     "standard_exploitability": 0.282426724550802,
+     "ccs_exploitability": 0.2244987400975148,
+     "difference": 0.057927984453287173,
+     "reduction_percent": 20.510801357563203,
+     "ratio": 0.794891986424368
+    },
+    {
+     "rep": 10,
+     "seed": 20771225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14219892161250103,
+     "ccs_exploitability": 0.11289785135251489,
+     "difference": 0.029301070259986142,
+     "reduction_percent": 20.60569090659702,
+     "ratio": 0.7939430909340298
+    },
+    {
+     "rep": 10,
+     "seed": 20771225,
+     "iterations": 100000,
+     "standard_exploitability": 0.0709356623610522,
+     "ccs_exploitability": 0.05398613210974269,
+     "difference": 0.016949530251309505,
+     "reduction_percent": 23.894229907995868,
+     "ratio": 0.7610577009200413
+    },
+    {
+     "rep": 11,
+     "seed": 20772225,
+     "iterations": 2000,
+     "standard_exploitability": 0.7478270406131162,
+     "ccs_exploitability": 0.7734566418310017,
+     "difference": -0.02562960121788549,
+     "reduction_percent": -3.4272097458354356,
+     "ratio": 1.0342720974583544
+    },
+    {
+     "rep": 11,
+     "seed": 20772225,
+     "iterations": 10000,
+     "standard_exploitability": 0.3016370158248925,
+     "ccs_exploitability": 0.22451682376744142,
+     "difference": 0.07712019205745108,
+     "reduction_percent": 25.567217553372558,
+     "ratio": 0.7443278244662744
+    },
+    {
+     "rep": 11,
+     "seed": 20772225,
+     "iterations": 30000,
+     "standard_exploitability": 0.14081409063343978,
+     "ccs_exploitability": 0.11061823252227641,
+     "difference": 0.030195858111163362,
+     "reduction_percent": 21.443775956887524,
+     "ratio": 0.7855622404311248
+    },
+    {
+     "rep": 11,
+     "seed": 20772225,
+     "iterations": 100000,
+     "standard_exploitability": 0.07556540381751943,
+     "ccs_exploitability": 0.05681676494476372,
+     "difference": 0.018748638872755713,
+     "reduction_percent": 24.811140979318026,
+     "ratio": 0.7518885902068198
+    }
+   ],
+   "summary": [
+    {
+     "iterations": 2000,
+     "reps": 12,
+     "standard_mean": 0.8257449359454802,
+     "ccs_mean": 0.7591216587325101,
+     "mean_paired_difference": 0.06662327721297016,
+     "ci95_lo": 0.019917189391015565,
+     "ci95_hi": 0.11247609389687928,
+     "ci_excludes_zero": true,
+     "ci_strictly_positive": true,
+     "mean_reduction_percent": 7.622665387432736,
+     "median_reduction_percent": 9.14140112184953,
+     "ccs_better_count": 9
+    },
+    {
+     "iterations": 10000,
+     "reps": 12,
+     "standard_mean": 0.28755795875139545,
+     "ccs_mean": 0.22494802822687546,
+     "mean_paired_difference": 0.06260993052452002,
+     "ci95_lo": 0.05377828863622129,
+     "ci95_hi": 0.07341568225480646,
+     "ci_excludes_zero": true,
+     "ci_strictly_positive": true,
+     "mean_reduction_percent": 21.55142756679544,
+     "median_reduction_percent": 20.823160804915386,
+     "ccs_better_count": 12
+    },
+    {
+     "iterations": 30000,
+     "reps": 12,
+     "standard_mean": 0.1414315228068936,
+     "ccs_mean": 0.10930221422175718,
+     "mean_paired_difference": 0.03212930858513646,
+     "ci95_lo": 0.02736706885233544,
+     "ci95_hi": 0.037337064206374344,
+     "ci_excludes_zero": true,
+     "ci_strictly_positive": true,
+     "mean_reduction_percent": 22.576389837820717,
+     "median_reduction_percent": 21.90556391484736,
+     "ccs_better_count": 12
+    },
+    {
+     "iterations": 100000,
+     "reps": 12,
+     "standard_mean": 0.07096042640190621,
+     "ccs_mean": 0.05380926488388755,
+     "mean_paired_difference": 0.01715116151801867,
+     "ci95_lo": 0.014322685570558926,
+     "ci95_hi": 0.020176435040405137,
+     "ci_excludes_zero": true,
+     "ci_strictly_positive": true,
+     "mean_reduction_percent": 23.830406745663613,
+     "median_reduction_percent": 24.18849537175678,
+     "ccs_better_count": 12
+    }
+   ]
+  }
+ },
+ "seconds": 1528.2
+}

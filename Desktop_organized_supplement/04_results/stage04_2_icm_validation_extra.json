@@ -1,0 +1,158 @@
+[
+ {
+  "stacks": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "payouts": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "exact_icm": [
+   0.9222222222222223,
+   0.8702380952380953,
+   0.7587301587301587,
+   0.4488095238095238
+  ],
+  "exact_gr": [
+   0.9460771460598031,
+   0.891289025193389,
+   0.7626692715941313,
+   0.3999645571526745
+  ],
+  "max_abs_icm_gr": 0.04884496665684934,
+  "gr_vs_icm_cover": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "gr_vs_gr_cover": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "pl_vs_icm_cover": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "gr_empirical": [
+   0.9459,
+   0.88968,
+   0.76292,
+   0.4015
+  ]
+ },
+ {
+  "stacks": [
+   8,
+   1,
+   1
+  ],
+  "payouts": [
+   70,
+   30,
+   0
+  ],
+  "exact_icm": [
+   61.333333333333336,
+   19.333333333333332,
+   19.333333333333332
+  ],
+  "exact_gr": [
+   61.72632157188619,
+   19.136839214056902,
+   19.1368392140569
+  ],
+  "max_abs_icm_gr": 0.3929882385528529,
+  "gr_vs_icm_cover": [
+   false,
+   false,
+   false
+  ],
+  "gr_vs_gr_cover": [
+   true,
+   true,
+   true
+  ],
+  "pl_vs_icm_cover": [
+   true,
+   true,
+   true
+  ],
+  "gr_empirical": [
+   61.788,
+   19.1432,
+   19.0688
+  ]
+ },
+ {
+  "stacks": [
+   7,
+   2,
+   1
+  ],
+  "payouts": [
+   1,
+   1,
+   0
+  ],
+  "exact_icm": [
+   0.9527777777777777,
+   0.6888888888888889,
+   0.35833333333333334
+  ],
+  "exact_gr": [
+   0.9726321571886191,
+   0.6946953605014708,
+   0.33267248230990953
+  ],
+  "max_abs_icm_gr": 0.025660851023423803,
+  "gr_vs_icm_cover": [
+   false,
+   false,
+   false
+  ],
+  "gr_vs_gr_cover": [
+   false,
+   false,
+   true
+  ],
+  "pl_vs_icm_cover": [
+   true,
+   true,
+   true
+  ],
+  "gr_empirical": [
+   0.9741,
+   0.6918,
+   0.3341
+  ],
+  "verification_400k": {
+   "seeds": [
+    1,
+    2
+   ],
+   "z_vs_exact_gr": [
+    [
+     -0.52,
+     0.19,
+     -0.01
+    ],
+    [
+     0.45,
+     0.55,
+     -0.69
+    ]
+   ],
+   "note": "100k seed 557 coverage failure was a ~2-sigma fluctuation (correlated players); at 400k both seeds cover exact GR"
+  }
+ }
+]

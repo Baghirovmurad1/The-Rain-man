@@ -1,0 +1,175 @@
+{
+ "seed": 20261223,
+ "binary": {
+  "alpha": 0.5,
+  "beta": 0.1,
+  "lam": 3.321928094887362,
+  "horizon": 1000,
+  "paths": 60000,
+  "theta_bounds_infinite_horizon": {
+   "full_est_p55": {
+    "theta": null,
+    "bound": 1.0
+   },
+   "half_est_p55": {
+    "theta": null,
+    "bound": 1.0
+   },
+   "rck_est_p55": {
+    "theta": null,
+    "bound": 1.0
+   },
+   "rck_low_p50766": {
+    "theta": 4.642483543440047,
+    "bound": 0.04003807594820226
+   },
+   "full_true_p51": {
+    "theta": 0.999999967305387,
+    "bound": 0.5000000113310895
+   },
+   "rck_true_p51": {
+    "theta": 3.3219280948861565,
+    "bound": 0.10000000000008358
+   },
+   "half_true_p51": {
+    "theta": 3.0003333557521064,
+    "bound": 0.12497112026170908
+   }
+  },
+  "fractions": {
+   "full_est_p55": 0.10000000014667249,
+   "half_est_p55": 0.05000000007333624,
+   "rck_est_p55": 0.046378203144584795,
+   "rck_low_p50766": 0.007089795413401878,
+   "full_true_p51": 0.020000000326877494,
+   "rck_true_p51": 0.009255945054258696,
+   "half_true_p51": 0.010000000163438747
+  },
+  "simulation": {
+   "full_est_p55": {
+    "f": 0.10000000014667249,
+    "growth_mean": -0.0030286517108144683,
+    "growth_se": 1.2888938781132802e-05,
+    "p_ruin": 0.9469333333333333,
+    "se_p_ruin": 0.0009151556839827454,
+    "p_ruin_upper_3se": 0.9496788003852815
+   },
+   "half_est_p55": {
+    "f": 0.05000000007333624,
+    "growth_mean": -0.0002558130973395718,
+    "growth_se": 6.428290724585308e-06,
+    "p_ruin": 0.6974166666666667,
+    "se_p_ruin": 0.0018753962235672679,
+    "p_ruin_upper_3se": 0.7030428553373684
+   },
+   "rck_est_p55": {
+    "f": 0.046378203144584795,
+    "growth_mean": -0.00015311105248879065,
+    "growth_se": 5.961956313570708e-06,
+    "p_ruin": 0.6578833333333334,
+    "se_p_ruin": 0.0019368051573642076,
+    "p_ruin_upper_3se": 0.663693748805426
+   },
+   "rck_low_p50766": {
+    "f": 0.007089795413401878,
+    "growth_mean": 0.00011594495401591261,
+    "growth_se": 9.107604857981254e-07,
+    "p_ruin": 0.00031666666666666665,
+    "se_p_ruin": 7.263681216491732e-05,
+    "p_ruin_upper_3se": 0.0005345771031614186
+   },
+   "full_true_p51": {
+    "f": 0.020000000326877494,
+    "growth_mean": 0.0001979817311911141,
+    "growth_se": 2.5695147726249175e-06,
+    "p_ruin": 0.18326666666666666,
+    "se_p_ruin": 0.0015794513580964097,
+    "p_ruin_upper_3se": 0.1880050207409559
+   },
+   "rck_true_p51": {
+    "f": 0.009255945054258696,
+    "growth_mean": 0.00014134597108328607,
+    "growth_se": 1.1890397427572393e-06,
+    "p_ruin": 0.004433333333333333,
+    "se_p_ruin": 0.0002712218922115522,
+    "p_ruin_upper_3se": 0.00524699900996799
+   },
+   "half_true_p51": {
+    "f": 0.010000000163438747,
+    "growth_mean": 0.00014898846799371216,
+    "growth_se": 1.2846288891524115e-06,
+    "p_ruin": 0.008566666666666667,
+    "se_p_ruin": 0.0003762374890254135,
+    "p_ruin_upper_3se": 0.009695379133742908
+   }
+  },
+  "checks": {
+   "rck_true_ruin_within_beta_3se": true,
+   "rck_true_growth_ge_half_true": false,
+   "rck_low_ruin_within_beta_3se": true,
+   "full_est_ruin_violates_beta": true,
+   "half_true_moment_infeasible": true,
+   "half_true_theta_bound_gt_beta": true,
+   "rck_true_theta_bound_le_beta_tol": true,
+   "rck_true_growth_ge_max_feasible_fractional": true,
+   "max_feasible_fractional_growth": 0.00013950322151580572
+  }
+ },
+ "multi": {
+  "outcomes": [
+   -2.0,
+   -1.0,
+   0.0,
+   1.0,
+   1.5
+  ],
+  "probs": [
+   0.02,
+   0.44,
+   0.08,
+   0.415,
+   0.045
+  ],
+  "ev": 0.0025000000000000022,
+  "alpha": 0.5,
+  "beta": 0.1,
+  "lam": 3.321928094887362,
+  "binding": true,
+  "horizon": 2000,
+  "paths": 40000,
+  "fractions": {
+   "full": 0.00241234059624236,
+   "half": 0.00120617029812118,
+   "rck": 0.001116344858867524
+  },
+  "simulation": {
+   "full": {
+    "f": 0.00241234059624236,
+    "growth_mean": 2.7911032321876014e-06,
+    "growth_se": 2.74907938654961e-07,
+    "p_ruin": 0.0,
+    "se_p_ruin": 5e-11,
+    "p_ruin_upper_3se": 1.5e-10
+   },
+   "half": {
+    "f": 0.00120617029812118,
+    "growth_mean": 2.1494422464793464e-06,
+    "growth_se": 1.3745115770581516e-07,
+    "p_ruin": 0.0,
+    "se_p_ruin": 5e-11,
+    "p_ruin_upper_3se": 1.5e-10
+   },
+   "rck": {
+    "f": 0.001116344858867524,
+    "growth_mean": 2.041330530299853e-06,
+    "growth_se": 1.272147627435395e-07,
+    "p_ruin": 0.0,
+    "se_p_ruin": 5e-11,
+    "p_ruin_upper_3se": 1.5e-10
+   }
+  },
+  "moment_at_kelly": 1.0000232620241625,
+  "moment_at_rck": 1.0000000000000002
+ },
+ "note": "RCK guarantee is at the distribution it is computed from; misestimated edge (rck_est_p55 at true p=0.51) is reported, not hidden."
+}

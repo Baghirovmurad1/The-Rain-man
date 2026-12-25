@@ -1,0 +1,111 @@
+{
+ "what": "Перенос содержимого трёх веток workspace-supplement обычными файлами, без слияния истории.",
+ "why": "Ветки PR#1, PR#2 и PR#4 происходят от корня 2651b68 и не имеют общего предка с master, чья история восходит к c9ba1a0. Слияние возможно только с --allow-unrelated-histories и внесло бы в репозиторий второй корень. Пользователь выбрал перенос содержимого.",
+ "source_branches": {
+  "arena/2bb91f28-workspace-supplement": {
+   "branch": "arena/2bb91f28-workspace-supplement",
+   "tip": "82492d4c90a78b7491b7235f36714c97e314b676",
+   "root": "2651b68f58cd474fe15f0e5fc9811761a67e746c"
+  },
+  "arena/179d01c8-workspace-supplement": {
+   "branch": "arena/179d01c8-workspace-supplement",
+   "tip": "fcb104a04fb41c7243612ac1fdf822c6fc52e005",
+   "root": "2651b68f58cd474fe15f0e5fc9811761a67e746c"
+  },
+  "arena/287edcba-workspace-supplement": {
+   "branch": "arena/287edcba-workspace-supplement",
+   "tip": "b7945e033869dc75670250d98c0fbc45e546e0aa",
+   "root": "2651b68f58cd474fe15f0e5fc9811761a67e746c"
+  }
+ },
+ "revision_note": "ИСПРАВЛЕНО 2026-12-25. Первая редакция импорта брала по каждому пути версию с наиболее поздней правкой среди трёх веток. Это было неверно: получалась смесь, которой не существовало ни в одной исходной ветке. Следствие обнаружено прогоном: манифест целостности 00_admin/SHA256SUMS.txt перестал сходиться (совпадало 50 из 84), а импортированный набор тестов дал 3 падения. Проверено на исходных ветках: PR#4 даёт 84 из 84 и 77 пройденных тестов, PR#1 даёт 0 из 71, PR#2 0 из 95. Прежнее правило отменено.",
+ "rules": [
+  "ядро импорта берётся СОГЛАСОВАННО из одной ветки — arena/2bb91f28-workspace-supplement (PR#4): это единственная из трёх, чей манифест целостности сходится и чьи собственные тесты проходят целиком",
+  "дополнительно добавлены пути, которых в PR#4 нет, из PR#1 и PR#2; они не перечислены в манифесте целостности PR#4 и потому его не нарушают",
+  "тестовые файлы из PR#1 и PR#2 НЕ перенесены: они проверяют несочетаемую комбинацию и дают 7 падений в любом объединённом дереве. Перенесён набор тестов PR#4 — он проходит целиком",
+  "корневые файлы текущего репозитория не перезаписываются: README.md, LICENSE, .gitignore, .github/workflows/ci.yml",
+  "пути внутри results/ и docs/ не создаются и не изменяются",
+  ".gitattributes и .github/workflows/tests.yml не переносятся: действуют на репозиторий целиком"
+ ],
+ "verification": {
+  "integrity_manifest": "sha256sum -c Desktop_organized_supplement/00_admin/SHA256SUMS.txt: 84 совпало, 0 не совпало",
+  "imported_tests": "python3 -m pytest tests -q: 77 passed, 2 skipped, 0 failed",
+  "project_tests": "stage04b/run_tests.py: 71 checks passed, 0 failed",
+  "source_branch_checks": "PR#4: 84/84 и 77 passed; PR#1: 0 из 71; PR#2: 0 из 95"
+ },
+ "not_imported": {
+  "repo_wide_config": [
+   ".gitattributes",
+   ".github/workflows/tests.yml"
+  ],
+  "test_files_from_pr1_pr2": [
+   "tests/test_b22_engine.py",
+   "tests/test_icm.py",
+   "tests/test_kelly.py",
+   "tests/test_poker_knowledge.py",
+   "tests/test_ps16_saved.py",
+   "tests/test_safe_exploitation_extended.py",
+   "tests/test_score_robustness.py",
+   "tests/test_solver_csv.py",
+   "tests/test_solver_tree.py",
+   "tests/test_stage04_aivat.py",
+   "tests/test_stage04_b22.py",
+   "tests/test_stage04_gr_sparse.py",
+   "tests/test_stage04_multiplayer.py",
+   "tests/test_stage04_robust_kelly.py",
+   "tests/test_stage04_tranche_report.py",
+   "tests/test_static.py"
+  ]
+ },
+ "reversibility": "Оригиналы остаются в ветках arena/*-workspace-supplement. Любой неперенесённый файл доступен там и может быть внесён отдельным решением.",
+ "decisions_2026_12_25": {
+  "owner": "владелец репозитория, явное указание",
+  "poker_knowledge_requirements": {
+   "decision": "привести к общему набору",
+   "was": [
+    "numpy==2.3.5",
+    "scipy==1.17.0",
+    "open_spiel==2.0.2",
+    "pokerkit==0.7.9",
+    "absl-py==2.5.1",
+    "ml-collections==1.1.0",
+    "psutil==7.2.2"
+   ],
+   "now": [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "cvxpy==1.10.0",
+    "open_spiel==2.0.2",
+    "pokerkit==0.7.9",
+    "dm-tree==0.1.10",
+    "torch==2.16.0",
+    "absl-py==2.5.1",
+    "ml-collections==1.1.0",
+    "psutil==7.2.2"
+   ],
+   "measured_context": "на файл ничто не ссылалось; его код импортирует только numpy, scipy и pyspiel; прежние версии 2.3.5 и 1.17.0 существуют в PyPI и требуют Python >= 3.11, то есть файл был корректен — выровнен ради единообразия, а не из-за ошибки"
+  },
+  "requirements_ci": {
+   "decision": "оставить минимальным, версии не закреплять",
+   "unchanged": true,
+   "measured_context": "тесты в tests/ не требуют ничего сверх pytest, numpy и scipy"
+  }
+ },
+ "correction_2026_12_25_history": {
+  "withdrawn_claim": "Ветки PR#1, PR#2 и PR#4 «происходят от собственного корня 2651b68 и не имеют общего предка с master… слить их без --allow-unrelated-histories нельзя».",
+  "status": "ОТОЗВАНО. Утверждение неверно.",
+  "what_is_actually_true": [
+   "У репозитория ОДИН корень: 2651b68f58cd474fe15f0e5fc9811761a67e746c.",
+   "c9ba1a0 'Replace project banner' происходит от 2651b68; его родитель b452445.",
+   "7b66803 'Publish Stage 04B…' имеет родителем c9ba1a0, то есть c9ba1a0 УЖЕ был предком master.",
+   "Все три ветки supplement имеют общих предков с master: PR#1 — f230d1bc2b08, PR#2 — 7e2a10d8294a, PR#4 — 7e2a10d8294a.",
+   "Слияние этих веток в master технически возможно; git merge-tree даёт обычные содержательные конфликты (42, 45 и 32 пути), а не несовместимые истории."
+  ],
+  "cause_of_the_error": "Локальный клон репозитория был мелким (shallow): записи в .git/shallow обрезали связи родителей, из-за чего git rev-list --max-parents=0 показывал ложные корни, а git merge-base возвращал пустоту. Ошибка обнаружена 25 декабря 2026 года после git fetch --unshallow, когда is-shallow стало false.",
+  "consequences": [
+   "Перенос содержимого обычными файлами был ВЫБОРОМ владельца репозитория, а не технической необходимостью.",
+   "Коммит 0dbf748 'Restore the pinned baseline as an ancestor of master' был построен на ложной посылке: c9ba1a0 уже был предком master через родителя 7b66803. Он добавил избыточного второго родителя. Дерево побитово равно 7b66803, push был fast-forward, ничего не потеряно."
+  ],
+  "action": "Ложная формулировка исправлена здесь и в комментариях о закрытии PR#1, PR#2 и PR#4."
+ }
+}

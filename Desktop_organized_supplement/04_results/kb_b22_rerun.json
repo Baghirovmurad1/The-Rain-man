@@ -1,0 +1,73 @@
+{
+ "question": "B22",
+ "purpose": "confirmatory rerun at fresh seed 777, 400k shoes per configuration",
+ "woo_row": "6D S17 NDAS (no DAS, no surrender, no re-split aces)",
+ "woo": {
+  "ev": -0.00573,
+  "var": 1.295,
+  "cov": 0.478
+ },
+ "protocol": {
+  "engine": "03_code/b22_engine.cpp mode=stats",
+  "boxes": 2,
+  "threads": 2,
+  "batches": 100,
+  "decks": 6,
+  "h17": 0,
+  "das": 0,
+  "ls": 0,
+  "rsa": 0,
+  "cut": 78,
+  "shoes": 400000,
+  "seed": 777,
+  "note": "cut=78 cards (75% of 6D shoe dealt), 2 boxes, WoO 4-8D strategy tables in engine"
+ },
+ "results": {
+  "published_pairs": {
+   "overrides": "(none)",
+   "ev": -0.00533186,
+   "se_ev": 0.00025634,
+   "var": 1.28763249,
+   "se_var": 0.00020215,
+   "cov": 0.47346482,
+   "se_cov": 0.00033051,
+   "shoes": 400000,
+   "rounds": 11467161,
+   "d_ev_se": 1.5531715690099086,
+   "d_var_se": -36.445758100420036,
+   "d_cov_se": -13.721763335451188,
+   "moments_match_to_0_001": false
+  },
+  "das_pairs_under_ndas": {
+   "overrides": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P",
+   "ev": -0.00587182,
+   "se_ev": 0.00029272,
+   "var": 1.2955399,
+   "se_var": 0.00021489,
+   "cov": 0.47787264,
+   "se_cov": 0.00031564,
+   "shoes": 400000,
+   "rounds": 11445644,
+   "d_ev_se": -0.4844902978955998,
+   "d_var_se": 2.512448229327324,
+   "d_cov_se": -0.40349765555685363,
+   "moments_match_to_0_001": true
+  }
+ },
+ "prior_4m_shoe_runs": {
+  "published_pairs": {
+   "var": 1.28735518,
+   "se_var": 6.567e-05,
+   "cov": 0.47355742,
+   "se_cov": 0.00011338,
+   "ev": -0.0056373
+  },
+  "das_pairs_under_ndas": {
+   "var": 1.29557601,
+   "se_var": 7.717e-05,
+   "cov": 0.47793139,
+   "se_cov": 0.00012067,
+   "ev": -0.00586514
+  }
+ }
+}

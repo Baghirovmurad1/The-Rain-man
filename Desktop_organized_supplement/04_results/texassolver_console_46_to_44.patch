@@ -1,0 +1,26 @@
+diff --git a/src/solver/BestResponse.cpp b/src/solver/BestResponse.cpp
+index 49e2560..dfd62f1 100644
+--- a/src/solver/BestResponse.cpp
++++ b/src/solver/BestResponse.cpp
+@@ -115,7 +115,7 @@ BestResponse::chanceBestReponse(shared_ptr<ChanceNode> node, int player,const ve
+ 
+     int card_num = node->getCards().size();
+     // 可能的发牌情况,2代表每个人的holecard是两张
+-    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 2;
++    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 4;
+ 
+     vector<float> chance_utility = vector<float>(reach_probs[player].size());
+     fill(chance_utility.begin(),chance_utility.end(),0);
+diff --git a/src/solver/PCfrSolver.cpp b/src/solver/PCfrSolver.cpp
+index 49bd7ce..6636012 100644
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -226,7 +226,7 @@ PCfrSolver::chanceUtility(int player, shared_ptr<ChanceNode> node, const vector<
+     int card_num = node->getCards().size();
+     if(card_num % 4 != 0) throw runtime_error("card num cannot round 4");
+     // 可能的发牌情况,2代表每个人的holecard是两张
+-    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 2;
++    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 4;
+     int oppo = 1 - player;
+ 
+     //vector<float> chance_utility(reach_probs[player].size());

@@ -1,0 +1,762 @@
+{
+ "1409.3302": {
+  "title": "Imperfect-Recall Abstractions with Bounds in Games",
+  "authors": [
+   "Christian Kroer",
+   "Tuomas Sandholm"
+  ],
+  "published": "2014-09-11",
+  "updated": "2016-06-06",
+  "version": "v3",
+  "journal": null,
+  "doi": "10.1145/2940716.2940736",
+  "comment": null,
+  "abstract": "Imperfect-recall abstraction has emerged as the leading paradigm for practical large-scale equilibrium computation in incomplete-information games. However, imperfect-recall abstractions are poorly understood, and only weak algorithm-specific guarantees on solution quality are known. In this paper, we show the first general, algorithm-agnostic, solution quality guarantees for Nash equilibria and approximate self-trembling equilibria computed in imperfect-recall abstractions, when implemented in the original (perfect-recall) game. Our results are for a class of games that generalizes the only previously known class of imperfect-recall abstractions where any results had been obtained. Further, our analysis is tighter in two ways, each of which can lead to an exponential reduction in the solution quality error bound. We then show that for extensive-form games that satisfy certain properties, the problem of computing a bound-minimizing abstraction for a single level of the game reduces to a clustering problem, where the increase in our bound is the distance function. This reduction leads to the first imperfect-recall abstraction algorithm with solution quality bounds. We proceed to show a divide in the class of abstraction problems. If payoffs are at the same scale at all information sets considered for abstraction, the input forms a metric space. Conversely, if this condition is not satisfied, we show that the input does not form a metric space. Finally, we use these results to experimentally investigate the quality of our bound for single-level abstraction."
+ },
+ "2611.25981": {
+  "title": "Safe Subgame Resolving in Multiplayer Games",
+  "authors": [
+   "Boning Li",
+   "Longbo Huang"
+  ],
+  "published": "2026-11-19",
+  "updated": "2026-11-19",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "44 pages",
+  "abstract": "Poker and other games with hidden information are too large to solve in one pass. Strong systems compute a complete blueprint strategy offline and refine it in real time inside the reached subgame. In 2p0s games, a safety theorem guarantees that subgame resolving never increases how much an adversary can gain by exploiting the resolved strategy relative to the blueprint strategy. With three or more players acting independently, no such guarantee exists yet, and heuristic resolving can increase the profile's best-response gap. We prove the first conditional safety theorem for uncorrelated multiplayer subgame resolving, a post-hoc certificate for any delivered update. The best-response gap of the resolved profile exceeds that of the blueprint by at most four terms. Two concern the resolver: the subgame value the blueprint promised without realizing ($A_i^{S}$) and the resolver's subgame solve error ($\\varepsilon_i$). The other two are the opponents' best-response gains inside the subgame over their promised values ($\\sum_q M_{q}$) and a structural tax ($Θ$), which measures how much the players' total utility can change. The tax is zero in constant-sum games, including every rake-free poker variant. Constructions attain each term with equality. On three-player Leduc poker and on Kuhn poker with up to six players, resolving without a certificate raises the gap beyond a small tolerance in 12% to 100% of the updates. The certificate flags every such update and accepts 41% (Kuhn) and 86% (Leduc) of the standard resolving updates. A resolver that keeps the blueprint whenever the certificate exceeds the tolerance delivers no harmful update. The certificate needs only one best-response pass per opponent inside the subgame, so real-time multiplayer solvers that refine a blueprint can attach it as a safety check. Code is available at https://github.com/lbn187/MultiPlayerSolver"
+ },
+ "2608.01494": {
+  "title": "Conformal Kelly: When Marginal Coverage Transfers and the Economics Do Not",
+  "authors": [
+   "Robert Jacob Ryan"
+  ],
+  "published": "2026-08-02",
+  "updated": "2026-10-18",
+  "version": "v3",
+  "journal": null,
+  "doi": "10.1145/3858063.3858791",
+  "comment": "31 pages, 9 figures. Extended version of a paper accepted at the 7th ACM International Conference on AI in Finance (ICAIF '26), Milan, Italy, November 14-17, 2026; to appear in the ACM proceedings. v3: title changed to match the conference version; content unchanged from v2",
+  "abstract": "We size portfolio positions from conformal prediction intervals, reading the interval half-width as the scale in a capped fractional-Kelly rule (Conformal Kelly), and evaluate the rule under a pre-registered protocol. The development record is an autonomous LLM-agent search over roughly 200 configurations on a single six-year window (2016-2021) of eight US-listed ETFs. All later data was sealed before the search, and two final configurations, nine comparison books and the mapping from outcomes to conclusions were registered before unsealing. On the sealed 2022-2024 window, realized coverage was 0.745 against a 0.750 target, but the two configurations' annualised net log growth was 8.5% and 7.0% (28.5% and 25.8% in development), below an unlevered equal-weight book (9.5%), the leveraged passive books (15.6-16.8%) and a registered hindsight four-equity book (10.8%, at a 46% drawdown); both ranked last of eleven entries on Sharpe and Calmar. A post-hoc split, outside the registered protocol, shows the passing coverage averaging 0.592 in 2022 and 0.842 afterwards, with the entire loss in the under-covered year. The split does not show that under-coverage caused the loss: the leverage cap bound on every 2022 trading day, so narrow intervals could not enlarge the book, and a long-equity book in an equity bear market is the simpler account. But the registered acceptance test passed a sixteen-point conditional failure, which motivates, without establishing, conditional coverage as an endpoint for rules that read interval width as a scale. On the development window, a slow per-asset conformal quantile out-grew every locally adaptive alternative tested, but only under a binding leverage cap, and block-bootstrap intervals include zero for 11 of the 13 contrasts we could re-derive."
+ },
+ "2307.12338": {
+  "title": "Safe Opponent Exploitation For Epsilon Equilibrium Strategies",
+  "authors": [
+   "Linus Jeary",
+   "Paolo Turrini"
+  ],
+  "published": "2023-07-23",
+  "updated": "2023-07-23",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "In safe opponent exploitation players hope to exploit their opponents' potentially sub-optimal strategies while guaranteeing at least the value of the game in expectation for themselves. Safe opponent exploitation algorithms have been successfully applied to small instances of two-player zero-sum imperfect information games, where Nash equilibrium strategies are typically known in advance. Current methods available to compute these strategies are however not scalable to desirable large domains of imperfect information such as No-Limit Texas Hold 'em (NLHE) poker, where successful agents rely on game abstractions in order to compute an equilibrium strategy approximation. This paper will extend the concept of safe opponent exploitation by introducing prime-safe opponent exploitation, in which we redefine the value of the game of a player to be the worst-case payoff their strategy could be susceptible to. This allows weaker epsilon equilibrium strategies to benefit from utilising a form of opponent exploitation with our revised value of the game, still allowing for a practical game-theoretical guaranteed lower-bound. We demonstrate the empirical advantages of our generalisation when applied to the main safe opponent exploitation algorithms."
+ },
+ "2605.19928": {
+  "title": "Real-Time Parallel Counterfactual Regret Minimization",
+  "authors": [
+   "Boning Li",
+   "Longbo Huang"
+  ],
+  "published": "2026-05-19",
+  "updated": "2026-05-19",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "13 pages, 3 figures",
+  "abstract": "Counterfactual Regret Minimization (CFR) is the dominant algorithmic family for solving large imperfect-information games, underpinning breakthroughs such as Libratus and Pluribus in No-Limit Texas Hold'em poker. In real-time game-playing systems, the solver must compute a near-equilibrium strategy within a strict time budget of only a few seconds per decision, and the number of CFR iterations completed in this window directly determines play strength. We present \\textbf{Parallel CFR}, the first parallelization framework for real-time depth-limited CFR solving that seamlessly integrates pruning, abstraction, and advanced CFR variants. We decompose each CFR iteration into a pipeline of seven stages and identify two orthogonal dimensions of parallelism: \\emph{by information set} and \\emph{by tree node}. Leaf node evaluation is offloaded to GPUs via batched neural network inference, creating a heterogeneous CPU--GPU pipeline. Experiments on Heads-Up No-Limit Texas Hold'em demonstrate that Parallel CFR achieves $3.3$--$3.4\\times$ speedup over the single-threaded baseline on postflop streets, with per-iteration time of ${\\sim}47$--$54$~ms on a depth-limited game tree with over $1$ billion histories. All experiments run on a single desktop-class device (NVIDIA DGX Spark), enabling hundreds of CFR iterations within a typical real-time decision budget without requiring datacenter-scale infrastructure."
+ },
+ "2607.28520": {
+  "title": "Agents That Certify Their Own Exploits: Confidence-Scheduled Restricted Responses for Safe Opponent Exploitation",
+  "authors": [
+   "Boning Li",
+   "Longbo Huang"
+  ],
+  "published": "2026-07-30",
+  "updated": "2026-07-30",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "21 pages, 5 figures",
+  "abstract": "An agent playing a Nash-equilibrium strategy in a two-player zero-sum imperfect-information game secures the game value but forfeits the additional value offered by a flawed opponent. Diffuse deviations pose a particular challenge: binary release rules may gather too little evidence to act, while a full best response to an incomplete opponent model can be highly exploitable. We introduce \\emph{budget-constrained confidence-scheduled restricted responses} (CS-RNR), the first opponent-exploitation method whose safety guarantee is a certificate the agent computes on the strategy it actually deploys, so that every exploit it commits to is one it has audited itself. The method tracks pooled action frequencies with anytime-valid confidence sequences and treats a frequency as exploitable only once its interval separates from an equilibrium reference. The confirmed deviations define a conservative opponent model, which a restricted-response solve turns into candidate counter-strategies over a grid of pin levels. Before deployment, each complete candidate is evaluated by a full-tree best response. The resulting certificate is compared with a user-specified budget and committed atomically with the strategy. Because this check is performed on the played strategy, model quality determines the exploitation achieved while the certificate controls reference-relative expected loss. In Leduc hold'em, CS-RNR obtains $6.2\\times$ the steady-state gain of a money-verified binary gate while keeping every deployed strategy within budget. A trajectory mixture using the same estimator reaches $13.6\\times$ the budget. Across Leduc, Liar's Dice, and 5-rank Leduc, all $36{,}000$ audited hands satisfy the reported certificate tolerance."
+ },
+ "2201.03387": {
+  "title": "Adaptive strategy in Kelly's horse races model",
+  "authors": [
+   "Armand Despons",
+   "David Lacoste",
+   "Luca Peliti"
+  ],
+  "published": "2022-01-10",
+  "updated": "2022-08-29",
+  "version": "v2",
+  "journal": null,
+  "doi": "10.1088/1742-5468/ac8e58",
+  "comment": "13 pages, 8 figures",
+  "abstract": "We formulate an adaptive version of Kelly's horse model in which the gambler learns from past race results using Bayesian inference. A known asymptotic scaling for the difference between the growth rate of the gambler and the optimal growth rate, known as the gambler'sregret, is recovered. We show how this adaptive strategy is related to the universal portfolio strategy, and we build improved adaptive strategies in which the gambler exploits information contained in the bookmaker odds distribution to reduce his/her initial loss of the capital during the learning phase."
+ },
+ "1910.06228": {
+  "title": "Learning to Correlate in Multi-Player General-Sum Sequential Games",
+  "authors": [
+   "Andrea Celli",
+   "Alberto Marchesi",
+   "Tommaso Bianchi",
+   "Nicola Gatti"
+  ],
+  "published": "2019-10-14",
+  "updated": "2019-10-14",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "In the context of multi-player, general-sum games, there is an increasing interest in solution concepts modeling some form of communication among players, since they can lead to socially better outcomes with respect to Nash equilibria, and may be reached through learning dynamics in a decentralized fashion. In this paper, we focus on coarse correlated equilibria (CCEs) in sequential games. First, we complete the picture on the complexity of finding social-welfare-maximizing CCEs by showing that the problem is not in Poly-APX unless P = NP. Furthermore, simple arguments show that CFR - working with behavioral strategies - may not converge to a CCE. However, we devise a simple variant (CFR-S) which provably converges to the set of CCEs, but may be empirically inefficient. Thus, we design a variant of the CFR algorithm (called CFR-Jr) which approaches the set of CCEs with a regret bound sub-linear in the size of the game, and is shown to be dramatically faster than CFR-S and the state-of-the-art algorithms to compute CCEs."
+ },
+ "1305.0034": {
+  "title": "Regret Minimization in Non-Zero-Sum Games with Applications to Building Champion Multiplayer Computer Poker Agents",
+  "authors": [
+   "Richard Gibson"
+  ],
+  "published": "2013-04-30",
+  "updated": "2013-04-30",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "In two-player zero-sum games, if both players minimize their average external regret, then the average of the strategy profiles converges to a Nash equilibrium. For n-player general-sum games, however, theoretical guarantees for regret minimization are less understood. Nonetheless, Counterfactual Regret Minimization (CFR), a popular regret minimization algorithm for extensive-form games, has generated winning three-player Texas Hold'em agents in the Annual Computer Poker Competition (ACPC). In this paper, we provide the first set of theoretical properties for regret minimization algorithms in non-zero-sum games by proving that solutions eliminate iterative strict domination. We formally define \\emph{dominated actions} in extensive-form games, show that CFR avoids iteratively strictly dominated actions and strategies, and demonstrate that removing iteratively dominated actions is enough to win a mock tournament in a small poker game. In addition, for two-player non-zero-sum games, we bound the worst case performance and show that in practice, regret minimization can yield strategies very close to equilibrium. Our theoretical advancements lead us to a new modification of CFR for games with more than two players that is more efficient and may be used to generate stronger strategies than previously possible. Furthermore, we present a new three-player Texas Hold'em poker agent that was built using CFR and a novel game decomposition method. Our new agent wins the three-player events of the 2012 ACPC and defeats the winning three-player programs from previous competitions while requiring less resources to generate than the 2011 winner. Finally, we show that our CFR modification computes a strategy of equal quality to our new agent in a quarter of the time of standard CFR using half the memory."
+ },
+ "2408.14778": {
+  "title": "GPU-Accelerated Counterfactual Regret Minimization",
+  "authors": [
+   "Juho Kim"
+  ],
+  "published": "2024-08-27",
+  "updated": "2024-12-02",
+  "version": "v5",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "Counterfactual regret minimization is a family of algorithms of no-regret learning dynamics capable of solving large-scale imperfect information games. We propose implementing this algorithm as a series of dense and sparse matrix and vector operations, thereby making it highly parallelizable for a graphical processing unit, at a cost of higher memory usage. Our experiments show that our implementation performs up to about 401.2 times faster than OpenSpiel's Python implementation and, on an expanded set of games, up to about 203.6 times faster than OpenSpiel's C++ implementation and the speedup becomes more pronounced as the size of the game being solved grows."
+ },
+ "2505.00724": {
+  "title": "Optimal Blackjack Betting Strategies Through Dynamic Programming and Expected Utility Theory",
+  "authors": [
+   "Lucas Bordeu",
+   "Javier Castro"
+  ],
+  "published": "2025-04-24",
+  "updated": "2025-04-24",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "This study presents a rigorous mathematical approach to the optimization of round and betting policies in Blackjack, using Markov Decision Processes (MDP) and Expected Utility Theory. The analysis considers a direct confrontation between a player and the dealer, simplifying the dynamics of the game. The objective is to develop optimal strategies that maximize expected utility for risk profiles defined by constant (CRRA) and absolute (CARA) aversion utility functions. Dynamic programming algorithms are implemented to estimate optimal gambling and betting policies with different levels of complexity. The evaluation is performed through simulations, analyzing histograms of final returns. The results indicate that the advantage of applying optimized round policies over the \"basic strategy\" is slight, highlighting the efficiency of the last one. In addition, betting strategies based on the exact composition of the deck slightly outperform the Hi-Lo counting system, showing its effectiveness. The optimized strategies include versions suitable for mental use in physical environments and more complex ones requiring computational processing. Although the computed strategies approximate the theoretical optimal performance, this study is limited to a specific configuration of rules. As a future challenge, it is proposed to explore strategies under other game configurations, considering additional players or deeper penetration of the deck, which could pose new technical challenges."
+ },
+ "2605.10900": {
+  "title": "Effective, Efficient, and General Information Abstraction for Imperfect-Information Extensive-Form Games",
+  "authors": [
+   "Boning Li",
+   "Longbo Huang"
+  ],
+  "published": "2026-05-11",
+  "updated": "2026-05-11",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "17 pages, 6 figures",
+  "abstract": "Information abstraction reduces the computational cost of solving imperfect-information games by clustering information sets into a smaller number of \\emph{buckets}. Existing methods either rely on domain-specific features such as rank or equity, which are inapplicable to games with non-standard payoff structures, or require expensive offline neural-network training on billions of samples. We propose \\textbf{Warm-up Expected Value-based Abstraction (WEVA)}, a simple yet effective alternative: run a small number of Counterfactual Regret Minimization (CFR) iterations on the full game as a \\emph{warm-up} phase, extract per-hand expected value features at every decision node, form a depth-weighted multi-node feature vector, and apply $k$-means++ clustering to obtain the abstraction mapping. WEVA requires no domain knowledge, no pre-training, and incurs only a small overhead on top of the abstract-game solve. Experiments on three structurally diverse games, with different bucket numbers and CFR variants, show that WEVA consistently outperforms equity-based and rank-based abstractions, reducing exploitability by up to over $80\\%$. Surprisingly, as few as $W{=}10$ warm-up iterations already produce abstractions that outperform existing information abstraction methods in most settings. These results establish WEVA as an \\emph{effective, efficient, and general} approach to information abstraction in imperfect-information extensive-form games."
+ },
+ "1112.0829": {
+  "title": "How Not to Win a Million Dollars: A Counterexample to a Conjecture of L. Breiman",
+  "authors": [
+   "Thomas P. Hayes"
+  ],
+  "published": "2011-12-05",
+  "updated": "2011-12-05",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "6 pages, 1 figure",
+  "abstract": "Consider a gambling game in which we are allowed to repeatedly bet a portion of our bankroll at favorable odds. We investigate the question of how to minimize the expected number of rounds needed to increase our bankroll to a given target amount. Specifically, we disprove a 50-year old conjecture of L. Breiman, that there exists a threshold strategy that optimizes the expected number of rounds; that is, a strategy that always bets to try to win in one round whenever the bankroll is at least a certain threshold, and that makes Kelly bets (a simple proportional betting scheme) whenever the bankroll is below the threshold."
+ },
+ "2606.29169": {
+  "title": "Projected Exploitability Descent for Nash Equilibrium Computation in Multiplayer Imperfect-Information Games",
+  "authors": [
+   "Sam Ganzfried"
+  ],
+  "published": "2026-06-28",
+  "updated": "2026-06-28",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "Many important games have more than two players and imperfect information. Existing approaches for computing Nash equilibrium, the central game-theoretic solution concept, in such games either lack scalability or obtain poor performance. In this paper we introduce a new algorithm called projected exploitability descent (PED) for approximating Nash equilibria in multiplayer games of imperfect information. The algorithm works by running projected subgradient descent minimizing a proxy for the multiplayer generalized exploitability function. The objective is nonconvex and nonsmooth, but can be represented as the sum of the maxima of linear functions, for which a subgradient can easily be computed and projected to the polytope of feasible sequence-form strategies. We explore performance of PED on a generalized version of the well-studied benchmark game three-player Kuhn poker. No prior exact algorithms scale to the version of the game with deck size larger than 4, and we compare performance to the popular algorithms of fictitious play (FP) and counterfactual regret minimization (CFR). We find that PED obtains a consistent near-monotonic improvement throughout all runs, though both FP and CFR perform significantly better in the initial iterations. This inspires a hybrid algorithm FP-PED that runs FP for an initial burn-in period before switching to PED for stable long-run refinement. We can alternatively view this as a multi-step algorithm that runs FP as a pre-processing step to obtain a strong initialization for PED."
+ },
+ "1906.01220": {
+  "title": "Snackjack: A toy model of blackjack",
+  "authors": [
+   "Stewart N. Ethier",
+   "Jiyeon Lee"
+  ],
+  "published": "2019-06-04",
+  "updated": "2019-06-04",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "55 pages, 11 figures",
+  "abstract": "Snackjack is a highly simplified version of blackjack that was proposed by Ethier (2010) and given its name by Epstein (2013). The eight-card deck comprises two aces, two deuces, and four treys, with aces having value either 1 or 4, and deuces and treys having values 2 and 3, respectively. The target total is 7 (vs. 21 in blackjack), and ace-trey is a natural. The dealer stands on 6 and 7, including soft totals, and otherwise hits. The player can stand, hit, double, or split, but split pairs receive only one card per paircard (like split aces in blackjack), and there is no insurance. We analyze the game, both single and multiple deck, deriving basic strategy and one-parameter card-counting systems. Unlike in blackjack, these derivations can be done by hand, though it may nevertheless be easier and more reliable to use a computer. More importantly, the simplicity of snackjack allows us to do computations that would be prohibitively time-consuming at blackjack. We can thereby enhance our understanding of blackjack by thoroughly exploring snackjack."
+ },
+ "1812.10371": {
+  "title": "Distributional Robust Kelly Gambling: Optimal Strategy under Uncertainty in the Long-Run",
+  "authors": [
+   "Qingyun Sun",
+   "Stephen Boyd"
+  ],
+  "published": "2018-12-20",
+  "updated": "2021-06-10",
+  "version": "v3",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "In classic Kelly gambling, bets are chosen to maximize the expected log growth of wealth, under a known probability distribution. Breiman provides rigorous mathematical proofs that Kelly strategy maximizes the rate of asset growth (asymptotically maximal magnitude property), which is thought of as the principal justification for selecting expected logarithmic utility as the guide to portfolio selection. Despite very nice theoretical properties, the classic Kelly strategy is rarely used in practical portfolio allocation directly due to practically unavoidable uncertainty. In this paper we consider the distributional robust version of the Kelly gambling problem, in which the probability distribution is not known, but lies in a given set of possible distributions. The bet is chosen to maximize the worst-case (smallest) expected log growth among the distributions in the given set. Computationally, this distributional robust Kelly gambling problem is convex, but in general need not be tractable. We show that it can be tractably solved in a number of useful cases when there is a finite number of outcomes with standard tools from disciplined convex programming. Theoretically, in sequential decision making with varying distribution within a given uncertainty set, we prove that distributional robust Kelly strategy asymptotically maximizes the worst-case rate of asset growth, and dominants any other essentially different strategy by magnitude. Our results extends Breiman's theoretical result and justifies that the distributional robust Kelly strategy is the optimal strategy in the long-run for practical betting with uncertainty."
+ },
+ "2506.00180": {
+  "title": "Empirical Validation of the Independent Chip Model",
+  "authors": [
+   "Juho Kim"
+  ],
+  "published": "2025-05-30",
+  "updated": "2025-07-08",
+  "version": "v2",
+  "journal": "2025 IEEE Conference on Games (CoG), Lisbon, Portugal, 2025, pp. 1-4",
+  "doi": "10.1109/CoG64752.2025.11114139",
+  "comment": "4 pages, 2 figures, accepted to the 2025 IEEE Conference on Games",
+  "abstract": "The independent chip model (ICM) forms a cornerstone of all modern poker tournament strategy. However, despite its prominence, the ICM's performance in the real world has not been sufficiently scrutinized, especially at a large scale. In this paper, we introduce our new dataset of poker tournaments, consisting of results of over ten thousand events. Then, using this dataset, we perform two experiments as part of a large-scale empirical validation of the ICM. First, we verify that the ICM performs more accurately than a baseline we propose. Second, we obtain empirical evidence of the ICM underestimating the performances of players with larger stacks while overestimating those who are short-stacked. Our contributions may be useful to future researchers developing new algorithms for estimating a player's value in poker tournaments."
+ },
+ "2602.09982": {
+  "title": "Kelly Betting as Bayesian Model Evaluation: A Framework for Time-Updating Probabilistic Forecasts",
+  "authors": [
+   "Michael Beuoy"
+  ],
+  "published": "2026-02-10",
+  "updated": "2026-02-10",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "31 pages, 10 figures",
+  "abstract": "This paper proposes a new way of evaluating the accuracy and validity of probabilistic forecasts that change over time (such as an in-game win probability model, or an election forecast). Under this approach, each model to be evaluated is treated as a canonical Kelly bettor, and the models are pitted against each other in an iterative betting contest. The growth or decline of each model's bankroll serves as the evaluation metric. Under this approach, market consensus probabilities and implied model credibilities can be updated real time as each model updates, and do not require one to wait for the final outcome. Using a simulation model, it will be shown that this method is in general more accurate than traditional average log-loss and Brier score methods at distinguishing a correct model from an incorrect model. This Kelly approach is shown to have a direct mathematical and conceptual analogue to Bayesian inference, with bankroll serving as a proxy for Bayesian credibility."
+ },
+ "2604.11577": {
+  "title": "Risk-Constrained Kelly for Mutually Exclusive Outcomes: CRRA Support Invariance and Logarithmic One-Dimensional Calibration",
+  "authors": [
+   "Christopher D. Long"
+  ],
+  "published": "2026-04-13",
+  "updated": "2026-04-13",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "16 pages, 0 figures",
+  "abstract": "We study the finite mutually exclusive outcome version of risk-constrained Kelly optimization with explicit state prices. The market has outcome probabilities $p_i>0$, state prices $q_i>0$, terminal wealths $W_i=c+x_i/q_i$, and a drawdown-surrogate constraint \\[ \\sum_{i=1}^n p_i W_i^{-λ}\\le 1,\\qquad λ>0. \\] For constant relative risk aversion utility, we work primarily in the standard overround regime $\\sum_i q_i>1$, where every optimizer is necessarily non-full-support. Under the usual unique likelihood-ratio prefix hypothesis for the unconstrained problem, we prove that the constrained optimizer has exactly the same active set. Thus, in the regime where the prefix theorem is meaningful, the risk constraint deforms the funded wealth profile but does not change the active set. The support is therefore invariant across both the CRRA parameter and the drawdown-surrogate parameter. We then isolate the logarithmic case $γ=1$. Once the common active prefix is known, the constrained problem reduces to a one-dimensional outer calibration together with independent one-dimensional inner equations on the active states. In this case we prove existence, uniqueness, and monotonicity for the inner solves, derive a complete calibration theorem, and record the resulting structured algorithm. We treat the fair and subfair regimes only as boundary cases: full-support phenomena can occur there, so the overround prefix theory no longer yields a parallel exact description of comparable sharpness. A numerical example illustrates how the risk constraint alters the funded wealth profile while leaving support unchanged."
+ },
+ "0911.3100": {
+  "title": "The Independent Chip Model and Risk Aversion",
+  "authors": [
+   "George T. Gilbert"
+  ],
+  "published": "2009-11-16",
+  "updated": "2009-11-16",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "11 pages",
+  "abstract": "We consider the Independent Chip Model (ICM) for expected value in poker tournaments. Our first result is that participating in a fair bet with one other player will always lower one's expected value under this model. Our second result is that the expected value for players not participating in a fair bet between two players always increases. We show that neither result necessarily holds for a fair bet among three or more players."
+ },
+ "2302.13979": {
+  "title": "Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to Optimize Portfolio Growth",
+  "authors": [
+   "Jonathan Yu-Meng Li"
+  ],
+  "published": "2023-02-27",
+  "updated": "2023-02-27",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "We introduce a robust variant of the Kelly portfolio optimization model, called the Wasserstein-Kelly portfolio optimization. Our model, taking a Wasserstein distributionally robust optimization (DRO) formulation, addresses the fundamental issue of estimation error in Kelly portfolio optimization by defining a ``ball\" of distributions close to the empirical return distribution using the Wasserstein metric and seeking a robust log-optimal portfolio against the worst-case distribution from the Wasserstein ball. Enhancing the Kelly portfolio using Wasserstein DRO is a natural step to take, given many successful applications of the latter in areas such as machine learning for generating robust data-driven solutions. However, naive application of Wasserstein DRO to the growth-optimal portfolio problem can lead to several issues, which we resolve through careful modelling. Our proposed model is both practically motivated and efficiently solvable as a convex program. Using empirical financial data, our numerical study demonstrates that the Wasserstein-Kelly portfolio can outperform the Kelly portfolio in out-of-sample testing across multiple performance metrics and exhibits greater stability."
+ },
+ "1603.06183": {
+  "title": "Risk-Constrained Kelly Gambling",
+  "authors": [
+   "Enzo Busseti",
+   "Ernest K. Ryu",
+   "Stephen Boyd"
+  ],
+  "published": "2016-03-20",
+  "updated": "2016-03-20",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "We consider the classic Kelly gambling problem with general distribution of outcomes, and an additional risk constraint that limits the probability of a drawdown of wealth to a given undesirable level. We develop a bound on the drawdown probability; using this bound instead of the original risk constraint yields a convex optimization problem that guarantees the drawdown risk constraint holds. Numerical experiments show that our bound on drawdown probability is reasonably close to the actual drawdown risk, as computed by Monte Carlo simulation. Our method is parametrized by a single parameter that has a natural interpretation as a risk-aversion parameter, allowing us to systematically trade off asymptotic growth rate and drawdown risk. Simulations show that this method yields bets that out perform fractional-Kelly bets for the same drawdown risk level or growth rate. Finally, we show that a natural quadratic approximation of our convex problem is closely connected to the classical mean-variance Markowitz portfolio selection problem."
+ },
+ "1710.01787": {
+  "title": "On Kelly Betting: Some Limitations",
+  "authors": [
+   "Chung-Han Hsieh",
+   "B. Ross Barmish"
+  ],
+  "published": "2017-10-04",
+  "updated": "2017-10-04",
+  "version": "v1",
+  "journal": "Proceedings of the Annual Allerton Conference on Communication, Control, and Computing, pp.165-172, 2015",
+  "doi": "10.1109/ALLERTON.2015.7447000",
+  "comment": "Accepted in 53rd Annual Allerton Conference on Communication, Control, and Computing, 2015",
+  "abstract": "The focal point of this paper is the so-called Kelly Criterion, a prescription for optimal resource allocation among a set of gambles which are repeated over time. The criterion calls for maximization of the expected value of the logarithmic growth of wealth. While significant literature exists providing the rationale for such an optimization, this paper concentrates on the limitations of the Kelly-based theory. To this end, we fill a void in published results by providing specific examples quantifying what difficulties are encountered when Taylor-style approximations are used and when wealth drawdowns are considered. For the case of drawdown, we describe some research directions which we feel are promising for improvement of the theory."
+ },
+ "1701.02814": {
+  "title": "Kelly betting on horse races with uncertainty in probability estimates",
+  "authors": [
+   "Michael R. Metel"
+  ],
+  "published": "2017-01-11",
+  "updated": "2017-08-02",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "We investigate the problem of gambling with uncertainty in outcome probabilities. Stochastic optimization models are proposed for optimal investing on events with mutually exclusive outcomes when probabilities are estimated using multinomial logistic regression. Special attention is given to the case of there being two outcomes, and the general case of many outcomes. An empirical study using simulated data was conducted where the loss of return from probability estimation error is observed, and superior returns are achieved taking it into consideration."
+ },
+ "2609.11923": {
+  "title": "GPU-CFR: 80x Faster Counterfactual Regret Minimization by Compiling the Game to Static Dataflow and CUDA Graph Replay",
+  "authors": [
+   "Boning Li",
+   "Longbo Huang"
+  ],
+  "published": "2026-09-10",
+  "updated": "2026-09-10",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "Counterfactual regret minimization (CFR) is one of the few large numerical workloads that still runs faster on CPUs than on GPUs. Each iteration sweeps a game tree with up to billions of states in millions of small, interdependent gather and scatter steps issued through a generic tree interface. On a GPU every kernel finishes in microseconds, so kernel launches and framework dispatch dominate the run time, and prior GPU implementations have lost to optimized CPU code. We observe that for a fixed game, everything about a CFR iteration except the numerical values is known before the first iteration runs. We propose GPU-CFR, a compiler and runtime built on this observation. It compiles any game once into static dataflow: flat edge and information-set arrays, precomputed indices, and depth-level batched passes fix the entire operation sequence, and only solver state changes between iterations. Static chance folding, depth-level execution blocks, and a dual-lane reach buffer cut the number of framework operations by up to 18.1x. Because shapes, indices, and buffer addresses never change, CUDA Graph Replay records the iteration once and replays it with a single graph launch. On one A100, across an eight-game suite that spans card games, dice games, and board games, GPU-CFR runs 29.8--80.4x faster than the fastest prior GPU CFR on the same accelerator, and 14--258x faster than LiteEFG, one of the fastest open-source CPU implementations, on the four largest games. The compiled representation carries most of that margin: on eight CPU threads with no accelerator it is already 2.2--51.1x faster than the GPU baseline. On the CPU the optimized path reproduces the reference iterates bitwise, and tree construction and graph capture pay for themselves within the first solve. GPU-CFR beats every CPU and GPU baseline on the mid-to-large games of the suite without changing the update rule."
+ },
+ "1901.07621": {
+  "title": "Single Deep Counterfactual Regret Minimization",
+  "authors": [
+   "Eric Steinberger"
+  ],
+  "published": "2019-01-22",
+  "updated": "2019-10-04",
+  "version": "v4",
+  "journal": null,
+  "doi": null,
+  "comment": "4th version changes: fix minor notational errors; improve format; incorporate structural feedback from NeurIPS review; *RESULTS ARE UNCHANGED*",
+  "abstract": "Counterfactual Regret Minimization (CFR) is the most successful algorithm for finding approximate Nash equilibria in imperfect information games. However, CFR's reliance on full game-tree traversals limits its scalability. For this reason, the game's state- and action-space is often abstracted (i.e. simplified) for CFR, and the resulting strategy is then translated back to the full game, which requires extensive expert-knowledge and often converges to highly exploitable policies. A recently proposed method, Deep CFR, applies deep learning directly to CFR, allowing the agent to intrinsically abstract and generalize over the state-space from samples, without requiring expert knowledge. In this paper, we introduce Single Deep CFR (SD-CFR), a simplified variant of Deep CFR that has a lower overall approximation error by avoiding the training of an average strategy network. We show that SD-CFR is more attractive from a theoretical perspective and empirically outperforms Deep CFR with respect to exploitability and one-on-one play in poker."
+ },
+ "1207.1411": {
+  "title": "Bayes' Bluff: Opponent Modelling in Poker",
+  "authors": [
+   "Finnegan Southey",
+   "Michael P. Bowling",
+   "Bryce Larson",
+   "Carmelo Piccione",
+   "Neil Burch",
+   "Darse Billings",
+   "Chris Rayner"
+  ],
+  "published": "2012-07-04",
+  "updated": "2012-07-04",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "Appears in Proceedings of the Twenty-First Conference on Uncertainty in Artificial Intelligence (UAI2005)",
+  "abstract": "Poker is a challenging problem for artificial intelligence, with non-deterministic dynamics, partial observability, and the added difficulty of unknown adversaries. Modelling all of the uncertainties in this domain is not an easy task. In this paper we present a Bayesian probabilistic model for a broad class of poker games, separating the uncertainty in the game dynamics from the uncertainty of the opponent's strategy. We then describe approaches to two key subproblems: (i) inferring a posterior over opponent strategies given a prior distribution and observations of their play, and (ii) playing an appropriate response to that distribution. We demonstrate the overall approach on a reduced version of poker using Dirichlet priors and then on the full game of Texas hold'em using a more informed prior. We demonstrate methods for playing effective responses to the opponent, based on the posterior."
+ },
+ "2007.14358": {
+  "title": "Faster Game Solving via Predictive Blackwell Approachability: Connecting Regret Matching and Mirror Descent",
+  "authors": [
+   "Gabriele Farina",
+   "Christian Kroer",
+   "Tuomas Sandholm"
+  ],
+  "published": "2020-07-28",
+  "updated": "2021-03-08",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "Full version. The body of the paper appeared in the proceedings of the AAAI 2021 conference",
+  "abstract": "Blackwell approachability is a framework for reasoning about repeated games with vector-valued payoffs. We introduce predictive Blackwell approachability, where an estimate of the next payoff vector is given, and the decision maker tries to achieve better performance based on the accuracy of that estimator. In order to derive algorithms that achieve predictive Blackwell approachability, we start by showing a powerful connection between four well-known algorithms. Follow-the-regularized-leader (FTRL) and online mirror descent (OMD) are the most prevalent regret minimizers in online convex optimization. In spite of this prevalence, the regret matching (RM) and regret matching+ (RM+) algorithms have been preferred in the practice of solving large-scale games (as the local regret minimizers within the counterfactual regret minimization framework). We show that RM and RM+ are the algorithms that result from running FTRL and OMD, respectively, to select the halfspace to force at all times in the underlying Blackwell approachability game. By applying the predictive variants of FTRL or OMD to this connection, we obtain predictive Blackwell approachability algorithms, as well as predictive variants of RM and RM+. In experiments across 18 common zero-sum extensive-form benchmark games, we show that predictive RM+ coupled with counterfactual regret minimization converges vastly faster than the fastest prior algorithms (CFR+, DCFR, LCFR) across all games but two of the poker games, sometimes by two or more orders of magnitude."
+ },
+ "1705.02955": {
+  "title": "Safe and Nested Subgame Solving for Imperfect-Information Games",
+  "authors": [
+   "Noam Brown",
+   "Tuomas Sandholm"
+  ],
+  "published": "2017-05-08",
+  "updated": "2017-11-16",
+  "version": "v3",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "In imperfect-information games, the optimal strategy in a subgame may depend on the strategy in other, unreached subgames. Thus a subgame cannot be solved in isolation and must instead consider the strategy for the entire game as a whole, unlike perfect-information games. Nevertheless, it is possible to first approximate a solution for the whole game and then improve it by solving individual subgames. This is referred to as subgame solving. We introduce subgame-solving techniques that outperform prior methods both in theory and practice. We also show how to adapt them, and past subgame-solving techniques, to respond to opponent actions that are outside the original action abstraction; this significantly outperforms the prior state-of-the-art approach, action translation. Finally, we show that subgame solving can be repeated as the game progresses down the game tree, leading to far lower exploitability. These techniques were a key component of Libratus, the first AI to defeat top humans in heads-up no-limit Texas hold'em poker."
+ },
+ "1612.06915": {
+  "title": "AIVAT: A New Variance Reduction Technique for Agent Evaluation in Imperfect Information Games",
+  "authors": [
+   "Neil Burch",
+   "Martin Schmid",
+   "Matej Moravčík",
+   "Michael Bowling"
+  ],
+  "published": "2016-12-20",
+  "updated": "2017-01-19",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "To appear at AAAI-17 Workshop on Computer Poker and Imperfect Information Games",
+  "abstract": "Evaluating agent performance when outcomes are stochastic and agents use randomized strategies can be challenging when there is limited data available. The variance of sampled outcomes may make the simple approach of Monte Carlo sampling inadequate. This is the case for agents playing heads-up no-limit Texas hold'em poker, where man-machine competitions have involved multiple days of consistent play and still not resulted in statistically significant conclusions even when the winner's margin is substantial. In this paper, we introduce AIVAT, a low variance, provably unbiased value assessment tool that uses an arbitrary heuristic estimate of state value, as well as the explicit strategy of a subset of the agents. Unlike existing techniques which reduce the variance from chance events, or only consider game ending actions, AIVAT reduces the variance both from choices by nature and by players with a known strategy. The resulting estimator in no-limit poker can reduce the number of hands needed to draw statistical conclusions by more than a factor of 10."
+ },
+ "1707.01392": {
+  "title": "Full street simplified three player Kuhn poker",
+  "authors": [
+   "John Billingham"
+  ],
+  "published": "2017-07-05",
+  "updated": "2017-07-05",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "28 pages, 15 Figures",
+  "abstract": "We study a simplified version of full street, three player Kuhn poker, in which the weakest card, J, must be checked and/or folded by a player who holds it. The number of nontrivial betting frequencies that must be calculated is thereby reduced from 23 to 11, and all equilibrium solutions can be found analytically. In particular, there are three ranges of values of the pot size, $P$, for which there are three distinct, coexisting equilibrium solutions. We also study an ordinary differential equation model of repeated play of the game, which we expect to be at least qualitatively accurate when all players both adjust their betting frequencies sufficiently slowly and have sufficiently short memories. We find that none of the equilibrium solutions of the game is asymptotically stable as a solution of the ordinary differential equations. Depending on the pot size, the solution may be periodic, close to periodic or have long chaotic transients. In each case, the rates at which the players accumulate profit closely match those associated with one of the equilibrium solutions of the game."
+ },
+ "2104.01520": {
+  "title": "Simple Uncoupled No-Regret Learning Dynamics for Extensive-Form Correlated Equilibrium",
+  "authors": [
+   "Gabriele Farina",
+   "Andrea Celli",
+   "Alberto Marchesi",
+   "Nicola Gatti"
+  ],
+  "published": "2021-04-04",
+  "updated": "2021-05-27",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "Extended version of our NeurIPS 2020 paper. Compared to the conference version, this preprint gives finer, in-high-probability regret bounds. We also better connected our work to the phi-regret minimization framework",
+  "abstract": "The existence of simple uncoupled no-regret learning dynamics that converge to correlated equilibria in normal-form games is a celebrated result in the theory of multi-agent systems. Specifically, it has been known for more than 20 years that when all players seek to minimize their internal regret in a repeated normal-form game, the empirical frequency of play converges to a normal-form correlated equilibrium. Extensive-form games generalize normal-form games by modeling both sequential and simultaneous moves, as well as imperfect information. Because of the sequential nature and presence of private information in the game, correlation in extensive-form games possesses significantly different properties than its counterpart in normal-form games, many of which are still open research directions. Extensive-form correlated equilibrium (EFCE) has been proposed as the natural extensive-form counterpart to the classical notion of correlated equilibrium in normal-form games. Compared to the latter, the constraints that define the set of EFCEs are significantly more complex, as the correlation device must keep into account the evolution of beliefs of each player as they make observations throughout the game. Due to that significant added complexity, the existence of uncoupled learning dynamics leading to an EFCE has remained a challenging open research question for a long time. In this article, we settle that question by giving the first uncoupled no-regret dynamics that converge to the set of EFCEs in n-player general-sum extensive-form games with perfect recall. We show that each iterate can be computed in time polynomial in the size of the game tree, and that, when all players play repeatedly according to our learning dynamics, the empirical frequency of play is proven to be a O(T^-0.5)-approximate EFCE with high probability after T game repetitions, and an EFCE almost surely in the limit."
+ },
+ "2202.05446": {
+  "title": "Faster No-Regret Learning Dynamics for Extensive-Form Correlated and Coarse Correlated Equilibria",
+  "authors": [
+   "Ioannis Anagnostides",
+   "Gabriele Farina",
+   "Christian Kroer",
+   "Andrea Celli",
+   "Tuomas Sandholm"
+  ],
+  "published": "2022-02-11",
+  "updated": "2022-02-11",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "Preliminary parts of this paper will appear at the AAAI-22 Workshop on Reinforcement Learning in Games. This version also contains results from an earlier preprint published by a subset of the authors (arXiv:2109.08138)",
+  "abstract": "A recent emerging trend in the literature on learning in games has been concerned with providing faster learning dynamics for correlated and coarse correlated equilibria in normal-form games. Much less is known about the significantly more challenging setting of extensive-form games, which can capture both sequential and simultaneous moves, as well as imperfect information. In this paper we establish faster no-regret learning dynamics for \\textit{extensive-form correlated equilibria (EFCE)} in multiplayer general-sum imperfect-information extensive-form games. When all players follow our accelerated dynamics, the correlated distribution of play is an $O(T^{-3/4})$-approximate EFCE, where the $O(\\cdot)$ notation suppresses parameters polynomial in the description of the game. This significantly improves over the best prior rate of $O(T^{-1/2})$. To achieve this, we develop a framework for performing accelerated \\emph{Phi-regret minimization} via predictions. One of our key technical contributions -- that enables us to employ our generic template -- is to characterize the stability of fixed points associated with \\emph{trigger deviation functions} through a refined perturbation analysis of a structured Markov chain. Furthermore, for the simpler solution concept of extensive-form \\emph{coarse} correlated equilibrium (EFCCE) we give a new succinct closed-form characterization of the associated fixed points, bypassing the expensive computation of stationary distributions required for EFCE. Our results place EFCCE closer to \\emph{normal-form coarse correlated equilibria} in terms of the per-iteration complexity, although the former prescribes a much more compelling notion of correlation. Finally, experiments conducted on standard benchmarks corroborate our theoretical findings."
+ },
+ "1903.01373": {
+  "title": "$α$-Rank: Multi-Agent Evaluation by Evolution",
+  "authors": [
+   "Shayegan Omidshafiei",
+   "Christos Papadimitriou",
+   "Georgios Piliouras",
+   "Karl Tuyls",
+   "Mark Rowland",
+   "Jean-Baptiste Lespiau",
+   "Wojciech M. Czarnecki",
+   "Marc Lanctot",
+   "Julien Perolat",
+   "Remi Munos"
+  ],
+  "published": "2019-03-04",
+  "updated": "2019-10-04",
+  "version": "v4",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "We introduce $α$-Rank, a principled evolutionary dynamics methodology for the evaluation and ranking of agents in large-scale multi-agent interactions, grounded in a novel dynamical game-theoretic solution concept called Markov-Conley chains (MCCs). The approach leverages continuous- and discrete-time evolutionary dynamical systems applied to empirical games, and scales tractably in the number of agents, the type of interactions, and the type of empirical games (symmetric and asymmetric). Current models are fundamentally limited in one or more of these dimensions and are not guaranteed to converge to the desired game-theoretic solution concept (typically the Nash equilibrium). $α$-Rank provides a ranking over the set of agents under evaluation and provides insights into their strengths, weaknesses, and long-term dynamics. This is a consequence of the links we establish to the MCC solution concept when the underlying evolutionary model's ranking-intensity parameter, $α$, is chosen to be large, which exactly forms the basis of $α$-Rank. In contrast to the Nash equilibrium, which is a static concept based on fixed points, MCCs are a dynamical solution concept based on the Markov chain formalism, Conley's Fundamental Theorem of Dynamical Systems, and the core ingredients of dynamical systems: fixed points, recurrent sets, periodic orbits, and limit cycles. $α$-Rank runs in polynomial time with respect to the total number of pure strategy profiles, whereas computing a Nash equilibrium for a general-sum game is known to be intractable. We introduce proofs that not only provide a unifying perspective of existing continuous- and discrete-time evolutionary evaluation models, but also reveal the formal underpinnings of the $α$-Rank methodology. We empirically validate the method in several domains including AlphaGo, AlphaZero, MuJoCo Soccer, and Poker."
+ },
+ "1806.02643": {
+  "title": "Re-evaluating Evaluation",
+  "authors": [
+   "David Balduzzi",
+   "Karl Tuyls",
+   "Julien Perolat",
+   "Thore Graepel"
+  ],
+  "published": "2018-06-07",
+  "updated": "2018-10-30",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "NIPS 2018, final version",
+  "abstract": "Progress in machine learning is measured by careful evaluation on problems of outstanding common interest. However, the proliferation of benchmark suites and environments, adversarial attacks, and other complications has diluted the basic evaluation model by overwhelming researchers with choices. Deliberate or accidental cherry picking is increasingly likely, and designing well-balanced evaluation suites requires increasing effort. In this paper we take a step back and propose Nash averaging. The approach builds on a detailed analysis of the algebraic structure of evaluation in two basic scenarios: agent-vs-agent and agent-vs-task. The key strength of Nash averaging is that it automatically adapts to redundancies in evaluation data, so that results are not biased by the incorporation of easy tasks or weak agents. Nash averaging thus encourages maximally inclusive evaluation -- since there is no harm (computational cost aside) from including all available tasks and agents."
+ },
+ "2006.10410": {
+  "title": "DREAM: Deep Regret minimization with Advantage baselines and Model-free learning",
+  "authors": [
+   "Eric Steinberger",
+   "Adam Lerer",
+   "Noam Brown"
+  ],
+  "published": "2020-06-18",
+  "updated": "2020-11-29",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "We introduce DREAM, a deep reinforcement learning algorithm that finds optimal strategies in imperfect-information games with multiple agents. Formally, DREAM converges to a Nash Equilibrium in two-player zero-sum games and to an extensive-form coarse correlated equilibrium in all other games. Our primary innovation is an effective algorithm that, in contrast to other regret-based deep learning algorithms, does not require access to a perfect simulator of the game to achieve good performance. We show that DREAM empirically achieves state-of-the-art performance among model-free algorithms in popular benchmark games, and is even competitive with algorithms that do use a perfect simulator."
+ },
+ "2006.08740": {
+  "title": "Sound Algorithms in Imperfect Information Games",
+  "authors": [
+   "Michal Šustr",
+   "Martin Schmid",
+   "Matej Moravčík",
+   "Neil Burch",
+   "Marc Lanctot",
+   "Michael Bowling"
+  ],
+  "published": "2020-06-15",
+  "updated": "2021-03-02",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "Accepted to AAMAS2021 as extended abstract (Ref. numbers not available yet)",
+  "abstract": "Search has played a fundamental role in computer game research since the very beginning. And while online search has been commonly used in perfect information games such as Chess and Go, online search methods for imperfect information games have only been introduced relatively recently. This paper addresses the question of what is a sound online algorithm in an imperfect information setting of two-player zero-sum games. We argue that the~fixed-strategy~definitions of exploitability and $ε$-Nash equilibria are ill-suited to measure an online algorithm's worst-case performance. We thus formalize $ε$-soundness, a concept that connects the worst-case performance of an online algorithm to the performance of an $ε$-Nash equilibrium. As $ε$-soundness can be difficult to compute in general, we introduce a consistency framework -- a hierarchy that connects an online algorithm's behavior to a Nash equilibrium. These multiple levels of consistency describe in what sense an online algorithm plays \"just like a fixed Nash equilibrium\". These notions further illustrate the difference between perfect and imperfect information settings, as the same consistency guarantees have different worst-case online performance in perfect and imperfect information games. The definitions of soundness and the consistency hierarchy finally provide appropriate tools to analyze online algorithms in repeated imperfect information games. We thus inspect some of the previous online algorithms in a new light, bringing new insights into their worst-case performance guarantees."
+ },
+ "2004.00603": {
+  "title": "No-Regret Learning Dynamics for Extensive-Form Correlated Equilibrium",
+  "authors": [
+   "Andrea Celli",
+   "Alberto Marchesi",
+   "Gabriele Farina",
+   "Nicola Gatti"
+  ],
+  "published": "2020-04-01",
+  "updated": "2022-09-02",
+  "version": "v5",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "The existence of simple, uncoupled no-regret dynamics that converge to correlated equilibria in normal-form games is a celebrated result in the theory of multi-agent systems. Specifically, it has been known for more than 20 years that when all players seek to minimize their internal regret in a repeated normal-form game, the empirical frequency of play converges to a normal-form correlated equilibrium. Extensive-form (that is, tree-form) games generalize normal-form games by modeling both sequential and simultaneous moves, as well as private information. Because of the sequential nature and presence of partial information in the game, extensive-form correlation has significantly different properties than the normal-form counterpart, many of which are still open research directions. Extensive-form correlated equilibrium (EFCE) has been proposed as the natural extensive-form counterpart to normal-form correlated equilibrium. However, it was currently unknown whether EFCE emerges as the result of uncoupled agent dynamics. In this paper, we give the first uncoupled no-regret dynamics that converge to the set of EFCEs in $n$-player general-sum extensive-form games with perfect recall. First, we introduce a notion of trigger regret in extensive-form games, which extends that of internal regret in normal-form games. When each player has low trigger regret, the empirical frequency of play is close to an EFCE. Then, we give an efficient no-trigger-regret algorithm. Our algorithm decomposes trigger regret into local subproblems at each decision point for the player, and constructs a global strategy of the player from the local solutions at each decision point."
+ },
+ "1612.07547": {
+  "title": "Equilibrium Approximation Quality of Current No-Limit Poker Bots",
+  "authors": [
+   "Viliam Lisy",
+   "Michael Bowling"
+  ],
+  "published": "2016-12-22",
+  "updated": "2017-01-08",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "To appear at AAAI-17 Workshop on Computer Poker and Imperfect Information Games",
+  "abstract": "Approximating a Nash equilibrium is currently the best performing approach for creating poker-playing programs. While for the simplest variants of the game, it is possible to evaluate the quality of the approximation by computing the value of the best response strategy, this is currently not computationally feasible for larger variants of the game, such as heads-up no-limit Texas hold'em. In this paper, we present a simple and computationally inexpensive Local Best Response method for computing an approximate lower bound on the value of the best response strategy. Using this method, we show that existing poker-playing programs, based on solving abstract games, are remarkably poor Nash equilibrium approximations."
+ },
+ "1809.04040": {
+  "title": "Solving Imperfect-Information Games via Discounted Regret Minimization",
+  "authors": [
+   "Noam Brown",
+   "Tuomas Sandholm"
+  ],
+  "published": "2018-09-11",
+  "updated": "2019-02-21",
+  "version": "v3",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "Counterfactual regret minimization (CFR) is a family of iterative algorithms that are the most popular and, in practice, fastest approach to approximately solving large imperfect-information games. In this paper we introduce novel CFR variants that 1) discount regrets from earlier iterations in various ways (in some cases differently for positive and negative regrets), 2) reweight iterations in various ways to obtain the output strategies, 3) use a non-standard regret minimizer and/or 4) leverage \"optimistic regret matching\". They lead to dramatically improved performance in many settings. For one, we introduce a variant that outperforms CFR+, the prior state-of-the-art algorithm, in every game tested, including large-scale realistic settings. CFR+ is a formidable benchmark: no other algorithm has been able to outperform it. Finally, we show that, unlike CFR+, many of the important new variants are compatible with modern imperfect-information-game pruning techniques and one is also compatible with sampling in the game tree."
+ },
+ "2007.13544": {
+  "title": "Combining Deep Reinforcement Learning and Search for Imperfect-Information Games",
+  "authors": [
+   "Noam Brown",
+   "Anton Bakhtin",
+   "Adam Lerer",
+   "Qucheng Gong"
+  ],
+  "published": "2020-07-27",
+  "updated": "2020-11-29",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "The combination of deep reinforcement learning and search at both training and test time is a powerful paradigm that has led to a number of successes in single-agent settings and perfect-information games, best exemplified by AlphaZero. However, prior algorithms of this form cannot cope with imperfect-information games. This paper presents ReBeL, a general framework for self-play reinforcement learning and search that provably converges to a Nash equilibrium in any two-player zero-sum game. In the simpler setting of perfect-information games, ReBeL reduces to an algorithm similar to AlphaZero. Results in two different imperfect-information games show ReBeL converges to an approximate Nash equilibrium. We also show ReBeL achieves superhuman performance in heads-up no-limit Texas hold'em poker, while using far less domain knowledge than any prior poker AI."
+ },
+ "2010.02923": {
+  "title": "Human-Level Performance in No-Press Diplomacy via Equilibrium Search",
+  "authors": [
+   "Jonathan Gray",
+   "Adam Lerer",
+   "Anton Bakhtin",
+   "Noam Brown"
+  ],
+  "published": "2020-10-06",
+  "updated": "2021-05-03",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "Prior AI breakthroughs in complex games have focused on either the purely adversarial or purely cooperative settings. In contrast, Diplomacy is a game of shifting alliances that involves both cooperation and competition. For this reason, Diplomacy has proven to be a formidable research challenge. In this paper we describe an agent for the no-press variant of Diplomacy that combines supervised learning on human data with one-step lookahead search via regret minimization. Regret minimization techniques have been behind previous AI successes in adversarial games, most notably poker, but have not previously been shown to be successful in large-scale games involving cooperation. We show that our agent greatly exceeds the performance of past no-press Diplomacy bots, is unexploitable by expert humans, and ranks in the top 2% of human players when playing anonymous games on a popular Diplomacy website."
+ },
+ "1906.06412": {
+  "title": "Value Functions for Depth-Limited Solving in Zero-Sum Imperfect-Information Games",
+  "authors": [
+   "Vojtěch Kovařík",
+   "Dominik Seitz",
+   "Viliam Lisý",
+   "Jan Rudolf",
+   "Shuo Sun",
+   "Karel Ha"
+  ],
+  "published": "2019-05-31",
+  "updated": "2022-03-24",
+  "version": "v5",
+  "journal": null,
+  "doi": null,
+  "comment": "The first two authors contributed equally",
+  "abstract": "We provide a formal definition of depth-limited games together with an accessible and rigorous explanation of the underlying concepts, both of which were previously missing in imperfect-information games. The definition works for an arbitrary extensive-form game and is not tied to any specific game-solving algorithm. Moreover, this framework unifies and significantly extends three approaches to depth-limited solving that previously existed in extensive-form games and multiagent reinforcement learning but were not known to be compatible. A key ingredient of these depth-limited games are value functions. Focusing on two-player zero-sum imperfect-information games, we show how to obtain optimal value functions and prove that public information provides both necessary and sufficient context for computing them. We provide a domain-independent encoding of the domains that allows for approximating value functions even by simple feed-forward neural networks, which are then able to generalize to unseen parts of the game. We use the resulting value network to implement a depth-limited version of counterfactual regret minimization. In three distinct domains, we show that the algorithm's exploitability is roughly linearly dependent on the value network's quality and that it is not difficult to train a value network with which depth-limited CFR's performance is as good as that of CFR with access to the full game."
+ },
+ "1704.08124": {
+  "title": "Simplified three player Kuhn poker",
+  "authors": [
+   "John Billingham"
+  ],
+  "published": "2017-04-25",
+  "updated": "2017-04-25",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": "41 pages, 2 Tables, 17 Figures",
+  "abstract": "We study a very small three player poker game (one-third street Kuhn poker), and a simplified version of the game that is interesting because it has three distinct equilibrium solutions. For one-third street Kuhn poker, we are able to find all of the equilibrium solutions analytically. For large enough pot size, $P$, there is a degree of freedom in the solution that allows one player to transfer profit between the other two players without changing their own profit. This has potentially interesting consequences in repeated play of the game. We also show that in a simplified version of the game with $P>5$, there is one equilibrium solution if $5 < P < P^* \\equiv (5+\\sqrt{73})/2$, and three distinct equilibrium solutions if $P > P^*$. This may be the simplest non-trivial multiplayer poker game with more than one distinct equilibrium solution and provides us with a test case for theories of dynamic strategy adjustment over multiple realisations of the game. We then study a third order system of ordinary differential equations that models the dynamics of three players who try to maximise their expectation by continuously varying their betting frequencies. We find that the dynamics of this system are oscillatory, with two distinct types of solution. We then study a difference equation model, based on repeated play of the game, in which each player continually updates their estimates of the other players' betting frequencies. We find that the dynamics are noisy, but basically oscillatory for short enough estimation periods and slow enough frequency adjustments, but that the dynamics can be very different for other parameter values."
+ },
+ "2501.08328": {
+  "title": "PokerBench: Training Large Language Models to become Professional Poker Players",
+  "authors": [
+   "Richard Zhuang",
+   "Akshat Gupta",
+   "Richard Yang",
+   "Aniket Rahane",
+   "Zhengyu Li",
+   "Gopala Anumanchipalli"
+  ],
+  "published": "2025-01-14",
+  "updated": "2025-01-24",
+  "version": "v2",
+  "journal": null,
+  "doi": null,
+  "comment": "AAAI 2025",
+  "abstract": "We introduce PokerBench - a benchmark for evaluating the poker-playing abilities of large language models (LLMs). As LLMs excel in traditional NLP tasks, their application to complex, strategic games like poker poses a new challenge. Poker, an incomplete information game, demands a multitude of skills such as mathematics, reasoning, planning, strategy, and a deep understanding of game theory and human psychology. This makes Poker the ideal next frontier for large language models. PokerBench consists of a comprehensive compilation of 11,000 most important scenarios, split between pre-flop and post-flop play, developed in collaboration with trained poker players. We evaluate prominent models including GPT-4, ChatGPT 3.5, and various Llama and Gemma series models, finding that all state-of-the-art LLMs underperform in playing optimal poker. However, after fine-tuning, these models show marked improvements. We validate PokerBench by having models with different scores compete with each other, demonstrating that higher scores on PokerBench lead to higher win rates in actual poker games. Through gameplay between our fine-tuned model and GPT-4, we also identify limitations of simple supervised fine-tuning for learning optimal playing strategy, suggesting the need for more advanced methodologies for effectively training language models to excel in games. PokerBench thus presents a unique benchmark for a quick and reliable evaluation of the poker-playing ability of LLMs as well as a comprehensive benchmark to study the progress of LLMs in complex game-playing scenarios."
+ },
+ "1805.08195": {
+  "title": "Depth-Limited Solving for Imperfect-Information Games",
+  "authors": [
+   "Noam Brown",
+   "Tuomas Sandholm",
+   "Brandon Amos"
+  ],
+  "published": "2018-05-21",
+  "updated": "2018-05-21",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "A fundamental challenge in imperfect-information games is that states do not have well-defined values. As a result, depth-limited search algorithms used in single-agent settings and perfect-information games do not apply. This paper introduces a principled way to conduct depth-limited solving in imperfect-information games by allowing the opponent to choose among a number of strategies for the remainder of the game at the depth limit. Each one of these strategies results in a different set of values for leaf nodes. This forces an agent to be robust to the different strategies an opponent may employ. We demonstrate the effectiveness of this approach by building a master-level heads-up no-limit Texas hold'em poker AI that defeats two prior top agents using only a 4-core CPU and 16 GB of memory. Developing such a powerful agent would have previously required a supercomputer."
+ },
+ "1811.00164": {
+  "title": "Deep Counterfactual Regret Minimization",
+  "authors": [
+   "Noam Brown",
+   "Adam Lerer",
+   "Sam Gross",
+   "Tuomas Sandholm"
+  ],
+  "published": "2018-11-01",
+  "updated": "2019-05-22",
+  "version": "v3",
+  "journal": "International Conference on Machine Learning (ICML), 2019",
+  "doi": null,
+  "comment": null,
+  "abstract": "Counterfactual Regret Minimization (CFR) is the leading framework for solving large imperfect-information games. It converges to an equilibrium by iteratively traversing the game tree. In order to deal with extremely large games, abstraction is typically applied before running CFR. The abstracted game is solved with tabular CFR, and its solution is mapped back to the full game. This process can be problematic because aspects of abstraction are often manual and domain specific, abstraction algorithms may miss important strategic nuances of the game, and there is a chicken-and-egg problem because determining a good abstraction requires knowledge of the equilibrium of the game. This paper introduces Deep Counterfactual Regret Minimization, a form of CFR that obviates the need for abstraction by instead using deep neural networks to approximate the behavior of CFR in the full game. We show that Deep CFR is principled and achieves strong performance in large poker games. This is the first non-tabular variant of CFR to be successful in large games."
+ },
+ "1407.5042": {
+  "title": "Solving Large Imperfect Information Games Using CFR+",
+  "authors": [
+   "Oskari Tammelin"
+  ],
+  "published": "2014-07-18",
+  "updated": "2014-07-18",
+  "version": "v1",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "Counterfactual Regret Minimization and variants (e.g. Public Chance Sampling CFR and Pure CFR) have been known as the best approaches for creating approximate Nash equilibrium solutions for imperfect information games such as poker. This paper introduces CFR$^+$, a new algorithm that typically outperforms the previously known algorithms by an order of magnitude or more in terms of computation time while also potentially requiring less memory."
+ },
+ "2212.06027": {
+  "title": "Opponent Modeling in Multiplayer Imperfect-Information Games",
+  "authors": [
+   "Sam Ganzfried",
+   "Kevin A. Wang",
+   "Max Chiswick"
+  ],
+  "published": "2022-12-12",
+  "updated": "2024-07-29",
+  "version": "v4",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "In many real-world settings agents engage in strategic interactions with multiple opposing agents who can employ a wide variety of strategies. The standard approach for designing agents for such settings is to compute or approximate a relevant game-theoretic solution concept such as Nash equilibrium and then follow the prescribed strategy. However, such a strategy ignores any observations of opponents' play, which may indicate shortcomings that can be exploited. We present an approach for opponent modeling in multiplayer imperfect-information games where we collect observations of opponents' play through repeated interactions. We run experiments against a wide variety of real opponents and exact Nash equilibrium strategies in three-player Kuhn poker and show that our algorithm significantly outperforms all of the agents, including the exact Nash equilibrium strategies."
+ },
+ "1908.09453": {
+  "title": "OpenSpiel: A Framework for Reinforcement Learning in Games",
+  "authors": [
+   "Marc Lanctot",
+   "Edward Lockhart",
+   "Jean-Baptiste Lespiau",
+   "Vinicius Zambaldi",
+   "Satyaki Upadhyay",
+   "Julien Pérolat",
+   "Sriram Srinivasan",
+   "Finbarr Timbers",
+   "Karl Tuyls",
+   "Shayegan Omidshafiei",
+   "Daniel Hennes",
+   "Dustin Morrill",
+   "Paul Muller",
+   "Timo Ewalds",
+   "Ryan Faulkner",
+   "János Kramár",
+   "Bart De Vylder",
+   "Brennan Saeta",
+   "James Bradbury",
+   "David Ding",
+   "Sebastian Borgeaud",
+   "Matthew Lai",
+   "Julian Schrittwieser",
+   "Thomas Anthony",
+   "Edward Hughes",
+   "Ivo Danihelka",
+   "Jonah Ryan-Davis"
+  ],
+  "published": "2019-08-26",
+  "updated": "2020-09-26",
+  "version": "v6",
+  "journal": null,
+  "doi": null,
+  "comment": null,
+  "abstract": "OpenSpiel is a collection of environments and algorithms for research in general reinforcement learning and search/planning in games. OpenSpiel supports n-player (single- and multi- agent) zero-sum, cooperative and general-sum, one-shot and sequential, strictly turn-taking and simultaneous-move, perfect and imperfect information games, as well as traditional multiagent environments such as (partially- and fully- observable) grid worlds and social dilemmas. OpenSpiel also includes tools to analyze learning dynamics and other common evaluation metrics. This document serves both as an overview of the code base and an introduction to the terminology, core concepts, and algorithms across the fields of reinforcement learning, computational game theory, and search."
+ }
+}

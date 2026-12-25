@@ -1,0 +1,579 @@
+{
+ "step": "05.5 разреженная факторизация матрицы выплат",
+ "note": "Стратегия оценивается только на точной исходной матрице, как требует план этапа.",
+ "games": {
+  "kuhn": {
+   "shape": [
+    13,
+    13
+   ],
+   "nnz": 30,
+   "infosets": [
+    6,
+    6
+   ],
+   "sequences": [
+    13,
+    13
+   ],
+   "exact_game_value_lp": -0.055555555555555525,
+   "dense_svd": {
+    "shape": [
+     13,
+     13
+    ],
+    "nnz": 30,
+    "density": 0.17751479289940827,
+    "dense_bytes": 1352,
+    "dense_build_seconds": 3.2e-05,
+    "svd_seconds": 0.000148,
+    "ranks": [
+     {
+      "rank": 1,
+      "residual_density": 0.4378698224852071,
+      "relative_frobenius_error": 0.8727489125936083,
+      "residual_bytes": 1352
+     },
+     {
+      "rank": 2,
+      "residual_density": 0.23668639053254437,
+      "relative_frobenius_error": 0.7234509858080589,
+      "residual_bytes": 1352
+     },
+     {
+      "rank": 4,
+      "residual_density": 0.21301775147928995,
+      "relative_frobenius_error": 0.35978039819764807,
+      "residual_bytes": 1352
+     },
+     {
+      "rank": 8,
+      "residual_density": 0.0,
+      "relative_frobenius_error": 4.660986740366018e-16,
+      "residual_bytes": 1352
+     }
+    ]
+   },
+   "sparse_alternatives": [
+    {
+     "variant": "исходная CSR без факторизации",
+     "nnz": 30,
+     "density": 0.17751479289940827,
+     "matvec_seconds": 4.0173530578613285e-06,
+     "bytes": 416
+    },
+    {
+     "variant": "разреженное усечение, доля 1.00 собственных ненулевых в строке",
+     "nnz": 30,
+     "density": 0.17751479289940827,
+     "matvec_seconds": 3.0148029327392577e-06,
+     "relative_frobenius_error": 0.0,
+     "bytes": 416
+    },
+    {
+     "variant": "разреженное усечение, доля 0.50 собственных ненулевых в строке",
+     "nnz": 15,
+     "density": 0.08875739644970414,
+     "matvec_seconds": 2.899169921875e-06,
+     "relative_frobenius_error": 0.6030226891555273,
+     "bytes": 236
+    },
+    {
+     "variant": "разреженное усечение, доля 0.25 собственных ненулевых в строке",
+     "nnz": 12,
+     "density": 0.07100591715976332,
+     "matvec_seconds": 3.00288200378418e-06,
+     "relative_frobenius_error": 0.7385489458759964,
+     "bytes": 200
+    },
+    {
+     "variant": "разреженное усечение, доля 0.10 собственных ненулевых в строке",
+     "nnz": 12,
+     "density": 0.07100591715976332,
+     "matvec_seconds": 2.6786327362060546e-06,
+     "relative_frobenius_error": 0.7385489458759964,
+     "bytes": 200
+    },
+    {
+     "variant": "разреженное усечение, доля 0.05 собственных ненулевых в строке",
+     "nnz": 12,
+     "density": 0.07100591715976332,
+     "matvec_seconds": 2.846717834472656e-06,
+     "relative_frobenius_error": 0.7385489458759964,
+     "bytes": 200
+    }
+   ],
+   "strategy_on_exact_matrix": {
+    "uniform_policy_on_exact_matrix": {
+     "value": 0.12500000000000003,
+     "br0": 0.5,
+     "br1": 0.41666666666666663,
+     "nash_conv": 0.9166666666666666,
+     "exploitability": 0.4583333333333333
+    },
+    "variants": [
+     {
+      "variant": "плотное SVD ранга 1",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": -0.04526397543325422,
+       "br0": 0.5,
+       "br1": 0.21193064209992082,
+       "nash_conv": 0.7119306420999209,
+       "exploitability": 0.3559653210499604
+      }
+     },
+     {
+      "variant": "плотное SVD ранга 2",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.16666666666666666,
+       "br0": 0.5,
+       "br1": 0.16666666666666669,
+       "nash_conv": 0.6666666666666667,
+       "exploitability": 0.33333333333333337
+      }
+     },
+     {
+      "variant": "плотное SVD ранга 4",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.3836369944341311,
+       "br0": 0.5833333333333334,
+       "br1": 0.15515067408782507,
+       "nash_conv": 0.7384840074211585,
+       "exploitability": 0.36924200371057925
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.50",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": -5.551115123125783e-17,
+       "br0": 0.5,
+       "br1": 0.16666666666666666,
+       "nash_conv": 0.6666666666666666,
+       "exploitability": 0.3333333333333333
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.25",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.16666666666666669,
+       "br0": 0.5,
+       "br1": 0.5,
+       "nash_conv": 1.0,
+       "exploitability": 0.5
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.10",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.16666666666666669,
+       "br0": 0.5,
+       "br1": 0.5,
+       "nash_conv": 1.0,
+       "exploitability": 0.5
+      }
+     }
+    ]
+   },
+   "peak_rss_mib": 92.19140625,
+   "seconds": 0.34
+  },
+  "leduc": {
+   "shape": [
+    1093,
+    1093
+   ],
+   "nnz": 5520,
+   "infosets": [
+    468,
+    468
+   ],
+   "sequences": [
+    1093,
+    1093
+   ],
+   "exact_game_value_lp": -0.08560642407800043,
+   "dense_svd": {
+    "shape": [
+     1093,
+     1093
+    ],
+    "nnz": 5520,
+    "density": 0.0046206040435307775,
+    "dense_bytes": 9557192,
+    "dense_build_seconds": 0.004278,
+    "svd_seconds": 5.082725,
+    "ranks": [
+     {
+      "rank": 1,
+      "residual_density": 0.00412338686928127,
+      "relative_frobenius_error": 0.9936150541148959,
+      "residual_bytes": 9557192
+     },
+     {
+      "rank": 2,
+      "residual_density": 0.00412840926498076,
+      "relative_frobenius_error": 0.9871888125011825,
+      "residual_bytes": 9557192
+     },
+     {
+      "rank": 4,
+      "residual_density": 0.015311610355845107,
+      "relative_frobenius_error": 0.9778958087350321,
+      "residual_bytes": 9557192
+     },
+     {
+      "rank": 8,
+      "residual_density": 0.02294397768717004,
+      "relative_frobenius_error": 0.9590396942617329,
+      "residual_bytes": 9557192
+     },
+     {
+      "rank": 16,
+      "residual_density": 0.022992527512265108,
+      "relative_frobenius_error": 0.9201689953621718,
+      "residual_bytes": 9557192
+     }
+    ]
+   },
+   "sparse_alternatives": [
+    {
+     "variant": "исходная CSR без факторизации",
+     "nnz": 5520,
+     "density": 0.0046206040435307775,
+     "matvec_seconds": 8.053779602050782e-06,
+     "bytes": 70616
+    },
+    {
+     "variant": "разреженное усечение, доля 1.00 собственных ненулевых в строке",
+     "nnz": 5520,
+     "density": 0.0046206040435307775,
+     "matvec_seconds": 6.9522857666015625e-06,
+     "relative_frobenius_error": 0.0,
+     "bytes": 70616
+    },
+    {
+     "variant": "разреженное усечение, доля 0.50 собственных ненулевых в строке",
+     "nnz": 2748,
+     "density": 0.0023002572303664087,
+     "matvec_seconds": 5.441904067993164e-06,
+     "relative_frobenius_error": 0.5872239569023744,
+     "bytes": 37352
+    },
+    {
+     "variant": "разреженное усечение, доля 0.25 собственных ненулевых в строке",
+     "nnz": 1374,
+     "density": 0.0011501286151832043,
+     "matvec_seconds": 4.407167434692383e-06,
+     "relative_frobenius_error": 0.8045478125136519,
+     "bytes": 20864
+    },
+    {
+     "variant": "разреженное усечение, доля 0.10 собственных ненулевых в строке",
+     "nnz": 1074,
+     "density": 0.0008990088302087057,
+     "matvec_seconds": 4.013776779174805e-06,
+     "relative_frobenius_error": 0.8646647396628898,
+     "bytes": 17264
+    },
+    {
+     "variant": "разреженное усечение, доля 0.05 собственных ненулевых в строке",
+     "nnz": 1074,
+     "density": 0.0008990088302087057,
+     "matvec_seconds": 4.253387451171875e-06,
+     "relative_frobenius_error": 0.8646647396628898,
+     "bytes": 17264
+    }
+   ],
+   "strategy_on_exact_matrix": {
+    "uniform_policy_on_exact_matrix": {
+     "value": -0.07812500000000001,
+     "br0": 2.0875000000000004,
+     "br1": 2.659722222222222,
+     "nash_conv": 4.747222222222222,
+     "exploitability": 2.373611111111111
+    },
+    "variants": [
+     {
+      "variant": "плотное SVD ранга 1",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": -1.1666666666666665,
+       "br0": 2.0875000000000004,
+       "br1": 3.0,
+       "nash_conv": 5.0875,
+       "exploitability": 2.54375
+      }
+     },
+     {
+      "variant": "плотное SVD ранга 2",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": -0.9999999999999999,
+       "br0": 2.0875000000000004,
+       "br1": 4.999999999999999,
+       "nash_conv": 7.0874999999999995,
+       "exploitability": 3.5437499999999997
+      }
+     },
+     {
+      "variant": "плотное SVD ранга 4",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": -0.17606982016364145,
+       "br0": 2.0875000000000004,
+       "br1": 5.06344739112285,
+       "nash_conv": 7.15094739112285,
+       "exploitability": 3.575473695561425
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.50",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.3047683273798982,
+       "br0": 2.2432954299877177,
+       "br1": 0.5418944630871566,
+       "nash_conv": 2.7851898930748744,
+       "exploitability": 1.3925949465374372
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.25",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.4329978385853701,
+       "br0": 2.2047216513522114,
+       "br1": 0.7737565155932503,
+       "nash_conv": 2.978478166945462,
+       "exploitability": 1.489239083472731
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.10",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.4252773319831155,
+       "br0": 2.2047216513522114,
+       "br1": 0.8037001501899461,
+       "nash_conv": 3.0084218015421573,
+       "exploitability": 1.5042109007710787
+      }
+     }
+    ]
+   },
+   "peak_rss_mib": 203.08984375,
+   "seconds": 8.08
+  },
+  "river": {
+   "shape": [
+    25,
+    25
+   ],
+   "nnz": 170,
+   "infosets": [
+    12,
+    12
+   ],
+   "sequences": [
+    25,
+    25
+   ],
+   "exact_game_value_lp": 0.05882352941176475,
+   "dense_svd": {
+    "shape": [
+     25,
+     25
+    ],
+    "nnz": 170,
+    "density": 0.272,
+    "dense_bytes": 5000,
+    "dense_build_seconds": 0.00024,
+    "svd_seconds": 0.00017,
+    "ranks": [
+     {
+      "rank": 1,
+      "residual_density": 0.2752,
+      "relative_frobenius_error": 0.8473022965598976,
+      "residual_bytes": 5000
+     },
+     {
+      "rank": 2,
+      "residual_density": 0.2832,
+      "relative_frobenius_error": 0.6862058381380017,
+      "residual_bytes": 5000
+     },
+     {
+      "rank": 4,
+      "residual_density": 0.2832,
+      "relative_frobenius_error": 0.4310761115901117,
+      "residual_bytes": 5000
+     },
+     {
+      "rank": 8,
+      "residual_density": 0.288,
+      "relative_frobenius_error": 0.18923358682011396,
+      "residual_bytes": 5000
+     },
+     {
+      "rank": 16,
+      "residual_density": 0.0,
+      "relative_frobenius_error": 1.243956770547271e-15,
+      "residual_bytes": 5000
+     }
+    ]
+   },
+   "sparse_alternatives": [
+    {
+     "variant": "исходная CSR без факторизации",
+     "nnz": 170,
+     "density": 0.272,
+     "matvec_seconds": 3.789663314819336e-06,
+     "bytes": 2144
+    },
+    {
+     "variant": "разреженное усечение, доля 1.00 собственных ненулевых в строке",
+     "nnz": 170,
+     "density": 0.272,
+     "matvec_seconds": 2.866983413696289e-06,
+     "relative_frobenius_error": 0.0,
+     "bytes": 2144
+    },
+    {
+     "variant": "разреженное усечение, доля 0.50 собственных ненулевых в строке",
+     "nnz": 82,
+     "density": 0.1312,
+     "matvec_seconds": 2.9528141021728515e-06,
+     "relative_frobenius_error": 0.6104119426469533,
+     "bytes": 1088
+    },
+    {
+     "variant": "разреженное усечение, доля 0.25 собственных ненулевых в строке",
+     "nnz": 46,
+     "density": 0.0736,
+     "matvec_seconds": 3.0529499053955077e-06,
+     "relative_frobenius_error": 0.812572441449216,
+     "bytes": 656
+    },
+    {
+     "variant": "разреженное усечение, доля 0.10 собственных ненулевых в строке",
+     "nnz": 24,
+     "density": 0.0384,
+     "matvec_seconds": 2.956390380859375e-06,
+     "relative_frobenius_error": 0.9141205819563217,
+     "bytes": 392
+    },
+    {
+     "variant": "разреженное усечение, доля 0.05 собственных ненулевых в строке",
+     "nnz": 24,
+     "density": 0.0384,
+     "matvec_seconds": 3.1638145446777343e-06,
+     "relative_frobenius_error": 0.9141205819563217,
+     "bytes": 392
+    }
+   ],
+   "strategy_on_exact_matrix": {
+    "uniform_policy_on_exact_matrix": {
+     "value": 0.1544117647058824,
+     "br0": 0.5294117647058824,
+     "br1": 0.23529411764705885,
+     "nash_conv": 0.7647058823529412,
+     "exploitability": 0.3823529411764706
+    },
+    "variants": [
+     {
+      "variant": "плотное SVD ранга 1",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.5294117647058824,
+       "br0": 0.5294117647058824,
+       "br1": 5.551115123125783e-17,
+       "nash_conv": 0.5294117647058825,
+       "exploitability": 0.26470588235294124
+      }
+     },
+     {
+      "variant": "плотное SVD ранга 2",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.16176470588235303,
+       "br0": 0.20588235294117652,
+       "br1": 5.551115123125783e-17,
+       "nash_conv": 0.20588235294117657,
+       "exploitability": 0.10294117647058829
+      }
+     },
+     {
+      "variant": "плотное SVD ранга 4",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.18841304394462663,
+       "br0": 0.20588235294117652,
+       "br1": 0.02743674787788337,
+       "nash_conv": 0.23331910081905988,
+       "exploitability": 0.11665955040952994
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.50",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": -0.04411764705882362,
+       "br0": 0.5294117647058824,
+       "br1": 0.11764705882352955,
+       "nash_conv": 0.6470588235294119,
+       "exploitability": 0.32352941176470595
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.25",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.22058823529411767,
+       "br0": 0.5294117647058824,
+       "br1": 0.11764705882352941,
+       "nash_conv": 0.6470588235294118,
+       "exploitability": 0.3235294117647059
+      }
+     },
+     {
+      "variant": "разреженное усечение 0.10",
+      "solved": true,
+      "solved_value_on_perturbed": null,
+      "evaluated_on_exact_matrix": {
+       "value": 0.2720588235294117,
+       "br0": 0.5294117647058824,
+       "br1": 0.27941176470588236,
+       "nash_conv": 0.8088235294117647,
+       "exploitability": 0.40441176470588236
+      }
+     }
+    ]
+   },
+   "peak_rss_mib": 203.08984375,
+   "seconds": 0.04
+  }
+ }
+}

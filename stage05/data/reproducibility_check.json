@@ -1,0 +1,166 @@
+{
+ "step": "проверка воспроизводимости Stage 05",
+ "sampler_determinism": [
+  {
+   "method": "mc_pcg64",
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "method": "lhs",
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "method": "lattice_r1",
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "method": "sobol_scrambled",
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "method": "halton_scrambled",
+   "identical": true,
+   "max_abs_difference": 0.0
+  }
+ ],
+ "integrand_exactness": [
+  {
+   "d": 1,
+   "exact": 1.718281828459045,
+   "independent_formula": 1.718281828459045,
+   "formula_abs_error": 0.0,
+   "large_mc_estimate": 1.718362004825321,
+   "abs_difference_mc": 8.017636627588587e-05,
+   "indicator_exact": 0.5,
+   "indicator_large_mc": 0.500405,
+   "indicator_abs_difference": 0.0004049999999999887
+  },
+  {
+   "d": 2,
+   "exact": 2.114040830975964,
+   "independent_formula": 2.114040830975964,
+   "formula_abs_error": 0.0,
+   "large_mc_estimate": 2.113870179073246,
+   "abs_difference_mc": 0.00017065190271825514,
+   "indicator_exact": 0.5,
+   "indicator_large_mc": 0.5009425,
+   "indicator_abs_difference": 0.0009424999999999573
+  },
+  {
+   "d": 4,
+   "exact": 2.833691288514397,
+   "independent_formula": 2.8336912885143968,
+   "formula_abs_error": 4.440892098500626e-16,
+   "large_mc_estimate": 2.834168790242952,
+   "abs_difference_mc": 0.00047750172855476336,
+   "indicator_exact": 0.5,
+   "indicator_large_mc": 0.498725,
+   "indicator_abs_difference": 0.0012750000000000261
+  },
+  {
+   "d": 8,
+   "exact": 4.288070702879733,
+   "independent_formula": 4.288070702879734,
+   "formula_abs_error": 8.881784197001252e-16,
+   "large_mc_estimate": 4.287360539236836,
+   "abs_difference_mc": 0.0007101636428972213,
+   "indicator_exact": 0.5,
+   "indicator_large_mc": 0.5008375,
+   "indicator_abs_difference": 0.0008375000000000465
+  },
+  {
+   "d": 16,
+   "exact": 7.7032705603856515,
+   "independent_formula": 7.703270560385653,
+   "formula_abs_error": 1.7763568394002505e-15,
+   "large_mc_estimate": 7.7044747948538825,
+   "abs_difference_mc": 0.0012042344682310357,
+   "indicator_exact": 0.5,
+   "indicator_large_mc": 0.4996975,
+   "indicator_abs_difference": 0.00030249999999998334
+  }
+ ],
+ "sos_dp_repeatable": {
+  "whole_output_identical": false,
+  "whole_output_identical_note": "не требуется: вывод содержит измеренное время",
+  "deterministic_fields_identical": true,
+  "deterministic_fields": {
+   "N4": {
+    "N": 4,
+    "states": 16,
+    "max_abs_error_vs_bruteforce": 8.882e-16,
+    "or_convolution_error": 8.882e-15
+   },
+   "N13": {
+    "N": 13,
+    "states": 8192,
+    "max_abs_error_vs_bruteforce": 8.185e-12,
+    "or_convolution_error": 1.211e-08
+   },
+   "N20": {
+    "N": 20,
+    "states": 1048576,
+    "max_abs_error_vs_bruteforce": -1.0,
+    "or_convolution_error": -1.0
+   },
+   "poker_application": {
+    "dead_cards": "2c 7d 9h Js Qc AhKh",
+    "N_ranks": 13,
+    "states": 8192,
+    "combos_by_sos": 990.0,
+    "combos_by_bruteforce": 990.0,
+    "abs_error": 0.0
+   }
+  }
+ },
+ "result_files": {
+  "baseline_reproduction.json": {
+   "sha256": "00e1be6f01428261d7170c116c8f90c4136a69da7c730436a7c7760f772662fa",
+   "bytes": 2578
+  },
+  "exp05_1_2_qmc_base.json": {
+   "sha256": "95a82d4d75f0b9617d92a2f5a4bd08b57bd6d2bbb0082513d990949955d332e3",
+   "bytes": 71498
+  },
+  "exp05_3_equity_rqmc.json": {
+   "sha256": "7bbbee7631a580a35f9dbceebe33f8b495d90413cb99777f9ba1cfa0c8ab0dae",
+   "bytes": 13609
+  },
+  "exp05_5_sparse_factorization.json": {
+   "sha256": "846f197fd3a89999e10f1f9ed3da40ff18beb61276f64bef172e4f563a2e452f",
+   "bytes": 16570
+  },
+  "exp05_8_rmt_covariance.json": {
+   "sha256": "f676cd85ab86e0a9af7f332c50189b299f4845ea00ae39dcea7979c67492892e",
+   "bytes": 10821
+  },
+  "exp05_9_sos_dp.json": {
+   "sha256": "7490ba4201ef25b95559a4b186403f2430a3052629dcd1eb059a9e4289fc3c31",
+   "bytes": 3009
+  },
+  "reproducibility_check.json": {
+   "sha256": "302146cd9eabd07175c3519a22e3e166cc65b6ac4d05a967a7754f3f9491c7c8",
+   "bytes": 4468
+  }
+ },
+ "source_files_sha256": {
+  "data_sos_raw.json": "1a175c65db91bd14dfe48bb3bdde64d474972cb7ae777abe35bff829a5f7f2c4",
+  "exp05_1_2_base.py": "1b9d4a9cbe4fdf13ae7e89394156b57d38d718501d997da0f6c36d0dbf58c767",
+  "exp05_3_equity.py": "65be35aa9596fefb8c1e2163a93d3bc7d800c8c6b9e128d545efe6544f8c93fb",
+  "exp05_4_ccs_mccfr.py": "d613d8ed3e6b373a576dc5df1cac48e154e52ea690def33491d296e29715336b",
+  "exp05_5_sparse_factorization.py": "77212259ae304bf6eb59e70ebfbd13c1bf2416cbc1919d965a1edbf428c2a64b",
+  "exp05_8_rmt_covariance.py": "c3eb6f62024c593047f26c075e5d08d01b7c0e0ee53d764d94d28c9b61a566f1",
+  "protocol.json": "c4e9eff32bba75cd34dc3c14eb4063247f6bbe4ae6bf52a9ad5b84a7d0493b4f",
+  "qmc.py": "9b153ae9c432d210f59d19b52172531a9ef617efbe52c154e7e54872b977e4f7",
+  "sos_dp.cpp": "5fcce871f9324eac49f0c780ee0d7e40d27ac2efe0bfd56b55c0f7b350dd369a",
+  "sos_raw.json": "3c440a71e0aa0f595f72b0af21189bcb730b11cda9978aeb4b3992ae802de57c",
+  "verify_baseline.py": "81b0f22a47d2e79dd5d9add087fc42bf47c1fabb2e44f9db8bbf8ba33a1d2fac",
+  "verify_reproducibility.py": "efbbef5c5429fc3d4ef65604bf5ca5975f41d8f61aa9275d21a2e0d7954b2464"
+ },
+ "all_samplers_deterministic": true,
+ "integrand_formulas_agree": true
+}

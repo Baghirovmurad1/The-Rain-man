@@ -30,3 +30,6 @@ baseline_replay_*/
 .idea/
 .vscode/
 *.swp
+
+stage05/sos_dp
+stage05/*_raw.json

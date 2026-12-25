@@ -1,0 +1,80 @@
+{
+ "step": "05.0 baseline reproduction",
+ "environment": {
+  "python": "3.11.2",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "cvxpy": "1.10.0",
+  "dm-tree": "0.1.10",
+  "open-spiel": "2.0.2",
+  "pokerkit": "0.7.9"
+ },
+ "exact": {
+  "kuhn": {
+   "nodes": 58,
+   "leaves": 30,
+   "infosets": [
+    6,
+    6
+   ],
+   "sequences": [
+    13,
+    13
+   ],
+   "lp_value_p1": -0.055555555555555525,
+   "seconds": 0.283
+  },
+  "leduc": {
+   "nodes": 9457,
+   "leaves": 5520,
+   "infosets": [
+    468,
+    468
+   ],
+   "sequences": [
+    1093,
+    1093
+   ],
+   "lp_value_p1": -0.08560642407800043,
+   "seconds": 0.116
+  }
+ },
+ "leduc_threshold_0.02": {
+  "cfr+": {
+   "iterations": 79,
+   "exploitability": 0.019215945323053263,
+   "seconds": 6.697,
+   "readme_claim_iterations": 80,
+   "difference": -1,
+   "agrees_with_readme": true,
+   "resolution": "НЕ противоречие. Проект оценивает порог на сетке кратной 10 (grid=10 в results/baseline/bench.json): n=70 -> 0.02184, n=80 -> 0.01913, поэтому записано 80. Истинное первое пересечение при поитереционной проверке равно 79. docs/reports/solver_benchmark.md прямо оговаривает: «Проверки сделаны на сетке 1, 2, 5, 10, 20, 50, …, поэтому \"итераций до порога\" это верхняя оценка». Измерение 79 подтверждает эту оговорку, а не опровергает её.",
+   "agrees_with_readme_as_grid_upper_bound": true
+  },
+  "cfr": {
+   "iterations": 510,
+   "exploitability": 0.019878646899414293,
+   "seconds": 16.562,
+   "readme_claim_iterations": 510,
+   "difference": 0,
+   "agrees_with_readme": true,
+   "resolution": "Совпадает точно: 510 итераций, exploitability 0.019878646899414293."
+  }
+ },
+ "kuhn_uniform_crosscheck": {
+  "nash_conv": 0.9166666666666666,
+  "exploitability": 0.45833333333333326,
+  "ratio": 2.0000000000000004,
+  "identity_holds": true
+ },
+ "exact_value_crosscheck": {
+  "kuhn_lp_value": -0.055555555555555525,
+  "kuhn_exact": "-1/18 = -0.05555555555555555",
+  "kuhn_abs_error": 2.5e-17,
+  "leduc_lp_value": -0.08560642407800043,
+  "leduc_reference": "-0.085606424 (общеизвестная цена Leduc)",
+  "note": "Точная цена получена LP в последовательной форме (HiGHS), а не взята из источника."
+ }
+}

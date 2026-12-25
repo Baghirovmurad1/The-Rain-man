@@ -194,15 +194,61 @@ def main():
         print("        (supplied fixture file not present, skipped)")
 
     print("\nP8 arm definitions")
-    combos = {"A": (0, 1, 0), "H": (0, 0, 0), "B": (1, 0, 0), "C": (1, 0, 0),
-              "E": (1, 0, 1), "D": (1, 0, 1)}
-    good = True
-    for arm, (tm, pk, st) in combos.items():
-        open(p, "w").write("8T885TT35A9T3" + "23456789T" * 8)
+    # Arms A, H, B and E play the chart built into the engine, so they run with nothing else.
+    # Arms C and D are defined as "the rules of B and E, with a strategy supplied by the
+    # caller", so they need polfile=. Until 2026-12-25 mode=replay ignored polfile= and arm=
+    # altogether, which meant arm=C and arm=D silently played the American chart and returned
+    # 0, and this check passed for that reason. The engine now builds the replay table through
+    # setupTable like every other mode, so C and D are run here with their derived policy
+    # tables, and running them without one is required to fail loudly rather than to pretend.
+    open(p, "w").write("8T885TT35A9T3" + "23456789T" * 8)
+    builtin_good = True
+    for arm in ("A", "H", "B", "E"):
         rc, out, _ = run(EXE_NEW, ["mode=replay", "boxes=1", "das=1", "hsa=0", "rounds=1",
                                    f"arm={arm}", "ledger=1", f"stream={p}"])
-        good = good and rc == 0
-    ok("all six arms run", good)
+        builtin_good = builtin_good and rc == 0
+    ok("the four arms with a built-in chart run", builtin_good)
+
+    derived = {"C": "policy_enhc_derived.json", "D": "policy_obo_derived.json"}
+    derived_good, derived_detail = True, []
+    for arm, fname in derived.items():
+        path = os.path.join(HERE, fname)
+        if not os.path.exists(path):
+            derived_good = False
+            derived_detail.append(f"{arm}: {fname} missing")
+            continue
+        rc, out, err = run(EXE_NEW, ["mode=replay", "boxes=1", "das=1", "hsa=0", "rounds=1",
+                                     f"arm={arm}", f"polfile={path}", "ledger=1", f"stream={p}"])
+        derived_good = derived_good and rc == 0
+        if rc != 0:
+            derived_detail.append(f"{arm}: rc={rc} {err.strip()[:80]}")
+    ok("arms C and D run when their derived policy table is supplied", derived_good,
+       "; ".join(derived_detail))
+
+    refuse_good, refuse_detail = True, []
+    for arm in ("C", "D"):
+        rc, out, err = run(EXE_NEW, ["mode=replay", "boxes=1", "das=1", "hsa=0", "rounds=1",
+                                     f"arm={arm}", "ledger=1", f"stream={p}"])
+        if rc == 0 or "needs polfile" not in err:
+            refuse_good = False
+            refuse_detail.append(f"{arm}: rc={rc} err={err.strip()[:60]}")
+    ok("arms C and D refuse to run without a policy table instead of silently playing the "
+       "American chart", refuse_good, "; ".join(refuse_detail))
+
+    # And the supplied policy must actually reach the decision: with the ENHC derived table,
+    # a pair of eights against a ten is hit, not split, which is the measured deviation P8v10:H.
+    r_pol, r_builtin = None, None
+    rc1, out1, _ = run(EXE_NEW, ["mode=replay", "boxes=1", "das=1", "hsa=0", "rounds=1",
+                                 "arm=C", f"polfile={os.path.join(HERE, 'policy_enhc_derived.json')}",
+                                 "ledger=1", f"stream={p}"])
+    rc2, out2, _ = run(EXE_NEW, ["mode=replay", "boxes=1", "das=1", "hsa=0", "rounds=1",
+                                 "arm=B", "ledger=1", f"stream={p}"])
+    if rc1 == 0 and rc2 == 0:
+        r_pol = [e["action"] for e in json.loads(out1)[0]["events"]][:1]
+        r_builtin = [e["action"] for e in json.loads(out2)[0]["events"]][:1]
+    ok("a supplied policy table changes the replayed decision",
+       r_pol == ["H"] and r_builtin == ["P"],
+       f"arm C with derived policy: {r_pol}, arm B built-in chart: {r_builtin}")
 
     print("\nP9 two boxes")
     open(p, "w").write("A8AT8T74T6" + "23456789T" * 8)

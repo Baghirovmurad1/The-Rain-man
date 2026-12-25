@@ -318,6 +318,115 @@ def main():
        abs(bjassist.MEASURED_FLAT_EV_PCT * 100 - (-0.428)) < 1e-12,
        f"{bjassist.MEASURED_FLAT_EV_PCT * 100:+.4f} %")
 
+    print("\nD. the dealer-blackjack rule is honoured, not silently ignored")
+    # Until 2026-12-25 Rules accepted timing, peek and settle and then used none of them:
+    # as_engine_args never passed them to the engine, describe never named them and
+    # build_chart always returned the American chart. A caller who asked for the European
+    # no-hole-card rule was advised on the American rule and was never told. These checks
+    # are what keeps that from coming back.
+    american = bjassist.Rules()
+    enhc = bjassist.Rules(timing=1, peek=0, settle=0)
+    obo = bjassist.Rules(timing=1, peek=0, settle=1)
+    bb1 = bjassist.Rules(timing=1, peek=0, settle=3)
+
+    ok("the dealer-blackjack rule reaches the engine",
+       "timing=1" in enhc.as_engine_args() and "peek=0" in enhc.as_engine_args()
+       and "settle=0" in enhc.as_engine_args(),
+       " ".join(enhc.as_engine_args()))
+    ok("the dealer-blackjack rule is named in words",
+       "no peek" in enhc.describe() and "strict OBO" in obo.describe()
+       and "BB+1" in bb1.describe() and "no peek" not in american.describe(),
+       obo.describe()[-90:])
+    ok("the arms are recognised as the engine defines them",
+       (american.arm(), enhc.arm(), obo.arm()) == ("A", "B", "E")
+       and bb1.arm() is None,
+       f"A={american.arm()} B={enhc.arm()} E={obo.arm()} BB+1={bb1.arm()}")
+
+    ha, sa, pa = bjassist.build_chart(american)
+    hb, sb, pb = bjassist.build_chart(enhc)
+    he, se, pe = bjassist.build_chart(obo)
+
+    def cells(a, b):
+        out = []
+        for k, ta, tb_ in (("hard", a[0], b[0]), ("soft", a[1], b[1]), ("pair", a[2], b[2])):
+            for v in range(min(len(ta), len(tb_))):
+                for u in range(11):
+                    if ta[v][u] != tb_[v][u]:
+                        out.append((k, v, u))
+        return out
+
+    diff_b = cells((ha, sa, pa), (hb, sb, pb))
+    diff_e = cells((ha, sa, pa), (he, se, pe))
+    ok("the ENHC chart deviates from the American chart in exactly the four measured cells",
+       sorted(diff_b) == sorted([("hard", 11, 10), ("pair", 1, 1), ("pair", 8, 1), ("pair", 8, 10)]),
+       f"{len(diff_b)} cells: {sorted(diff_b)}")
+    ok("the strict OBO chart is the American chart, as measured",
+       diff_e == [], f"{len(diff_e)} differing cells")
+    adv_enhc = bjassist.Advisor(enhc)
+    got = [adv_enhc.hard[11][10], adv_enhc.pair[1][1], adv_enhc.pair[8][10], adv_enhc.pair[8][1]]
+    ok("the deviations match the tables Stage 04B derived",
+       got == ["H", "H", "H", "H"],
+       f"hard 11 v 10, pair A v A, pair 8 v 10, pair 8 v A are {got} under ENHC")
+
+    # The derived tables in stage04b are the measured source; the assistant must agree with
+    # them cell for cell rather than with a chart transcribed by hand.
+    derived = os.path.join(STAGE, "policy_enhc_derived.json")
+    if os.path.exists(derived):
+        d = json.load(open(derived))
+        adv = bjassist.Advisor(enhc)
+        bad = []
+        for key, tbl, lo in (("hard", adv.hard, 4), ("soft", adv.soft, 12), ("pair", adv.pair, 1)):
+            for v in range(lo, 22 if key != "pair" else 11):
+                row = d[key][v]
+                if not row or not row.strip("-"):
+                    continue
+                for u in range(1, 11):
+                    if tbl[v][u] != row[u]:
+                        bad.append((key, v, u, tbl[v][u], row[u]))
+        ok("the ENHC chart equals the table derived in Stage 04B, cell for cell",
+           bad == [], f"{len(bad)} differing cells: {bad[:4]}")
+    else:
+        ok("the ENHC chart equals the table derived in Stage 04B, cell for cell", False,
+           f"{derived} missing")
+
+    ok("a measured rule set is reported as measured",
+       american.policy_provenance()["measured"] and enhc.policy_provenance()["measured"]
+       and obo.policy_provenance()["measured"],
+       f"A={american.policy_provenance()['measured']} "
+       f"B={enhc.policy_provenance()['measured']} E={obo.policy_provenance()['measured']}")
+    ok("an unmeasured rule set is reported as unmeasured, not as advice",
+       not bb1.policy_provenance()["measured"]
+       and "never measured" in bb1.policy_provenance()["note"],
+       bb1.policy_provenance()["note"][:70])
+    ok("an unmeasured rule set carries a warning in the advice itself",
+       "WARNING" in bjassist.Advisor(bb1).advise_text([8, 8], 10),
+       bjassist.Advisor(bb1).advise_text([8, 8], 10).splitlines()[-1][:70])
+    ok("the American rule carries no warning",
+       "WARNING" not in bjassist.Advisor(american).advise_text([8, 8], 10),
+       "no warning under the default rules")
+    ok("the American advice is unchanged by the fix",
+       bjassist.Advisor(american).decide([8, 8], 10)[0] == "P"
+       and bjassist.Advisor(american).decide([7, 4], 10)[0] == "D",
+       f"8,8 v 10 -> {bjassist.Advisor(american).decide([8, 8], 10)[0]}, "
+       f"7,4 v 10 -> {bjassist.Advisor(american).decide([7, 4], 10)[0]}")
+    ok("the ENHC advice differs exactly where it should",
+       bjassist.Advisor(enhc).decide([8, 8], 10)[0] == "H"
+       and bjassist.Advisor(enhc).decide([7, 4], 10)[0] == "H",
+       f"8,8 v 10 -> {bjassist.Advisor(enhc).decide([8, 8], 10)[0]}, "
+       f"7,4 v 10 -> {bjassist.Advisor(enhc).decide([7, 4], 10)[0]}")
+    ok("strict OBO advises as the American rule does, which is the measured result",
+       bjassist.Advisor(obo).decide([8, 8], 10)[0] == "P"
+       and bjassist.Advisor(obo).decide([7, 4], 10)[0] == "D",
+       f"8,8 v 10 -> {bjassist.Advisor(obo).decide([8, 8], 10)[0]}")
+    ok("selftest verifies the advisor against the engine under every measured rule set",
+       all(bjassist.selftest(r, verbose=False)[0] == 540
+           and bjassist.selftest(r, verbose=False)[2] == []
+           for r in (american, enhc, obo)),
+       "540 states, 0 mismatches for arms A, B and E")
+    ok("selftest refuses to certify an unmeasured rule set instead of passing it",
+       bjassist.selftest(bb1, verbose=False)[0] == 0,
+       "skipped for BB+1")
+
     print("\n" + "=" * 78)
     print(f"==== {len(PASS)} checks passed, {len(FAIL)} failed ====")
     for f in FAIL:

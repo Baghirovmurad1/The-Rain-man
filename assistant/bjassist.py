@@ -10,7 +10,13 @@ It guarantees the *quality of every decision*, never the outcome of a session:
     published results of this repository;
   * legal-action fallbacks are the engine's own, not a separate rule set;
   * the expected value, the variance and the risk figures it prints are computed from
-    quantities measured by this project, not assumed.
+    quantities measured by this project, not assumed;
+  * the dealer-blackjack rule you give it is actually used. Three rule sets were measured
+    in this project and are answered with the strategy derived for them: the American peek
+    rule (arm A), no hole card with every wager exposed (arm B, ENHC) and no hole card with
+    strict OBO settlement (arm E). Any other combination is answered with the American
+    chart together with a plain warning that this project never measured it, instead of
+    being passed over in silence.
 
 It does not and cannot guarantee that a session, a day or a year ends in profit. Under
 the rules pinned in this project, flat basic strategy loses 0.428 % of every original
@@ -36,12 +42,20 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 ENGINE = os.path.join(REPO, "code", "b22", "b22_engine")
+STAGE04B_DIR = os.path.join(REPO, "stage04b")
 
 # --------------------------------------------------------------------------- rules
 
 
 class Rules:
-    """Table rules. The defaults are the rules pinned in results/b22_protocol.json."""
+    """Table rules. The defaults are the rules pinned in results/b22_protocol.json.
+
+    `timing`, `peek` and `settle` describe the dealer-blackjack rule, which is the subject
+    of this project's Stage 04B. They are passed to the engine by `as_engine_args`, named
+    in words by `describe`, and they select the strategy chart in `build_chart`. Before
+    2026-12-25 all three were accepted here and then ignored everywhere, so the assistant
+    advised on the American peek rules whatever the caller asked for and never said so.
+    """
 
     def __init__(self, decks=6, h17=0, das=1, ls=0, rsa=0, hsa=0, maxh=4, boxes=1,
                  cut=78, bj=1.5, timing=0, peek=1, settle=0):
@@ -52,7 +66,64 @@ class Rules:
     def as_engine_args(self):
         return [f"decks={self.decks}", f"h17={self.h17}", f"das={self.das}", f"ls={self.ls}",
                 f"rsa={self.rsa}", f"hsa={self.hsa}", f"maxh={self.maxh}", f"boxes={self.boxes}",
-                f"cut={self.cut}", f"bj={self.bj}"]
+                f"cut={self.cut}", f"bj={self.bj}", f"timing={self.timing}",
+                f"peek={self.peek}", f"settle={self.settle}"]
+
+    def dealer_blackjack_rule(self):
+        """The dealer-blackjack rule in words."""
+        hole = ("the dealer takes the hole card before the player acts" if self.timing == 0
+                else "the dealer takes the second card only after all player actions")
+        peek = ("a dealer blackjack ends the round at once, before any player action"
+                if self.peek else "there is no peek, so the player acts first")
+        settle = {
+            0: "on a dealer blackjack every wager on the box is lost (all wagers exposed)",
+            1: "on a dealer blackjack the box loses exactly one original bet, "
+               "so doubles and splits are returned (strict OBO)",
+            2: "on a dealer blackjack the box loses the busted wagers plus one unit "
+               "for the live hands (OBBO)",
+            3: "on a dealer blackjack the box loses the busted wagers plus one unit (BB+1)",
+        }.get(self.settle, f"settle={self.settle}, which this assistant does not know")
+        return f"{hole}; {peek}; {settle}"
+
+    def arm(self):
+        """The Stage 04B arm these rules correspond to, or None.
+
+        The arm letters are the ones used in stage04b/protocol.json and in applyArm of
+        code/b22/b22_engine.cpp: A hole card with peek, H hole card without peek,
+        B no hole card with every wager exposed, E no hole card with strict OBO.
+        """
+        key = (self.timing, self.peek, self.settle)
+        return {(0, 1, 0): "A", (0, 0, 0): "H", (1, 0, 0): "B", (1, 0, 1): "E"}.get(key)
+
+    def policy_provenance(self):
+        """Where the chart for these rules comes from, and how far it can be trusted.
+
+        Returns a dict with `arm`, `source`, `measured` and `note`. `measured` is True only
+        when Stage 04B derived the strategy cell by cell for exactly this rule set.
+        """
+        arm = self.arm()
+        key = (self.timing, self.peek, self.settle)
+        if key not in MEASURED_POLICY_RULES:
+            known = ", ".join(
+                "timing=%d, peek=%d, settle=%d (arm %s)"
+                % (t, p, s, ARM_NAMES.get((t, p, s), "?"))
+                for (t, p, s) in sorted(MEASURED_POLICY_RULES))
+            return {
+                "arm": arm, "source": None, "measured": False,
+                "note": (f"these dealer-blackjack rules (timing={self.timing}, peek={self.peek}, "
+                         f"settle={self.settle}) were never measured in this project. The chart "
+                         f"shown is the American peek chart and may be wrong for them. "
+                         f"Stage 04B derived a strategy only for: {known}")}
+        rules_ok, source, note = MEASURED_POLICY_RULES[key]
+        extra = []
+        if self.decks != 6 or self.h17 or not self.das or self.ls or self.rsa or self.hsa:
+            extra.append("the measured strategy was derived for 6 decks, S17, double after "
+                         "split, no surrender, no resplit of aces and one card to split aces; "
+                         "the rules given here differ, so the chart is an extrapolation")
+        if self.settle in (2, 3):
+            extra.append("no strategy was derived for this settlement rule")
+        return {"arm": arm, "source": source, "measured": rules_ok and not extra,
+                "note": note if not extra else note + ". " + "; ".join(extra)}
 
     def describe(self):
         return (f"{self.decks} decks, dealer {'H17' if self.h17 else 'S17'}, "
@@ -60,7 +131,8 @@ class Rules:
                 f"{'late surrender' if self.ls else 'no surrender'}, "
                 f"{'resplit aces' if self.rsa else 'no resplit aces'}, "
                 f"{'hit split aces' if self.hsa else 'one card to split aces'}, "
-                f"max {self.maxh} hands, blackjack pays {self.bj:g}, cut card {self.cut}")
+                f"max {self.maxh} hands, blackjack pays {self.bj:g}, cut card {self.cut}; "
+                f"dealer-blackjack rule: {self.dealer_blackjack_rule()}")
 
 
 # ------------------------------------------------------------------ strategy chart
@@ -69,6 +141,55 @@ class Rules:
 # Codes: H hit, S stand, D double else hit, d double else stand, P split,
 #        p split only with DAS, R surrender else hit, r surrender else stand,
 #        Q surrender else split, '-' no pair row.
+#
+# The chart above is the American peek basic strategy. It is NOT correct under every
+# dealer-blackjack rule, and this project measured the difference rather than assuming it.
+# Stage 04B derived a strategy cell by cell with a paired test (t >= 3.0, gain >= 0.002 per
+# original stake, one million shoes per cell) for three rule sets; the outcome is recorded in
+# stage04b/policy_cells_<arm>_b<n>.json and materialised as full tables in
+# stage04b/policy_enhc_derived.json and stage04b/policy_obo_derived.json. The same measurement
+# gave the cost of playing the American chart when it is not the right one: 0.0624 pp per
+# original stake with one box and 0.0662 pp with two, 95 % bootstrap intervals
+# [0.0608, 0.0641] and [0.0640, 0.0686], 48,000,000 shoes per arm.
+
+# The measured deviations from the American chart, per Stage 04B arm. Cells are given as
+# (kind, value, dealer upcard, action) with kind in hard/soft/pair and upcard 1 = ace.
+# Arms A and E need none: under the American peek rule the chart is already correct, and
+# under strict OBO the extra wagers are returned, so the measured adaptation cost is exactly
+# zero (contrast D - E = 0.0 with interval [0.0, 0.0], and no deviation was adopted).
+MEASURED_DEVIATIONS = {
+    "A": [],
+    "E": [],
+    # Arm B: no hole card, every wager exposed. Four cells were adopted, identically for one
+    # and for two boxes: do not double hard 11 against a ten, and do not split aces against
+    # an ace or eights against a ten or an ace, because a dealer blackjack then takes the
+    # doubled or split wagers as well.
+    "B": [("hard", 11, 10, "H"), ("pair", 1, 1, "H"), ("pair", 8, 10, "H"), ("pair", 8, 1, "H")],
+}
+
+# (timing, peek, settle) -> arm letter, the same letters the engine uses in applyArm.
+ARM_NAMES = {(0, 1, 0): "A", (0, 0, 0): "H", (1, 0, 0): "B", (1, 0, 1): "E"}
+
+# (timing, peek, settle) -> (measured?, source file under stage04b/, note)
+MEASURED_POLICY_RULES = {
+    (0, 1, 0): (True, "policy_cells_A_b1.json",
+                "measured in Stage 04B for arm A, the American peek rule: no deviation from "
+                "the American chart was adopted, so this chart is the measured one"),
+    (1, 0, 0): (True, "policy_enhc_derived.json",
+                "measured in Stage 04B for arm B, no hole card with every wager exposed: "
+                "four cells deviate from the American chart and are applied here"),
+    (1, 0, 1): (True, "policy_obo_derived.json",
+                "measured in Stage 04B for arm E, no hole card with strict OBO settlement: "
+                "no deviation from the American chart was adopted, so this chart is the "
+                "measured one; the measured adaptation cost is exactly zero"),
+}
+
+
+def _apply_deviations(hard, soft, pair, deviations):
+    tables = {"hard": hard, "soft": soft, "pair": pair}
+    for kind, value, up, action in deviations:
+        tables[kind][value][up] = action
+    return hard, soft, pair
 
 
 def _row(dst, s):
@@ -120,6 +241,10 @@ def build_chart(rules):
     _row(pair[8], "PPPPPPPPPQ" if rules.h17 else "PPPPPPPPPP")
     _row(pair[9], "PPPPPSPPSS")
     _row(pair[1], "PPPPPPPPPP")
+    # Apply the deviations this project measured for the dealer-blackjack rule in force.
+    # With the default rules, timing=0, peek=1, settle=0, the arm is A and the list is empty,
+    # so the chart returned is byte-for-byte the one returned before 2026-12-25.
+    _apply_deviations(hard, soft, pair, MEASURED_DEVIATIONS.get(rules.arm(), []))
     return hard, soft, pair
 
 
@@ -204,12 +329,21 @@ NAMES = {"H": "Hit", "S": "Stand", "D": "Double (hit if doubling is not allowed)
 
 
 class Advisor:
-    """Reproduces the decision of Table::play in code/b22/b22_engine.cpp, exactly."""
+    """Reproduces the decision of Table::play in code/b22/b22_engine.cpp, exactly.
+
+    The chart depends on the dealer-blackjack rule in `rules`. `self.provenance` records where
+    that chart comes from and how far it can be trusted; when `provenance["measured"]` is False
+    the advisor still answers, but `advise_text` says plainly that the rule was never measured
+    in this project and that the American chart may be wrong for it.
+    """
 
     def __init__(self, rules=None, chart_override=None):
         self.rules = rules or Rules()
+        self.provenance = self.rules.policy_provenance()
         if chart_override is not None:
             self.hard, self.soft, self.pair = chart_override
+            self.provenance = dict(self.provenance, source="supplied by the caller",
+                                   note="the chart was supplied by the caller, not built here")
         else:
             self.hard, self.soft, self.pair = build_chart(self.rules)
 
@@ -279,11 +413,18 @@ class Advisor:
         shown = (" ".join(str(c).upper() for c in cards) if cards
                  else f"{kind} {h['val']}")
         upname = "A" if card_value(up) == 1 else str(card_value(up))
+        note = ""
+        if not self.provenance["measured"]:
+            note = ("\n  WARNING: " + self.provenance["note"])
+        elif self.provenance["arm"] == "B":
+            note = ("\n  rule note: no hole card and every wager exposed, so this cell follows "
+                    "the strategy measured in Stage 04B for that rule, which differs from the "
+                    "American chart in four cells")
         if a == "-":
-            return f"{shown} vs {upname}: no decision needed ({why})"
+            return f"{shown} vs {upname}: no decision needed ({why})" + note
         return (f"{shown} vs {upname}  [{kind} {h['val']}]\n"
                 f"  action: {a}  —  {NAMES.get(a, a)}\n"
-                f"  because: {why}")
+                f"  because: {why}") + note
 
 
 # ------------------------------------------------------------------------ counting
@@ -430,6 +571,24 @@ def risk_report(hours=100, hands_per_hour=100, unit=1.0, edge_pct=None, var=None
 # ----------------------------------------------------------------------- selftest
 
 
+# Under arm B the correct strategy is the measured one, not the chart built into the
+# engine, so the engine has to be handed the derived policy table. Arm C in the engine is
+# exactly arm B's rules with a policy supplied by the caller.
+ADAPTED_POLICY_ARM = {"B": ("C", "policy_enhc_derived.json")}
+
+
+def _policy_args_for(rules):
+    """Engine arguments that make the engine play the strategy this advisor is using."""
+    entry = ADAPTED_POLICY_ARM.get(rules.arm())
+    if entry is None:
+        return []
+    arm_letter, filename = entry
+    path = os.path.join(STAGE04B_DIR, filename)
+    if not os.path.exists(path):
+        return None
+    return [f"arm={arm_letter}", f"polfile={path}"]
+
+
 def engine_first_action(rules, cards, up, boxes=1):
     """Ask the engine itself what it does in this exact state, by replaying one round on a
     stream built to deal these cards."""
@@ -441,7 +600,10 @@ def engine_first_action(rules, cards, up, boxes=1):
     import tempfile
     p = os.path.join(tempfile.gettempdir(), "bjassist_stream.txt")
     open(p, "w").write(stream)
-    cmd = [ENGINE, "mode=replay", "rounds=1", "ledger=1", f"stream={p}"] + rules.as_engine_args()
+    extra = _policy_args_for(rules)
+    if extra is None:
+        raise RuntimeError("the derived policy table for these rules is missing")
+    cmd = [ENGINE, "mode=replay", "rounds=1", "ledger=1", f"stream={p}"] + rules.as_engine_args() + extra
     out = subprocess.check_output(cmd, text=True)
     rec = json.loads(out)[0]
     ev = rec["events"][0] if rec["events"] else None
@@ -449,8 +611,18 @@ def engine_first_action(rules, cards, up, boxes=1):
 
 
 def selftest(rules=None, verbose=True):
-    """Compare the advisor with the engine on every reachable first-decision state."""
+    """Compare the advisor with the engine on every reachable first-decision state.
+
+    The comparison is only meaningful when the engine is made to play the same strategy, so
+    for arm B the engine is handed the derived policy table. For rules this project never
+    measured, the run reports that instead of pretending to verify anything.
+    """
     rules = rules or Rules()
+    prov = rules.policy_provenance()
+    if not prov["measured"]:
+        if verbose:
+            print("selftest skipped: " + prov["note"])
+        return 0, 0, []
     adv = Advisor(rules)
     checked = agreed = 0
     bad = []
@@ -505,6 +677,14 @@ def main():
     ap.add_argument("--maxh", type=int, default=4)
     ap.add_argument("--cut", type=int, default=78)
     ap.add_argument("--boxes", type=int, default=1)
+    ap.add_argument("--timing", type=int, default=0, choices=[0, 1],
+                    help="0 the dealer takes the hole card before the player acts, "
+                         "1 only after all player actions")
+    ap.add_argument("--peek", type=int, default=1, choices=[0, 1],
+                    help="1 a dealer blackjack ends the round at once, 0 there is no peek")
+    ap.add_argument("--settle", type=int, default=0, choices=[0, 1, 2, 3],
+                    help="how a dealer blackjack settles the box: 0 every wager lost, "
+                         "1 strict original bet only (OBO), 2 OBBO, 3 BB+1")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("advise",
@@ -528,7 +708,8 @@ def main():
 
     a = ap.parse_args()
     rules = Rules(decks=a.decks, h17=a.h17, das=a.das, ls=a.ls, rsa=a.rsa, hsa=a.hsa,
-                  maxh=a.maxh, cut=a.cut, boxes=a.boxes)
+                  maxh=a.maxh, cut=a.cut, boxes=a.boxes, timing=a.timing, peek=a.peek,
+                  settle=a.settle)
 
     if a.cmd == "advise":
         adv = Advisor(rules)

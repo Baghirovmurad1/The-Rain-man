@@ -345,8 +345,15 @@ static void pr(const Round&r,int B,int led){printf("{\"cards\":[");for(size_t i=
  if(led)printf(",\"dealer_bj\":%s",r.dbj?"true":"false");
  printf("}");}
 // Replay mode: cards come from a file (characters A,1-9,T), one endless stream, no reshuffle.
+// Forward declaration: mode=replay builds its table through setupTable, which is defined
+// further down with the other Stage 04B helpers.
+static void setupTable(Table&tb,const Cfg&c);
+
 static void runreplay(const Cfg&c){ifstream in(c.stream);string s((istreambuf_iterator<char>(in)),{});vector<uint8_t>v;for(char x:s){if(x>='1'&&x<='9')v.push_back(x-'0');else if(x=='T')v.push_back(10);else if(x=='A')v.push_back(1);}
- Table tb;tb.c=c;tb.st.init(c);tb.sh.file=&v;tb.log=true;Round q;printf("[");for(int i=0;i<c.rounds;i++){tb.round(q);printf("%s",i?",\n":"");pr(q,c.boxes,c.ledger);}printf("]\n");}
+ // Honour arm= before the table is built, then build it through setupTable so that a supplied
+ // polfile= is loaded exactly as it is in every other mode. Both used to be skipped here.
+ Cfg cc=c;if(!cc.arm.empty())applyArm(cc);
+ Table tb;setupTable(tb,cc);tb.sh.file=&v;tb.log=true;Round q;printf("[");for(int i=0;i<cc.rounds;i++){tb.round(q);printf("%s",i?",\n":"");pr(q,cc.boxes,cc.ledger);}printf("]\n");}
 
 
 // ==========================================================================
@@ -360,6 +367,12 @@ static void runreplay(const Cfg&c){ifstream in(c.stream);string s((istreambuf_it
 // Build a table whose strategy comes from the built-in American chart, from a policy file
 // when one is supplied, and then from any single-cell overrides. A supplied policy file
 // always overrides the built-in chart, so every arm can be played under any policy.
+//
+// mode=replay builds its table through this function as well. It used to call st.init(c)
+// directly, which silently ignored polfile=: a replay asked to play a supplied policy table
+// answered with the built-in American chart instead, and gave no indication that the file
+// had been passed over. Found on 2026-12-25 while cross-checking the playing assistant
+// against the engine under the ENHC rule, where two states out of 540 disagreed.
 static void setupTable(Table&tb,const Cfg&c){
  tb.c=c;tb.st.init(c);
  if(!c.polfile.empty())tb.st.loadPolicy(c.polfile);

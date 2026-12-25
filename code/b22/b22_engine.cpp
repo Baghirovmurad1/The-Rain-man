@@ -169,8 +169,9 @@ struct Round{double net[2];int cat[2];/*0 hit/stand/surrender 1 double 2 split*/
  // Inputs of the exact dealer-blackjack decomposition, filled only on dealer-blackjack
  // rounds where the player does not hold a natural:
  //   dbj_W = all wagers on the box (surrenders at half a unit),
- //   dbj_B = wagers of hands that had already busted.
- double dbj_W[2]={{0}},dbj_B[2]={{0}};bool dbj_has[2]={{false}};};
+ //   dbj_B = wagers of hands that had already busted,
+ //   dbj_obo = what strict OBO would take from this box: one original bet.
+ double dbj_W[2]={{0}},dbj_B[2]={{0}},dbj_obo[2]={{0}};bool dbj_has[2]={{false}};};
 
 struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
  int up=0,hole=0;
@@ -214,7 +215,7 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
    return;}}
  void round(Round&r){R=&r;r.doubles=r.splits=0;r.cards.clear();r.ev.clear();r.sur[0]=r.sur[1]=false;int B=c.boxes;vector<Hand>hs[2];
   r.dbj_early=false;
-  for(int b=0;b<2;b++){r.dbj_W[b]=0;r.dbj_B[b]=0;r.dbj_has[b]=false;}
+  for(int b=0;b<2;b++){r.dbj_W[b]=0;r.dbj_B[b]=0;r.dbj_obo[b]=0;r.dbj_has[b]=false;}
   for(int b=0;b<2;b++){r.led_init[b]=1;r.led_split[b]=0;r.led_dbl[b]=0;r.led_ret[b]=0;r.led_loss[b]=0;r.led_hands[b]=0;}
   for(int b=0;b<B;b++){hs[b].reserve(8);hs[b].push_back(Hand());hs[b][0].add(draw());}
   up=draw();for(int b=0;b<B;b++)hs[b][0].add(draw());
@@ -247,17 +248,23 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
       else if(dv>21||v>dv)u+=ww;
       else if(v<dv){u-=ww;loss+=ww;}}
     }else{
-     // A hand that busted KEEPS its loss in every settlement mode; the bust is settled
-     // when it happens and is never reversed by a later dealer blackjack.
+     // Busted wagers are accumulated in Bw in every mode; what the settlement mode
+     // decides is whether they are finally lost to the dealer blackjack. Under strict
+     // OBO the box loses exactly one original bet and every other wager is returned,
+     // including wagers on hands that already busted. Primary sources: Wizard of Odds,
+     // Australian Blackjack, "OBO (Dealer takes original bets only): this is equivalent
+     // to the American rule where the dealer peeks for blackjack"; Interblock Blackjack
+     // Game Description, Washington State Gambling Commission, section 3.8.
      double tbl=W-nsur*0.5,tot;
      if(c.settle==0)tot=Bw+V;                    // all wagers exposed (ENHC)
-     else if(c.settle==1)tot=(Bw>1?Bw:1.0);      // strict original bet only (OBO)
+     else if(c.settle==1)tot=1.0;                // strict original bet only (OBO)
      else if(c.settle==2)tot=Bw+L;               // OBBO, one unit per live hand
      else tot=Bw+(L>0?1.0:0.0);                  // BB+1, busted bets plus one unit
      if(tot>tbl)tot=tbl;
      if(tot<nsur*0.5)tot=nsur*0.5;
      u-=tot;loss+=tot;returned=tbl-tot;
-     r.dbj_W[b]=tbl;r.dbj_B[b]=Bw;r.dbj_has[b]=true;}
+     double obo_tot=1.0;if(obo_tot>tbl)obo_tot=tbl;if(obo_tot<nsur*0.5)obo_tot=nsur*0.5;
+    r.dbj_W[b]=tbl;r.dbj_B[b]=Bw;r.dbj_obo[b]=obo_tot;r.dbj_has[b]=true;}
     r.led_hands[b]=hands;r.led_dbl[b]=dbls;r.led_split[b]=hands-1;r.led_ret[b]=returned;r.led_loss[b]=loss;}
    r.net[b]=u;}
  }};
@@ -370,7 +377,7 @@ static void play_shoe(Table&tb,Round&q,Acc&a){
    a.tot_rounds+=c.boxes;a.tot_net+=p;a.led_init+=c.boxes;
    for(int b=0;b<c.boxes;b++){a.led_split+=q.led_split[b];a.led_dbl+=q.led_dbl[b];a.led_ret+=q.led_ret[b];a.led_loss+=q.led_loss[b];
     if(q.dbj){a.dbj_rounds++;if(q.led_ret[b]>0)a.dbj_loss_extra+=q.led_ret[b];}
-    if(q.dbj_has[b]){double we=q.dbj_W[b]-1.0;double be=(q.dbj_B[b]>1?q.dbj_B[b]:1.0)-1.0;
+    if(q.dbj_has[b]){double we=q.dbj_W[b]-1.0;double be=q.dbj_obo[b]-1.0;
      a.dbj_wager_excess+=we;a.dbj_wager_excess_sq+=we*we;a.dbj_obo_excess+=be;a.dbj_obo_excess_sq+=be*be;}}
   }while(c.csm?(false):(tb.sh.left()>c.cut));
  if(tb.sh.dry){fprintf(stderr,"shoe ran dry\n");exit(3);}}

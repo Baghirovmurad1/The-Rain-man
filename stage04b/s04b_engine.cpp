@@ -153,7 +153,7 @@ struct Round{double net[2];int cat[2];bool dbj;vector<int>cards;vector<Ev>ev;int
  // and finalized losses (sum of positive losses over hands, incl. dealer-BJ settlement)
  double init[2],splits_x[2],dbl_x[2],returned[2],loss[2];int hands_n[2];
  // dealer-blackjack decomposition inputs for the box (zero unless dbj and no player natural)
- double dbj_W[2],dbj_B[2];bool dbj_has[2];};
+ double dbj_W[2],dbj_B[2],dbj_obo[2];bool dbj_has[2];};
 
 struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
  int up=0,hole=0;
@@ -222,22 +222,25 @@ struct Table{Cfg c;Strat st;Shoe sh;bool log=false;Round*R=nullptr;
     else if(dv>21||v>dv)u+=ww;
     else if(v<dv){u-=ww;loss+=ww;}}
   }else{
-   // surrenders are already resolved; busted hands keep their losses
+   // surrenders are already resolved. Busted wagers sit in B in every mode; the mode
+   // decides whether they are finally lost to the dealer blackjack. Strict OBO loses
+   // exactly one original bet and returns everything else, busted wagers included.
    double surrenders=0;int nsur=0;for(size_t i=0;i<hb.size();i++)if(hb[i].sur){surrenders+=0.5;nsur++;}
    W-=0; // surrender wager is half a unit at risk; keep W as table wagers for the return figure
    double tbl=W-nsur*0.5;
    double tot_loss;
    if(c.settle==0)tot_loss=B+V;
-   else if(c.settle==1)tot_loss=(B>1?B:1.0);
+   else if(c.settle==1)tot_loss=1.0;
    else if(c.settle==2)tot_loss=B+L;
    else tot_loss=B+(L>0?1.0:0.0);
    if(tot_loss>tbl)tot_loss=tbl;                       // cannot lose more than is on the table
    if(tot_loss<surrenders)tot_loss=surrenders;
    u-=tot_loss;loss+=tot_loss;surrenders+=0;returned=tbl-tot_loss;
-   r.dbj_W[b]=tbl;r.dbj_B[b]=B;r.dbj_has[b]=true;}
+   double obo_tot=1.0;if(obo_tot>tbl)obo_tot=tbl;if(obo_tot<surrenders)obo_tot=surrenders;
+   r.dbj_W[b]=tbl;r.dbj_B[b]=B;r.dbj_obo[b]=obo_tot;r.dbj_has[b]=true;}
   r.hands_n[b]=hands;r.net[b]=u;r.dbl_x[b]+=dbls;r.splits_x[b]+=(hands-1);r.returned[b]+=returned;r.loss[b]=loss;}
  void round(Round&r){R=&r;r.doubles=r.splits=0;r.cards.clear();r.ev.clear();r.sur[0]=r.sur[1]=false;r.dbj=false;r.cat[0]=r.cat[1]=0;
-  for(int b=0;b<2;b++){r.init[b]=1;r.splits_x[b]=0;r.dbl_x[b]=0;r.returned[b]=0;r.loss[b]=0;r.hands_n[b]=0;r.net[b]=0;r.dbj_W[b]=0;r.dbj_B[b]=0;r.dbj_has[b]=false;}
+  for(int b=0;b<2;b++){r.init[b]=1;r.splits_x[b]=0;r.dbl_x[b]=0;r.returned[b]=0;r.loss[b]=0;r.hands_n[b]=0;r.net[b]=0;r.dbj_W[b]=0;r.dbj_B[b]=0;r.dbj_obo[b]=0;r.dbj_has[b]=false;}
   int B=c.boxes;vector<Hand>hs[2];
   for(int b=0;b<B;b++){hs[b].reserve(8);hs[b].push_back(Hand());hs[b][0].add(draw());}
   up=draw();for(int b=0;b<B;b++)hs[b][0].add(draw());
@@ -266,7 +269,8 @@ struct Acc{double n=0,s[2]={0},ss[2]={0},xy=0,shoes=0,dbj=0,dbl=0,spl=0;double h
  // Exact decomposition accumulators, all measured per box on dealer-blackjack rounds
  // where the player does not hold a natural:
  //   dbj_wager_excess  sum of (W - 1)          W = all wagers on the box
- //   dbj_obo_excess    sum of (max(B,1) - 1)   B = wagers of busted hands
+ //   dbj_obo_excess    sum of (obo_tot - 1). Under the corrected strict-OBO rule
+ //                     obo_tot is exactly one original bet, so this sum is zero.
  // Then, in expectation per original stake,
  //   H - A = -dbj_wager_excess / stakes      (the cost of not ending the round early)
  //   E - B = (dbj_wager_excess - dbj_obo_excess) / stakes
@@ -316,7 +320,7 @@ static void play_shoe(Table&tb,Round&q,Acc&a){
    a.tot_rounds+=c.boxes;a.tot_net+=p;a.led_init+=c.boxes;
    for(int b=0;b<c.boxes;b++){a.led_split+=q.splits_x[b];a.led_dbl+=q.dbl_x[b];a.led_ret+=q.returned[b];a.led_loss+=q.loss[b];
     if(q.dbj){a.dbj_rounds++;if(q.returned[b]>0)a.dbj_loss_extra+=q.returned[b];}
-    if(q.dbj_has[b]){double we=q.dbj_W[b]-1.0;double be=(q.dbj_B[b]>1?q.dbj_B[b]:1.0)-1.0;
+    if(q.dbj_has[b]){double we=q.dbj_W[b]-1.0;double be=q.dbj_obo[b]-1.0;
      a.dbj_wager_excess+=we;a.dbj_wager_excess_sq+=we*we;a.dbj_obo_excess+=be;a.dbj_obo_excess_sq+=be*be;}}
   }while(c.csm?(false):(tb.sh.left()>c.cut));
  if(tb.sh.dry){fprintf(stderr,"shoe ran dry\n");exit(3);}}

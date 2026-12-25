@@ -371,6 +371,68 @@
     "assistant/test_assistant.py",
     "assistant/README_RU.md"
    ]
+  },
+  {
+   "id": "strict_obo_defect_found_and_fixed_2026_12_25",
+   "what": "The strict-OBO settlement rule was implemented incorrectly and has been corrected in all three implementations, the experiments were re-run at the same volume, and the report was amended.",
+   "how_found": "An independent Stage 04B implementation supplied by the user reported E - B = +0.1735 pp at one box with an interval half-width of 0.0005, while this project reported +0.17184 pp with a half-width of 0.0001. The intervals did not overlap although the settlement rules agreed on all six ledger fixtures of that report. A targeted search over dealer-blackjack rounds in which the player had split located the case.",
+   "the_defect": "Strict OBO was coded as 'lose the wagers of busted hands, but at least one unit', so a hand that had busted before the dealer blackjack always kept its loss. Under the primary sources this project itself cites, the box loses exactly one original bet and every other wager is returned, including wagers on hands that already busted.",
+   "primary_sources": [
+    "Wizard of Odds, Australian Blackjack: 'OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack'",
+    "Interblock, Blackjack Game Description, Washington State Gambling Commission, section 3.8",
+    "BCLC, Rules for Play Blackjack, sections 5.3.5 to 5.3.7 and 5.4.8 to 5.4.9"
+   ],
+   "minimal_counterexamples": [
+    "8A84T4TT",
+    "8T85T68A",
+    "8A82494228T"
+   ],
+   "corrected_in": [
+    "code/b22/b22_engine.cpp",
+    "stage04b/s04b_engine.cpp",
+    "stage04b/reference.py"
+   ],
+   "verification": {
+    "hands_checked": 21846,
+    "mismatches_with_independent_reference": 0,
+    "mismatches_before_the_fix": "4 out of 656 dealer-blackjack rounds involving a split",
+    "ledger_fixtures_added": 12,
+    "ledger_fixtures_total": 46,
+    "run_tests": "71 passed, 0 failed",
+    "run_patch_tests": "33 passed, 0 failed"
+   },
+   "corrected_contrasts_pp": {
+    "fix_b1.peek": -0.172724,
+    "fix_b1.timing": -0.001073,
+    "fix_b1.settlement": 0.173382,
+    "fix_b1.adaptation_enhc": 0.0624,
+    "fix_b1.adaptation_obo": 0.0,
+    "fix_b1.full_matched_policy": -0.111397,
+    "fix_b1.joint": 0.110982,
+    "fix_b2.peek": -0.173285,
+    "fix_b2.timing": -0.003427,
+    "fix_b2.settlement": 0.173496,
+    "fix_b2.adaptation_enhc": 0.066241,
+    "fix_b2.adaptation_obo": 0.0,
+    "fix_b2.full_matched_policy": -0.11047,
+    "fix_b2.joint": 0.107254
+   },
+   "exact_decomposition_after_the_fix": "dbj_obo_excess is identically 0.0 in every arm at both box counts, so E - A = 0 exactly and E - B equals dbj_wager_excess, which matches the measured settlement contrast to the last digit",
+   "agreement_with_the_independent_report": "E - B = +0.17338 pp at one box and +0.17350 pp at two boxes, both inside the +0.1733 and +0.1735 intervals of the supplied report",
+   "claims_withdrawn": [
+    "Strict OBO is worse than the American peek rule by about 0.0015 pp; this was an artifact of the defect. Strict OBO and the American peek rule are exactly equivalent, as Wizard of Odds states. The published claim is confirmed, not refined."
+   ],
+   "claims_strengthened": [
+    "The size of the settlement refund under the American policy is about +0.1734 pp rather than +0.172 pp. The central finding that the difference between the American and the European setting is driven by the settlement rule rather than by the timing of the dealer's second card is unchanged and stronger."
+   ],
+   "files": [
+    "data/paired_fix_b1.json",
+    "data/paired_fix_b1_batches.csv",
+    "data/paired_fix_b2.json",
+    "data/paired_fix_b2_batches.csv",
+    "data/analysis_fix.json"
+   ],
+   "previous_files_retained": "the earlier runs are left unchanged so that the correction can be checked against them"
   }
  ]
 }

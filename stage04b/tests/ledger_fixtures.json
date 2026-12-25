@@ -808,5 +808,269 @@
    }
   ],
   "note": "Observable-state sufficiency control with a split, a bust and a double: arm E reproduces arm B's action sequence exactly, and only the settlement differs. [expectation corrected: strict OBO charges max(B,1), not the original stake in addition to the busted hand's loss; see the Wizard of Odds Australian pontoon worked example]"
+ },
+ {
+  "label": "35_B_all_wagers_busted_split_hand_8A84T4TT",
+  "arm": "B",
+  "stream": "8A84T4TT",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "36_E_strict_obo_busted_split_hand_8A84T4TT",
+  "arm": "E",
+  "stream": "8A84T4TT",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "37_B_all_wagers_busted_split_hand_8T85T68A",
+  "arm": "B",
+  "stream": "8T85T68A",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "38_E_strict_obo_busted_split_hand_8T85T68A",
+  "arm": "E",
+  "stream": "8T85T68A",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "39_B_all_wagers_busted_split_hand_8A82494228T",
+  "arm": "B",
+  "stream": "8A82494228T",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "40_E_strict_obo_busted_split_hand_8A82494228T",
+  "arm": "E",
+  "stream": "8A82494228T",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "41_B_all_wagers_busted_split_hand_8T85T898772AA",
+  "arm": "B",
+  "stream": "8T85T898772AA",
+  "boxes": 1,
+  "expect_net": [
+   -4.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 3,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 4.0,
+    "net": -4.0,
+    "hands": 4
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "42_E_strict_obo_busted_split_hand_8T85T898772AA",
+  "arm": "E",
+  "stream": "8T85T898772AA",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 3,
+    "double_stakes": 0,
+    "returned": 3.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 4
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "43_B_all_wagers_busted_split_hand_8T85TTA",
+  "arm": "B",
+  "stream": "8T85TTA",
+  "boxes": 1,
+  "expect_net": [
+   -2.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 0.0,
+    "finalized_losses": 2.0,
+    "net": -2.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "44_E_strict_obo_busted_split_hand_8T85TTA",
+  "arm": "E",
+  "stream": "8T85TTA",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 0,
+    "returned": 1.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "45_B_all_wagers_busted_split_hand_8T83TTA",
+  "arm": "B",
+  "stream": "8T83TTA",
+  "boxes": 1,
+  "expect_net": [
+   -3.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 1,
+    "returned": 0.0,
+    "finalized_losses": 3.0,
+    "net": -3.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
+ },
+ {
+  "label": "46_E_strict_obo_busted_split_hand_8T83TTA",
+  "arm": "E",
+  "stream": "8T83TTA",
+  "boxes": 1,
+  "expect_net": [
+   -1.0
+  ],
+  "expect_dbj": true,
+  "expect_ledger": [
+   {
+    "initial": 1,
+    "split_stakes": 1,
+    "double_stakes": 1,
+    "returned": 2.0,
+    "finalized_losses": 1.0,
+    "net": -1.0,
+    "hands": 2
+   }
+  ],
+  "note": "Dealer blackjack after the player split and at least one split hand busted. Under strict OBO (arm E) the box loses exactly one original bet and every other wager is returned, including the wagers on the hands that already busted; under all wagers exposed (arm B) every wager is lost. Primary sources: Wizard of Odds, Australian Blackjack, \"OBO (Dealer takes original bets only): this is equivalent to the American rule where the dealer peeks for blackjack\"; Interblock Blackjack Game Description, Washington State Gambling Commission, section 3.8."
  }
 ]

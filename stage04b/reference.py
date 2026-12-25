@@ -262,7 +262,7 @@ def play_round_clean(cards, cfg, pol):
                     elif bust[i]: pass      # counted in Bw below
                 tbl = W - nsur * 0.5
                 if cfg["settle"] == 0:   tot = Bw + V                 # all exposed (ENHC)
-                elif cfg["settle"] == 1: tot = max(Bw, 1.0)            # strict OBO
+                elif cfg["settle"] == 1: tot = 1.0                      # strict OBO: the box loses exactly one original bet
                 elif cfg["settle"] == 2: tot = Bw + L                  # OBBO
                 elif cfg["settle"] == 3: tot = Bw + (1.0 if L > 0 else 0.0)   # BB+1
                 else: raise ValueError(cfg["settle"])

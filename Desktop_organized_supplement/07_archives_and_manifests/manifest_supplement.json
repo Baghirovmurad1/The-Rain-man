@@ -1,0 +1,1552 @@
+{
+ "date": "2026-12-24",
+ "note": "SHA-256 исходных файлов в 01_start_kit_manifest.json относятся к семи документам, которых нет в загрузке, поэтому сверить загруженные файлы с ним нельзя; ниже их текущие суммы",
+ "base_resources": [
+  {
+   "index": 1,
+   "url": "https://www.conjelco.com/mathofpoker/",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 2,
+   "url": "https://www.conjelco.com/mathofpoker/mathofpoker-errata.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 3,
+   "url": "https://books.google.com/books/about/Gambling_Theory_and_Other_Topics.html?id=_zK-qJUBGLwC",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 4,
+   "url": "https://books.apple.com/us/book/gambling-theory/id1191017053",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 5,
+   "url": "https://huntingtonpress.com/kill-everyone-second-edition/",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 6,
+   "url": "https://books.google.com/books/about/Kill_Everyone.html?id=ZRVOAQAAQBAJ",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 7,
+   "url": "https://books.google.com/books/about/The_Theory_of_Poker.html?id=7HJtinI6u6sC",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 8,
+   "url": "https://books.apple.com/us/book/the-theory-of-poker/id1095076011",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 9,
+   "url": "https://books.google.com/books/about/Applications_of_No_Limit_Hold_em.html?id=qbrtmwEACAAJ",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 10,
+   "url": "https://books.apple.com/us/book/applications-of-no-limit-holdem/id1018955714",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 11,
+   "url": "https://dandbpoker.com/products/modern-poker-theory",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 403,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": "PDF-фрагменты книг на cdn.shopify.com (№12, 15, 17) открываются; страница товара доступна в браузере",
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 12,
+   "url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/modernpokertheoryextract.pdf?v=1617804680",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 13,
+   "url": "https://www.thinkingpoker.net/poker-books/",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 14,
+   "url": "https://dandbpoker.com/products/expert-heads-up-no-limit-holdem-volume-1",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 403,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": "PDF-фрагменты книг на cdn.shopify.com (№12, 15, 17) открываются; страница товара доступна в браузере",
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 15,
+   "url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/Expert_Heads_Up_vol_1_extract.pdf?v=1677927545",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 16,
+   "url": "https://dandbpoker.com/products/expert-heads-up-no-limit-holdem-volume-2",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 403,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": "PDF-фрагменты книг на cdn.shopify.com (№12, 15, 17) открываются; страница товара доступна в браузере",
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 17,
+   "url": "https://cdn.shopify.com/s/files/1/0505/2124/3838/files/Expert_Heads_Up_vol_2_extract.pdf?v=1677927696",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 18,
+   "url": "https://papers.nips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 19,
+   "url": "https://arxiv.org/abs/1701.01724",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 20,
+   "url": "https://arxiv.org/pdf/1701.01724",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 21,
+   "url": "https://noambrown.com/papers/17-Science-Superhuman.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 22,
+   "url": "https://noambrown.com/papers/19-Science-Superhuman.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 23,
+   "url": "https://noambrown.com/papers/19-Science-Superhuman_Supp.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 24,
+   "url": "https://arxiv.org/abs/1612.06915",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 25,
+   "url": "https://cdn.aaai.org/ojs/11481/11481-13-15009-1-2-20201228.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 26,
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1973.10482425",
+   "status_in_base": "failed",
+   "error_in_base": "HTTP Error 403: Forbidden",
+   "error_meaning": null,
+   "http_status_now": 403,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": "библиотека, МБА, покупка у издателя; открытой копии нет (Unpaywall)",
+   "metadata_only": true,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 27,
+   "url": "https://arxiv.org/pdf/0911.3100",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 28,
+   "url": "https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/GR-ICM-11b.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 29,
+   "url": "https://arxiv.org/pdf/2506.00180",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 30,
+   "url": "https://upswingpoker.com/charts/",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 31,
+   "url": "https://upswingpoker.com/push-fold-tournament-strategy-charts/",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 32,
+   "url": "https://poker-coaching.s3.amazonaws.com/tools/preflop-charts/full-preflop-charts.pdf",
+   "status_in_base": "downloaded",
+   "error_in_base": null,
+   "error_meaning": null,
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 33,
+   "url": "https://pokercoaching.com/tools_old/downloadable-preflop-charts/",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  },
+  {
+   "index": 34,
+   "url": "https://www.holdemresources.net/hune",
+   "status_in_base": "downloaded",
+   "error_in_base": "[Errno 2] No such file or directory: 'pandoc'",
+   "error_meaning": "нет программы pandoc, доступ был",
+   "http_status_now": 200,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "access_date": "2026-12-24"
+  }
+ ],
+ "new_sources": [
+  {
+   "url": "https://arxiv.org/abs/0911.3100",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_resource_manifest.json",
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/1112.0829",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1207.1411",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1305.0034",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1409.3302",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1603.06183",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/1612.07547",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1704.08124",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1705.02955",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1805.08195",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1806.02643",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1812.10371",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_AI_STUDY_PLAN.md",
+    "01_start_links.md",
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/1903.01373",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1906.06412",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/1910.06228",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2006.08740",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2006.10410",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/2007.14358",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2104.01520",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2202.05446",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2212.06027",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2302.13979",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2303.03196",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.12338",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2408.14778",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2505.00724",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2506.00180",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_resource_manifest.json",
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/2508.06559",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2605.10900",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/2605.19928",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/2606.29169",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2607.28520",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2608.01494",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://arxiv.org/abs/2609.11923",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/2611.25981",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://blackjackpilot.com/blog/best-card-counting-system-benchmark-2026",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.1080/01621459.1973.10482425",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": [
+    "01_start_resource_manifest.json",
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1088/1742-5468/ac8e58",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.1109/ALLERTON.2015.7447000",
+   "final_url": "",
+   "http_status": 202,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "страница проверки браузера",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.1142/9789812819192_0021",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.1287/deca.2013.0271",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.1287/deca.2017.0359",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.2307/2284068",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://doi.org/10.3905/joi.2016.25.3.118",
+   "final_url": "",
+   "http_status": 302,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "перенаправление на страницу входа",
+   "legal_alternative": null,
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://github.com/kevin-lesenechal/freebj",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_AI_STUDY_PLAN.md",
+    "01_start_links.md",
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://wizardofodds.com/games/blackjack/effect-of-removal/",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://wizardofodds.com/games/blackjack/rule-variations/",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://wizardofodds.com/games/blackjack/strategy/4-decks/",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://wizardofodds.com/games/blackjack/variance/",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": [
+    "01_start_AI_STUDY_PLAN.md",
+    "01_start_links.md",
+    "01_start_Объединённый_отчёт_без_повторений.md"
+   ]
+  },
+  {
+   "url": "https://www.blackjacktheforum.com/showthread.php?45495",
+   "final_url": "",
+   "http_status": 403,
+   "access_date": "2026-12-24",
+   "ok": false,
+   "reason": "сервер отклонил автоматический запрос",
+   "legal_alternative": "страница QFIT с теми же правилами",
+   "metadata_only": true,
+   "already_in_base": []
+  },
+  {
+   "url": "https://www.qfit.com/CAC2BlackjackStrategy.htm",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://www.qfit.com/card-counting.htm",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  },
+  {
+   "url": "https://www.qfit.com/rekostrategy.htm",
+   "final_url": "",
+   "http_status": 200,
+   "access_date": "2026-12-24",
+   "ok": true,
+   "reason": null,
+   "legal_alternative": null,
+   "metadata_only": false,
+   "already_in_base": []
+  }
+ ],
+ "duplicates": {
+  "new_vs_base": [],
+  "within_new": [],
+  "within_base": []
+ },
+ "new_files": [
+  {
+   "path": "00_admin/MISSING_supplement.md",
+   "sha256": "2775ab022891e3e86ddf51a7f7502624edc7996ad0f0d6a7251b1f22d190b9f4",
+   "bytes": 2540
+  },
+  {
+   "path": "01_reports/blackjack_supplement.md",
+   "sha256": "15e9941d32eb79c1eb4d52900a93e746500db0906fe335a9548a6f5d1a6d1465",
+   "bytes": 8700
+  },
+  {
+   "path": "01_reports/kelly_supplement.md",
+   "sha256": "e143d48744e179f9534ec428836335dd3a97273d1d3a3e828b39c2cad3a2fb41",
+   "bytes": 12688
+  },
+  {
+   "path": "01_reports/poker_supplement.md",
+   "sha256": "fe73004eeceb6b393002271e71f8e2c5d87788bc10bd11f1ac77cd50bafc786f",
+   "bytes": 12313
+  },
+  {
+   "path": "01_reports/stage04_ps16_score_safeexploit.md",
+   "sha256": "7e9472ebd1b51019c56881f9547c167f31845aa732513c5733ad1164b8b5a9f6",
+   "bytes": 12531
+  },
+  {
+   "path": "03_code/b22_engine.cpp",
+   "sha256": "132e71b647fd90ff0f302f00c05ced4b1ade3ab4dabf6b608cfb19203f287649",
+   "bytes": 19149
+  },
+  {
+   "path": "03_code/b22_reproduction.py",
+   "sha256": "bc32a796cd8e2a8044febd92146c7fc99079c095e1dd71eeb9cfc8c407d1214b",
+   "bytes": 8484
+  },
+  {
+   "path": "03_code/b22_scripts/cnt.sh",
+   "sha256": "da6bd7da196f76df168d6b9557623b6bafe249e43cd214dbea1c36091c9731fc",
+   "bytes": 643
+  },
+  {
+   "path": "03_code/b22_scripts/rows.sh",
+   "sha256": "4453fa9cf3e4414d97adc158267507f802df5743cee6b0b67d64b991527b542b",
+   "bytes": 529
+  },
+  {
+   "path": "03_code/b22_scripts/rows2.sh",
+   "sha256": "912d426dca2e3359cd1a821517284b618dae076cf123f9ce34e91017b9fd4936",
+   "bytes": 488
+  },
+  {
+   "path": "03_code/b22_scripts/rows3.sh",
+   "sha256": "8dbb41a316e6df4f6acb49435fa8560b4606db68105fa461e26e0a2c230e4509",
+   "bytes": 484
+  },
+  {
+   "path": "03_code/b22_scripts/rows4.sh",
+   "sha256": "cda011e8afadc08297d26e6e71a6d983a57198548af3e242cecd6805830ad073",
+   "bytes": 1082
+  },
+  {
+   "path": "03_code/b22_scripts/shtrace.py",
+   "sha256": "ee3a45e97269996feed6026c8a492613bd39e150d0287b08957741bd8d49ce6b",
+   "bytes": 1719
+  },
+  {
+   "path": "03_code/b22_scripts/trace.sh",
+   "sha256": "7b83b3ead2216db1d048bcc596e26c5913f83759ed7ea9680868eb754868c363",
+   "bytes": 924
+  },
+  {
+   "path": "03_code/blackjack_matrix.py",
+   "sha256": "3a823e7c9a7dc8861a7a9bde65699719d0f18d6a78fa9f5cf8331bbfb9a45c63",
+   "bytes": 9845
+  },
+  {
+   "path": "03_code/counting_score.py",
+   "sha256": "8fa165aebc2ff0f860161338ec42aa65197d4270f7ad17a5dce1559b1bf1f52a",
+   "bytes": 6968
+  },
+  {
+   "path": "03_code/finalize_supplement.py",
+   "sha256": "174aa5c06d48df91a373fa12f29c50f5f6ce6a7b906b42a45745945f10c3ed69",
+   "bytes": 6498
+  },
+  {
+   "path": "03_code/kelly_exp2_clip_fix.py",
+   "sha256": "6b31913b2c6b444330879d468f02b0683e5835f0d5f2b52db24abf8cac7d9332",
+   "bytes": 6663
+  },
+  {
+   "path": "03_code/kelly_supplement.py",
+   "sha256": "96b3125f8f1dbf5a24039702c8fb7b4c57ad7df3e9b65a025a02b03847dba902",
+   "bytes": 14948
+  },
+  {
+   "path": "03_code/kelly_table.py",
+   "sha256": "293025d4a4341c23813d73d5b4833844f306821dcff900448f79a1ac9e086b70",
+   "bytes": 8478
+  },
+  {
+   "path": "03_code/poker_supplement_experiments.py",
+   "sha256": "54a5dd46005b123a4333c57bc1c3f9cbea6f3f4041fa8c9a720058bab8c450f0",
+   "bytes": 7869
+  },
+  {
+   "path": "03_code/ps16_saved_strategies.py",
+   "sha256": "a4a844a6a0695b2809c863f4818cfadd413dce47688f8452d462469242dfbce9",
+   "bytes": 13659
+  },
+  {
+   "path": "03_code/replay_base.py",
+   "sha256": "d450ae04b94e21f27520600d9076f658f0fd2ea3633ed56a89bf509b7ece8811",
+   "bytes": 3256
+  },
+  {
+   "path": "03_code/requirements_supplement.txt",
+   "sha256": "e7fb96b77976216b10294a4dbe6aef77a850099e1f70c3c209210837a716c12c",
+   "bytes": 642
+  },
+  {
+   "path": "03_code/run_solver_benchmark.py",
+   "sha256": "df38955d058678f28fe4410af526257f6877cc027095a027f687eee546c31ba5",
+   "bytes": 27812
+  },
+  {
+   "path": "03_code/safe_exploitation_extended.py",
+   "sha256": "c3e2cab4ba5572e49a281974fb0246d64087d1395b2b5fae44271a1bfef622a6",
+   "bytes": 14493
+  },
+  {
+   "path": "03_code/score_robustness.py",
+   "sha256": "89d3ef964f61435353b7a7c4ae90ab11daec437b5e54b24aebc4b3fe11872975",
+   "bytes": 21899
+  },
+  {
+   "path": "04_results/RERUN_REPORT.md",
+   "sha256": "4d6c7251ba8d400046ca264b37ba3c4828ada0becbea445591e25eacda73a555",
+   "bytes": 6945
+  },
+  {
+   "path": "04_results/b22_external_engine_comparison.md",
+   "sha256": "60da48ab7549fd32384d0d7070a32a3a9f5ecd8121433dcebb9237c3a8b4ff7c",
+   "bytes": 10831
+  },
+  {
+   "path": "04_results/b22_first_difference.md",
+   "sha256": "4d79473e3aa970bf8b04607c62277c95f4c435c07146cdcbdcf596624bb63e32",
+   "bytes": 4233
+  },
+  {
+   "path": "04_results/b22_protocol.json",
+   "sha256": "ba07f3b9abf8088b7abdbb9ce76ee8b9b6aa7923c12dd3f9da5a2e9265b20fd8",
+   "bytes": 19891
+  },
+  {
+   "path": "04_results/b22_raw/cnt_2d_h17_das_26.json",
+   "sha256": "e002b1cff1bed3122e87b76e78174b353ccc9eca1682b3339db97f67695df269",
+   "bytes": 458685
+  },
+  {
+   "path": "04_results/b22_raw/cnt_6d_h17_das_78.json",
+   "sha256": "adbd63d8952612203e0caf7710edf2ccc807d782a3e72f454dd6486430737217",
+   "bytes": 337738
+  },
+  {
+   "path": "04_results/b22_raw/cnt_6d_s17_das_52.json",
+   "sha256": "ac5d344bb5555799a001526d93353f4a90bb3c6c212dcd0cbe7b065ac2f9d4b5",
+   "bytes": 394156
+  },
+  {
+   "path": "04_results/b22_raw/cnt_6d_s17_das_78.json",
+   "sha256": "503450434475dc4008d01f1193c55892a6cbd68939190ec11ac679215628587e",
+   "bytes": 338051
+  },
+  {
+   "path": "04_results/b22_raw/cnt_8d_h17_das_104.json",
+   "sha256": "2a55ee646509e75210fd2c4e8b16e22202145bd8ba9741271bede79a2527190d",
+   "bytes": 314388
+  },
+  {
+   "path": "04_results/b22_raw/lib.json",
+   "sha256": "b2ad75eb2b3f866b977dd3e24280ddefa71cbb4eb0f0f4ada6c9b9b848d0cfa4",
+   "bytes": 1438
+  },
+  {
+   "path": "04_results/b22_raw/libD.json",
+   "sha256": "8bb593215d54588ddfc46d13171dc15b1ed352e6ef33195b32bad1df6dfa9c73",
+   "bytes": 1445
+  },
+  {
+   "path": "04_results/b22_raw/rows.jsonl",
+   "sha256": "d2c06d469ec4e892bc4f490262465c1fcc172253926a9b9c99a1c8dab79f8ce2",
+   "bytes": 18253
+  },
+  {
+   "path": "04_results/b22_raw/rows2.jsonl",
+   "sha256": "606dc8777b5b49a64e7716ab0bf5e356c509ff387ef7325562a37c8c4f2dc3ab",
+   "bytes": 11024
+  },
+  {
+   "path": "04_results/b22_raw/rows3.jsonl",
+   "sha256": "4c3c8110e89116e455d72992f6237f38093693a38bd4b92f65bf63524642b1c4",
+   "bytes": 15436
+  },
+  {
+   "path": "04_results/b22_raw/rows4.jsonl",
+   "sha256": "9942f5df11479151066e4e45fe0ad8d94b86169828d46169ce0e73e2a5be7997",
+   "bytes": 32635
+  },
+  {
+   "path": "04_results/blackjack_rules_matrix.csv",
+   "sha256": "8f9dafd065ec6138684c55f273821b661981cc22527a5ddf856096784b4d1df0",
+   "bytes": 13677
+  },
+  {
+   "path": "04_results/blackjack_rules_matrix_machine.csv",
+   "sha256": "12a694dd7729d58ac3b49d9252801e8599624664453d16415ac94dc745f0a02c",
+   "bytes": 13568
+  },
+  {
+   "path": "04_results/cac2_status.md",
+   "sha256": "2738b1cd8132169aed6db3fcfdca4e5ce5a21b6a810748f022270898cbb51ebd",
+   "bytes": 2869
+  },
+  {
+   "path": "04_results/card_counting_comparison.csv",
+   "sha256": "c12171728029b94967478bbc31798cbeef31a670bb99fa01c97675b1ebd92508",
+   "bytes": 54697
+  },
+  {
+   "path": "04_results/card_counting_comparison.md",
+   "sha256": "f8e32fecd52eaf3eb4c4bdcd3bd78afdf77078398ceb77bb274f56ce02e70d8d",
+   "bytes": 4857
+  },
+  {
+   "path": "04_results/card_counting_comparison_raw.json",
+   "sha256": "280501450ca883f43df962a2b81e59792d92b9f0b56c9627e8a5b19b6bdae4d7",
+   "bytes": 104694
+  },
+  {
+   "path": "04_results/external_blackjackpilot_2026-06-18.csv",
+   "sha256": "7d9e50fa5883bdc03643f7aedc296127b74f780c03197f159b1e3e4721799dd7",
+   "bytes": 22911
+  },
+  {
+   "path": "04_results/kelly_comparison.csv",
+   "sha256": "2d76b81cc23f359dda1ab4d1a312eba33c288f4b70bb2ccadc473e2adcb76cad",
+   "bytes": 8715
+  },
+  {
+   "path": "04_results/kelly_comparison_tidy.csv",
+   "sha256": "4d76dfd8a447b176fce4c60e94871567d9a166f9cc968edafe650c3d903682ee",
+   "bytes": 4608
+  },
+  {
+   "path": "04_results/kelly_sensitivity.json",
+   "sha256": "f6297e503ec083948bd10819fd2359b9c10b448db50b0db313e8de42d7c219b6",
+   "bytes": 34560
+  },
+  {
+   "path": "04_results/poker_experiments_supplement.json",
+   "sha256": "acec7569aa778ed86ef7927605fe59169802cec2d4b245e775cb0a3f2953eb83",
+   "bytes": 6388
+  },
+  {
+   "path": "04_results/ps16_saved_strategies.json",
+   "sha256": "d4c66ee184b684ee545398091815a0ddeeed1345d2e6bd5014a2b579fdea9ce7",
+   "bytes": 45010
+  },
+  {
+   "path": "04_results/replay_base.json",
+   "sha256": "a97b97219e70edb3856e3af6f89842d02d2d077daffe8777b9bcbd5bb3db5afd",
+   "bytes": 3491
+  },
+  {
+   "path": "04_results/replay_base_bench.json",
+   "sha256": "b07ed4c41fee8ad0090a9315228728a51501dc3b1353ccb4bcd64b26055ec4cf",
+   "bytes": 1840
+  },
+  {
+   "path": "04_results/safe_exploitation_extended.json",
+   "sha256": "3d8624a05b6ec836a8bc3838f1a64164724c025ce34b85c063acf0bd30fb5a39",
+   "bytes": 94760
+  },
+  {
+   "path": "04_results/safe_exploitation_extended.md",
+   "sha256": "1ff33aaa6c54cab8619dde1d4205c4225e847b8fd8cf8ce2d927e9c74c235bce",
+   "bytes": 5055
+  },
+  {
+   "path": "04_results/score_robustness.csv",
+   "sha256": "7c8cb2d80c0ec7f94e8682a0cf748590f86f574ebc72e89813ad70afb74bbfcf",
+   "bytes": 71363
+  },
+  {
+   "path": "04_results/score_robustness.md",
+   "sha256": "fcc029eca6a048f30288adece73a2b4950a8fe1dec53993f3bae960c48a0bf03",
+   "bytes": 4880
+  },
+  {
+   "path": "04_results/solver_benchmark.csv",
+   "sha256": "2a980e18b51c6adce1b044cfbe74c0a1e75359cb0154501da4467c24ef5f30f0",
+   "bytes": 216817
+  },
+  {
+   "path": "04_results/solver_benchmark.json",
+   "sha256": "d51a8bbf0e08cb4158ae4d55898fe5af99254fdba2d65cdf6807bdbb38966dd0",
+   "bytes": 512326
+  },
+  {
+   "path": "04_results/solver_comparison.md",
+   "sha256": "a71d7b1a3e24cf78ff6db59a0990d2b283680c257d54ba988fe849ae384a3861",
+   "bytes": 12816
+  },
+  {
+   "path": "04_results/solver_time_to_threshold.md",
+   "sha256": "8e2ea927df15a01585ef02c46f97551fa80353b8fbcf83284078686688e28ae2",
+   "bytes": 4351
+  },
+  {
+   "path": "04_results/texassolver_console_46_to_44.patch",
+   "sha256": "7356a6e97b51f3a6f744d53c582e6cef30ab57c10b31e2587b54c0374c048c95",
+   "bytes": 1451
+  },
+  {
+   "path": "05_resources_markdown/card_counting_systems_supplement.md",
+   "sha256": "bbe9cb4c043587904253dfde08f74cb652518c801cd79689505540898664c8ba",
+   "bytes": 3726
+  },
+  {
+   "path": "05_resources_markdown/harville_icm_status.md",
+   "sha256": "9709be5d98bafb12fa63b1942357843a0745a1c15ccdf6430ff3973ef5ee49af",
+   "bytes": 4691
+  },
+  {
+   "path": "05_resources_markdown/poker_sources_supplement.md",
+   "sha256": "d256f7ae1f7f83eac147646e235f3676360cb5aae1e3c99f77ea24f124af1b6f",
+   "bytes": 12440
+  },
+  {
+   "path": "07_archives_and_manifests/arxiv_abstracts_supplement.json",
+   "sha256": "2bc75cbe90f5b5cb2399dffb12fd8c52f53f7c3cd91095083f6f2534e1a84eda",
+   "bytes": 79148
+  }
+ ],
+ "base_files": [
+  {
+   "name": "00_README.md",
+   "sha256": "4630a42569b5fed18294da263cf027bed4b66b1be9400971006cf80cb3bae75b"
+  },
+  {
+   "name": "01_start_AI_STUDY_PLAN.md",
+   "sha256": "9eb0feaecb6532dfc6717de3ae639d04614d82e0e162deb3b5bf7287c5bfa4a6"
+  },
+  {
+   "name": "01_start_MISSING.md",
+   "sha256": "1e01936aa431be4833bd6c3f99b5fca89c0d689b38b17920282a19f506ae7067"
+  },
+  {
+   "name": "01_start_README.md",
+   "sha256": "7f63a0d9fda42fea3578ca3db84d12c413d2ef894d11b7dc3a401124bd8bf273"
+  },
+  {
+   "name": "01_start_START.md",
+   "sha256": "270fb04a6042611691c219b0547bdff6282fddebcb562dcf4f6c353a152e49ab"
+  },
+  {
+   "name": "01_start_answers.md",
+   "sha256": "bde0ddd2837ee314f51271da215fbb81698adfeab532e6505bac33890b329a0c"
+  },
+  {
+   "name": "01_start_kit_manifest.json",
+   "sha256": "c05f40f6672e682b24ca2a5c668befbb1150860d59f0abd6ce4de46e3ce652c8"
+  },
+  {
+   "name": "01_start_links.md",
+   "sha256": "eb0cdf25aa373b7e85ef13e94f4aa6b710d0c82d8dbf059a7461ba9c81ae37c1"
+  },
+  {
+   "name": "01_start_questions.md",
+   "sha256": "d3ee8eeba914fd489cc6d232699c19e11b24c40d38e3cfca54e7b51644a0f45f"
+  },
+  {
+   "name": "01_start_resource_manifest.json",
+   "sha256": "705619db46ae38128796922fdc35ee106337f68fa2e1c40015aa35b57beab584"
+  },
+  {
+   "name": "01_start_state.json",
+   "sha256": "d07b6685696aaaa5ad6240128bf7acc51d3431dc2d0907d8faa0ff74f3064135"
+  },
+  {
+   "name": "01_start_Объединённый_отчёт_без_повторений.md",
+   "sha256": "3d2ea627e051dd62562f50346160942265ac0e51b04ef9932f0d7a8cfefc7062"
+  },
+  {
+   "name": "02_blackjack_B22_barrier.json",
+   "sha256": "fae36cba048255558c438b4be479781c906c9c5511a05424e63ed89e71e8cc7e"
+  },
+  {
+   "name": "02_blackjack_B22_blackjack.json",
+   "sha256": "819c3ca2874898a51a4e15727fe70d5888ddd68d14107b9db106ba9dd9aa269c"
+  },
+  {
+   "name": "02_blackjack_B22_blackjack.py",
+   "sha256": "0c6443a6241b04144f984abb56ae660b91dbd5177134c9ecff60788b9ca33f02"
+  },
+  {
+   "name": "02_blackjack_B22_count_bins.csv",
+   "sha256": "c5b281be710bba657ce098a4c4e77a07c9df54fa64e117ee035c035584090509"
+  },
+  {
+   "name": "02_blackjack_B22_counts.json",
+   "sha256": "9512fe6d9735bd3222fe058b2c0cc60a41d8e9d7f5f3e927ac240d0894582136"
+  },
+  {
+   "name": "02_blackjack_B22_counts.py",
+   "sha256": "33f2b9b81bbce169dc15eaa74ae162bb1a8afe9c8cc26d27baae28647024ff61"
+  },
+  {
+   "name": "02_blackjack_B22_first_difference.json",
+   "sha256": "f4682422976528e91c3f6b61cac7cc1c9fbc2f20da1e9f954460201b7f03901f"
+  },
+  {
+   "name": "02_blackjack_B22_pair.json",
+   "sha256": "30ff9a6a70debb24adfbd4f7a726cc5da5710c09f0273b2ef576dbd90073af5e"
+  },
+  {
+   "name": "02_blackjack_B22_pair.py",
+   "sha256": "8ddeb826a5a5bcdeee295340c4e927dbc3bc15d42eec7e6a8e0ea8021c287007"
+  },
+  {
+   "name": "02_blackjack_B22_risk.json",
+   "sha256": "954f38633ea278c07e214ab2fe903ed7e5935b43c9ce6acf27bc202cd1944f97"
+  },
+  {
+   "name": "02_blackjack_B22_risk.py",
+   "sha256": "51895b0865595e4aea581c6b10f7ce627a27520595c7812e86d34e72492c4179"
+  },
+  {
+   "name": "02_blackjack_B22_sensitivity.json",
+   "sha256": "984c0c1555732cbcf92a10283af2577d894aefa31eefda94a266f77aeadc2dcd"
+  },
+  {
+   "name": "02_blackjack_B22_shoe.json",
+   "sha256": "563fa44be07f2b57af976a2a78bb8f13d4a720000d31b46d8ce639cca1aae9e9"
+  },
+  {
+   "name": "02_blackjack_B22_shoe.py",
+   "sha256": "e4eca13392f23e1b52e13208ed99a308901fb3f2a710ed19cc28323a7149670a"
+  },
+  {
+   "name": "02_blackjack_B22_validate.py",
+   "sha256": "0c240a0ecd61aeb494bd638757442b23a5808ea44f1a5fc3e070000ff106b994"
+  },
+  {
+   "name": "03_poker_solvers_bench.json",
+   "sha256": "e07ca74b1a12c1d31e71c837422641adba6902d7f29dcb08d39bef79efe5892b"
+  },
+  {
+   "name": "03_poker_solvers_bench.py",
+   "sha256": "43810ac5636816b8e0325d5a3b017fc77ab66a58925600ecbf73436a1fd4560b"
+  },
+  {
+   "name": "03_poker_solvers_comparison.json",
+   "sha256": "e38bf0401aef4782148930a957f7ed27d5fab4c3b31ea6e7144a2a352f0a2654"
+  },
+  {
+   "name": "03_poker_solvers_coverage.json",
+   "sha256": "223a99e51d0fa876b5afb23285b5c22ff8c4eacd1fcc1c5b0b3f486713c3f0d5"
+  },
+  {
+   "name": "03_poker_solvers_poker.json",
+   "sha256": "df84e99aee09577f928fcd53fa1e909ffe738948ea8b15e6e37ffd24675cdce0"
+  },
+  {
+   "name": "03_poker_solvers_poker.py",
+   "sha256": "927038286af24298280c40d748a8f6d42e6791ea53b588527abc76ddfc3e5d30"
+  },
+  {
+   "name": "03_poker_solvers_regress.json",
+   "sha256": "62daaebf88acbd1677d059e35ea6ed74a886e2b48567a6e43f91697de3282b31"
+  },
+  {
+   "name": "03_poker_solvers_regress.py",
+   "sha256": "3d30621270d13d9be266e0840839a911b638aabe6b7c098ecacd47831775a8cf"
+  },
+  {
+   "name": "03_poker_solvers_requirements.txt",
+   "sha256": "c74c8ff2d379f7103f08ede039e08f816e2ca8bcd7573e549a7bd69f78766638"
+  },
+  {
+   "name": "03_poker_solvers_river.json",
+   "sha256": "3d0c51871623f0b790e524a5935f1beb4dfec4dd6edaed7500f66ffa522bc72c"
+  },
+  {
+   "name": "03_poker_solvers_river.py",
+   "sha256": "1ebc29b52bc570a6f7ef1590ec93c6f5ee085256871734e073a141d6a972e591"
+  },
+  {
+   "name": "03_poker_solvers_run_all.py",
+   "sha256": "524289f0eee38fe640ab79e0d2c00c59acfda4c91644da8eff77f33b353079c7"
+  },
+  {
+   "name": "04_CAC2_counting_indices.csv",
+   "sha256": "cd03530ce21d2e1dad3df63474a8d1f6bc712ab32a792fcf5553efbac723673a"
+  },
+  {
+   "name": "04_CAC2_counting_indices.py",
+   "sha256": "2819f1bd1d3e5c4d9f95908a2605932d69a3735fa5957aa83e2c5e29f4770f42"
+  },
+  {
+   "name": "04_CAC2_counting_sensitivity.py",
+   "sha256": "5534790d913deea69db4e763ffae50b6bbeaeed1bcca12ca1fa2fae14b18857d"
+  }
+ ]
+}

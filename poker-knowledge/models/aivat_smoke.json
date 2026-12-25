@@ -1,0 +1,47 @@
+{
+ "game": "kuhn_poker_2p_own_implementation",
+ "samples": 200000,
+ "seed": 20261223,
+ "true_value_player0": -0.021333333333333388,
+ "estimators": {
+  "raw": {
+   "mean": -0.02196,
+   "sd": 1.364176331448877,
+   "se": 0.003050391010415973,
+   "bias": -0.0006266666666666122,
+   "z_bias": -0.20543814367626118,
+   "min": -2.0,
+   "max": 2.0
+  },
+  "corrected_exact_q": {
+   "mean": -0.021333333333333458,
+   "sd": 7.732836768621964e-17,
+   "se": 1.7291148673548526e-19,
+   "bias": -6.938893903907228e-17,
+   "z_bias": 0.0,
+   "min": -0.02133333333333365,
+   "max": -0.021333333333333204
+  },
+  "corrected_heuristic_q": {
+   "mean": -0.02129337499999995,
+   "sd": 0.14115185811863978,
+   "se": 0.0003156251499036841,
+   "bias": 3.99583333334369e-05,
+   "z_bias": 0.12660059993834633,
+   "min": -0.47150000000000003,
+   "max": 0.33350000000000013
+  },
+  "imaginary_base": {
+   "mean": -0.021517561109735926,
+   "sd": 0.7389942520793081,
+   "se": 0.0016524413826309483,
+   "bias": -0.0001842277764025381,
+   "z_bias": -0.11148823694382327,
+   "min": -1.0,
+   "max": 1.0
+  }
+ },
+ "sd_reduction_heuristic_q": 0.8965296092120848,
+ "sd_reduction_imaginary_base": 0.45828538800813945,
+ "notes": "corrected_exact_q telescopes to true_value on every trajectory (sd~0); corrected_heuristic_q uses Qhat from a different heuristic policy; imaginary_base is the separate exact conditional expectation given the action sequence (not summed with corrections)."
+}

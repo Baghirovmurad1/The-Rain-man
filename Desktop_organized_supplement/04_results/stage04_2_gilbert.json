@@ -1,0 +1,225 @@
+{
+ "gilbert": {
+  "stacks": [
+   140,
+   10,
+   10,
+   50
+  ],
+  "payouts": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "initial": {
+   "P0": "2269/2280",
+   "P1": "883/1680",
+   "P2": "883/1680",
+   "P3": "761/798"
+  },
+  "initial_float": [
+   0.9951754385964913,
+   0.5255952380952381,
+   0.5255952380952381,
+   0.9536340852130326
+  ],
+  "after_float": [
+   0.9913771578844393,
+   0.5315597800235704,
+   0.5315597800235704,
+   0.9455032820684199
+  ],
+  "delta": {
+   "P0": "-290183399/76398618480",
+   "P1": "19228041359/3223724736960",
+   "P2": "19228041359/3223724736960",
+   "P3": "-26521298389/3261830094432"
+  },
+  "delta_float": [
+   -0.0037982807120519545,
+   0.00596454192833232,
+   0.00596454192833232,
+   -0.008130803144612685
+  ],
+  "gilbert_published": {
+   "initial": [
+    0.9952,
+    0.5256,
+    0.5256,
+    0.9536
+   ],
+   "after": [
+    0.9914,
+    0.5316,
+    0.5316,
+    0.9455
+   ]
+  },
+  "participant_gains": [
+   1,
+   2
+  ],
+  "bystander_loses": true
+ },
+ "grid_2player": {
+  "structures": {
+   "70/30/0": {
+    "bets": 1260,
+    "thm1_violations": 0,
+    "thm2_violations": 0,
+    "participant_zero": 0,
+    "bystander_zero": 0
+   },
+   "50/30/20": {
+    "bets": 1260,
+    "thm1_violations": 0,
+    "thm2_violations": 0,
+    "participant_zero": 0,
+    "bystander_zero": 0
+   },
+   "satellite_top2": {
+    "bets": 1260,
+    "thm1_violations": 0,
+    "thm2_violations": 0,
+    "participant_zero": 0,
+    "bystander_zero": 0
+   },
+   "satellite_top3": {
+    "bets": 1260,
+    "thm1_violations": 0,
+    "thm2_violations": 0,
+    "participant_zero": 1260,
+    "bystander_zero": 1260
+   },
+   "winner_take_all": {
+    "bets": 1260,
+    "thm1_violations": 0,
+    "thm2_violations": 0,
+    "participant_zero": 1260,
+    "bystander_zero": 1260
+   },
+   "equal_all": {
+    "bets": 1260,
+    "thm1_violations": 0,
+    "thm2_violations": 0,
+    "participant_zero": 1260,
+    "bystander_zero": 1260
+   }
+  },
+  "examples": {
+   "70/30/0": {
+    "thm1": null,
+    "thm2": null
+   },
+   "50/30/20": {
+    "thm1": null,
+    "thm2": null
+   },
+   "satellite_top2": {
+    "thm1": null,
+    "thm2": null
+   },
+   "satellite_top3": {
+    "thm1": null,
+    "thm2": null
+   },
+   "winner_take_all": {
+    "thm1": null,
+    "thm2": null
+   },
+   "equal_all": {
+    "thm1": null,
+    "thm2": null
+   }
+  }
+ },
+ "grid_3player": {
+  "satellite_top3_4p": {
+   "counts": {
+    "bets": 846,
+    "participant_gain": 803,
+    "bystander_loss": 14,
+    "both": 14
+   },
+   "example_participant_gain": [
+    [
+     2,
+     1,
+     1,
+     1
+    ],
+    1,
+    [
+     "-2/5",
+     "1/20",
+     "1/20",
+     "3/10"
+    ]
+   ],
+   "example_bystander_loss": [
+    [
+     5,
+     1,
+     1,
+     4
+    ],
+    1,
+    [
+     "-206/3465",
+     "11/360",
+     "11/360",
+     "-23/13860"
+    ]
+   ]
+  },
+  "70/30_4p": {
+   "counts": {
+    "bets": 846,
+    "participant_gain": 665,
+    "bystander_loss": 0,
+    "both": 0
+   },
+   "example_participant_gain": [
+    [
+     2,
+     1,
+     2,
+     1
+    ],
+    1,
+    [
+     "-5",
+     "0",
+     "7/4",
+     "13/4"
+    ]
+   ],
+   "example_bystander_loss": null
+  },
+  "50/30/20_4p": {
+   "counts": {
+    "bets": 846,
+    "participant_gain": 791,
+    "bystander_loss": 0,
+    "both": 0
+   },
+   "example_participant_gain": [
+    [
+     2,
+     1,
+     1,
+     1
+    ],
+    1,
+    [
+     "-10",
+     "1/2",
+     "1/2",
+     "9"
+    ]
+   ],
+   "example_bystander_loss": null
+  }
+ }
+}

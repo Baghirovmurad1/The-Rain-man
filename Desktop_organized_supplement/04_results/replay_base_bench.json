@@ -1,0 +1,89 @@
+{
+ "note": "исходный bench.py базы, 21 прогон, та же машина, что и новый бенчмарк; библиотеки новее, чем в requirements базы",
+ "rows": [
+  {
+   "game": "kuhn_poker",
+   "method": "CFR",
+   "steps_old": 50,
+   "steps_new": 50,
+   "train_ms_old": 1.1013089999778458,
+   "train_ms_new": 1.583395000125165,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  },
+  {
+   "game": "kuhn_poker",
+   "method": "CFR+",
+   "steps_old": 20,
+   "steps_new": 20,
+   "train_ms_old": 0.49515600017002726,
+   "train_ms_new": 0.7146239995563519,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  },
+  {
+   "game": "leduc_poker",
+   "method": "CFR",
+   "steps_old": 510,
+   "steps_new": 510,
+   "train_ms_old": 4363.167707999537,
+   "train_ms_new": 5105.251436000799,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  },
+  {
+   "game": "leduc_poker",
+   "method": "CFR+",
+   "steps_old": 80,
+   "steps_new": 80,
+   "train_ms_old": 847.4292700000206,
+   "train_ms_new": 910.4889599984745,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  },
+  {
+   "game": "river",
+   "method": "CFR",
+   "steps_old": 30,
+   "steps_new": 30,
+   "train_ms_old": 4.4573659999969095,
+   "train_ms_new": 6.211989000803442,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  },
+  {
+   "game": "river",
+   "method": "CFR+",
+   "steps_old": 20,
+   "steps_new": 20,
+   "train_ms_old": 3.0552619998616137,
+   "train_ms_new": 4.069949998665834,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  },
+  {
+   "game": "river",
+   "method": "DCFR",
+   "steps_old": 10,
+   "steps_new": 10,
+   "train_ms_old": 1.9830270000511518,
+   "train_ms_new": 2.291534000505635,
+   "max_curve_diff": 0,
+   "keys": [
+    "exploitability"
+   ]
+  }
+ ]
+}

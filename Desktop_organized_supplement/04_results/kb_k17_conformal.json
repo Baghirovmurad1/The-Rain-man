@@ -1,0 +1,298 @@
+{
+ "question": "K17",
+ "protocol": {
+  "engine": "03_code/b22_engine.cpp mode=path",
+  "decks": 6,
+  "h17": 0,
+  "das": 1,
+  "ls": 0,
+  "rsa": 0,
+  "cut": 78,
+  "boxes": 1,
+  "strategy": "WoO 4-8D tables in engine",
+  "cal_seed": 9101,
+  "cal_shoes": 20000,
+  "test_seed": 9102,
+  "test_shoes": 20000,
+  "fmax": 0.05,
+  "tc": "floor(true count) before round, bins clipped [-8,8]"
+ },
+ "mu_table": [
+  {
+   "tc": -8,
+   "n_cal": 7031,
+   "mu": -0.06407338927606315,
+   "var": 1.41584370485468,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -7,
+   "n_cal": 6018,
+   "mu": -0.05616483881688269,
+   "var": 1.3941930481143534,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -6,
+   "n_cal": 10956,
+   "mu": -0.046823658269441404,
+   "var": 1.3852839967211277,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -5,
+   "n_cal": 18826,
+   "mu": -0.034792308509508124,
+   "var": 1.3975238042562217,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -4,
+   "n_cal": 34223,
+   "mu": -0.017084998428449554,
+   "var": 1.3732627081075797,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -3,
+   "n_cal": 58560,
+   "mu": -0.017084998428449554,
+   "var": 1.3608318728884994,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -2,
+   "n_cal": 107656,
+   "mu": -0.017084998428449554,
+   "var": 1.346672216558963,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": -1,
+   "n_cal": 163483,
+   "mu": -0.00396452790818988,
+   "var": 1.3372404279650114,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 0,
+   "n_cal": 229502,
+   "mu": -0.00396452790818988,
+   "var": 1.3258456292166259,
+   "f_plugin": 0.0,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 1,
+   "n_cal": 100659,
+   "mu": 0.004962298453193455,
+   "var": 1.3122421666391726,
+   "f_plugin": 0.0037815416844152816,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 2,
+   "n_cal": 55463,
+   "mu": 0.00790617168202225,
+   "var": 1.29794001656178,
+   "f_plugin": 0.0060913228509323234,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 3,
+   "n_cal": 31136,
+   "mu": 0.014612463170802323,
+   "var": 1.2797615459917606,
+   "f_plugin": 0.011418113957689116,
+   "f_robust": 0.0015992750728719427
+  },
+  {
+   "tc": 4,
+   "n_cal": 17563,
+   "mu": 0.014612463170802323,
+   "var": 1.2754344720659292,
+   "f_plugin": 0.011456851363859783,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 5,
+   "n_cal": 10018,
+   "mu": 0.014612463170802323,
+   "var": 1.244412937899753,
+   "f_plugin": 0.011742455197761266,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 6,
+   "n_cal": 5517,
+   "mu": 0.039361196865352645,
+   "var": 1.275326689637208,
+   "f_plugin": 0.030863618855612375,
+   "f_robust": 0.007497108657748889
+  },
+  {
+   "tc": 7,
+   "n_cal": 2905,
+   "mu": 0.039361196865352645,
+   "var": 1.2520491308560702,
+   "f_plugin": 0.03143742197915189,
+   "f_robust": 0.0
+  },
+  {
+   "tc": 8,
+   "n_cal": 3012,
+   "mu": 0.06855909694555112,
+   "var": 1.2437148489778493,
+   "f_plugin": 0.05,
+   "f_robust": 0.023100995552079874
+  }
+ ],
+ "conformal": {
+  "level": 0.9,
+  "shift": 0.22334005953886096,
+  "coverage_on_test": 0.8967,
+  "fit": "mu fit on even cal shoes, scores on odd",
+  "width_halfwidth90": 1.982719033966665,
+  "width_note": "conformal_width90: f=clip(mu/h90^2,0,0.05); shoe_lb shift is on shoe-mean scale (~0.22/round) and collapses the stake to zero"
+ },
+ "methods": {
+  "zero": {
+   "test": {
+    "mean_log_growth": 0.0,
+    "se_mean_log": 0.0,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.0,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.0,
+    "se_mean_log": 0.0,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.0,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  },
+  "plugin_full": {
+   "test": {
+    "mean_log_growth": 0.0003130577998703737,
+    "se_mean_log": 0.00029542055679880174,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.36895,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.0009063324370871245,
+    "se_mean_log": 0.0002896952671961625,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.36635,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  },
+  "half_plugin": {
+   "test": {
+    "mean_log_growth": 0.0003692216980481021,
+    "se_mean_log": 0.0001476601714138255,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.36635,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.0006640950650601723,
+    "se_mean_log": 0.0001450302142131957,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.3634,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  },
+  "quarter_plugin": {
+   "test": {
+    "mean_log_growth": 0.00023788692262811858,
+    "se_mean_log": 7.384793151700025e-05,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.3651,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.0003849021351428777,
+    "se_mean_log": 7.259306555352337e-05,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.36225,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  },
+  "robust_rect_196se": {
+   "test": {
+    "mean_log_growth": 0.00011311819495049154,
+    "se_mean_log": 7.954516946354747e-05,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.21225,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.0003057517740511199,
+    "se_mean_log": 8.037146950352817e-05,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.20745,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  },
+  "conformal90_shoe_lb": {
+   "test": {
+    "mean_log_growth": 0.0,
+    "se_mean_log": 0.0,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.0,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.0,
+    "se_mean_log": 0.0,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.0,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  },
+  "conformal_width90": {
+   "test": {
+    "mean_log_growth": 0.0002908975676578805,
+    "se_mean_log": 9.793635501206226e-05,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.36645,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   },
+   "calibration": {
+    "mean_log_growth": 0.00048806720871705575,
+    "se_mean_log": 9.628754319745168e-05,
+    "median_log_growth": 0.0,
+    "p_final_below_start": 0.36265,
+    "p_below_half_at_any_point": 0.0,
+    "shoes": 20000
+   }
+  }
+ },
+ "limitations": [
+  "Fraction-of-wealth staking without table minimum/maximum; edge model mu(TC) only (no other counts).",
+  "Outcomes from the same engine/strategy family used for fitting; independence is across shoe streams (seeds), not across engines."
+ ]
+}

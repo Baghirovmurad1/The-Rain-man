@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workspace-supplement"
+version = "0.1.0"
+description = "Poker solvers, blackjack B22/CAC2, card counting and Kelly experiments: reports, code and saved results"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Baghirovmurad1 and contributors" }]
+# NOTE: the MIT license covers this repository's own code/results only.
+# The TexasSolver AGPL patch and other third-party material are NOT under MIT;
+# see THIRD_PARTY.md.
+dependencies = [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "cvxpy==1.10.0",
+    "open_spiel==2.0.2",
+    "pokerkit==0.7.9",
+    "dm-tree==0.1.10",
+    "torch==2.16.0",
+    "absl-py==2.5.1",
+    "ml-collections==1.1.0",
+    "psutil==7.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

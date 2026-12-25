@@ -1,0 +1,70 @@
+{
+ "shoes_per_config": 20000,
+ "seed": 21,
+ "base_ndas": {
+  "ev_per_box": -0.00565638,
+  "se_ev": 0.00160813,
+  "var_box": 1.28799002,
+  "se_var": 0.00091732,
+  "cov_boxes": 0.47449453,
+  "se_cov": 0.00166092,
+  "shoes": 19992,
+  "rounds": 573025,
+  "seed": 21,
+  "das": 0,
+  "overrides": ""
+ },
+ "ndas_daspairs": {
+  "ev_per_box": -0.00442431,
+  "se_ev": 0.00118264,
+  "var_box": 1.29620209,
+  "se_var": 0.0008591,
+  "cov_boxes": 0.47747399,
+  "se_cov": 0.00191103,
+  "shoes": 19992,
+  "rounds": 571953,
+  "seed": 21,
+  "das": 0,
+  "overrides": "P2v2:P,P2v3:P,P3v2:P,P3v3:P,P4v5:P,P4v6:P,P6v2:P"
+ },
+ "das_control": {
+  "ev_per_box": -0.00168414,
+  "se_ev": 0.00132715,
+  "var_box": 1.30350734,
+  "se_var": 0.00091465,
+  "cov_boxes": 0.4785445,
+  "se_cov": 0.0012165,
+  "shoes": 19992,
+  "rounds": 578632,
+  "seed": 21,
+  "das": 1,
+  "overrides": ""
+ },
+ "woo_ndas": {
+  "ev": -0.00573,
+  "var": 1.295,
+  "cov": 0.478
+ },
+ "woo_das": {
+  "ev": -0.00281,
+  "var": 1.303,
+  "cov": 0.479
+ },
+ "deltas_vs_woo_ndas": {
+  "base_ndas": {
+   "d_ev": 7.361999999999994e-05,
+   "d_var": -0.00700997999999986,
+   "d_cov": -0.003505469999999955
+  },
+  "ndas_daspairs": {
+   "d_ev": 0.00130569,
+   "d_var": 0.0012020900000000445,
+   "d_cov": -0.0005260099999999657
+  }
+ },
+ "paired_delta_daspairs_minus_base": {
+  "d_ev": 0.00123207,
+  "d_var": 0.008212069999999905,
+  "d_cov": 0.0029794599999999893
+ }
+}

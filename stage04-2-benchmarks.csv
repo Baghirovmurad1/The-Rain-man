@@ -1,0 +1,31 @@
+block,metric,method,config,value,unit,time_s,peak_rss_mib,note
+1,accuracy,exact_icm,stacks 50/30/20 payouts 70/30,max_delta_vs_recorded=3.6e-15,-,0.00,25,deterministic replay
+1,accuracy,gr_icm,units 5/3/2,residual_after_refinement=1.1e-14,-,0.15,56,sparse direct + refinement
+1,accuracy,pytest_suite,69 tests,69/69 passed,-,22.2,589,peak RSS of children
+1,accuracy,openspiel_cfr_test,31 tests,31/31 OK,-,8.0,,open_spiel 2.0.2 cp311
+1,accuracy,pokerkit_test_lookups,11 tests,11/11 OK,-,41.8,,pokerkit 0.7.9
+1,performance,leduc3p_cfr,100 iter,NashConv=0.921446,-,10.7,85,python tree traversal baseline
+1,performance,blackjack_dealer_dist,vs 6 fresh 2D shoe,17:0.1155 bust:0.4388,-,0.00,56,int-encoded composition
+2,performance,cpp_cfr,100 iter,NashConv=0.9214463741,-,0.11,,matches python 0.921446
+2,performance,cpp_dcfr_std,1000 iter,NashConv=0.092598,-,1.1,,matches Stage04 record
+3,accuracy,blackjack_naive_check,10 non-pair hands,max_absdiff=1.7e-16,-,6.0,,13-rank independent implementation
+3,performance,blackjack_game_ev_single_process,2D H17 DAS no-peek,EV=-0.0049253127,-,234.5,823,peak RSS; dealer_play cache capped 1.5M
+3,performance,blackjack_a_upcard,after split-cache+hard21,contribution=-0.029302,-,49.2,704,baseline 50.4s (contention noise)
+4,accuracy,gr_gmres,units 5/3/2,residual=1.2e-11,-,0.01,,direct residual 1.1e-14
+4,accuracy,gr_bicgstab,units 5/3/2,not_converged_residual=3.6e-7,-,0.002,,
+4,accuracy,gr_scaling,N=1..20 proportions 5:3:2,"limit=[45.9017;32.2750;21.8233]",-,0.6,,
+4,accuracy,icm_zero_stack_convention,all-zero remainder,symmetric equal split,-,0.00,,
+5,accuracy,aivat_bias_check,n=200000,bias=+0.0019 se=0.0078,-,,,
+5,performance,aivat_variance,scaled heuristic 0.5,sd_ratio=5.1506/2.3567 var_ratio=4.8,-,,,
+6,accuracy,kl_dro_threshold,eps grid,f=0 for eps>=0.01; 0.035 at 0.003,-,14.0,,
+6,accuracy,block_bootstrap_drawdown,rho=0.6 series,iid 0.0007 vs block100 0.0727 vs true 0.1284,-,,,
+7,accuracy,gilbert_counterexample_exact,140/10/10/50 satellite,"delta=[-0.003798;0.005965;0.005965;-0.008131]",-,,,matches published 4dp table
+7,accuracy,grid_2player_bets,7560 bets,violations=0,-,2.0,,
+7,accuracy,grid_3player_bets,2538 bets,participant_gain=665-803/846 per structure,-,4.0,,
+2,performance,cfr_long,300000 iter,NashConv=0.107103,-,283.6,,CPP validated vs python <=1e-7; slope30k=-0.04 plateau
+2,performance,cfrplus_long,300000 iter,NashConv=0.0094793,-,880.4,,exponent 0.454
+2,performance,dcfr1502_long,1000000 iter,NashConv=0.00502875,-,1349.2,,exponent 0.417
+2,accuracy,dcfr202_long,300000 iter,NashConv=0.00697086,-,407.0,,best per-iteration; exponent 0.444
+2,accuracy,dcfr1503_long,300000 iter,NashConv=0.00765066,-,404.7,,exponent 0.425
+2,accuracy,lcfr_long,300000 iter,NashConv=0.0484297,-,272.0,,NC rose after 30k (slope +0.20)
+2,performance,mccfr_ext_cpp,3000000 iter,NashConv=0.859837,-,6.3,,Stage04 python 1.8174@300k

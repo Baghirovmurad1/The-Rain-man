@@ -1,0 +1,257 @@
+{
+ "completed": [
+  "01a",
+  "01b",
+  "01c",
+  "02a",
+  "02b",
+  "03a",
+  "03b",
+  "04a",
+  "04b",
+  "04c",
+  "05a",
+  "06a",
+  "06b",
+  "06c",
+  "07a",
+  "08a",
+  "08b",
+  "09a",
+  "09b",
+  "10a",
+  "11a",
+  "11b",
+  "11c",
+  "12a",
+  "12b",
+  "12c",
+  "12d",
+  "13a",
+  "13b"
+ ],
+ "current": "14",
+ "next": null,
+ "open_questions": [
+  "A33",
+  "A34",
+  "B15",
+  "K17"
+ ],
+ "failed_checks": [
+  "B22: опубликованные дисперсия и ковариация выше верхних границ бутстрепа основной политики"
+ ],
+ "last_line": 1345,
+ "part": 1,
+ "unique_cards": 104,
+ "stage": "14",
+ "completed_stages": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14"
+ ],
+ "last_record": "D04",
+ "status": "Пройдено 14 этапов. Внешние расхождения и открытые проверки выделены отдельно.",
+ "rejected_predictions": [
+  "A29: направление изменения цены первого игрока"
+ ],
+ "controls": {
+  "P1": {
+   "target": [
+    30,
+    12,
+    0.125,
+    0.5,
+    0.4166666666666667,
+    0.9166666666666666,
+    0.4583333333333333,
+    -0.05555555555555555
+   ],
+   "max_delta": 0,
+   "tol": 1e-12,
+   "passed": true
+  },
+  "P2": {
+   "target": [
+    0.06,
+    0.02,
+    0.06,
+    0.04
+   ],
+   "max_delta": 0.0,
+   "tol": 1e-12,
+   "passed": true
+  },
+  "B1": {
+   "target": [
+    -0.211115,
+    -0.210364,
+    -0.208039,
+    -0.21539
+   ],
+   "max_delta": 3.0573872245032163e-07,
+   "tol": 1e-06,
+   "passed": true
+  },
+  "B2": {
+   "target": [
+    0.04666666666666667,
+    0.02
+   ],
+   "max_delta": 3.469446951953614e-18,
+   "tol": 1e-12,
+   "passed": true
+  },
+  "K1": {
+   "target": [
+    0.1,
+    0.05,
+    0.02,
+    -0.00301846,
+    -0.00025073
+   ],
+   "max_delta": 9.721292108973156e-10,
+   "tol": 5e-09,
+   "passed": true
+  },
+  "K2": {
+   "target": [
+    0.02,
+    0.3,
+    3.6
+   ],
+   "max_delta": 5.551115123125783e-17,
+   "tol": 1e-12,
+   "passed": true
+  }
+ },
+ "coverage": {
+  "blocks": 29,
+  "cards": 104,
+  "statuses": {
+   "извлечено из обзора": 12,
+   "проверено расчётом": 47,
+   "сверено с первоисточником": 27,
+   "воспроизведено экспериментом": 11,
+   "открытый вопрос": 4,
+   "противоречие": 3
+  },
+  "lines": 606,
+  "cited_lines": 295,
+  "fragments": 1104,
+  "numeric_fragments": 665,
+  "index_rows": 60698,
+  "index_changes": 4285
+ },
+ "next_research": "B22. Для повторения стороннего результата запросить эквивалентные правила, таблицу решений, отсечку и трассу. Для A33, A34, B15 и K17 см. conflicts.md. Продолжение 24.12.2026: см. continuation_2026_12_24 в state.json и отчёт 01_reports/continuation_2026-12-24.md.",
+ "continuation_2026_12_24": {
+  "report": "Desktop_organized_supplement/01_reports/continuation_2026-12-24.md",
+  "tests": {
+   "collected": 69,
+   "passed_local": 69,
+   "workflow": ".github/workflows/tests.yml",
+   "note": "Готового артефакта '69 тестов' в репозитории не было; набор собран заново. Внешние комплексы (OpenSpiel 31 + PokerKit 11 + freebj 66 = 108) в песочнице недоступны.",
+   "external_ci": "GitHub Actions external-suites: open_spiel cfr_test (31) success, pokerkit test_lookups (11) success; freebj (66) not rerun (no Rust)"
+  },
+  "leduc3p_cfr": {
+   "best_full_tree": "DCFR NashConv 0.0926 @1000 iter",
+   "mccfr_external_300k": 1.8174,
+   "uniform_nashconv": 10.5799,
+   "file": "04_results/leduc3p_cfr.json"
+  },
+  "blackjack_2d": {
+   "ev_no_peek": -0.004925,
+   "ev_peek": -0.003754,
+   "woo_published": -0.00398,
+   "dealer_benchmark_speedup": 3.21,
+   "file": "04_results/blackjack2deck_dp_peek.json"
+  },
+  "gr_icm": {
+   "max_abs_diff_5_3_2": 0.746,
+   "max_abs_diff_4_3_2_1": 1.164,
+   "residual_after_refinement": "~1e-14",
+   "file": "04_results/icm_gr_comparison.json"
+  },
+  "kelly_dependent": {
+   "robust_block_f": 0.01149,
+   "plugin_block_f": 0.09901,
+   "file": "04_results/kelly_dependent.json"
+  },
+  "icm_validation": {
+   "gr_vs_icm_coverage_failures": "7/10 проверок",
+   "gr_vs_exact_gr_coverage": "7/7",
+   "pl_control_coverage": "9/10",
+   "file": "04_results/icm_validation.json"
+  },
+  "open_questions_unchanged": [
+   "A33",
+   "A34",
+   "B15",
+   "K17"
+  ]
+ },
+ "continuation_verify_2026_12_24": {
+  "report": "Desktop_organized_supplement/01_reports/continuation_verify_2026-12-24.md",
+  "tests": {
+   "collected": 76,
+   "passed_local": 76,
+   "workflow": ".github/workflows/tests.yml",
+   "note": "Шаг 1 повторён на 69 тестах (все зелёные в CI и локально); шаг 7 добавил 7 тестов (C++/Python сверка, артефакты E-серии). Сборка blackjack_ext.so — шаг CI перед pytest.",
+   "external_ci": "GitHub Actions: pytest 3.11/3.12 + external-suites (OpenSpiel 31, PokerKit 11); freebj не перезапускался (нет Rust)"
+  },
+  "leduc3p_cfr": {
+   "rerun": "все значения побитово равны leduc3p_cfr.json",
+   "dcfr_2000": 0.070094,
+   "cfrplus_1400": 0.096088,
+   "mccfr_4seeds": "1.34–2.29, mean 1.82, sd 0.43",
+   "file": "04_results/leduc3p_cfr_ext.json"
+  },
+  "blackjack_2d": {
+   "ev_no_peek": -0.004925312692286764,
+   "ev_peek": -0.0037540243149675814,
+   "rerun_bitwise": true,
+   "full_run_s": "10.2 vs 252.5 (×24.7)",
+   "dealer_share": 0.98,
+   "benchmark_speedup_cpp": 170,
+   "file": "04_results/blackjack2deck_optimization.json"
+  },
+  "gr_icm": {
+   "forward_bounds": "3.4e-13 / 2.9–4.6e-13 / 4.4e-11 (5151 состояние)",
+   "cond_inf_4321": 76,
+   "fraction_checks": "(3,2,1), (5,3,2), (4,3,2,1): факт ≤ граница",
+   "recorded_reproduced": true,
+   "file": "04_results/icm_gr_error_control.json"
+  },
+  "kelly_dependent": {
+   "exact_markov_vs_mc": "max|z|=1.77, ρ=0 vs iid 3.9e-16",
+   "f_drawdown_beta5": "iid 0.01711 / ρ≤0.5 0.00987 / ρ≤0.6 0.00855",
+   "growth_robust_worst_phit": 0.1407,
+   "file": "04_results/kelly_dependent_ext.json"
+  },
+  "icm_validation": {
+   "icm_pooled": "8/25 = 32%, binom p=5.6e-17",
+   "pl_pooled": "23/25, p=0.36",
+   "gr_vs_exact": "19/19",
+   "bias": "mean z leader +8.83, outsider −8.46",
+   "controls": "(5,5): GR≡ICM, покрытие 2/2",
+   "file": "04_results/icm_validation_ext.json"
+  },
+  "open_questions_unchanged": [
+   "A33",
+   "A34",
+   "B15",
+   "K17"
+  ]
+ }
+}

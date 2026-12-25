@@ -1,6 +1,10 @@
-# Canonical Python environment for workspace-supplement.
-# Versions checked against the PyPI index on 2026-12-24 (numpy 2.5.5 / scipy 1.18.1
-# from the old pins do not exist there). Mirrors pyproject.toml dependencies.
+# Canonical Python environment for workspace-supplement, for Python 3.11.
+# CORRECTED 2026-12-25. An earlier revision of this header said that numpy 2.5.5 and
+# scipy 1.18.1 "do not exist" in the PyPI index, checked 2026-12-24. That statement was false.
+# numpy 2.5.5 and scipy 1.18.1 DO exist in the PyPI index and are in fact the latest releases of both packages; checked against the PyPI JSON API on 2026-12-25. They are however not installable on Python 3.11, because their wheel metadata declares requires_python >= 3.12. The pins below are therefore a deliberate downgrade for Python 3.11 compatibility, not a replacement of versions that are missing from the index.
+# The project's own manifest code/requirements.txt, and the supplement's own
+# Desktop_organized_supplement/03_code/requirements_supplement.txt, both pin numpy==2.5.5 /
+# scipy==1.18.1 and are correct for Python 3.13. Mirrors pyproject.toml dependencies.
 # pip install -r requirements.txt
 numpy==2.4.6
 scipy==1.17.1

@@ -57,5 +57,38 @@
    "tests/test_static.py"
   ]
  },
- "reversibility": "Оригиналы остаются в ветках arena/*-workspace-supplement. Любой неперенесённый файл доступен там и может быть внесён отдельным решением."
+ "reversibility": "Оригиналы остаются в ветках arena/*-workspace-supplement. Любой неперенесённый файл доступен там и может быть внесён отдельным решением.",
+ "decisions_2026_12_25": {
+  "owner": "владелец репозитория, явное указание",
+  "poker_knowledge_requirements": {
+   "decision": "привести к общему набору",
+   "was": [
+    "numpy==2.3.5",
+    "scipy==1.17.0",
+    "open_spiel==2.0.2",
+    "pokerkit==0.7.9",
+    "absl-py==2.5.1",
+    "ml-collections==1.1.0",
+    "psutil==7.2.2"
+   ],
+   "now": [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "cvxpy==1.10.0",
+    "open_spiel==2.0.2",
+    "pokerkit==0.7.9",
+    "dm-tree==0.1.10",
+    "torch==2.16.0",
+    "absl-py==2.5.1",
+    "ml-collections==1.1.0",
+    "psutil==7.2.2"
+   ],
+   "measured_context": "на файл ничто не ссылалось; его код импортирует только numpy, scipy и pyspiel; прежние версии 2.3.5 и 1.17.0 существуют в PyPI и требуют Python >= 3.11, то есть файл был корректен — выровнен ради единообразия, а не из-за ошибки"
+  },
+  "requirements_ci": {
+   "decision": "оставить минимальным, версии не закреплять",
+   "unchanged": true,
+   "measured_context": "тесты в tests/ не требуют ничего сверх pytest, numpy и scipy"
+  }
+ }
 }

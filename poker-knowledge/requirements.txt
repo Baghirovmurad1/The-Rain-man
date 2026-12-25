@@ -1,7 +1,27 @@
-numpy==2.3.5
-scipy==1.17.0
+# Dependencies for the poker-knowledge subpackage.
+#
+# Aligned to the repository's common set in /requirements.txt by explicit decision
+# of the repository owner on 2026-12-25, replacing the previous divergent pins
+# numpy==2.3.5 and scipy==1.17.0. Both of those versions do exist in the PyPI index
+# and declare requires_python >= 3.11, so the old file was valid; it was aligned
+# because nothing in the repository referenced it and it carried a different set
+# from every other manifest.
+#
+# Measured scope, recorded so the cost of this alignment is visible: the Python
+# sources in this directory import only numpy, scipy and pyspiel (open_spiel).
+# The remaining packages below are not used by this subpackage. They are listed
+# so that this file matches the common set exactly, as decided.
+#
+# The common set targets Python 3.11; numpy 2.4.6 and scipy 1.17.1 declare
+# requires_python >= 3.11. The project's own code/requirements.txt is a separate
+# manifest, correct for its stated Python 3.13, and is unaffected.
+numpy==2.4.6
+scipy==1.17.1
+cvxpy==1.10.0
 open_spiel==2.0.2
 pokerkit==0.7.9
+dm-tree==0.1.10
+torch==2.16.0
 absl-py==2.5.1
 ml-collections==1.1.0
 psutil==7.2.2

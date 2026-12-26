@@ -19,6 +19,7 @@ RESULTS = (
     "exp05_8_rmt_covariance.json", "exp05_9_sos_dp.json",
 )
 RELATED = (
+    "assistant/bjassist.py", "assistant/test_assistant.py",
     "Desktop_organized_supplement/03_code/aivat_experiment.py",
     "Desktop_organized_supplement/03_code/leduc3p_cfr.py",
     "code/b22/b22_engine.cpp", "code/b22/stage04b/settlement_tests.json",

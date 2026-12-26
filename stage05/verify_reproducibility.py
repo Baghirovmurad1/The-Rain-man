@@ -20,6 +20,37 @@ else:
     from generate_checksums import GROUPS, MANIFEST, ROOT, fingerprint
 
 
+def verify_engine_manifests(root):
+    """Redundant current-source digests must agree even after an outer rehash."""
+    engine_path = root / "stage04b/data/engine_manifest.json"
+    rule_path = root / "stage04b/data/rule_manifest.json"
+    engines = json.loads(engine_path.read_text(encoding="utf-8"))
+    rules = json.loads(rule_path.read_text(encoding="utf-8"))
+    sources = {
+        "production": "code/b22/b22_engine.cpp",
+        "cpp_reference": "stage04b/s04b_engine.cpp",
+        "python_reference": "stage04b/reference.py",
+        "historical": "code/b22/stage04b/pinned/code/b22/b22_engine.cpp",
+    }
+    rule_keys = {
+        "production": "production_sha256",
+        "cpp_reference": "s04b_engine.cpp_sha256",
+        "python_reference": "reference_py_sha256",
+    }
+    errors = []
+    for role, source in sources.items():
+        actual = fingerprint(root / source, "related_files_sha256")
+        record = engines.get(role, {})
+        if record.get("source") != source or record.get("sha256") != actual:
+            errors.append(f"{engine_path}: {role} source or SHA-256 mismatch")
+        if role in rule_keys and rules.get("built_from", {}).get(rule_keys[role]) != actual:
+            errors.append(f"{rule_path}: built_from.{rule_keys[role]} SHA-256 mismatch")
+    if engines.get("historical", {}).get("commit") != "c9ba1a07c91cb6551c2f18a449c390ac56fc93b0":
+        errors.append(f"{engine_path}: historical commit mismatch")
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
 def verify_checksums(root=ROOT):
     snapshot = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     errors = []
@@ -39,6 +70,7 @@ def verify_checksums(root=ROOT):
                 errors.append(f"{path}: SHA-256 or size mismatch")
     if errors:
         raise ValueError("\n".join(errors))
+    verify_engine_manifests(root)
     return sum(len(names) for _, names in GROUPS.values())
 
 

@@ -9,14 +9,14 @@ import sys
 import numpy as np
 import pytest
 
-from stage05.generate_checksums import GROUPS, MANIFEST, ROOT
+from stage05.generate_checksums import GROUPS, MANIFEST, ROOT, fingerprint
 
 
 def load(relative):
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("fault", ["corrupt", "remove", "drop_entry"])
+@pytest.mark.parametrize("fault", ["corrupt", "remove", "drop_entry", "stale_engine", "stale_rule"])
 def test_manifest_rejects_damage_without_repair(tmp_path, fault):
     for folder, names in GROUPS.values():
         for name in names:
@@ -30,9 +30,23 @@ def test_manifest_rejects_damage_without_repair(tmp_path, fault):
         target.unlink()
     elif fault == "corrupt":
         target.write_bytes(b"!" + target.read_bytes()[1:])
-    else:
+    elif fault == "drop_entry":
         snapshot = json.loads(manifest.read_bytes())
         del snapshot["result_files"][target.name]
+        manifest.write_text(json.dumps(snapshot))
+    else:
+        key = "engine_manifest.json" if fault == "stale_engine" else "rule_manifest.json"
+        target = tmp_path / "stage04b/data" / key
+        inner = json.loads(target.read_bytes())
+        if fault == "stale_engine":
+            inner["production"]["sha256"] = "0" * 64
+        else:
+            inner["built_from"]["production_sha256"] = "0" * 64
+        target.write_text(json.dumps(inner))
+        # Even a deliberately regenerated outer checksum must not hide stale provenance.
+        snapshot = json.loads(manifest.read_bytes())
+        group = "related_files_sha256"
+        snapshot[group][target.relative_to(tmp_path).as_posix()] = fingerprint(target, group)
         manifest.write_text(json.dumps(snapshot))
     before = manifest.read_bytes()
     run = subprocess.run([sys.executable, tmp_path / "stage05/verify_reproducibility.py", "--checksums-only"],

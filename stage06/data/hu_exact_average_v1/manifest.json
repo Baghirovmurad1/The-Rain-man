@@ -1,0 +1,12 @@
+{
+  "schema": "rainman.exact_preflop_average_study/1",
+  "source_config_sha256": "afac4726e4425134ffcbaf27a1fe6a0fecdbc6f58ba9071540e9e641b89838a0",
+  "boards": 1000,
+  "comparison": "same seeds and sampled regret updates",
+  "source_tasks": 8,
+  "checkpoints": [
+    2000,
+    10000,
+    30000
+  ]
+}

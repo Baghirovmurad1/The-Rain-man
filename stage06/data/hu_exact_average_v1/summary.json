@@ -1,0 +1,31 @@
+{
+  "schema": "rainman.exact_preflop_average_summary/1",
+  "bootstrap_draws": 2000,
+  "boards": 1000,
+  "by_iterations": {
+    "2000": {
+      "exact_average_mean": 13.730730351979163,
+      "paired_change_vs_sampled_average": 0.034763087258949055,
+      "paired_ci95": [
+        -0.007685058038583024,
+        0.0844623891936495
+      ]
+    },
+    "10000": {
+      "exact_average_mean": 12.880771543922856,
+      "paired_change_vs_sampled_average": 0.0197213994680403,
+      "paired_ci95": [
+        -0.0010032143331682932,
+        0.0376258974123353
+      ]
+    },
+    "30000": {
+      "exact_average_mean": 12.776333017557747,
+      "paired_change_vs_sampled_average": 0.006605564277503658,
+      "paired_ci95": [
+        -0.0014617029687762832,
+        0.015597249835393782
+      ]
+    }
+  }
+}

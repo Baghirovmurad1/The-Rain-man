@@ -17,4 +17,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r stage06/requirements.txt
       - run: python -m stage06.verify
-      - run: python -m pytest -q tests/test_stage06.py tests/test_stage06_strategic.py tests/test_stage06_transfer.py tests/test_stage06_layered_metrics.py tests/test_stage06_study.py
+      - run: python -m pytest -q tests/test_stage06.py tests/test_stage06_strategic.py tests/test_stage06_transfer.py tests/test_stage06_layered_metrics.py tests/test_stage06_study.py tests/test_stage06_sampled_hu.py tests/test_stage06_scaling.py tests/test_stage06_exact_preflop_average.py

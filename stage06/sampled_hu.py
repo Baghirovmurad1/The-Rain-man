@@ -211,6 +211,20 @@ class SampledHU:
         check_policy(game, out)
         return out
 
+    def current_policy_for(self, game):
+        """Regret-matched current behavior, with uniform unseen information sets."""
+        from .metrics import check_policy
+        out = game.uniform()
+        for i, key in enumerate(game.keys):
+            entry = self.entries.get(key)
+            if entry is not None:
+                if entry.actions != tuple(game.actions[i]):
+                    raise ValueError("policy action mismatch")
+                a, b = game.info_offsets[i:i+2]
+                out[a:b] = regret_probs(entry.regrets)
+        check_policy(game, out)
+        return out
+
     def preflop_rows(self):
         out = []
         for key, entry in sorted(self.entries.items()):

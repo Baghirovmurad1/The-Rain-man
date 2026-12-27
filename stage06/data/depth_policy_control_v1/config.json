@@ -1,0 +1,41 @@
+{
+  "schema": "rainman.hu_depth_policy_control/1",
+  "width": 4,
+  "depths_bb": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "boards": [
+    [
+      4,
+      23,
+      42,
+      48,
+      25
+    ],
+    [
+      16,
+      32,
+      36,
+      9,
+      5
+    ],
+    [
+      1,
+      2,
+      34,
+      41,
+      24
+    ]
+  ],
+  "checkpoints": [
+    2000,
+    10000,
+    30000
+  ],
+  "reference_iterations": 500,
+  "seed": 17489056574868876249,
+  "big_blind": 10
+}

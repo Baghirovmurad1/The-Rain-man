@@ -1,0 +1,83 @@
+{
+  "schema": "rainman.hu_error_separation_summary/1",
+  "units": "chips per hand",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "by_width_boards_iterations": {
+    "16/3/2000": {
+      "source_mccfr": 57.65626654362594,
+      "source_cfr_reference": 0.03988222531234779,
+      "source_reference_replicates": [
+        0.05154761834086452,
+        0.043853215405491586,
+        0.02424584219068726
+      ],
+      "source_mccfr_replicates": [
+        68.22550962726898,
+        60.323196617018276,
+        44.42009338659058
+      ],
+      "target_cfr_reference": 0.05431693367138396,
+      "source_reference_transfer": 23.147120951233017,
+      "sampled_transfer": 31.64643321327144,
+      "paired_training_delta": 8.499312262038426,
+      "paired_training_delta_range": [
+        1.2106480647455342,
+        16.582050140786187
+      ],
+      "board_transfer_gap": 23.092804017561633,
+      "missing_preflop_max": 6
+    },
+    "16/3/10000": {
+      "source_mccfr": 32.6055984413982,
+      "source_cfr_reference": 0.03988222531234779,
+      "source_reference_replicates": [
+        0.05154761834086452,
+        0.043853215405491586,
+        0.02424584219068726
+      ],
+      "source_mccfr_replicates": [
+        35.498731020835535,
+        30.62502604981178,
+        31.693038253547293
+      ],
+      "target_cfr_reference": 0.05431693367138396,
+      "source_reference_transfer": 23.147120951233017,
+      "sampled_transfer": 25.927347780820668,
+      "paired_training_delta": 2.7802268295876496,
+      "paired_training_delta_range": [
+        -1.9765822618428395,
+        7.3401371637211845
+      ],
+      "board_transfer_gap": 23.092804017561633,
+      "missing_preflop_max": 4
+    },
+    "16/3/30000": {
+      "source_mccfr": 16.11153289225788,
+      "source_cfr_reference": 0.03988222531234779,
+      "source_reference_replicates": [
+        0.05154761834086452,
+        0.043853215405491586,
+        0.02424584219068726
+      ],
+      "source_mccfr_replicates": [
+        16.198817932650627,
+        15.910851303297628,
+        16.22492944082539
+      ],
+      "target_cfr_reference": 0.05431693367138396,
+      "source_reference_transfer": 23.147120951233017,
+      "sampled_transfer": 24.176834425303383,
+      "paired_training_delta": 1.0297134740703662,
+      "paired_training_delta_range": [
+        -2.1514510894053487,
+        4.821637018559638
+      ],
+      "board_transfer_gap": 23.092804017561633,
+      "missing_preflop_max": 4
+    }
+  }
+}

@@ -90,9 +90,9 @@ def configuration(seed=20261231, widths=(4, 8, 16), sizes=(3, 6), reps=2,
     }))
 
 
-def make_game(n, boards):
+def make_game(n, boards, stacks=(100, 100)):
     continuation = StrategicHU(boards, big_blind=10, pot_fractions=("1/2", "1"), max_bets=1)
-    return compile_game(build((100, 100), ranges(n), continuation, small_blind=5, big_blind=10,
+    return compile_game(build(tuple(stacks), ranges(n), continuation, small_blind=5, big_blind=10,
                               open_to=(25,), max_raises=1, max_nodes=3000000), constant_sum=0)
 
 
@@ -111,13 +111,13 @@ def quality(metric, policy):
 def fit_one(config, width, rep, size):
     started = time.perf_counter()
     boards = config["training_boards"][rep][:size]
-    game = make_game(width, boards)
+    game = make_game(width, boards, config["stacks"])
     metric = LayeredMetrics(game)
     ref = reference(game, config["reference_iterations"])
     row = {"width": width, "replicate": rep, "boards": size, "game_sha256": game.sha256,
            "nodes": len(game.owner), "reference": quality(metric, ref),
            "reference_preflop": extract_preflop(game, ref), "checkpoints": []}
-    solver = SampledHU(ranges(width), boards,
+    solver = SampledHU(ranges(width), boards, stacks=tuple(config["stacks"]),
                        seed=seed_for(config["seed"], f"separation_solver_{width}_{size}", rep))
     try:
         for i in range(1, max(config["checkpoints"]) + 1):
@@ -135,7 +135,7 @@ def fit_one(config, width, rep, size):
 
 def score_target(config, width, index, models):
     started = time.perf_counter()
-    game = make_game(width, config["target_boards"][index])
+    game = make_game(width, config["target_boards"][index], config["stacks"])
     metric = LayeredMetrics(game)
     ref = reference(game, config["reference_iterations"])
     result = {"width": width, "task": index, "game_sha256": game.sha256,

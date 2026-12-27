@@ -1,0 +1,121 @@
+{
+  "width": 2,
+  "task": 2,
+  "reference": {
+    "exploitability": 0.023543358948512783,
+    "gains": [
+      0.032101813815989644,
+      0.014984904081035921
+    ]
+  },
+  "scores": [
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 2000,
+      "single": 252.0662701506075,
+      "multi": 277.3163649616545,
+      "sampled": 168.76323052130732,
+      "missing": 30
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 10000,
+      "single": 252.0662701506075,
+      "multi": 277.3163649616545,
+      "sampled": 172.5717753564259,
+      "missing": 28
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 30000,
+      "single": 252.0662701506075,
+      "multi": 277.3163649616545,
+      "sampled": 199.69720639456028,
+      "missing": 27
+    },
+    {
+      "replicate": 0,
+      "boards": 12,
+      "iterations": 2000,
+      "single": 271.9342167282668,
+      "multi": 256.59839472484725,
+      "sampled": 288.23633715113294,
+      "missing": 40
+    },
+    {
+      "replicate": 0,
+      "boards": 12,
+      "iterations": 10000,
+      "single": 271.9342167282668,
+      "multi": 256.59839472484725,
+      "sampled": 236.5095726190291,
+      "missing": 31
+    },
+    {
+      "replicate": 0,
+      "boards": 12,
+      "iterations": 30000,
+      "single": 271.9342167282668,
+      "multi": 256.59839472484725,
+      "sampled": 235.98834908300137,
+      "missing": 22
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 2000,
+      "single": 233.1003709023028,
+      "multi": 0.3028087360959759,
+      "sampled": 10.139767065238475,
+      "missing": 27
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 10000,
+      "single": 233.1003709023028,
+      "multi": 0.3028087360959759,
+      "sampled": 4.482520422074478,
+      "missing": 19
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 30000,
+      "single": 233.1003709023028,
+      "multi": 0.3028087360959759,
+      "sampled": 1.3052976918436974,
+      "missing": 18
+    },
+    {
+      "replicate": 1,
+      "boards": 12,
+      "iterations": 2000,
+      "single": 232.78171152490614,
+      "multi": 1.4144808216492253,
+      "sampled": 59.39009584710648,
+      "missing": 20
+    },
+    {
+      "replicate": 1,
+      "boards": 12,
+      "iterations": 10000,
+      "single": 232.78171152490614,
+      "multi": 1.4144808216492253,
+      "sampled": 30.954594281444578,
+      "missing": 14
+    },
+    {
+      "replicate": 1,
+      "boards": 12,
+      "iterations": 30000,
+      "single": 232.78171152490614,
+      "multi": 1.4144808216492253,
+      "sampled": 10.624843151865784,
+      "missing": 12
+    }
+  ]
+}

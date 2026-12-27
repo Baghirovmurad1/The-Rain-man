@@ -1,0 +1,370 @@
+{
+  "schema": "rainman.multi_size_timing/1",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 9,
+    "affinity_cpus": 9,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "device": "CPU",
+    "blas_threads": 1
+  },
+  "scope": "2 combinations, 6 boards, 100 bb; process startup through first observed exact source BR threshold",
+  "cache": "native library shared across runs; cache state depends on environment",
+  "records": [
+    {
+      "method": "cfr_plus",
+      "nodes": 252219,
+      "game_sha256": "7c6bc83e4c05a43e6cedf81f9e74677ad780983251e890ffe0570d7be473eff2",
+      "setup_s": 12.422131507999893,
+      "checkpoints": [
+        {
+          "iterations": 1,
+          "exploitability": 243.9413367377387,
+          "elapsed_s": 12.841189966999991
+        },
+        {
+          "iterations": 10,
+          "exploitability": 37.82534936901489,
+          "elapsed_s": 13.219516187999943
+        },
+        {
+          "iterations": 50,
+          "exploitability": 1.9796179263087161,
+          "elapsed_s": 14.038237576000029
+        },
+        {
+          "iterations": 100,
+          "exploitability": 0.6057878289480333,
+          "elapsed_s": 14.946156469000016
+        },
+        {
+          "iterations": 250,
+          "exploitability": 0.22137586007855353,
+          "elapsed_s": 17.1957346600002
+        },
+        {
+          "iterations": 500,
+          "exploitability": 0.11375184819299468,
+          "elapsed_s": 20.56829404300015
+        }
+      ],
+      "first_hits": {
+        "10.0": {
+          "iterations": 50,
+          "elapsed_s": 14.038237576000029,
+          "exploitability": 1.9796179263087161
+        },
+        "5.0": {
+          "iterations": 50,
+          "elapsed_s": 14.038237576000029,
+          "exploitability": 1.9796179263087161
+        },
+        "1.0": {
+          "iterations": 100,
+          "elapsed_s": 14.946156469000016,
+          "exploitability": 0.6057878289480333
+        }
+      },
+      "peak_rss_bytes": 386072576,
+      "repeat": 0,
+      "process_wall_s": 20.665361747000134
+    },
+    {
+      "method": "cfr_plus",
+      "nodes": 252219,
+      "game_sha256": "7c6bc83e4c05a43e6cedf81f9e74677ad780983251e890ffe0570d7be473eff2",
+      "setup_s": 13.70587500900001,
+      "checkpoints": [
+        {
+          "iterations": 1,
+          "exploitability": 243.9413367377387,
+          "elapsed_s": 14.079668390000279
+        },
+        {
+          "iterations": 10,
+          "exploitability": 37.82534936901489,
+          "elapsed_s": 14.395266554000045
+        },
+        {
+          "iterations": 50,
+          "exploitability": 1.9796179263087161,
+          "elapsed_s": 15.202262496999992
+        },
+        {
+          "iterations": 100,
+          "exploitability": 0.6057878289480333,
+          "elapsed_s": 16.16116767800031
+        },
+        {
+          "iterations": 250,
+          "exploitability": 0.22137586007855353,
+          "elapsed_s": 18.67174997500024
+        },
+        {
+          "iterations": 500,
+          "exploitability": 0.11375184819299468,
+          "elapsed_s": 22.60498583100025
+        }
+      ],
+      "first_hits": {
+        "10.0": {
+          "iterations": 50,
+          "elapsed_s": 15.202262496999992,
+          "exploitability": 1.9796179263087161
+        },
+        "5.0": {
+          "iterations": 50,
+          "elapsed_s": 15.202262496999992,
+          "exploitability": 1.9796179263087161
+        },
+        "1.0": {
+          "iterations": 100,
+          "elapsed_s": 16.16116767800031,
+          "exploitability": 0.6057878289480333
+        }
+      },
+      "peak_rss_bytes": 386166784,
+      "repeat": 1,
+      "process_wall_s": 22.72693085000037
+    },
+    {
+      "method": "cfr_plus",
+      "nodes": 252219,
+      "game_sha256": "7c6bc83e4c05a43e6cedf81f9e74677ad780983251e890ffe0570d7be473eff2",
+      "setup_s": 12.888026051999987,
+      "checkpoints": [
+        {
+          "iterations": 1,
+          "exploitability": 243.9413367377387,
+          "elapsed_s": 13.3623644649997
+        },
+        {
+          "iterations": 10,
+          "exploitability": 37.82534936901489,
+          "elapsed_s": 13.713370337000015
+        },
+        {
+          "iterations": 50,
+          "exploitability": 1.9796179263087161,
+          "elapsed_s": 14.517075115999887
+        },
+        {
+          "iterations": 100,
+          "exploitability": 0.6057878289480333,
+          "elapsed_s": 15.540103143999659
+        },
+        {
+          "iterations": 250,
+          "exploitability": 0.22137586007855353,
+          "elapsed_s": 17.56915362699965
+        },
+        {
+          "iterations": 500,
+          "exploitability": 0.11375184819299468,
+          "elapsed_s": 20.77431737699999
+        }
+      ],
+      "first_hits": {
+        "10.0": {
+          "iterations": 50,
+          "elapsed_s": 14.517075115999887,
+          "exploitability": 1.9796179263087161
+        },
+        "5.0": {
+          "iterations": 50,
+          "elapsed_s": 14.517075115999887,
+          "exploitability": 1.9796179263087161
+        },
+        "1.0": {
+          "iterations": 100,
+          "elapsed_s": 15.540103143999659,
+          "exploitability": 0.6057878289480333
+        }
+      },
+      "peak_rss_bytes": 386641920,
+      "repeat": 2,
+      "process_wall_s": 20.848740480999822
+    },
+    {
+      "method": "mccfr",
+      "nodes": 252219,
+      "game_sha256": "7c6bc83e4c05a43e6cedf81f9e74677ad780983251e890ffe0570d7be473eff2",
+      "setup_s": 12.117979343000115,
+      "checkpoints": [
+        {
+          "iterations": 100,
+          "exploitability": 164.741214058411,
+          "elapsed_s": 12.642566137000358
+        },
+        {
+          "iterations": 500,
+          "exploitability": 134.73379683361196,
+          "elapsed_s": 13.40413369900034
+        },
+        {
+          "iterations": 2000,
+          "exploitability": 87.48406222680498,
+          "elapsed_s": 16.462586825000017
+        },
+        {
+          "iterations": 10000,
+          "exploitability": 31.778177338272823,
+          "elapsed_s": 36.97774681100009
+        },
+        {
+          "iterations": 30000,
+          "exploitability": 13.206820345769703,
+          "elapsed_s": 97.01276113500035
+        }
+      ],
+      "first_hits": {
+        "10.0": null,
+        "5.0": null,
+        "1.0": null
+      },
+      "peak_rss_bytes": 386617344,
+      "repeat": 0,
+      "process_wall_s": 97.41563508100035
+    },
+    {
+      "method": "mccfr",
+      "nodes": 252219,
+      "game_sha256": "7c6bc83e4c05a43e6cedf81f9e74677ad780983251e890ffe0570d7be473eff2",
+      "setup_s": 13.062183726000058,
+      "checkpoints": [
+        {
+          "iterations": 100,
+          "exploitability": 164.741214058411,
+          "elapsed_s": 13.686349671000244
+        },
+        {
+          "iterations": 500,
+          "exploitability": 134.73379683361196,
+          "elapsed_s": 14.485933034000027
+        },
+        {
+          "iterations": 2000,
+          "exploitability": 87.48406222680498,
+          "elapsed_s": 18.618956276000063
+        },
+        {
+          "iterations": 10000,
+          "exploitability": 31.778177338272823,
+          "elapsed_s": 37.93114554500016
+        },
+        {
+          "iterations": 30000,
+          "exploitability": 13.206820345769703,
+          "elapsed_s": 101.25089937400026
+        }
+      ],
+      "first_hits": {
+        "10.0": null,
+        "5.0": null,
+        "1.0": null
+      },
+      "peak_rss_bytes": 386633728,
+      "repeat": 1,
+      "process_wall_s": 101.63645397300024
+    },
+    {
+      "method": "mccfr",
+      "nodes": 252219,
+      "game_sha256": "7c6bc83e4c05a43e6cedf81f9e74677ad780983251e890ffe0570d7be473eff2",
+      "setup_s": 13.130113940000228,
+      "checkpoints": [
+        {
+          "iterations": 100,
+          "exploitability": 164.741214058411,
+          "elapsed_s": 13.68998251999983
+        },
+        {
+          "iterations": 500,
+          "exploitability": 134.73379683361196,
+          "elapsed_s": 14.535104443999899
+        },
+        {
+          "iterations": 2000,
+          "exploitability": 87.48406222680498,
+          "elapsed_s": 18.168437109000024
+        },
+        {
+          "iterations": 10000,
+          "exploitability": 31.778177338272823,
+          "elapsed_s": 35.53400224500001
+        },
+        {
+          "iterations": 30000,
+          "exploitability": 13.206820345769703,
+          "elapsed_s": 99.3327658989997
+        }
+      ],
+      "first_hits": {
+        "10.0": null,
+        "5.0": null,
+        "1.0": null
+      },
+      "peak_rss_bytes": 386031616,
+      "repeat": 2,
+      "process_wall_s": 99.73941843500006
+    }
+  ],
+  "summary": {
+    "cfr_plus": {
+      "first_hits": {
+        "10.0": {
+          "reached": 3,
+          "runs": 3,
+          "median_s": 14.517075115999887,
+          "range_s": [
+            14.038237576000029,
+            15.202262496999992
+          ]
+        },
+        "5.0": {
+          "reached": 3,
+          "runs": 3,
+          "median_s": 14.517075115999887,
+          "range_s": [
+            14.038237576000029,
+            15.202262496999992
+          ]
+        },
+        "1.0": {
+          "reached": 3,
+          "runs": 3,
+          "median_s": 15.540103143999659,
+          "range_s": [
+            14.946156469000016,
+            16.16116767800031
+          ]
+        }
+      },
+      "peak_rss_median_bytes": 386166784.0
+    },
+    "mccfr": {
+      "first_hits": {
+        "10.0": {
+          "reached": 0,
+          "runs": 3,
+          "median_s": null,
+          "range_s": null
+        },
+        "5.0": {
+          "reached": 0,
+          "runs": 3,
+          "median_s": null,
+          "range_s": null
+        },
+        "1.0": {
+          "reached": 0,
+          "runs": 3,
+          "median_s": null,
+          "range_s": null
+        }
+      },
+      "peak_rss_median_bytes": 386617344.0
+    }
+  }
+}

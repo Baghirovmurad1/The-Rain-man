@@ -1,0 +1,121 @@
+{
+  "width": 4,
+  "task": 0,
+  "reference": {
+    "exploitability": 0.12022074177062736,
+    "gains": [
+      0.1629794949550174,
+      0.07746198858623732
+    ]
+  },
+  "scores": [
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 2000,
+      "single": 64.8747983891038,
+      "multi": 55.447810973059596,
+      "sampled": 104.13828770576582,
+      "missing": 34
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 10000,
+      "single": 64.8747983891038,
+      "multi": 55.447810973059596,
+      "sampled": 69.01554175860244,
+      "missing": 16
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 30000,
+      "single": 64.8747983891038,
+      "multi": 55.447810973059596,
+      "sampled": 64.27200834824765,
+      "missing": 7
+    },
+    {
+      "replicate": 0,
+      "boards": 12,
+      "iterations": 2000,
+      "single": 56.88718316412108,
+      "multi": 47.15973845513517,
+      "sampled": 118.8348661221714,
+      "missing": 59
+    },
+    {
+      "replicate": 0,
+      "boards": 12,
+      "iterations": 10000,
+      "single": 56.88718316412108,
+      "multi": 47.15973845513517,
+      "sampled": 95.97685900070499,
+      "missing": 40
+    },
+    {
+      "replicate": 0,
+      "boards": 12,
+      "iterations": 30000,
+      "single": 56.88718316412108,
+      "multi": 47.15973845513517,
+      "sampled": 76.58710548762392,
+      "missing": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 2000,
+      "single": 89.36451429521262,
+      "multi": 55.298435168790434,
+      "sampled": 73.85841555159924,
+      "missing": 53
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 10000,
+      "single": 89.36451429521262,
+      "multi": 55.298435168790434,
+      "sampled": 79.76512853903907,
+      "missing": 32
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 30000,
+      "single": 89.36451429521262,
+      "multi": 55.298435168790434,
+      "sampled": 84.54449969012366,
+      "missing": 31
+    },
+    {
+      "replicate": 1,
+      "boards": 12,
+      "iterations": 2000,
+      "single": 87.37440905509612,
+      "multi": 53.921228872849206,
+      "sampled": 65.62303592010781,
+      "missing": 53
+    },
+    {
+      "replicate": 1,
+      "boards": 12,
+      "iterations": 10000,
+      "single": 87.37440905509612,
+      "multi": 53.921228872849206,
+      "sampled": 69.08642417901063,
+      "missing": 30
+    },
+    {
+      "replicate": 1,
+      "boards": 12,
+      "iterations": 30000,
+      "single": 87.37440905509612,
+      "multi": 53.921228872849206,
+      "sampled": 76.99041238364082,
+      "missing": 19
+    }
+  ]
+}

@@ -16,7 +16,7 @@ def files():
               ROOT / "tests/test_stage06_exact_preflop_average.py",
               ROOT / "tests/test_stage06_sampled_hu.py", ROOT / "tests/test_stage06_scaling.py",
               ROOT / "tests/test_stage06_layered_metrics.py", ROOT / "tests/test_stage06_study.py",
-              ROOT / "tests/test_stage06_error_separation.py", ROOT / "tests/test_stage06_depth_study.py", ROOT / "tests/test_stage06_action_grid.py",
+              ROOT / "tests/test_stage06_error_separation.py", ROOT / "tests/test_stage06_depth_study.py", ROOT / "tests/test_stage06_action_grid.py", ROOT / "tests/test_stage06_multi_size.py",
               ROOT / ".github/workflows/stage06.yml"]
     return sorted(paths)
 

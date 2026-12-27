@@ -1,0 +1,61 @@
+{
+  "base_commit": "f0002acd87b446f11be983f7831e45a802313612",
+  "snapshot_method": "GitHub API text files pinned to commit; selected tests reproduced",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pytest": "9.2.0",
+    "open_spiel": "2.0.2",
+    "pokerkit": "0.7.9"
+  },
+  "initial_tests": "104 passed, 2 skipped without blackjack extension",
+  "compiled_extension_tests": "131 passed, 1 skipped (CuPy unavailable)",
+  "exact": {
+    "kuhn": {
+      "nodes": 58,
+      "leaves": 30,
+      "infosets": [
+        6,
+        6
+      ],
+      "sequences": [
+        13,
+        13
+      ],
+      "lp_value_p1": -0.055555555555555525,
+      "seconds": 0.432
+    },
+    "leduc": {
+      "nodes": 9457,
+      "leaves": 5520,
+      "infosets": [
+        468,
+        468
+      ],
+      "sequences": [
+        1093,
+        1093
+      ],
+      "lp_value_p1": -0.08560642407800043,
+      "seconds": 0.128
+    }
+  },
+  "leduc_threshold": {
+    "cfr+": {
+      "iterations": 79,
+      "exploitability": 0.019215945323053263,
+      "seconds": 8.659
+    },
+    "cfr": {
+      "iterations": 510,
+      "exploitability": 0.019878646899414293,
+      "seconds": 18.428
+    }
+  },
+  "gpu": "CUDA device measurements unavailable; CuPy not installed"
+}

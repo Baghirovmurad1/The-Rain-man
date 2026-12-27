@@ -1,0 +1,246 @@
+{
+  "schema": "rainman.benchmark/1",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "versions": {
+    "numpy": "2.3.5",
+    "open_spiel": "2.0.2",
+    "pokerkit": "0.7.9"
+  },
+  "threshold_metric": "exploitability for zero-sum HU; NashConv for multiway",
+  "threshold_units": "task payoff units",
+  "checkpoints": "first observed checkpoint",
+  "iterations": 100,
+  "repeats": 2,
+  "native_cache": "cold",
+  "vram_peak_bytes": null,
+  "runs": [
+    {
+      "task": "kuhn",
+      "method": "vr",
+      "seed": 20261227,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.01659964299983585,
+      "compile_s": 0.0006817600001340907,
+      "native_init_s": 3.799998467002297e-07,
+      "peak_rss_kib_linux": 46348,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0013034480000442272,
+          "evaluation_s": 0.004026359999897977,
+          "elapsed_s": 0.030337404999954742,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": null
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.007139690000030896,
+          "evaluation_s": 0.007067922999794973,
+          "elapsed_s": 0.03922212999987096,
+          "average": {
+            "values": [
+              0.10592353951890028,
+              -0.10592353951890028
+            ],
+            "best_responses": [
+              0.43333333333333335,
+              0.5293814432989691
+            ],
+            "deviation_gains": [
+              0.3274097938144331,
+              0.6353049828178694
+            ],
+            "nash_conv": 0.9627147766323025,
+            "max_deviation": 0.6353049828178694,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.48135738831615127
+          },
+          "current": null
+        },
+        {
+          "iteration": 100,
+          "train_s": 0.06856303999984448,
+          "evaluation_s": 0.009519804999627013,
+          "elapsed_s": 0.10313167499998599,
+          "average": {
+            "values": [
+              -0.09700170488394735,
+              0.09700170488394735
+            ],
+            "best_responses": [
+              0.12108561233057719,
+              0.41649171437545873
+            ],
+            "deviation_gains": [
+              0.21808731721452454,
+              0.3194900094915114
+            ],
+            "nash_conv": 0.537577326706036,
+            "max_deviation": 0.3194900094915114,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.268788663353018
+          },
+          "current": null
+        }
+      ],
+      "process_wall_s": 0.29356779499994445,
+      "repeat": 0,
+      "native_cache": "cold",
+      "native_preparation_s": 0.0
+    },
+    {
+      "task": "kuhn",
+      "method": "vr",
+      "seed": 20261228,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.01429569500010075,
+      "compile_s": 0.0007540980000158015,
+      "native_init_s": 6.009997832734371e-07,
+      "peak_rss_kib_linux": 46352,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0013141140000243468,
+          "evaluation_s": 0.0012274929999875894,
+          "elapsed_s": 0.024047338999935164,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": null
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.00696975199980443,
+          "evaluation_s": 0.0026409669999338803,
+          "elapsed_s": 0.03112255099995309,
+          "average": {
+            "values": [
+              -0.10956819405300487,
+              0.10956819405300487
+            ],
+            "best_responses": [
+              0.18106257686638008,
+              0.31241666666666656
+            ],
+            "deviation_gains": [
+              0.29063077091938494,
+              0.20284847261366168
+            ],
+            "nash_conv": 0.4934792435330466,
+            "max_deviation": 0.29063077091938494,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.2467396217665233
+          },
+          "current": null
+        },
+        {
+          "iteration": 100,
+          "train_s": 0.06596512600094684,
+          "evaluation_s": 0.003632253999967361,
+          "elapsed_s": 0.09116341399999328,
+          "average": {
+            "values": [
+              -0.09497283776118874,
+              0.09497283776118874
+            ],
+            "best_responses": [
+              0.09650045148410061,
+              0.3279638374431514
+            ],
+            "deviation_gains": [
+              0.19147328924528934,
+              0.23299099968196263
+            ],
+            "nash_conv": 0.42446428892725196,
+            "max_deviation": 0.23299099968196263,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.21223214446362598
+          },
+          "current": null
+        }
+      ],
+      "process_wall_s": 0.24604042600003595,
+      "repeat": 1,
+      "native_cache": "cold",
+      "native_preparation_s": 0.0
+    }
+  ],
+  "summary": [
+    {
+      "task": "kuhn",
+      "method": "vr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.027192371999944953,
+      "range_elapsed_s": [
+        0.024047338999935164,
+        0.030337404999954742
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.024047338999935164,
+        0.030337404999954742
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "vr",
+      "threshold": 0.1,
+      "reached": 0,
+      "runs": 2,
+      "median_elapsed_s": null,
+      "range_elapsed_s": null,
+      "bootstrap_median_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "kuhn",
+      "method": "vr",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_elapsed_s": null,
+      "range_elapsed_s": null,
+      "bootstrap_median_ci95_conditional_on_hit": null
+    }
+  ]
+}

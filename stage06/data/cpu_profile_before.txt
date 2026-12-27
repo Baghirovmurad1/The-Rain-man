@@ -1,0 +1,33 @@
+         45893 function calls (45886 primitive calls) in 0.105 seconds
+
+   Ordered by: cumulative time
+   List reduced from 219 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.018    0.000    0.105    0.001 cpu.py:88(step)
+      400    0.031    0.000    0.059    0.000 cpu.py:36(traverse)
+      400    0.000    0.000    0.027    0.000 cpu.py:79(current)
+      400    0.008    0.000    0.027    0.000 cpu.py:59(regret_policy)
+     4800    0.010    0.000    0.012    0.000 _ctypeslib.py:187(from_param)
+     4800    0.002    0.000    0.012    0.000 _internal.py:359(_as_parameter_)
+     4800    0.002    0.000    0.011    0.000 _internal.py:280(data_as)
+     4800    0.008    0.000    0.008    0.000 __init__.py:520(cast)
+      400    0.007    0.000    0.007    0.000 {method 'reduceat' of 'numpy.ufunc' objects}
+     1200    0.006    0.000    0.006    0.000 _function_base_impl.py:1391(diff)
+      800    0.000    0.000    0.005    0.000 fromnumeric.py:462(repeat)
+      800    0.001    0.000    0.005    0.000 fromnumeric.py:51(_wrapfunc)
+      800    0.004    0.000    0.004    0.000 {method 'repeat' of 'numpy.ndarray' objects}
+     4800    0.002    0.000    0.002    0.000 _internal.py:263(__init__)
+        1    0.000    0.000    0.002    0.002 cpu.py:12(native)
+        1    0.000    0.000    0.001    0.001 __init__.py:707(__getattr__)
+      2/1    0.000    0.000    0.001    0.001 <frozen importlib._bootstrap>:1349(_find_and_load)
+      2/1    0.000    0.000    0.001    0.001 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+      2/1    0.000    0.000    0.001    0.001 <frozen importlib._bootstrap>:911(_load_unlocked)
+      2/1    0.000    0.000    0.001    0.001 <frozen importlib._bootstrap_external>:993(exec_module)
+      4/2    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+      2/1    0.000    0.000    0.001    0.001 {built-in method builtins.exec}
+        1    0.000    0.000    0.001    0.001 __init__.py:1(<module>)
+     4862    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+      800    0.001    0.000    0.001    0.000 game.py:37(nslots)
+
+

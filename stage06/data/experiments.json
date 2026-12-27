@@ -1,0 +1,144 @@
+{
+  "schema": "rainman.experiments/1",
+  "kuhn_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+  "variance": [
+    {
+      "player": 0,
+      "baseline": "zero",
+      "probability_mass": 0.9999999999999999,
+      "max_regret_bias": 1.3877787807814457e-17,
+      "root_value_bias": -8.326672684688674e-17,
+      "root_value_variance": 2.109375,
+      "sum_regret_variance": 9.003472222222221
+    },
+    {
+      "player": 0,
+      "baseline": "oracle",
+      "probability_mass": 0.9999999999999999,
+      "max_regret_bias": 0.0,
+      "root_value_bias": -4.163336342344337e-17,
+      "root_value_variance": 1.734723475976807e-18,
+      "sum_regret_variance": 2.5347222222222223
+    },
+    {
+      "player": 1,
+      "baseline": "zero",
+      "probability_mass": 0.9999999999999999,
+      "max_regret_bias": 1.3877787807814457e-17,
+      "root_value_bias": 8.326672684688674e-17,
+      "root_value_variance": 2.109375,
+      "sum_regret_variance": 4.086805555555555
+    },
+    {
+      "player": 1,
+      "baseline": "oracle",
+      "probability_mass": 0.9999999999999999,
+      "max_regret_bias": 6.938893903907228e-18,
+      "root_value_bias": 4.163336342344337e-17,
+      "root_value_variance": 1.734723475976807e-18,
+      "sum_regret_variance": 1.1493055555555556
+    }
+  ],
+  "stability": {
+    "payoff_perturbation": 0.01,
+    "exploitability_change": 0.0001929274957613858,
+    "bound": 0.02,
+    "entropy_example": {
+      "before": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "after": [
+        0.33951189913271607,
+        0.06236312177576859,
+        0.5981249790915154
+      ],
+      "utility_gain": 0.6638481451269365,
+      "kl": 0.18888533041716793,
+      "eta": 0.7
+    }
+  },
+  "grid": {
+    "seed": 57,
+    "board": [
+      2,
+      23,
+      37,
+      38,
+      1
+    ],
+    "ranges": [
+      [
+        [
+          [
+            14,
+            32
+          ],
+          1
+        ],
+        [
+          [
+            20,
+            30
+          ],
+          1
+        ]
+      ],
+      [
+        [
+          [
+            18,
+            27
+          ],
+          1
+        ],
+        [
+          [
+            24,
+            40
+          ],
+          1
+        ]
+      ]
+    ],
+    "iterations": 100,
+    "abstract": {
+      "values": [
+        87.1749224149131,
+        -87.1749224149131
+      ],
+      "best_responses": [
+        87.52448513973357,
+        -86.53706637778437
+      ],
+      "deviation_gains": [
+        0.3495627248204727,
+        0.6378560371287278
+      ],
+      "nash_conv": 0.9874187619492005,
+      "max_deviation": 0.6378560371287278,
+      "deviation_class": "all behavioral strategies in compiled tree",
+      "exploitability": 0.49370938097460026
+    },
+    "expanded": {
+      "values": [
+        87.1749224149131,
+        -87.1749224149131
+      ],
+      "best_responses": [
+        144.5138831722134,
+        -77.7222513656884
+      ],
+      "deviation_gains": [
+        57.33896075730031,
+        9.452671049224705
+      ],
+      "nash_conv": 66.79163180652502,
+      "max_deviation": 57.33896075730031,
+      "deviation_class": "all behavioral strategies in compiled tree",
+      "exploitability": 33.39581590326251
+    },
+    "transfer": "nearest prior raise; new actions receive zero probability"
+  }
+}

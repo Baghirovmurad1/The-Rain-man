@@ -1,0 +1,2050 @@
+{
+  "schema": "rainman.benchmark/1",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "versions": {
+    "numpy": "2.3.5",
+    "open_spiel": "2.0.2",
+    "pokerkit": "0.7.9"
+  },
+  "threshold_metric": "exploitability for zero-sum HU; NashConv for multiway",
+  "threshold_units": "task payoff units",
+  "checkpoints": "first observed checkpoint",
+  "iterations": 30,
+  "repeats": 2,
+  "native_cache": "warm",
+  "vram_peak_bytes": null,
+  "runs": [
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "seed": 20261227,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.020104254999978366,
+      "compile_s": 0.0006836919999386737,
+      "native_init_s": 0.001382287000069482,
+      "peak_rss_kib_linux": 44688,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0003859429998556152,
+          "evaluation_s": 0.0023234080001657276,
+          "elapsed_s": 0.02499914599980002,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": {
+            "values": [
+              -0.33333333333333326,
+              0.33333333333333326
+            ],
+            "best_responses": [
+              0.16666666666666669,
+              0.33333333333333326
+            ],
+            "deviation_gains": [
+              0.49999999999999994,
+              0.0
+            ],
+            "nash_conv": 0.49999999999999994,
+            "max_deviation": 0.49999999999999994,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.24999999999999997
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0017624719998821092,
+          "evaluation_s": 0.004333543000029749,
+          "elapsed_s": 0.0283909169997969,
+          "average": {
+            "values": [
+              -0.05872491155170677,
+              0.05872491155170677
+            ],
+            "best_responses": [
+              -0.017673853212964274,
+              0.08304803454965376
+            ],
+            "deviation_gains": [
+              0.041051058338742494,
+              0.02432312299794699
+            ],
+            "nash_conv": 0.06537418133668949,
+            "max_deviation": 0.041051058338742494,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.03268709066834474
+          },
+          "current": {
+            "values": [
+              -0.05466901424748187,
+              0.05466901424748187
+            ],
+            "best_responses": [
+              -0.020078444218314756,
+              0.09802537633619915
+            ],
+            "deviation_gains": [
+              0.034590570029167114,
+              0.04335636208871728
+            ],
+            "nash_conv": 0.0779469321178844,
+            "max_deviation": 0.04335636208871728,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0389734660589422
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.004955731999643831,
+          "evaluation_s": 0.00621571499982565,
+          "elapsed_s": 0.033471086999952604,
+          "average": {
+            "values": [
+              -0.05562525578728249,
+              0.05562525578728249
+            ],
+            "best_responses": [
+              -0.04904394910938564,
+              0.05975952429573109
+            ],
+            "deviation_gains": [
+              0.006581306677896845,
+              0.004134268508448599
+            ],
+            "nash_conv": 0.010715575186345444,
+            "max_deviation": 0.006581306677896845,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.005357787593172722
+          },
+          "current": {
+            "values": [
+              -0.06901284525687318,
+              0.06901284525687318
+            ],
+            "best_responses": [
+              0.027191078181827283,
+              0.08759139380313398
+            ],
+            "deviation_gains": [
+              0.09620392343870046,
+              0.0185785485462608
+            ],
+            "nash_conv": 0.11478247198496126,
+            "max_deviation": 0.09620392343870046,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.05739123599248063
+          }
+        }
+      ],
+      "process_wall_s": 0.2338707300000351,
+      "repeat": 0,
+      "native_cache": "warm",
+      "native_preparation_s": 0.5720915169999898
+    },
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "seed": 20261228,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.021387522999930297,
+      "compile_s": 0.0007095710000157851,
+      "native_init_s": 0.0017302830001426628,
+      "peak_rss_kib_linux": 44684,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.00042020399996545166,
+          "evaluation_s": 0.0025436009998429654,
+          "elapsed_s": 0.026918583999986367,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": {
+            "values": [
+              -0.33333333333333326,
+              0.33333333333333326
+            ],
+            "best_responses": [
+              0.16666666666666669,
+              0.33333333333333326
+            ],
+            "deviation_gains": [
+              0.49999999999999994,
+              0.0
+            ],
+            "nash_conv": 0.49999999999999994,
+            "max_deviation": 0.49999999999999994,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.24999999999999997
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0017386749998422601,
+          "evaluation_s": 0.004427626000051532,
+          "elapsed_s": 0.03012581699999828,
+          "average": {
+            "values": [
+              -0.05872491155170677,
+              0.05872491155170677
+            ],
+            "best_responses": [
+              -0.017673853212964274,
+              0.08304803454965376
+            ],
+            "deviation_gains": [
+              0.041051058338742494,
+              0.02432312299794699
+            ],
+            "nash_conv": 0.06537418133668949,
+            "max_deviation": 0.041051058338742494,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.03268709066834474
+          },
+          "current": {
+            "values": [
+              -0.05466901424748187,
+              0.05466901424748187
+            ],
+            "best_responses": [
+              -0.020078444218314756,
+              0.09802537633619915
+            ],
+            "deviation_gains": [
+              0.034590570029167114,
+              0.04335636208871728
+            ],
+            "nash_conv": 0.0779469321178844,
+            "max_deviation": 0.04335636208871728,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0389734660589422
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.004997806000346827,
+          "evaluation_s": 0.006334875999982614,
+          "elapsed_s": 0.03529682399994272,
+          "average": {
+            "values": [
+              -0.05562525578728249,
+              0.05562525578728249
+            ],
+            "best_responses": [
+              -0.04904394910938564,
+              0.05975952429573109
+            ],
+            "deviation_gains": [
+              0.006581306677896845,
+              0.004134268508448599
+            ],
+            "nash_conv": 0.010715575186345444,
+            "max_deviation": 0.006581306677896845,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.005357787593172722
+          },
+          "current": {
+            "values": [
+              -0.06901284525687318,
+              0.06901284525687318
+            ],
+            "best_responses": [
+              0.027191078181827283,
+              0.08759139380313398
+            ],
+            "deviation_gains": [
+              0.09620392343870046,
+              0.0185785485462608
+            ],
+            "nash_conv": 0.11478247198496126,
+            "max_deviation": 0.09620392343870046,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.05739123599248063
+          }
+        }
+      ],
+      "process_wall_s": 0.16101784200009206,
+      "repeat": 1,
+      "native_cache": "warm",
+      "native_preparation_s": 0.40000122199990074
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "seed": 20261227,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.013297476999923674,
+      "compile_s": 0.0005615879999822937,
+      "native_init_s": 0.001440034000097512,
+      "peak_rss_kib_linux": 44684,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0003076539999256056,
+          "evaluation_s": 0.002206090999834487,
+          "elapsed_s": 0.017929180999999517,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": {
+            "values": [
+              -0.33333333333333326,
+              0.33333333333333326
+            ],
+            "best_responses": [
+              0.16666666666666669,
+              0.33333333333333326
+            ],
+            "deviation_gains": [
+              0.49999999999999994,
+              0.0
+            ],
+            "nash_conv": 0.49999999999999994,
+            "max_deviation": 0.49999999999999994,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.24999999999999997
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0013730249995660415,
+          "evaluation_s": 0.004126370999756546,
+          "elapsed_s": 0.020919345000038447,
+          "average": {
+            "values": [
+              -0.055431268972852894,
+              0.055431268972852894
+            ],
+            "best_responses": [
+              -0.035493328773825245,
+              0.08105089662535261
+            ],
+            "deviation_gains": [
+              0.01993794019902765,
+              0.02561962765249972
+            ],
+            "nash_conv": 0.04555756785152737,
+            "max_deviation": 0.02561962765249972,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.022778783925763685
+          },
+          "current": {
+            "values": [
+              -0.09284998530934958,
+              0.09284998530934958
+            ],
+            "best_responses": [
+              0.10031198321352947,
+              0.09835640719503026
+            ],
+            "deviation_gains": [
+              0.19316196852287904,
+              0.005506421885680679
+            ],
+            "nash_conv": 0.19866839040855971,
+            "max_deviation": 0.19316196852287904,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.09933419520427986
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.005151701999693614,
+          "evaluation_s": 0.005954691999704664,
+          "elapsed_s": 0.026532149999866306,
+          "average": {
+            "values": [
+              -0.05557729533040433,
+              0.05557729533040433
+            ],
+            "best_responses": [
+              -0.05189680481789441,
+              0.06346911811003147
+            ],
+            "deviation_gains": [
+              0.003680490512509918,
+              0.007891822779627147
+            ],
+            "nash_conv": 0.011572313292137065,
+            "max_deviation": 0.007891822779627147,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.005786156646068533
+          },
+          "current": {
+            "values": [
+              -0.06333232602872343,
+              0.06333232602872343
+            ],
+            "best_responses": [
+              0.004103498935676783,
+              0.1140698116475467
+            ],
+            "deviation_gains": [
+              0.06743582496440022,
+              0.05073748561882327
+            ],
+            "nash_conv": 0.11817331058322349,
+            "max_deviation": 0.06743582496440022,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.059086655291611744
+          }
+        }
+      ],
+      "process_wall_s": 0.19564712200008216,
+      "repeat": 0,
+      "native_cache": "warm",
+      "native_preparation_s": 0.44100350500002605
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "seed": 20261228,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.01273443800005225,
+      "compile_s": 0.0005715029999464605,
+      "native_init_s": 0.0012186800001927622,
+      "peak_rss_kib_linux": 44688,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0005686689999038208,
+          "evaluation_s": 0.0022150239999518817,
+          "elapsed_s": 0.017461495000134164,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": {
+            "values": [
+              -0.33333333333333326,
+              0.33333333333333326
+            ],
+            "best_responses": [
+              0.16666666666666669,
+              0.33333333333333326
+            ],
+            "deviation_gains": [
+              0.49999999999999994,
+              0.0
+            ],
+            "nash_conv": 0.49999999999999994,
+            "max_deviation": 0.49999999999999994,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.24999999999999997
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0016732379995119118,
+          "evaluation_s": 0.00444172599986814,
+          "elapsed_s": 0.020796981000103187,
+          "average": {
+            "values": [
+              -0.055431268972852894,
+              0.055431268972852894
+            ],
+            "best_responses": [
+              -0.035493328773825245,
+              0.08105089662535261
+            ],
+            "deviation_gains": [
+              0.01993794019902765,
+              0.02561962765249972
+            ],
+            "nash_conv": 0.04555756785152737,
+            "max_deviation": 0.02561962765249972,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.022778783925763685
+          },
+          "current": {
+            "values": [
+              -0.09284998530934958,
+              0.09284998530934958
+            ],
+            "best_responses": [
+              0.10031198321352947,
+              0.09835640719503026
+            ],
+            "deviation_gains": [
+              0.19316196852287904,
+              0.005506421885680679
+            ],
+            "nash_conv": 0.19866839040855971,
+            "max_deviation": 0.19316196852287904,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.09933419520427986
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.0051000719993226085,
+          "evaluation_s": 0.006383527999787475,
+          "elapsed_s": 0.02617068500012465,
+          "average": {
+            "values": [
+              -0.05557729533040433,
+              0.05557729533040433
+            ],
+            "best_responses": [
+              -0.05189680481789441,
+              0.06346911811003147
+            ],
+            "deviation_gains": [
+              0.003680490512509918,
+              0.007891822779627147
+            ],
+            "nash_conv": 0.011572313292137065,
+            "max_deviation": 0.007891822779627147,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.005786156646068533
+          },
+          "current": {
+            "values": [
+              -0.06333232602872343,
+              0.06333232602872343
+            ],
+            "best_responses": [
+              0.004103498935676783,
+              0.1140698116475467
+            ],
+            "deviation_gains": [
+              0.06743582496440022,
+              0.05073748561882327
+            ],
+            "nash_conv": 0.11817331058322349,
+            "max_deviation": 0.06743582496440022,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.059086655291611744
+          }
+        }
+      ],
+      "process_wall_s": 0.17521312000008038,
+      "repeat": 1,
+      "native_cache": "warm",
+      "native_preparation_s": 0.41240408899989234
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "seed": 20261227,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.013568336999924213,
+      "compile_s": 0.0005539070000395441,
+      "native_init_s": 0.001237107999941145,
+      "peak_rss_kib_linux": 44688,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0003684959999645798,
+          "evaluation_s": 0.0024771299999883922,
+          "elapsed_s": 0.01830737299997054,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": {
+            "values": [
+              -0.33333333333333326,
+              0.33333333333333326
+            ],
+            "best_responses": [
+              0.16666666666666669,
+              0.33333333333333326
+            ],
+            "deviation_gains": [
+              0.49999999999999994,
+              0.0
+            ],
+            "nash_conv": 0.49999999999999994,
+            "max_deviation": 0.49999999999999994,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.24999999999999997
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0017085500001030596,
+          "evaluation_s": 0.004300542999772006,
+          "elapsed_s": 0.021475515999782147,
+          "average": {
+            "values": [
+              -0.08279411430639093,
+              0.08279411430639093
+            ],
+            "best_responses": [
+              -0.024480031752622672,
+              0.12018610567136953
+            ],
+            "deviation_gains": [
+              0.05831408255376826,
+              0.0373919913649786
+            ],
+            "nash_conv": 0.09570607391874686,
+            "max_deviation": 0.05831408255376826,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.04785303695937343
+          },
+          "current": {
+            "values": [
+              -0.049215627802434346,
+              0.049215627802434346
+            ],
+            "best_responses": [
+              -0.02152621444245685,
+              0.12331572173707994
+            ],
+            "deviation_gains": [
+              0.027689413359977495,
+              0.07410009393464559
+            ],
+            "nash_conv": 0.10178950729462308,
+            "max_deviation": 0.07410009393464559,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.05089475364731154
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.00764339000079417,
+          "evaluation_s": 0.0063206929996795225,
+          "elapsed_s": 0.0294372679998105,
+          "average": {
+            "values": [
+              -0.05554537992909557,
+              0.05554537992909557
+            ],
+            "best_responses": [
+              -0.043430483656500776,
+              0.06252024905276196
+            ],
+            "deviation_gains": [
+              0.012114896272594794,
+              0.006974869123666391
+            ],
+            "nash_conv": 0.019089765396261185,
+            "max_deviation": 0.012114896272594794,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.009544882698130593
+          },
+          "current": {
+            "values": [
+              -0.06619384962266038,
+              0.06619384962266038
+            ],
+            "best_responses": [
+              0.015892566770139047,
+              0.09660557984508938
+            ],
+            "deviation_gains": [
+              0.08208641639279943,
+              0.030411730222429004
+            ],
+            "nash_conv": 0.11249814661522843,
+            "max_deviation": 0.08208641639279943,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.056249073307614215
+          }
+        }
+      ],
+      "process_wall_s": 0.1801122779997968,
+      "repeat": 0,
+      "native_cache": "warm",
+      "native_preparation_s": 0.32642460900001424
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "seed": 20261228,
+      "spec_sha256": "f83befbb709c8f48ef3679b9a215a18175512f6038a5d46fe5f510ba10cb9a80",
+      "nodes": 58,
+      "infosets": 12,
+      "slots": 24,
+      "build_s": 0.014974259999917194,
+      "compile_s": 0.0005650430000514461,
+      "native_init_s": 0.0013249609999093082,
+      "peak_rss_kib_linux": 44692,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.00029285200002959755,
+          "evaluation_s": 0.0020918980001169984,
+          "elapsed_s": 0.0193436469999142,
+          "average": {
+            "values": [
+              0.125,
+              -0.125
+            ],
+            "best_responses": [
+              0.5,
+              0.41666666666666663
+            ],
+            "deviation_gains": [
+              0.375,
+              0.5416666666666666
+            ],
+            "nash_conv": 0.9166666666666666,
+            "max_deviation": 0.5416666666666666,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.4583333333333333
+          },
+          "current": {
+            "values": [
+              -0.33333333333333326,
+              0.33333333333333326
+            ],
+            "best_responses": [
+              0.16666666666666669,
+              0.33333333333333326
+            ],
+            "deviation_gains": [
+              0.49999999999999994,
+              0.0
+            ],
+            "nash_conv": 0.49999999999999994,
+            "max_deviation": 0.49999999999999994,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.24999999999999997
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.001426172000265069,
+          "evaluation_s": 0.003967719999991459,
+          "elapsed_s": 0.022357807999924262,
+          "average": {
+            "values": [
+              -0.08279411430639093,
+              0.08279411430639093
+            ],
+            "best_responses": [
+              -0.024480031752622672,
+              0.12018610567136953
+            ],
+            "deviation_gains": [
+              0.05831408255376826,
+              0.0373919913649786
+            ],
+            "nash_conv": 0.09570607391874686,
+            "max_deviation": 0.05831408255376826,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.04785303695937343
+          },
+          "current": {
+            "values": [
+              -0.049215627802434346,
+              0.049215627802434346
+            ],
+            "best_responses": [
+              -0.02152621444245685,
+              0.12331572173707994
+            ],
+            "deviation_gains": [
+              0.027689413359977495,
+              0.07410009393464559
+            ],
+            "nash_conv": 0.10178950729462308,
+            "max_deviation": 0.07410009393464559,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.05089475364731154
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.004571323000163829,
+          "evaluation_s": 0.005781709000075352,
+          "elapsed_s": 0.02732095200008189,
+          "average": {
+            "values": [
+              -0.05554537992909557,
+              0.05554537992909557
+            ],
+            "best_responses": [
+              -0.043430483656500776,
+              0.06252024905276196
+            ],
+            "deviation_gains": [
+              0.012114896272594794,
+              0.006974869123666391
+            ],
+            "nash_conv": 0.019089765396261185,
+            "max_deviation": 0.012114896272594794,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.009544882698130593
+          },
+          "current": {
+            "values": [
+              -0.06619384962266038,
+              0.06619384962266038
+            ],
+            "best_responses": [
+              0.015892566770139047,
+              0.09660557984508938
+            ],
+            "deviation_gains": [
+              0.08208641639279943,
+              0.030411730222429004
+            ],
+            "nash_conv": 0.11249814661522843,
+            "max_deviation": 0.08208641639279943,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.056249073307614215
+          }
+        }
+      ],
+      "process_wall_s": 0.1905274539999482,
+      "repeat": 1,
+      "native_cache": "warm",
+      "native_preparation_s": 0.365415184000085
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "seed": 20261227,
+      "spec_sha256": "a0c96c6e3f29c3646dff5b41fcf484f033f728311b89c686e9f8574b6aee99c7",
+      "nodes": 307,
+      "infosets": 24,
+      "slots": 48,
+      "build_s": 0.02842226899997513,
+      "compile_s": 0.001798526000129641,
+      "native_init_s": 0.0012372879998565622,
+      "peak_rss_kib_linux": 45596,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0002874039998914668,
+          "evaluation_s": 0.009491109999999026,
+          "elapsed_s": 0.041404290999935256,
+          "average": {
+            "values": [
+              0.15441176470588236,
+              -0.15441176470588236
+            ],
+            "best_responses": [
+              0.5294117647058822,
+              0.2352941176470588
+            ],
+            "deviation_gains": [
+              0.3749999999999999,
+              0.3897058823529411
+            ],
+            "nash_conv": 0.764705882352941,
+            "max_deviation": 0.3897058823529411,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.3823529411764705
+          },
+          "current": {
+            "values": [
+              -2.0816681711721685e-17,
+              2.0816681711721685e-17
+            ],
+            "best_responses": [
+              0.16176470588235295,
+              0.0
+            ],
+            "deviation_gains": [
+              0.16176470588235298,
+              -2.0816681711721685e-17
+            ],
+            "nash_conv": 0.16176470588235295,
+            "max_deviation": 0.16176470588235298,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.08088235294117647
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0015401059999931022,
+          "evaluation_s": 0.01864099600015834,
+          "elapsed_s": 0.051812516999916625,
+          "average": {
+            "values": [
+              0.06700204295931632,
+              -0.06700204295931632
+            ],
+            "best_responses": [
+              0.08809993286294107,
+              -0.04326963614437999
+            ],
+            "deviation_gains": [
+              0.021097889903624753,
+              0.02373240681493633
+            ],
+            "nash_conv": 0.044830296718561084,
+            "max_deviation": 0.02373240681493633,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.022415148359280542
+          },
+          "current": {
+            "values": [
+              0.05059048439045999,
+              -0.05059048439045999
+            ],
+            "best_responses": [
+              0.12029479683334592,
+              -0.041691867976231124
+            ],
+            "deviation_gains": [
+              0.06970431244288593,
+              0.008898616414228865
+            ],
+            "nash_conv": 0.07860292885711478,
+            "max_deviation": 0.06970431244288593,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.03930146442855739
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.003791415999785386,
+          "evaluation_s": 0.027965565000158676,
+          "elapsed_s": 0.06339337200006412,
+          "average": {
+            "values": [
+              0.06113550536458376,
+              -0.06113550536458376
+            ],
+            "best_responses": [
+              0.06282337046351015,
+              -0.0569807376767407
+            ],
+            "deviation_gains": [
+              0.0016878650989263916,
+              0.004154767687843057
+            ],
+            "nash_conv": 0.005842632786769449,
+            "max_deviation": 0.004154767687843057,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0029213163933847243
+          },
+          "current": {
+            "values": [
+              0.05881063695469805,
+              -0.05881063695469805
+            ],
+            "best_responses": [
+              0.06048133091199465,
+              -0.05745114587728747
+            ],
+            "deviation_gains": [
+              0.001670693957296604,
+              0.0013594910774105823
+            ],
+            "nash_conv": 0.0030301850347071863,
+            "max_deviation": 0.001670693957296604,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0015150925173535931
+          }
+        }
+      ],
+      "process_wall_s": 0.2305316220001714,
+      "repeat": 0,
+      "native_cache": "warm",
+      "native_preparation_s": 0.41147466400002486
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "seed": 20261228,
+      "spec_sha256": "a0c96c6e3f29c3646dff5b41fcf484f033f728311b89c686e9f8574b6aee99c7",
+      "nodes": 307,
+      "infosets": 24,
+      "slots": 48,
+      "build_s": 0.028943742000137718,
+      "compile_s": 0.0018211799999789946,
+      "native_init_s": 0.001786767999874428,
+      "peak_rss_kib_linux": 45592,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0005837009998685971,
+          "evaluation_s": 0.008207942999888473,
+          "elapsed_s": 0.041482593999944584,
+          "average": {
+            "values": [
+              0.15441176470588236,
+              -0.15441176470588236
+            ],
+            "best_responses": [
+              0.5294117647058822,
+              0.2352941176470588
+            ],
+            "deviation_gains": [
+              0.3749999999999999,
+              0.3897058823529411
+            ],
+            "nash_conv": 0.764705882352941,
+            "max_deviation": 0.3897058823529411,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.3823529411764705
+          },
+          "current": {
+            "values": [
+              -2.0816681711721685e-17,
+              2.0816681711721685e-17
+            ],
+            "best_responses": [
+              0.16176470588235295,
+              0.0
+            ],
+            "deviation_gains": [
+              0.16176470588235298,
+              -2.0816681711721685e-17
+            ],
+            "nash_conv": 0.16176470588235295,
+            "max_deviation": 0.16176470588235298,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.08088235294117647
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0019973639998625003,
+          "evaluation_s": 0.019990613999880225,
+          "elapsed_s": 0.054684387999941464,
+          "average": {
+            "values": [
+              0.06700204295931632,
+              -0.06700204295931632
+            ],
+            "best_responses": [
+              0.08809993286294107,
+              -0.04326963614437999
+            ],
+            "deviation_gains": [
+              0.021097889903624753,
+              0.02373240681493633
+            ],
+            "nash_conv": 0.044830296718561084,
+            "max_deviation": 0.02373240681493633,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.022415148359280542
+          },
+          "current": {
+            "values": [
+              0.05059048439045999,
+              -0.05059048439045999
+            ],
+            "best_responses": [
+              0.12029479683334592,
+              -0.041691867976231124
+            ],
+            "deviation_gains": [
+              0.06970431244288593,
+              0.008898616414228865
+            ],
+            "nash_conv": 0.07860292885711478,
+            "max_deviation": 0.06970431244288593,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.03930146442855739
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.004780847000120048,
+          "evaluation_s": 0.02784749800002828,
+          "elapsed_s": 0.06533055299996704,
+          "average": {
+            "values": [
+              0.06113550536458376,
+              -0.06113550536458376
+            ],
+            "best_responses": [
+              0.06282337046351015,
+              -0.0569807376767407
+            ],
+            "deviation_gains": [
+              0.0016878650989263916,
+              0.004154767687843057
+            ],
+            "nash_conv": 0.005842632786769449,
+            "max_deviation": 0.004154767687843057,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0029213163933847243
+          },
+          "current": {
+            "values": [
+              0.05881063695469805,
+              -0.05881063695469805
+            ],
+            "best_responses": [
+              0.06048133091199465,
+              -0.05745114587728747
+            ],
+            "deviation_gains": [
+              0.001670693957296604,
+              0.0013594910774105823
+            ],
+            "nash_conv": 0.0030301850347071863,
+            "max_deviation": 0.001670693957296604,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0015150925173535931
+          }
+        }
+      ],
+      "process_wall_s": 0.23235773900000822,
+      "repeat": 1,
+      "native_cache": "warm",
+      "native_preparation_s": 0.4562301659998411
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "seed": 20261227,
+      "spec_sha256": "a0c96c6e3f29c3646dff5b41fcf484f033f728311b89c686e9f8574b6aee99c7",
+      "nodes": 307,
+      "infosets": 24,
+      "slots": 48,
+      "build_s": 0.02893962600001032,
+      "compile_s": 0.0019313459999921179,
+      "native_init_s": 0.001135424000040075,
+      "peak_rss_kib_linux": 45604,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.00031222200004776823,
+          "evaluation_s": 0.009566625000161366,
+          "elapsed_s": 0.04198309100002007,
+          "average": {
+            "values": [
+              0.15441176470588236,
+              -0.15441176470588236
+            ],
+            "best_responses": [
+              0.5294117647058822,
+              0.2352941176470588
+            ],
+            "deviation_gains": [
+              0.3749999999999999,
+              0.3897058823529411
+            ],
+            "nash_conv": 0.764705882352941,
+            "max_deviation": 0.3897058823529411,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.3823529411764705
+          },
+          "current": {
+            "values": [
+              -2.0816681711721685e-17,
+              2.0816681711721685e-17
+            ],
+            "best_responses": [
+              0.16176470588235295,
+              0.0
+            ],
+            "deviation_gains": [
+              0.16176470588235298,
+              -2.0816681711721685e-17
+            ],
+            "nash_conv": 0.16176470588235295,
+            "max_deviation": 0.16176470588235298,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.08088235294117647
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0017498640002031607,
+          "evaluation_s": 0.01914156200018624,
+          "elapsed_s": 0.05300125700000535,
+          "average": {
+            "values": [
+              0.06624280813605742,
+              -0.06624280813605742
+            ],
+            "best_responses": [
+              0.08246099728893184,
+              -0.04304740067294506
+            ],
+            "deviation_gains": [
+              0.01621818915287443,
+              0.023195407463112355
+            ],
+            "nash_conv": 0.039413596615986785,
+            "max_deviation": 0.023195407463112355,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.019706798307993392
+          },
+          "current": {
+            "values": [
+              0.04730515257190077,
+              -0.04730515257190077
+            ],
+            "best_responses": [
+              0.21660381341527293,
+              -0.02857383533120422
+            ],
+            "deviation_gains": [
+              0.16929866084337217,
+              0.018731317240696554
+            ],
+            "nash_conv": 0.1880299780840687,
+            "max_deviation": 0.16929866084337217,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.09401498904203436
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.005110651999757465,
+          "evaluation_s": 0.029539882000335638,
+          "elapsed_s": 0.06676791300014884,
+          "average": {
+            "values": [
+              0.059514337080760274,
+              -0.059514337080760274
+            ],
+            "best_responses": [
+              0.06130098163180968,
+              -0.05667922581629202
+            ],
+            "deviation_gains": [
+              0.0017866445510494045,
+              0.002835111264468254
+            ],
+            "nash_conv": 0.004621755815517659,
+            "max_deviation": 0.002835111264468254,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0023108779077588293
+          },
+          "current": {
+            "values": [
+              0.05854683323970982,
+              -0.05854683323970982
+            ],
+            "best_responses": [
+              0.061873813185868716,
+              -0.042815597081169
+            ],
+            "deviation_gains": [
+              0.003326979946158895,
+              0.015731236158540822
+            ],
+            "nash_conv": 0.019058216104699717,
+            "max_deviation": 0.015731236158540822,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.009529108052349858
+          }
+        }
+      ],
+      "process_wall_s": 0.2405037779999475,
+      "repeat": 0,
+      "native_cache": "warm",
+      "native_preparation_s": 0.4875215869999465
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "seed": 20261228,
+      "spec_sha256": "a0c96c6e3f29c3646dff5b41fcf484f033f728311b89c686e9f8574b6aee99c7",
+      "nodes": 307,
+      "infosets": 24,
+      "slots": 48,
+      "build_s": 0.019474339999987933,
+      "compile_s": 0.001755970999965939,
+      "native_init_s": 0.0011964070001795335,
+      "peak_rss_kib_linux": 45592,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.00029451499995047925,
+          "evaluation_s": 0.008037625999804732,
+          "elapsed_s": 0.030851228000074116,
+          "average": {
+            "values": [
+              0.15441176470588236,
+              -0.15441176470588236
+            ],
+            "best_responses": [
+              0.5294117647058822,
+              0.2352941176470588
+            ],
+            "deviation_gains": [
+              0.3749999999999999,
+              0.3897058823529411
+            ],
+            "nash_conv": 0.764705882352941,
+            "max_deviation": 0.3897058823529411,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.3823529411764705
+          },
+          "current": {
+            "values": [
+              -2.0816681711721685e-17,
+              2.0816681711721685e-17
+            ],
+            "best_responses": [
+              0.16176470588235295,
+              0.0
+            ],
+            "deviation_gains": [
+              0.16176470588235298,
+              -2.0816681711721685e-17
+            ],
+            "nash_conv": 0.16176470588235295,
+            "max_deviation": 0.16176470588235298,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.08088235294117647
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.0016258239998023782,
+          "evaluation_s": 0.015054630999884466,
+          "elapsed_s": 0.03920416000005389,
+          "average": {
+            "values": [
+              0.06624280813605742,
+              -0.06624280813605742
+            ],
+            "best_responses": [
+              0.08246099728893184,
+              -0.04304740067294506
+            ],
+            "deviation_gains": [
+              0.01621818915287443,
+              0.023195407463112355
+            ],
+            "nash_conv": 0.039413596615986785,
+            "max_deviation": 0.023195407463112355,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.019706798307993392
+          },
+          "current": {
+            "values": [
+              0.04730515257190077,
+              -0.04730515257190077
+            ],
+            "best_responses": [
+              0.21660381341527293,
+              -0.02857383533120422
+            ],
+            "deviation_gains": [
+              0.16929866084337217,
+              0.018731317240696554
+            ],
+            "nash_conv": 0.1880299780840687,
+            "max_deviation": 0.16929866084337217,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.09401498904203436
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.004043877000185603,
+          "evaluation_s": 0.02219845699983125,
+          "elapsed_s": 0.04877118500007782,
+          "average": {
+            "values": [
+              0.059514337080760274,
+              -0.059514337080760274
+            ],
+            "best_responses": [
+              0.06130098163180968,
+              -0.05667922581629202
+            ],
+            "deviation_gains": [
+              0.0017866445510494045,
+              0.002835111264468254
+            ],
+            "nash_conv": 0.004621755815517659,
+            "max_deviation": 0.002835111264468254,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.0023108779077588293
+          },
+          "current": {
+            "values": [
+              0.05854683323970982,
+              -0.05854683323970982
+            ],
+            "best_responses": [
+              0.061873813185868716,
+              -0.042815597081169
+            ],
+            "deviation_gains": [
+              0.003326979946158895,
+              0.015731236158540822
+            ],
+            "nash_conv": 0.019058216104699717,
+            "max_deviation": 0.015731236158540822,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.009529108052349858
+          }
+        }
+      ],
+      "process_wall_s": 0.18110518699995737,
+      "repeat": 1,
+      "native_cache": "warm",
+      "native_preparation_s": 0.4256257849999656
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "seed": 20261227,
+      "spec_sha256": "a0c96c6e3f29c3646dff5b41fcf484f033f728311b89c686e9f8574b6aee99c7",
+      "nodes": 307,
+      "infosets": 24,
+      "slots": 48,
+      "build_s": 0.019966887999999017,
+      "compile_s": 0.0023379410001780343,
+      "native_init_s": 0.0010536309998769866,
+      "peak_rss_kib_linux": 45600,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0002875740001400118,
+          "evaluation_s": 0.007765475000041988,
+          "elapsed_s": 0.03150208600004589,
+          "average": {
+            "values": [
+              0.15441176470588236,
+              -0.15441176470588236
+            ],
+            "best_responses": [
+              0.5294117647058822,
+              0.2352941176470588
+            ],
+            "deviation_gains": [
+              0.3749999999999999,
+              0.3897058823529411
+            ],
+            "nash_conv": 0.764705882352941,
+            "max_deviation": 0.3897058823529411,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.3823529411764705
+          },
+          "current": {
+            "values": [
+              -2.0816681711721685e-17,
+              2.0816681711721685e-17
+            ],
+            "best_responses": [
+              0.16176470588235295,
+              0.0
+            ],
+            "deviation_gains": [
+              0.16176470588235298,
+              -2.0816681711721685e-17
+            ],
+            "nash_conv": 0.16176470588235295,
+            "max_deviation": 0.16176470588235298,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.08088235294117647
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.001683011000523038,
+          "evaluation_s": 0.01584452300016892,
+          "elapsed_s": 0.04098122800019155,
+          "average": {
+            "values": [
+              0.04563374147979952,
+              -0.04563374147979952
+            ],
+            "best_responses": [
+              0.07485492978837453,
+              -0.040630052900920116
+            ],
+            "deviation_gains": [
+              0.029221188308575015,
+              0.005003688578879402
+            ],
+            "nash_conv": 0.03422487688745442,
+            "max_deviation": 0.029221188308575015,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.01711243844372721
+          },
+          "current": {
+            "values": [
+              0.048442868690125124,
+              -0.048442868690125124
+            ],
+            "best_responses": [
+              0.0918975648700488,
+              0.006835943638955778
+            ],
+            "deviation_gains": [
+              0.043454696179923674,
+              0.0552788123290809
+            ],
+            "nash_conv": 0.09873350850900457,
+            "max_deviation": 0.0552788123290809,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.049366754254502286
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.004222928000672255,
+          "evaluation_s": 0.024279919000036898,
+          "elapsed_s": 0.05196188800005075,
+          "average": {
+            "values": [
+              0.058864556596742466,
+              -0.058864556596742466
+            ],
+            "best_responses": [
+              0.0638634925592326,
+              -0.05570369016423847
+            ],
+            "deviation_gains": [
+              0.004998935962490132,
+              0.003160866432503996
+            ],
+            "nash_conv": 0.008159802394994128,
+            "max_deviation": 0.004998935962490132,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.004079901197497064
+          },
+          "current": {
+            "values": [
+              0.05699578607231122,
+              -0.05699578607231122
+            ],
+            "best_responses": [
+              0.07414018897141982,
+              -0.035968362512174806
+            ],
+            "deviation_gains": [
+              0.017144402899108596,
+              0.021027423560136413
+            ],
+            "nash_conv": 0.03817182645924501,
+            "max_deviation": 0.021027423560136413,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.019085913229622505
+          }
+        }
+      ],
+      "process_wall_s": 0.1800090019999061,
+      "repeat": 0,
+      "native_cache": "warm",
+      "native_preparation_s": 0.3488493350000681
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "seed": 20261228,
+      "spec_sha256": "a0c96c6e3f29c3646dff5b41fcf484f033f728311b89c686e9f8574b6aee99c7",
+      "nodes": 307,
+      "infosets": 24,
+      "slots": 48,
+      "build_s": 0.022880366999970647,
+      "compile_s": 0.004256566000094608,
+      "native_init_s": 0.0021208529999512393,
+      "peak_rss_kib_linux": 45592,
+      "rows": [
+        {
+          "iteration": 1,
+          "train_s": 0.0003682660001231852,
+          "evaluation_s": 0.008403087000033338,
+          "elapsed_s": 0.0412821410000106,
+          "average": {
+            "values": [
+              0.15441176470588236,
+              -0.15441176470588236
+            ],
+            "best_responses": [
+              0.5294117647058822,
+              0.2352941176470588
+            ],
+            "deviation_gains": [
+              0.3749999999999999,
+              0.3897058823529411
+            ],
+            "nash_conv": 0.764705882352941,
+            "max_deviation": 0.3897058823529411,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.3823529411764705
+          },
+          "current": {
+            "values": [
+              -2.0816681711721685e-17,
+              2.0816681711721685e-17
+            ],
+            "best_responses": [
+              0.16176470588235295,
+              0.0
+            ],
+            "deviation_gains": [
+              0.16176470588235298,
+              -2.0816681711721685e-17
+            ],
+            "nash_conv": 0.16176470588235295,
+            "max_deviation": 0.16176470588235298,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.08088235294117647
+          }
+        },
+        {
+          "iteration": 10,
+          "train_s": 0.002069987999902878,
+          "evaluation_s": 0.016076252999937424,
+          "elapsed_s": 0.050662513999895964,
+          "average": {
+            "values": [
+              0.04563374147979952,
+              -0.04563374147979952
+            ],
+            "best_responses": [
+              0.07485492978837453,
+              -0.040630052900920116
+            ],
+            "deviation_gains": [
+              0.029221188308575015,
+              0.005003688578879402
+            ],
+            "nash_conv": 0.03422487688745442,
+            "max_deviation": 0.029221188308575015,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.01711243844372721
+          },
+          "current": {
+            "values": [
+              0.048442868690125124,
+              -0.048442868690125124
+            ],
+            "best_responses": [
+              0.0918975648700488,
+              0.006835943638955778
+            ],
+            "deviation_gains": [
+              0.043454696179923674,
+              0.0552788123290809
+            ],
+            "nash_conv": 0.09873350850900457,
+            "max_deviation": 0.0552788123290809,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.049366754254502286
+          }
+        },
+        {
+          "iteration": 30,
+          "train_s": 0.005258341000399014,
+          "evaluation_s": 0.024030552999875,
+          "elapsed_s": 0.061811766999881,
+          "average": {
+            "values": [
+              0.058864556596742466,
+              -0.058864556596742466
+            ],
+            "best_responses": [
+              0.0638634925592326,
+              -0.05570369016423847
+            ],
+            "deviation_gains": [
+              0.004998935962490132,
+              0.003160866432503996
+            ],
+            "nash_conv": 0.008159802394994128,
+            "max_deviation": 0.004998935962490132,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.004079901197497064
+          },
+          "current": {
+            "values": [
+              0.05699578607231122,
+              -0.05699578607231122
+            ],
+            "best_responses": [
+              0.07414018897141982,
+              -0.035968362512174806
+            ],
+            "deviation_gains": [
+              0.017144402899108596,
+              0.021027423560136413
+            ],
+            "nash_conv": 0.03817182645924501,
+            "max_deviation": 0.021027423560136413,
+            "deviation_class": "all behavioral strategies in compiled tree",
+            "exploitability": 0.019085913229622505
+          }
+        }
+      ],
+      "process_wall_s": 0.18784808299983524,
+      "repeat": 1,
+      "native_cache": "warm",
+      "native_preparation_s": 0.3373154490000161
+    }
+  ],
+  "summary": [
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.025958864999893194,
+      "range_elapsed_s": [
+        0.02499914599980002,
+        0.026918583999986367
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.02499914599980002,
+        0.026918583999986367
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.02925836699989759,
+      "range_elapsed_s": [
+        0.0283909169997969,
+        0.03012581699999828
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.0283909169997969,
+        0.03012581699999828
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.03438395549994766,
+      "range_elapsed_s": [
+        0.033471086999952604,
+        0.03529682399994272
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.033471086999952604,
+        0.03529682399994272
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.01769533800006684,
+      "range_elapsed_s": [
+        0.017461495000134164,
+        0.017929180999999517
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.017461495000134164,
+        0.017929180999999517
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.020858163000070817,
+      "range_elapsed_s": [
+        0.020796981000103187,
+        0.020919345000038447
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.020796981000103187,
+        0.020919345000038447
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.026351417499995478,
+      "range_elapsed_s": [
+        0.02617068500012465,
+        0.026532149999866306
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.02617068500012465,
+        0.026532149999866306
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.01882550999994237,
+      "range_elapsed_s": [
+        0.01830737299997054,
+        0.0193436469999142
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.01830737299997054,
+        0.0193436469999142
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.021916661999853204,
+      "range_elapsed_s": [
+        0.021475515999782147,
+        0.022357807999924262
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.021475515999782147,
+        0.022357807999924262
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.028379109999946195,
+      "range_elapsed_s": [
+        0.02732095200008189,
+        0.0294372679998105
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.02732095200008189,
+        0.0294372679998105
+      ]
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.04144344249993992,
+      "range_elapsed_s": [
+        0.041404290999935256,
+        0.041482593999944584
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.041404290999935256,
+        0.041482593999944584
+      ]
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.053248452499929044,
+      "range_elapsed_s": [
+        0.051812516999916625,
+        0.054684387999941464
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.051812516999916625,
+        0.054684387999941464
+      ]
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.06436196250001558,
+      "range_elapsed_s": [
+        0.06339337200006412,
+        0.06533055299996704
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.06339337200006412,
+        0.06533055299996704
+      ]
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.03641715950004709,
+      "range_elapsed_s": [
+        0.030851228000074116,
+        0.04198309100002007
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.030851228000074116,
+        0.04198309100002007
+      ]
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.04610270850002962,
+      "range_elapsed_s": [
+        0.03920416000005389,
+        0.05300125700000535
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.03920416000005389,
+        0.05300125700000535
+      ]
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.04610270850002962,
+      "range_elapsed_s": [
+        0.03920416000005389,
+        0.05300125700000535
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.03920416000005389,
+        0.05300125700000535
+      ]
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.036392113500028245,
+      "range_elapsed_s": [
+        0.03150208600004589,
+        0.0412821410000106
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.03150208600004589,
+        0.0412821410000106
+      ]
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.04582187100004376,
+      "range_elapsed_s": [
+        0.04098122800019155,
+        0.050662513999895964
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.04098122800019155,
+        0.050662513999895964
+      ]
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_elapsed_s": 0.04582187100004376,
+      "range_elapsed_s": [
+        0.04098122800019155,
+        0.050662513999895964
+      ],
+      "bootstrap_median_ci95_conditional_on_hit": [
+        0.04098122800019155,
+        0.050662513999895964
+      ]
+    }
+  ]
+}

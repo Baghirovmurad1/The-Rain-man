@@ -1,0 +1,713 @@
+{
+  "schema": "rainman.summary/1",
+  "source_sha256": "6d37dcaea75451c728a2fefe48581d7bba1036a567c44b7f591b1d9ace0b7c33",
+  "note": "First observed checkpoint; intervals from two repeats are exploratory.",
+  "threshold_metric": "exploitability for zero-sum HU; NashConv for multiway",
+  "results": [
+    {
+      "task": "hu",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "hu",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.33894746900011796,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3304399870000907,
+        0.34745495100014523
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3438372080000818,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3336375860001226,
+        0.35403683000004094
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3513940590000857,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3408080140000038,
+        0.36198010400016756
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.4418666304999306,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.4131725689999257,
+        0.47056069199993544
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.4465651154999932,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.41862065600003007,
+        0.4745095749999564
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.4550046189998511,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.429139750999866,
+        0.4808694869998362
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3905681474999483,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.385693283999899,
+        0.39544301099999757
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3941435864999221,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3893119879999176,
+        0.39897518499992657
+      ]
+    },
+    {
+      "task": "kuhn",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.40123731500000304,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3974480179999773,
+        0.40502661200002876
+      ]
+    },
+    {
+      "task": "leduc",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.8366813924999406,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.8308454049999909,
+        0.8425173799998902
+      ]
+    },
+    {
+      "task": "leduc",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "leduc",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "leduc",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.8873370164999415,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.8656970309998542,
+        0.9089770020000287
+      ]
+    },
+    {
+      "task": "leduc",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.1232610199999726,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.0963997279998239,
+        1.1501223120001214
+      ]
+    },
+    {
+      "task": "leduc",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "leduc",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.9207559104999063,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.8804513229999884,
+        0.9610604979998243
+      ]
+    },
+    {
+      "task": "leduc",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.1659828929999776,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.1297984090001592,
+        1.202167376999796
+      ]
+    },
+    {
+      "task": "leduc",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.32675003150006887,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3048581610000838,
+        0.34864190200005396
+      ]
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3367476835001071,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3155312580001919,
+        0.3579641090000223
+      ]
+    },
+    {
+      "task": "river",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3367476835001071,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.3155312580001919,
+        0.3579641090000223
+      ]
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.2929995830000962,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.27762706900011835,
+        0.30837209700007406
+      ]
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.329623874000049,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.31737253899996176,
+        0.34187520900013624
+      ]
+    },
+    {
+      "task": "river",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.34099263200005225,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.32852345800006333,
+        0.3534618060000412
+      ]
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.2906173645000081,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.2744784060000711,
+        0.30675632299994504
+      ]
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3022716785001194,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.28830817000016395,
+        0.3162351870000748
+      ]
+    },
+    {
+      "task": "river",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 0.3022716785001194,
+      "bootstrap_ci95_conditional_on_hit": [
+        0.28830817000016395,
+        0.3162351870000748
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.714377312500119,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.6476048440001705,
+        1.7811497810000674
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.714377312500119,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.6476048440001705,
+        1.7811497810000674
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.714377312500119,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.6476048440001705,
+        1.7811497810000674
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.6854586414998494,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.6792601329998433,
+        1.6916571499998554
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "six_chip",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "six_chip",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.6876351290000002,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.6377126100001078,
+        1.7375576479998927
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 1.6876351290000002,
+      "bootstrap_ci95_conditional_on_hit": [
+        1.6377126100001078,
+        1.7375576479998927
+      ]
+    },
+    {
+      "task": "six_chip",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "six_icm",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 9.02621048449987,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.993145926999887,
+        9.059275041999854
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 9.50781921849989,
+      "bootstrap_ci95_conditional_on_hit": [
+        9.452882315999886,
+        9.562756120999893
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 9.50781921849989,
+      "bootstrap_ci95_conditional_on_hit": [
+        9.452882315999886,
+        9.562756120999893
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 8.499424255999998,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.356092460000127,
+        8.642756051999868
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 8.958388218499977,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.78905695200001,
+        9.127719484999943
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 8.958388218499977,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.78905695200001,
+        9.127719484999943
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 8.557817906500077,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.408448098000008,
+        8.707187715000146
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 9.006253863499978,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.825369536999915,
+        9.187138190000042
+      ]
+    },
+    {
+      "task": "six_icm",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 9.006253863499978,
+      "bootstrap_ci95_conditional_on_hit": [
+        8.825369536999915,
+        9.187138190000042
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "bininary",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 3.78785343200002,
+      "bootstrap_ci95_conditional_on_hit": [
+        3.563123295999958,
+        4.012583568000082
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "bininary",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 4.868650736999939,
+      "bootstrap_ci95_conditional_on_hit": [
+        4.638982216999921,
+        5.098319256999957
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "bininary",
+      "threshold": 0.02,
+      "reached": 0,
+      "runs": 2,
+      "median_s_conditional_on_hit": null,
+      "bootstrap_ci95_conditional_on_hit": null
+    },
+    {
+      "task": "turn",
+      "method": "cfrplus",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 3.6680359775000397,
+      "bootstrap_ci95_conditional_on_hit": [
+        3.6034716599999683,
+        3.732600295000111
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "cfrplus",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 4.7237082254999905,
+      "bootstrap_ci95_conditional_on_hit": [
+        4.589756265999995,
+        4.857660184999986
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "cfrplus",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 5.851936278500034,
+      "bootstrap_ci95_conditional_on_hit": [
+        5.6344171640000695,
+        6.069455392999998
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "dcfr",
+      "threshold": 1.0,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 3.8494901810000783,
+      "bootstrap_ci95_conditional_on_hit": [
+        3.789568068000108,
+        3.909412294000049
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "dcfr",
+      "threshold": 0.1,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 5.953902222000011,
+      "bootstrap_ci95_conditional_on_hit": [
+        5.883749541000043,
+        6.024054902999978
+      ]
+    },
+    {
+      "task": "turn",
+      "method": "dcfr",
+      "threshold": 0.02,
+      "reached": 2,
+      "runs": 2,
+      "median_s_conditional_on_hit": 5.953902222000011,
+      "bootstrap_ci95_conditional_on_hit": [
+        5.883749541000043,
+        6.024054902999978
+      ]
+    }
+  ]
+}

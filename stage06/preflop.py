@@ -107,6 +107,8 @@ def build(stacks, ranges, continuation, *, small_blind=50, big_blind=100, ante=0
     n = len(stacks)
     if len(ranges) != n or max_raises < 0 or max_depth < 1:
         raise ValueError("invalid tree parameters")
+    if hasattr(continuation, "blind") and continuation.blind != big_blind:
+        raise ValueError("preflop and postflop big blinds must match")
     excluded = set(blocked) | set(getattr(continuation, "board", ()))
     deals = joint_ranges(tuple(ranges) + tuple(folded_ranges), excluded)
     # Folded-card distributions are marginalized by joint_ranges.
@@ -122,6 +124,8 @@ def build(stacks, ranges, continuation, *, small_blind=50, big_blind=100, ante=0
 
     def visit(s, hands, history, raises, dead):
         if s.closed:
+            if hasattr(continuation, "expand"):
+                return continuation.expand(s, hands, history, dead, add)
             return add({"owner": TERMINAL, "payoff": list(continuation(s, hands, dead) if dead else continuation(s, hands))})
         if len(history) >= max_depth:
             raise ValueError("depth limit reached before betting closed")

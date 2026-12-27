@@ -1,0 +1,294 @@
+{
+  "schema": "rainman.strategic_hu_demo/1",
+  "metadata": {
+    "units": "integer chips",
+    "stacks": [
+      100,
+      100
+    ],
+    "small_blind": 5,
+    "big_blind": 10,
+    "ante": 0,
+    "open_to": [
+      25
+    ],
+    "raise_multipliers": [
+      3
+    ],
+    "max_raises": 1,
+    "max_depth": 16,
+    "cut_histories": [
+      [
+        [
+          "call",
+          "raise:100"
+        ],
+        "raise_cap"
+      ],
+      [
+        [
+          "call",
+          "raise:25"
+        ],
+        "raise_cap"
+      ],
+      [
+        [
+          "raise:100"
+        ],
+        "raise_cap"
+      ],
+      [
+        [
+          "raise:25"
+        ],
+        "raise_cap"
+      ]
+    ],
+    "continuation": {
+      "type": "strategic_hu_explicit_runouts/1",
+      "runouts": [
+        [
+          0,
+          5,
+          10,
+          15,
+          16
+        ],
+        [
+          24,
+          30,
+          42,
+          21,
+          3
+        ],
+        [
+          24,
+          30,
+          42,
+          17,
+          7
+        ]
+      ],
+      "big_blind": 10,
+      "pot_fractions": [
+        "1/2"
+      ],
+      "raise_multipliers": [
+        "3"
+      ],
+      "max_bets_per_street": 1,
+      "rake_rate": "0",
+      "rake_cap": 0,
+      "prizes": null,
+      "chance": "uniform over compatible listed runouts conditional on private deal",
+      "units": "integer chips or ICM prize units"
+    }
+  },
+  "range_weights": [
+    [
+      [
+        [
+          51,
+          47
+        ],
+        1
+      ],
+      [
+        [
+          50,
+          49
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        [
+          40,
+          41
+        ],
+        1
+      ],
+      [
+        [
+          38,
+          34
+        ],
+        1
+      ]
+    ]
+  ],
+  "game_sha256": "76ece11d773b794afa58631dff2abb49612d119fa2ae9b2c631f068d6f821f05",
+  "nodes": 5025,
+  "infosets": 948,
+  "checkpoints": [
+    {
+      "iterations": 10,
+      "joint_quality": {
+        "values": [
+          -5.531731664693369,
+          5.531731664693369
+        ],
+        "best_responses": [
+          -5.0,
+          6.720466984096893
+        ],
+        "deviation_gains": [
+          0.5317316646933694,
+          1.1887353194035235
+        ],
+        "nash_conv": 1.720466984096893,
+        "max_deviation": 1.1887353194035235,
+        "deviation_class": "all behavioral strategies in compiled tree",
+        "exploitability": 0.8602334920484465
+      },
+      "checkdown_preflop_in_joint_game": {
+        "values": [
+          -5.902813959176936,
+          5.902813959176936
+        ],
+        "best_responses": [
+          -5.0,
+          8.237032491569517
+        ],
+        "deviation_gains": [
+          0.9028139591769362,
+          2.3342185323925806
+        ],
+        "nash_conv": 3.237032491569517,
+        "max_deviation": 2.3342185323925806,
+        "deviation_class": "all behavioral strategies in compiled tree",
+        "exploitability": 1.6185162457847584
+      },
+      "mean_preflop_policy_total_variation": 0.04888723487198968
+    },
+    {
+      "iterations": 50,
+      "joint_quality": {
+        "values": [
+          -5.023228074769332,
+          5.023228074769332
+        ],
+        "best_responses": [
+          -5.0,
+          5.074216222843395
+        ],
+        "deviation_gains": [
+          0.02322807476933164,
+          0.05098814807406349
+        ],
+        "nash_conv": 0.07421622284339513,
+        "max_deviation": 0.05098814807406349,
+        "deviation_class": "all behavioral strategies in compiled tree",
+        "exploitability": 0.037108111421697565
+      },
+      "checkdown_preflop_in_joint_game": {
+        "values": [
+          -5.039499581085433,
+          5.039499581085433
+        ],
+        "best_responses": [
+          -5.0,
+          5.139636695714763
+        ],
+        "deviation_gains": [
+          0.03949958108543328,
+          0.10013711462932928
+        ],
+        "nash_conv": 0.13963669571476256,
+        "max_deviation": 0.10013711462932928,
+        "deviation_class": "all behavioral strategies in compiled tree",
+        "exploitability": 0.06981834785738128
+      },
+      "mean_preflop_policy_total_variation": 0.04488505198242379
+    },
+    {
+      "iterations": 100,
+      "joint_quality": {
+        "values": [
+          -5.005866986722958,
+          5.005866986722958
+        ],
+        "best_responses": [
+          -5.0,
+          5.018737759232738
+        ],
+        "deviation_gains": [
+          0.005866986722957712,
+          0.012870772509780082
+        ],
+        "nash_conv": 0.018737759232737794,
+        "max_deviation": 0.012870772509780082,
+        "deviation_class": "all behavioral strategies in compiled tree",
+        "exploitability": 0.009368879616368897
+      },
+      "checkdown_preflop_in_joint_game": {
+        "values": [
+          -5.009977385839392,
+          5.009977385839392
+        ],
+        "best_responses": [
+          -5.0,
+          5.035254809314123
+        ],
+        "deviation_gains": [
+          0.009977385839391673,
+          0.02527742347473172
+        ],
+        "nash_conv": 0.03525480931412339,
+        "max_deviation": 0.02527742347473172,
+        "deviation_class": "all behavioral strategies in compiled tree",
+        "exploitability": 0.017627404657061696
+      },
+      "mean_preflop_policy_total_variation": 0.04475017887376509
+    }
+  ],
+  "public_example": {
+    "history": [
+      "call",
+      "call",
+      "board:(24, 30, 42)"
+    ],
+    "reach": 1.0834319603616476e-08,
+    "ranges": [
+      [
+        [
+          [
+            47,
+            51
+          ],
+          0.5
+        ],
+        [
+          [
+            49,
+            50
+          ],
+          0.5
+        ]
+      ],
+      [
+        [
+          [
+            34,
+            38
+          ],
+          0.5
+        ],
+        [
+          [
+            40,
+            41
+          ],
+          0.5
+        ]
+      ]
+    ]
+  },
+  "timing_seconds": {
+    "build_both": 0.175873657000011,
+    "train_and_evaluate": 0.5461092030000145
+  },
+  "comparison": "same joint game and joint postflop policy; exact best responses in restricted tree"
+}

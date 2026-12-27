@@ -13,6 +13,7 @@ def files():
              and not p.name.endswith(".partial.json")]
     paths += [ROOT / "tests/test_stage06.py", ROOT / "tests/test_stage06_strategic.py",
               ROOT / "tests/test_stage06_transfer.py",
+              ROOT / "tests/test_stage06_layered_metrics.py", ROOT / "tests/test_stage06_study.py",
               ROOT / ".github/workflows/stage06.yml"]
     return sorted(paths)
 

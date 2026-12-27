@@ -1,0 +1,136 @@
+{
+  "width": 4,
+  "task": 2,
+  "game_sha256": "94528ebca0b8ea6815431129d576eeb981b9c873dcb63e500f91c09e454a7ce5",
+  "nodes": 26383,
+  "reference": {
+    "exploitability": 0.007465459349077025,
+    "gains": [
+      0.009126698939960987,
+      0.005804219758193063
+    ]
+  },
+  "scores": [
+    {
+      "replicate": 0,
+      "boards": 3,
+      "iterations": 2000,
+      "source_reference_transfer": 12.157568141094572,
+      "sampled_transfer": 12.298969491311336,
+      "paired_training_delta": 0.14140135021676414,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 0,
+      "boards": 3,
+      "iterations": 10000,
+      "source_reference_transfer": 12.157568141094572,
+      "sampled_transfer": 11.851772455161523,
+      "paired_training_delta": -0.30579568593304884,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 0,
+      "boards": 3,
+      "iterations": 30000,
+      "source_reference_transfer": 12.157568141094572,
+      "sampled_transfer": 12.0744195064495,
+      "paired_training_delta": -0.08314863464507205,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 2000,
+      "source_reference_transfer": 16.9725889460199,
+      "sampled_transfer": 17.131695232126702,
+      "paired_training_delta": 0.15910628610680178,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 10000,
+      "source_reference_transfer": 16.9725889460199,
+      "sampled_transfer": 16.262815586661354,
+      "paired_training_delta": -0.7097733593585467,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 0,
+      "boards": 6,
+      "iterations": 30000,
+      "source_reference_transfer": 16.9725889460199,
+      "sampled_transfer": 16.30646510858296,
+      "paired_training_delta": -0.6661238374369418,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 3,
+      "iterations": 2000,
+      "source_reference_transfer": 11.944674104781136,
+      "sampled_transfer": 9.791615277820922,
+      "paired_training_delta": -2.153058826960214,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 3,
+      "iterations": 10000,
+      "source_reference_transfer": 11.944674104781136,
+      "sampled_transfer": 8.841745235234612,
+      "paired_training_delta": -3.102928869546524,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 3,
+      "iterations": 30000,
+      "source_reference_transfer": 11.944674104781136,
+      "sampled_transfer": 8.378765345895081,
+      "paired_training_delta": -3.5659087588860547,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 2000,
+      "source_reference_transfer": 10.071248120056195,
+      "sampled_transfer": 15.2523313340314,
+      "paired_training_delta": 5.181083213975205,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 10000,
+      "source_reference_transfer": 10.071248120056195,
+      "sampled_transfer": 15.607863643969278,
+      "paired_training_delta": 5.536615523913083,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    },
+    {
+      "replicate": 1,
+      "boards": 6,
+      "iterations": 30000,
+      "source_reference_transfer": 10.071248120056195,
+      "sampled_transfer": 14.435071495754677,
+      "paired_training_delta": 4.363823375698482,
+      "missing_preflop_infosets": 0,
+      "preflop_infosets": 24
+    }
+  ],
+  "seconds": 1.9746802140000455
+}

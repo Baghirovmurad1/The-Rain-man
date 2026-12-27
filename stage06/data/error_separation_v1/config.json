@@ -1,0 +1,243 @@
+{
+  "schema": "rainman.hu_error_separation/1",
+  "seed": 20261231,
+  "widths": [
+    4,
+    8,
+    16
+  ],
+  "sizes": [
+    3,
+    6
+  ],
+  "replicates": 2,
+  "checkpoints": [
+    2000,
+    10000,
+    30000
+  ],
+  "reference_iterations": 500,
+  "tasks": 3,
+  "task_boards": 3,
+  "hands": [
+    [
+      "AsKs",
+      "AhKh",
+      "AdKd",
+      "AcKc",
+      "AsQs",
+      "AhQh",
+      "KsQs",
+      "KhQh",
+      "AsJs",
+      "QhJh",
+      "TsTh",
+      "9s9h",
+      "KdQd",
+      "JhTh",
+      "8s8d",
+      "7s7h"
+    ],
+    [
+      "AcQc",
+      "AdQd",
+      "AhJh",
+      "KsJs",
+      "QsJs",
+      "QdQh",
+      "JcJd",
+      "TcTd",
+      "9c9d",
+      "8s8h",
+      "KcQc",
+      "AsKd",
+      "AsQs",
+      "KhQh",
+      "7c7d",
+      "6c6d"
+    ]
+  ],
+  "training_boards": [
+    [
+      [
+        8,
+        28,
+        49,
+        45,
+        17
+      ],
+      [
+        11,
+        33,
+        37,
+        23,
+        8
+      ],
+      [
+        2,
+        14,
+        19,
+        12,
+        43
+      ],
+      [
+        0,
+        23,
+        44,
+        25,
+        35
+      ],
+      [
+        4,
+        15,
+        31,
+        0,
+        51
+      ],
+      [
+        5,
+        18,
+        22,
+        39,
+        48
+      ]
+    ],
+    [
+      [
+        15,
+        38,
+        42,
+        21,
+        7
+      ],
+      [
+        10,
+        30,
+        31,
+        17,
+        47
+      ],
+      [
+        14,
+        23,
+        36,
+        13,
+        7
+      ],
+      [
+        14,
+        34,
+        42,
+        10,
+        40
+      ],
+      [
+        4,
+        30,
+        49,
+        17,
+        7
+      ],
+      [
+        15,
+        22,
+        26,
+        46,
+        9
+      ]
+    ]
+  ],
+  "target_boards": [
+    [
+      [
+        4,
+        31,
+        45,
+        34,
+        49
+      ],
+      [
+        13,
+        23,
+        51,
+        16,
+        19
+      ],
+      [
+        21,
+        36,
+        40,
+        3,
+        15
+      ]
+    ],
+    [
+      [
+        8,
+        12,
+        14,
+        13,
+        25
+      ],
+      [
+        6,
+        8,
+        35,
+        41,
+        30
+      ],
+      [
+        33,
+        36,
+        37,
+        51,
+        8
+      ]
+    ],
+    [
+      [
+        15,
+        18,
+        24,
+        40,
+        14
+      ],
+      [
+        8,
+        23,
+        42,
+        36,
+        3
+      ],
+      [
+        0,
+        6,
+        14,
+        5,
+        51
+      ]
+    ]
+  ],
+  "stacks": [
+    100,
+    100
+  ],
+  "blinds": [
+    5,
+    10
+  ],
+  "open_to": [
+    25
+  ],
+  "max_preflop_raises": 1,
+  "pot_bets": [
+    "1/2",
+    "1"
+  ],
+  "max_postflop_bets": 1,
+  "chance": "weighted compatible private deal, uniform compatible listed runout",
+  "sampling": "full-deck runouts conditioned on coverage of widest range; nested prefixes",
+  "reference": "full-tree alternating CFR+; finite iteration reference",
+  "training": "external-sampling MCCFR, vanilla regret matching",
+  "evaluation": "exact BR in each compiled restricted game; target postflop fixed to target CFR+"
+}

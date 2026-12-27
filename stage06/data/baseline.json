@@ -14,7 +14,7 @@
     "pokerkit": "0.7.9"
   },
   "initial_tests": "104 passed, 2 skipped without blackjack extension",
-  "compiled_extension_tests": "131 passed, 1 skipped (CuPy unavailable)",
+  "compiled_extension_tests": "135 passed, 1 skipped (CuPy unavailable), 59.76 s",
   "exact": {
     "kuhn": {
       "nodes": 58,
@@ -57,5 +57,6 @@
       "seconds": 18.428
     }
   },
-  "gpu": "CUDA device measurements unavailable; CuPy not installed"
+  "gpu": "CUDA device measurements unavailable; CuPy not installed",
+  "stage06_tests": "29 passed, 1 skipped (CuPy unavailable)"
 }

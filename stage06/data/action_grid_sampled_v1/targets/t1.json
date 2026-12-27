@@ -1,0 +1,99 @@
+{
+  "task": 1,
+  "game_sha256": "349dfb6f945caf973d30e2fda16343931d058d5e20a16525fcfeb0bd6fe630bd",
+  "nodes": 2065026,
+  "reference": {
+    "exploitability": 0.11566987104394577,
+    "gains": [
+      0.13638748962103175,
+      0.09495225246685979
+    ]
+  },
+  "scores": [
+    {
+      "replicate": 0,
+      "boards": 100,
+      "iterations": 2000,
+      "exploitability": 103.54098642998596,
+      "missing_preflop": 33
+    },
+    {
+      "replicate": 0,
+      "boards": 100,
+      "iterations": 10000,
+      "exploitability": 80.83915726604916,
+      "missing_preflop": 23
+    },
+    {
+      "replicate": 0,
+      "boards": 100,
+      "iterations": 30000,
+      "exploitability": 75.1324472948729,
+      "missing_preflop": 18
+    },
+    {
+      "replicate": 0,
+      "boards": 500,
+      "iterations": 2000,
+      "exploitability": 111.51620209247478,
+      "missing_preflop": 45
+    },
+    {
+      "replicate": 0,
+      "boards": 500,
+      "iterations": 10000,
+      "exploitability": 103.57955572143383,
+      "missing_preflop": 35
+    },
+    {
+      "replicate": 0,
+      "boards": 500,
+      "iterations": 30000,
+      "exploitability": 91.42256524815934,
+      "missing_preflop": 25
+    },
+    {
+      "replicate": 1,
+      "boards": 100,
+      "iterations": 2000,
+      "exploitability": 109.34483785490484,
+      "missing_preflop": 30
+    },
+    {
+      "replicate": 1,
+      "boards": 100,
+      "iterations": 10000,
+      "exploitability": 105.76465825355127,
+      "missing_preflop": 23
+    },
+    {
+      "replicate": 1,
+      "boards": 100,
+      "iterations": 30000,
+      "exploitability": 89.30244207993883,
+      "missing_preflop": 18
+    },
+    {
+      "replicate": 1,
+      "boards": 500,
+      "iterations": 2000,
+      "exploitability": 118.25918359483475,
+      "missing_preflop": 37
+    },
+    {
+      "replicate": 1,
+      "boards": 500,
+      "iterations": 10000,
+      "exploitability": 94.27252393751073,
+      "missing_preflop": 23
+    },
+    {
+      "replicate": 1,
+      "boards": 500,
+      "iterations": 30000,
+      "exploitability": 74.7137651958523,
+      "missing_preflop": 15
+    }
+  ],
+  "seconds": 145.36760196800003
+}

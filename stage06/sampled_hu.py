@@ -43,9 +43,12 @@ def hand_rank(hand, board):
 class SampledHU:
     def __init__(self, ranges, boards, *, stacks=(100, 100), small_blind=5,
                  big_blind=10, open_to=(25,), max_raises=1,
-                 pot_bets=(0.5, 1.0), max_bets=1, seed=0):
+                 pot_bets=(0.5, 1.0), max_bets=1, seed=0, preflop_grid=None):
         if len(ranges) != 2 or len(stacks) != 2 or max_raises < 0 or max_bets < 0:
             raise ValueError("invalid HU configuration")
+        if preflop_grid is not None and max_raises != preflop_grid.max_raises:
+            raise ValueError("raise cap differs from preflop grid")
+        self.preflop_grid = preflop_grid
         self.root = betting.start(stacks, small_blind, big_blind)
         self.bb = big_blind
         self.open_to = tuple(open_to)
@@ -81,7 +84,8 @@ class SampledHU:
     @lru_cache(maxsize=100000)
     def actions(self, state, street, raises):
         if street == 0:
-            sizes = self.open_to if raises == 0 else (3 * state.current,)
+            sizes = (self.preflop_grid.sizes(raises, state.current) if self.preflop_grid is not None
+                     else self.open_to if raises == 0 else (3 * state.current,))
             cap = self.max_raises
         else:
             sizes = (tuple(max(self.bb, int(sum(state.total) * f)) for f in self.pot_bets)

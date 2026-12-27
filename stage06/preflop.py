@@ -102,11 +102,13 @@ class Checkdown:
 
 def build(stacks, ranges, continuation, *, small_blind=50, big_blind=100, ante=0,
           open_to=(250,), raise_multipliers=(3,), max_raises=2, max_depth=16,
-          max_nodes=100000, blocked=(), folded_ranges=()):
+          max_nodes=100000, blocked=(), folded_ranges=(), preflop_grid=None):
     """Compile a finite betting game over exact weighted hole-card combinations."""
     n = len(stacks)
     if len(ranges) != n or max_raises < 0 or max_depth < 1:
         raise ValueError("invalid tree parameters")
+    if preflop_grid is not None and max_raises != preflop_grid.max_raises:
+        raise ValueError("raise cap differs from preflop grid")
     if hasattr(continuation, "blind") and continuation.blind != big_blind:
         raise ValueError("preflop and postflop big blinds must match")
     excluded = set(blocked) | set(getattr(continuation, "board", ()))
@@ -132,6 +134,8 @@ def build(stacks, ranges, continuation, *, small_blind=50, big_blind=100, ante=0
         if raises >= max_raises:
             sizes = ()
             cuts.add((history, "raise_cap"))
+        elif preflop_grid is not None:
+            sizes = preflop_grid.sizes(raises, s.current)
         elif raises == 0:
             sizes = open_to
         else:
@@ -154,10 +158,13 @@ def build(stacks, ranges, continuation, *, small_blind=50, big_blind=100, ante=0
         live, dead = hands[:n], hands[n:]
         idx = visit(root, live, (), 0, dead)
         nodes[0]["edges"].append({"action": repr(hands), "prob": prob, "child": idx})
-    return {"schema": SCHEMA, "players": n, "nodes": nodes,
+    spec = {"schema": SCHEMA, "players": n, "nodes": nodes,
             "metadata": {"units": "integer chips", "stacks": list(stacks),
                          "small_blind": small_blind, "big_blind": big_blind, "ante": ante,
                          "open_to": list(open_to), "raise_multipliers": list(raise_multipliers),
                          "max_raises": max_raises, "max_depth": max_depth,
                          "cut_histories": [[list(h), reason] for h, reason in sorted(cuts)],
                          "continuation": (continuation.specification() if hasattr(continuation, "specification") else "caller supplied")}}
+    if preflop_grid is not None:
+        spec["metadata"]["preflop_grid"] = preflop_grid.specification()
+    return spec

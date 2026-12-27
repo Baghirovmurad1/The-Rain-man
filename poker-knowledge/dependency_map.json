@@ -253,9 +253,9 @@
    "exists_in_checkout": true
   },
   {
-   "id": "ART:tests/test_icm.py",
+   "id": "ART:tests/test_icm_exact.py",
    "type": "artifact",
-   "label": "tests/test_icm.py",
+   "label": "tests/test_icm_exact.py",
    "exists_in_checkout": true
   },
   {
@@ -1328,7 +1328,7 @@
   },
   {
    "source": "PS19",
-   "target": "ART:tests/test_icm.py",
+   "target": "ART:tests/test_icm_exact.py",
    "type": "claim->code"
   },
   {

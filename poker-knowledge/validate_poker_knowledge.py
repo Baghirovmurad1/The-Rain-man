@@ -150,15 +150,28 @@ def main():
         link_lines.setdefault(r["id"], set()).add(r["line"])
     for c in kb_cards:
         assert set(c["corpus_lines"]) == link_lines[c["id"]], c["id"]
-    con = sqlite3.connect(f"file:{kb / 'knowledge.db'}?mode=ro", uri=True)
-    try:
-        for name, rows in kb_tables.items():
-            assert con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0] == len(rows), name
-        assert con.execute("SELECT COUNT(*) FROM cards").fetchone()[0] == 95
-        assert con.execute("SELECT COUNT(*) FROM dependencies d JOIN cards c ON c.id = d.id "
-                           "JOIN cards p ON p.id = d.requires").fetchone()[0] == 59
-    finally:
-        con.close()
+    # The SQLite file is generated, not tracked. Validate a temporary rebuild in
+    # a clean checkout, and also check an existing local database if present.
+    import tempfile
+    from knowledge_base.build_knowledge_base import build_db
+
+    def check_db(db_path):
+        con = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            for name, rows in kb_tables.items():
+                assert con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0] == len(rows), name
+            assert con.execute("SELECT COUNT(*) FROM cards").fetchone()[0] == 95
+            assert con.execute("SELECT COUNT(*) FROM dependencies d JOIN cards c ON c.id = d.id "
+                               "JOIN cards p ON p.id = d.requires").fetchone()[0] == 59
+        finally:
+            con.close()
+
+    with tempfile.TemporaryDirectory(prefix="knowledge-check-") as directory:
+        generated = Path(directory) / "knowledge.db"
+        build_db(kb_cards, kb_tables, generated)
+        check_db(generated)
+    if (kb / "knowledge.db").is_file():
+        check_db(kb / "knowledge.db")
 
     print(f"OK poker-knowledge: sources={len(sources)} (P0={len(p0)}), decomposed={len(decomposed)}, "
           f"edges={len(deps['edges'])}, statuses={dict(statuses)}, knowledge_base_cards=95")

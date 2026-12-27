@@ -9,7 +9,7 @@
  },
  "python_reference": {
   "source": "stage04b/reference.py",
-  "sha256": "f7df58f817fbb568296b0ba700ba3767cc3b67f6bbb8c841bccf0d6e36b41c72"
+  "sha256": "757cc744230ca183fa646bb98d2828bebf572a83fff9ad1c05d856af9d741c99"
  },
  "historical": {
   "source": "code/b22/stage04b/pinned/code/b22/b22_engine.cpp",

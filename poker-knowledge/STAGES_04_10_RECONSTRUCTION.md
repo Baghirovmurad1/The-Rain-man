@@ -18,7 +18,7 @@
 
 | Документ | Статус в checkout / истории |
 |---|---|
-| `AI_STUDY_PLAN.md` | найден как `uploads/01_start_AI_STUDY_PLAN.md` — предыдущая программа исследования (14 блоков обучающего кита), не текст нового Этапа 04 |
+| `AI_STUDY_PLAN.md` | найден в [исходном снимке](https://github.com/Baghirovmurad1/The-Rain-man/blob/f0002acd87b446f11be983f7831e45a802313612/uploads/01_start_AI_STUDY_PLAN.md) как `uploads/01_start_AI_STUDY_PLAN.md` — предыдущая программа исследования (14 блоков обучающего кита), не текст нового Этапа 04 |
 | `MK_POKER_AI_PLAN.md` | отсутствует: нет ни в checkout, ни среди имён файлов во всей истории Git |
 | `missing.md` | найдены эквиваленты: `uploads/01_start_MISSING.md`, `stage2/input/stage1_missing.md`, `Desktop_organized_supplement/00_admin/MISSING_supplement.md` — внутренние перечни незавершённых проверок, не задание |
 | `Poker_Integration_Plan_v3.md` | отсутствует в checkout и в истории Git |

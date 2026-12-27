@@ -116,16 +116,6 @@ class Hand:
     def val(self):
         return (self.low + 10) if self.soft() else self.low
 
-def decide(h, up, cfg, pol, first):
-    v = h.val()
-    if v >= 21:
-        return 'S'
-    pair = h.n == 2 and h.low == 2 * h.first
-    two = h.n == 2
-    aces = h.first == 1
-    cansplit = pair and (h.split is not None)  # placeholder, set by caller
-    return None
-
 def play_hand(hs, i, box, first, cfg, pol, cards, pos, events):
     """Recursively play hand i of box `box`. Mutates hs, events. Returns pos."""
     while True:
@@ -276,9 +266,6 @@ def play_round_clean(cards, cfg, pol):
                            finalized_losses=loss, net=u, hands=hands))
     return dict(used=pos, events=events, ledger=ledger, net=net, dbj=dbj,
                 dealer=d.val())
-
-def events_dummy(cfg):
-    return []
 
 # --- driver ----------------------------------------------------------------
 def parse_stream(stream):

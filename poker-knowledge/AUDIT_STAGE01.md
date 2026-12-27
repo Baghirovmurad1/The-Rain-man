@@ -135,5 +135,5 @@ PS38 — HYPOTHESIS (пробел в просмотренных источник
 python3 poker-knowledge/build_poker_knowledge.py     # перегенерация всех артефактов
 python3 poker-knowledge/validate_poker_knowledge.py  # проверка целостности
 python3 poker-knowledge/icm_property_check.py poker-knowledge/icm_property_check.json --trials 2000
-python3 -m pytest tests/test_poker_knowledge.py tests/test_icm.py -q
+python3 -m pytest tests/test_knowledge_base.py tests/test_icm_exact.py -q
 ```

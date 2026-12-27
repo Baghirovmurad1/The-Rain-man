@@ -79,7 +79,7 @@ PS18,ART:poker-knowledge/icm_property_check.json,claim->result_artifact
 PS19,A25,claim->card
 PS19,ART:04_results/poker_experiments_supplement.json,claim->result_artifact
 PS19,ART:Desktop_organized_supplement/03_code/poker_supplement_experiments.py,claim->code
-PS19,ART:tests/test_icm.py,claim->code
+PS19,ART:tests/test_icm_exact.py,claim->code
 PS19,ART:Desktop_organized_supplement/04_results/poker_experiments_supplement.json,claim->result_artifact
 PS20,A25,claim->card
 PS20,A35,claim->card

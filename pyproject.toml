@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "workspace-supplement"
+name = "the-rain-man-project"
 version = "0.1.0"
-description = "Poker solvers, blackjack B22/CAC2, card counting and Kelly experiments: reports, code and saved results"
+description = "Reproducible experiments in poker, blackjack and bankroll risk"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

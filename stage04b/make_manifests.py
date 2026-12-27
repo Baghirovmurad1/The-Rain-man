@@ -118,7 +118,7 @@ def policy_manifest():
             "surrender codes are never used because late surrender is off in this ruleset",
             "with hsa=0 a split ace receives exactly one card and the hand is finished",
         ],
-        "shared_code_path": "every arm consults the same Strat table and the same Table::play routine in code/b22/b22_engine.cpp and the same decide/play_hand pair in reference.py; only the table contents may differ",
+        "shared_code_path": "every arm consults the same Strat table and the same Table::play routine in code/b22/b22_engine.cpp and the same play_hand routine in reference.py; only the table contents may differ",
         "reference_chart_source": "Wizard of Odds 4-8 deck S17 double-after-split basic strategy chart with the surrender cells removed; it is also the chart hard-coded in the pinned repository engine code/b22/b22_engine.cpp, and it was read back from the engine cell by cell in chart_effective.json and chart_pairs.json rather than copied by hand",
         "charts": charts,
         "derived_policies": {},

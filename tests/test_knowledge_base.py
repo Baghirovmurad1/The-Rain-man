@@ -37,3 +37,10 @@ def test_stage2_validation_script_passes():
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stderr
     assert "OK Stage 02" in r.stdout
+
+
+def test_full_knowledge_validation_from_clean_checkout():
+    r = subprocess.run([sys.executable, str(KB / "validate_poker_knowledge.py")],
+                       capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr
+    assert "OK poker-knowledge" in r.stdout

@@ -136,8 +136,8 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def build_db(cards, tables: dict[str, list[dict]]) -> None:
-    db_path = HERE / "knowledge.db"
+def build_db(cards, tables: dict[str, list[dict]], db_path: Path | None = None) -> None:
+    db_path = db_path if db_path is not None else HERE / "knowledge.db"
     if db_path.exists():
         db_path.unlink()
     con = sqlite3.connect(db_path)

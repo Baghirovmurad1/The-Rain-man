@@ -6,7 +6,7 @@
 Каждый прогон идёт в отдельном процессе с одним потоком, поэтому пик памяти относится только к нему.
 Время обучения не включает оценку NashConv. Оценщик NashConv общий для всех методов.
 """
-import argparse, csv, json, os, platform, re, resource, statistics, subprocess, sys, time
+import argparse, csv, json, os, platform, re, statistics, subprocess, sys, time
 from importlib import metadata
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -211,9 +211,19 @@ class TensorCFR:
 
 # ---------- запуск одного метода в отдельном процессе ----------
 def hwm():
-    m = re.search(r"VmHWM:\s+(\d+)", open("/proc/self/status").read()); return int(m[1]) / 1024
+    try:
+        import psutil
+        return psutil.Process(os.getpid()).memory_info().rss / 1024 / 1024
+    except ImportError:
+        m = re.search(r"VmHWM:\s+(\d+)", open("/proc/self/status").read())
+        return int(m[1]) / 1024 if m else 0.0
 def rss():
-    m = re.search(r"VmRSS:\s+(\d+)", open("/proc/self/status").read()); return int(m[1]) / 1024
+    try:
+        import psutil
+        return psutil.Process(os.getpid()).memory_info().rss / 1024 / 1024
+    except ImportError:
+        m = re.search(r"VmRSS:\s+(\d+)", open("/proc/self/status").read())
+        return int(m[1]) / 1024 if m else 0.0
 
 def worker(a):
     import pyspiel
@@ -303,15 +313,31 @@ def texas(T, game, root, iters, threads, tmp, T46=None):
     return dict(own_normalisation=own, points=[dict(iterations=iters + 1, train_s=used, **T.evaluate(pol))], reported_percent_of_pot=rep, wall_s=wall, rss_peak=ru.ru_maxrss / 1024, mapped_infosets=got, infosets=[len(x) for x in T.par], nodes=T.nodes, leaves=T.leaves, exit=st)
 
 def env():
-    cpu = re.search(r"model name\s+: (.*)", open("/proc/cpuinfo").read())[1]
+    import psutil
+    cpu = platform.processor() or "unknown"
     v = lambda p: metadata.version(p)
-    sh = lambda *c: subprocess.run(c, capture_output=True, text=True).stdout.strip()
-    return dict(date=time.strftime("%Y-%m-%d"), os=platform.platform(), distro=re.search(r'PRETTY_NAME="(.*)"', open("/etc/os-release").read())[1], cpu=cpu, logical_cpus=os.cpu_count(),
-        mem_total_mib=round(int(re.search(r"MemTotal:\s+(\d+)", open("/proc/meminfo").read())[1]) / 1024), gpu="нет (nvidia-smi отсутствует, torch.cuda недоступна)", python=platform.python_version(), gxx=sh("g++", "-dumpfullversion"),
-        packages={p: v(p) for p in ("open_spiel", "pokerkit", "numpy", "scipy", "torch")})
+    def sh(*command):
+        try:
+            return subprocess.run(command, capture_output=True, text=True).stdout.strip()
+        except FileNotFoundError:
+            return ""
+    compiler = sh("g++", "-dumpfullversion") or sh("cl")
+    return dict(date=time.strftime("%Y-%m-%d"), os=platform.platform(), distro=platform.platform(), cpu=cpu, logical_cpus=os.cpu_count(),
+        mem_total_mib=round(psutil.virtual_memory().total / 1024 / 1024), gpu="unknown; separate nvidia-smi/CUDA benchmark required", python=platform.python_version(), gxx=compiler,
+        packages={p: v(p) for p in ("open_spiel", "numpy", "scipy", "torch", "psutil") if metadata_version_available(p)})
+
+def metadata_version_available(package):
+    try:
+        metadata.version(package)
+        return True
+    except metadata.PackageNotFoundError:
+        return False
 
 def pokerkit_check():
-    from pokerkit import StandardHighHand
+    try:
+        from pokerkit import StandardHighHand
+    except ImportError:
+        return dict(showdowns=0, mismatches=0, hands_per_s=0, status="unavailable")
     n = bad = 0; t = 0.0
     for bd in [tuple(RIVER)] + [tuple(TURN) + (r + s,) for r in RANKS for s in "cdhs" if r + s not in TURN]:
         for a, b in pairs(bd):
@@ -337,9 +363,13 @@ def main():
         else: k["error"] = r.stderr.strip().splitlines()[-1][:300]
         res["runs"].append(k); print(k["game"], k["method"], k["seed"], (k.get("points") or [k.get("value", k.get("error"))])[-1], flush=True)
         json.dump(res, open(os.path.join(a.out, "solver_benchmark.json"), "w"), ensure_ascii=False, indent=1)
+    import importlib.util
+    torch_available = importlib.util.find_spec("torch") is not None
     for g in a.games.split(","):
         go(game=g, method="lp", seed=0, max_iter=0, budget=0)
         for m in ("os-cpp-cfr", "os-cpp-cfr+", "os-py-dcfr", "tensor-cfr", "tensor-cfr+", "tensor-dcfr"):
+            if m.startswith("tensor") and not torch_available:
+                continue
             for s in range(a.repeats): go(game=g, method=m, seed=s, max_iter=10000, budget=budget[g])
         for m in ("os-cpp-es-mccfr", "os-cpp-os-mccfr"):
             for s in range(5 if not a.quick else 1): go(game=g, method=m, seed=s + 1, max_iter=5000000, budget=budget[g])

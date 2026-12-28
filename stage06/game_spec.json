@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "game": "NLHE",
+  "baseline_commit": "f0002acd87b446f11b0cc05ff0dc6a83e600f7a2",
+  "tasks": [
+    {
+      "id": "HU-100BB-CHECKDOWN",
+      "players": 2,
+      "effective_stack_bb": 100,
+      "blinds_bb": [0.5, 1],
+      "rake": 0,
+      "actions": ["fold", "check", "call", "bet", "raise", "all-in"],
+      "status": "specified"
+    },
+    {
+      "id": "HU-PUSH-FOLD-20BB",
+      "players": 2,
+      "effective_stack_bb": 20,
+      "blinds_bb": [0.5, 1],
+      "rake": 0,
+      "actions": ["fold", "all-in", "call"],
+      "status": "planned"
+    },
+    {
+      "id": "6MAX-100BB-CHIPEV",
+      "players": 6,
+      "effective_stack_bb": 100,
+      "blinds_bb": [0.5, 1],
+      "rake": {"basis_points": 500, "cap_bb": 3},
+      "status": "planned"
+    }
+  ],
+  "metrics": {
+    "two_player": ["nash_conv", "exploitability", "best_response_ev"],
+    "multiway": ["per_seat_deviation_gain", "sum_deviation_gain", "max_deviation_gain"],
+    "performance": ["build_s", "compile_s", "warmup_s", "train_s", "br_s", "peak_ram_mb", "peak_vram_mb"]
+  },
+  "normalization": {
+    "ev_unit": "one_big_blind",
+    "hand_weight": "uniform_over_compatible_card_combinations",
+    "rake": "actual_terminal_payout"
+  }
+}
